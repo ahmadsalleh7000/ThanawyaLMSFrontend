@@ -1,0 +1,1 @@
+const s=t=>`lms_assessment_result_${t}`;function r(t,e){const n={...e,courseId:t,submittedAt:new Date().toISOString()};return localStorage.setItem(s(t),JSON.stringify(n)),n}function l(t){try{const e=JSON.parse(localStorage.getItem(s(t)));return(e==null?void 0:e.courseId)===t?e:null}catch{return localStorage.removeItem(s(t)),null}}export{l as g,r as s};

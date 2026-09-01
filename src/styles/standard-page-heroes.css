@@ -1,0 +1,186 @@
+/*
+ * Non-home page hero rhythm.
+ * The course catalogue establishes the shared 205px desktop / 175px mobile baseline.
+ * We use min-height rather than a fixed height so translated or interactive content never clips.
+ */
+:root {
+  --standard-page-hero-height: 205px;
+  --standard-page-hero-height-mobile: 175px;
+  --standard-page-hero-title: clamp(1.55rem, 2.3vw, 2.05rem);
+  --standard-page-hero-title-mobile: clamp(1.35rem, 5.5vw, 1.55rem);
+  --standard-page-hero-copy: clamp(0.82rem, 1vw, 0.95rem);
+  --standard-page-hero-kicker: 0.68rem;
+}
+
+:is(
+  .catalog-hero-inner,
+  .about-hero,
+  .about-hero-inner,
+  .search-results-hero-inner,
+  .course-profile-hero-inner,
+  .course-preview-hero-inner,
+  .bundle-catalog-hero,
+  .bundle-detail-hero-grid,
+  .certificate-verify-hero,
+  .contact-header,
+  .reviews-header,
+  .onboarding-header,
+  .profile-header,
+  .student-page-header,
+  .student-dashboard-hero,
+  .progress-hero,
+  .planner-hero,
+  .support-hero,
+  .support-detail-header,
+  .parent-hero,
+  .parent-detail-hero,
+  .container.page > .section-header:first-child
+) {
+  min-height: var(--standard-page-hero-height) !important;
+  box-sizing: border-box;
+}
+
+/* About previously used a landing-page-sized hero; align its internal rhythm with Courses. */
+.about-hero-inner {
+  padding-block: clamp(1.65rem, 3.5vw, 2.7rem) !important;
+}
+
+/* The slightly reduced home title is the typography reference for every hero. */
+:is(
+    .catalog-hero,
+    .about-hero,
+    .search-results-hero,
+    .course-profile-hero,
+    .course-preview-hero,
+    .bundle-catalog-hero,
+    .bundle-detail-hero,
+    .certificate-verify-hero,
+    .contact-header,
+    .reviews-header,
+    .onboarding-header,
+    .profile-header,
+    .student-page-header,
+    .student-dashboard-hero,
+    .progress-hero,
+    .planner-hero,
+    .support-hero,
+    .support-detail-header,
+    .parent-hero,
+    .parent-detail-hero,
+    .container.page > .section-header:first-child
+  )
+  h1,
+.personal-hero h1 {
+  font-size: var(--standard-page-hero-title) !important;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+:is(
+    .catalog-hero,
+    .about-hero-copy,
+    .course-profile-hero-copy,
+    .course-preview-heading,
+    .bundle-catalog-hero,
+    .bundle-detail-hero,
+    .certificate-verify-hero,
+    .contact-header,
+    .reviews-header,
+    .onboarding-header,
+    .profile-header,
+    .student-page-header,
+    .student-dashboard-hero-copy,
+    .progress-hero-copy,
+    .planner-hero,
+    .support-hero,
+    .parent-hero,
+    .parent-detail-hero,
+    .container.page > .section-header:first-child
+  )
+  p,
+.personal-hero p {
+  font-size: var(--standard-page-hero-copy) !important;
+  line-height: 1.65;
+}
+
+:is(
+  .catalog-kicker,
+  .about-eyebrow,
+  .search-results-kicker,
+  .certificate-verify-kicker,
+  .progress-eyebrow,
+  .bundle-catalog-hero small,
+  .bundle-detail-hero small,
+  .planner-hero small,
+  .support-hero small,
+  .parent-hero small,
+  .parent-detail-hero small,
+  .student-page-header small,
+  .onboarding-header small,
+  .profile-header small,
+  .home-page .hero .eyebrow
+) {
+  font-size: var(--standard-page-hero-kicker) !important;
+}
+
+@media (max-width: 700px) {
+  :is(
+    .catalog-hero-inner,
+    .about-hero,
+    .about-hero-inner,
+    .search-results-hero-inner,
+    .course-profile-hero-inner,
+    .course-preview-hero-inner,
+    .bundle-catalog-hero,
+    .bundle-detail-hero-grid,
+    .certificate-verify-hero,
+    .contact-header,
+    .reviews-header,
+    .onboarding-header,
+    .profile-header,
+    .student-page-header,
+    .student-dashboard-hero,
+    .progress-hero,
+    .planner-hero,
+    .support-hero,
+    .support-detail-header,
+    .parent-hero,
+    .parent-detail-hero,
+    .container.page > .section-header:first-child
+  ) {
+    min-height: var(--standard-page-hero-height-mobile) !important;
+  }
+
+  .about-hero-inner {
+    padding-block: 1.65rem 2.5rem !important;
+  }
+
+  :is(
+      .catalog-hero,
+      .about-hero,
+      .search-results-hero,
+      .course-profile-hero,
+      .course-preview-hero,
+      .bundle-catalog-hero,
+      .bundle-detail-hero,
+      .certificate-verify-hero,
+      .contact-header,
+      .reviews-header,
+      .onboarding-header,
+      .profile-header,
+      .student-page-header,
+      .student-dashboard-hero,
+      .progress-hero,
+      .planner-hero,
+      .support-hero,
+      .support-detail-header,
+      .parent-hero,
+      .parent-detail-hero,
+      .container.page > .section-header:first-child
+    )
+    h1,
+  .home-page .hero h1,
+  .personal-hero h1 {
+    font-size: var(--standard-page-hero-title-mobile) !important;
+  }
+}

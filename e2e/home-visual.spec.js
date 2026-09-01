@@ -1,0 +1,84 @@
+import { expect, test } from '@playwright/test';
+
+async function prepareStableCapture(page) {
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() =>
+    Promise.all(
+      [...document.images]
+        .filter((image) => !image.complete || !image.naturalWidth)
+        .map((image) => image.decode()),
+    ),
+  );
+  await page.addStyleTag({
+    content: `
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        caret-color: transparent !important;
+        scroll-behavior: auto !important;
+      }
+    `,
+  });
+  await page.waitForTimeout(500);
+  const publicHome = page.locator('.home-page');
+  if (await publicHome.count()) {
+    const homeHeight = await publicHome.evaluate((element) =>
+      Math.ceil(element.getBoundingClientRect().height),
+    );
+    await page.addStyleTag({
+      content: `.home-page { height: ${homeHeight}px !important; overflow: hidden !important; }`,
+    });
+  }
+}
+
+const publicScenarios = [
+  { name: 'english-mobile', width: 390, height: 844, language: 'en' },
+  { name: 'arabic-tablet', width: 768, height: 1024, language: 'ar' },
+  { name: 'arabic-laptop', width: 1024, height: 900, language: 'ar' },
+  { name: 'english-desktop', width: 1440, height: 1000, language: 'en' },
+];
+
+for (const scenario of publicScenarios) {
+  test(`public home visual baseline: ${scenario.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: scenario.width, height: scenario.height });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(
+      (language) => localStorage.setItem('language', language),
+      scenario.language,
+    );
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await prepareStableCapture(page);
+    await expect(page).toHaveScreenshot(`home-${scenario.name}.png`, {
+      animations: 'disabled',
+      fullPage: true,
+      timeout: 15_000,
+    });
+  });
+}
+
+for (const role of ['student', 'parent']) {
+  test(`authenticated ${role} home visual baseline`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript((userRole) => {
+      localStorage.setItem('language', 'en');
+      localStorage.setItem(
+        'lms_demo_user',
+        JSON.stringify({
+          name: `${userRole[0].toUpperCase()}${userRole.slice(1)} Tester`,
+          email: `${userRole}@example.com`,
+          role: userRole,
+        }),
+      );
+    }, role);
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await prepareStableCapture(page);
+    await expect(page).toHaveScreenshot(`home-${role}-desktop.png`, {
+      animations: 'disabled',
+      fullPage: true,
+      timeout: 15_000,
+    });
+  });
+}

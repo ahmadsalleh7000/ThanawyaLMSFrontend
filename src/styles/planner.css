@@ -1,0 +1,308 @@
+.planner-page {
+  max-width: 1280px;
+}
+.planner-hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: 22px;
+  color: white;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(29 78 216/0.35), transparent 28%),
+    linear-gradient(120deg, #132238, #1e3a8a);
+}
+.planner-hero > span,
+.planner-panel > header > span {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  color: #60a5fa;
+  background: rgb(255 255 255/0.09);
+}
+.planner-hero small {
+  color: #93c5fd;
+  font-size: 0.62rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+.planner-hero h1 {
+  margin: 0.15rem 0;
+  color: white;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.planner-hero p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.76rem;
+}
+.planner-goal-ring {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#60a5fa var(--goal), rgb(255 255 255/0.1) 0);
+  position: relative;
+}
+.planner-goal-ring::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: #172554;
+}
+.planner-goal-ring strong {
+  z-index: 1;
+  font-size: 0.8rem;
+}
+.planner-bento {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.planner-panel {
+  padding: 1rem;
+  border: 1px solid #dce3e8;
+  border-radius: 18px;
+  background: rgb(255 255 255/0.94);
+  box-shadow: 0 12px 28px rgb(15 23 42/0.05);
+}
+.planner-panel > header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.planner-panel > header > span {
+  width: 38px;
+  height: 38px;
+  color: #1d4ed8;
+  background: #eaf2ff;
+}
+.planner-panel h2 {
+  margin: 0;
+  color: #132238;
+  font-size: 0.92rem;
+}
+.planner-panel header p {
+  margin: 0.18rem 0 0;
+  color: #68778b;
+  font-size: 0.66rem;
+}
+.planner-tasks > div,
+.planner-deadlines > div {
+  display: grid;
+  gap: 0.55rem;
+}
+.planner-tasks > div > article,
+.planner-deadlines > div > article {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem;
+  border-radius: 13px;
+  background: #f8fafc;
+}
+.planner-tasks article > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+.planner-panel h3 {
+  margin: 0.12rem 0;
+  color: #132238;
+  font-size: 0.75rem;
+}
+.planner-tasks small,
+.planner-deadlines small {
+  color: #68778b;
+  font-size: 0.58rem;
+}
+.planner-tasks a,
+.planner-deadlines a,
+.planner-weekly a {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #1d4ed8;
+  font-size: 0.63rem;
+  font-weight: 800;
+}
+.planner-goal-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #dce3e8;
+}
+.planner-goal-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1d4ed8, #1e3a8a);
+}
+.planner-weekly > strong {
+  display: block;
+  margin: 0.7rem 0;
+  color: #132238;
+  font-size: 0.72rem;
+}
+.planner-streak > small {
+  color: #68778b;
+  font-size: 0.62rem;
+}
+.streak-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+.streak-calendar span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #94a3b8;
+  background: #f1f5f9;
+}
+.streak-calendar span.active {
+  color: #1d4ed8;
+  background: #bfdbfe;
+}
+.streak-calendar i {
+  font-size: 0.52rem;
+  font-style: normal;
+}
+.planner-deadlines time {
+  display: grid;
+  width: 48px;
+  place-items: center;
+  padding: 0.45rem;
+  border-radius: 9px;
+  color: #1e3a8a;
+  background: #f3f5f4;
+  font-size: 0.58rem;
+}
+.planner-deadlines time strong {
+  font-size: 0.6rem;
+}
+.planner-achievements,
+.planner-leaderboard {
+  margin-top: 1rem;
+}
+.planner-achievements > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.planner-achievements article {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.8rem;
+  border: 1px solid #dce3e8;
+  border-radius: 13px;
+}
+.planner-achievements article > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  color: #68778b;
+  background: #f1f5f9;
+}
+.planner-achievements article.earned > span {
+  color: #1e3a8a;
+  background: #f3f5f4;
+}
+.planner-achievements article > div {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #dce3e8;
+}
+.planner-achievements article > div i {
+  display: block;
+  height: 100%;
+  background: #1e3a8a;
+}
+.planner-achievements article small {
+  color: #68778b;
+  font-size: 0.57rem;
+}
+.planner-leaderboard > header > div {
+  flex: 1;
+}
+.planner-leaderboard ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.planner-leaderboard li {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 0.6rem;
+  padding: 0.65rem;
+  border-top: 1px solid #dce3e8;
+  color: #46566b;
+  font-size: 0.68rem;
+}
+.planner-leaderboard li.current {
+  color: #1d4ed8;
+  background: #eaf2ff;
+}
+.planner-leaderboard li small {
+  color: #68778b;
+}
+@media (max-width: 850px) {
+  .planner-bento {
+    grid-template-columns: 1fr;
+  }
+  .planner-achievements > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .planner-hero {
+    grid-template-columns: auto 1fr;
+  }
+  .planner-goal-ring {
+    grid-column: 1/-1;
+    width: 100%;
+    height: 9px;
+    border-radius: 99px;
+  }
+  .planner-goal-ring::before {
+    display: none;
+  }
+  .planner-goal-ring strong {
+    margin-top: 28px;
+    color: #132238;
+  }
+  .planner-tasks > div > article,
+  .planner-deadlines > div > article {
+    grid-template-columns: auto 1fr;
+  }
+  .planner-tasks article > a,
+  .planner-deadlines article > a {
+    grid-column: 2;
+  }
+  .planner-achievements > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .planner-leaderboard > header {
+    flex-wrap: wrap;
+  }
+  .planner-leaderboard > header .button {
+    width: 100%;
+  }
+}

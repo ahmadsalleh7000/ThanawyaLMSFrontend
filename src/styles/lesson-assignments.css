@@ -1,0 +1,203 @@
+/* Lesson Assignments */
+.lesson-assignments {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lesson-assignments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lesson-assignments-header span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #666);
+  margin-bottom: 0.3rem;
+}
+
+.lesson-assignments-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text-primary, #000);
+}
+
+@media (prefers-color-scheme: dark) {
+  .lesson-assignments-header h2 {
+    color: #fff;
+  }
+}
+
+.lesson-assignments-subtitle {
+  margin: 0;
+  color: var(--text-secondary, #666);
+  font-size: 0.92rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lesson-assignments-subtitle {
+    color: #aaa;
+  }
+}
+
+.assignment-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.assignment-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(180px, 0.8fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  background: var(--card-bg, #fff);
+}
+
+@media (prefers-color-scheme: dark) {
+  .assignment-card {
+    background: #1d1d1d;
+    border-color: #333;
+  }
+}
+
+.assignment-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.assignment-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.assignment-badge {
+  display: inline-flex;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.12);
+  color: #4f46e5;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .assignment-badge {
+    background: rgba(99, 102, 241, 0.16);
+    color: #a5b4fc;
+  }
+}
+
+.assignment-heading h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-primary, #000);
+}
+
+@media (prefers-color-scheme: dark) {
+  .assignment-heading h3 {
+    color: #fff;
+  }
+}
+
+.assignment-description {
+  margin: 0;
+  color: var(--text-secondary, #666);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .assignment-description {
+    color: #aaa;
+  }
+}
+
+.assignment-meta {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.assignment-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.assignment-meta small {
+  color: var(--text-secondary, #666);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .assignment-meta small {
+    color: #999;
+  }
+}
+
+.assignment-meta strong {
+  color: var(--text-primary, #000);
+  font-size: 0.93rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .assignment-meta strong {
+    color: #fff;
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  width: fit-content;
+}
+
+.status-pill.is-ready {
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+}
+
+.status-pill.is-submitted {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.status-pill.is-overdue {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.status-pill.is-review {
+  background: rgba(251, 146, 60, 0.12);
+  color: #f97316;
+}
+
+.assignment-action {
+  justify-self: end;
+  min-width: 140px;
+}
+
+@media (max-width: 760px) {
+  .assignment-card {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .assignment-action {
+    justify-self: stretch;
+  }
+}

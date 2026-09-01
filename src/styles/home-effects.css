@@ -1,0 +1,204 @@
+.icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+.directional-icon {
+  transition: transform var(--transition);
+}
+html[dir='rtl'] .directional-icon {
+  transform: rotate(180deg);
+}
+.button:hover .directional-icon,
+.text-link:hover .directional-icon {
+  transform: translateX(4px);
+}
+html[dir='rtl'] .button:hover .directional-icon,
+html[dir='rtl'] .text-link:hover .directional-icon {
+  transform: rotate(180deg) translateX(4px);
+}
+.hero-reassurance {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.hero-reassurance .icon {
+  color: #5eead4;
+}
+.floating-card,
+.floating-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.floating-card .icon {
+  color: var(--green-500);
+}
+.audience-card li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.audience-card li::before {
+  display: none;
+}
+.audience-card li .icon {
+  color: var(--green-500);
+}
+.learning-preview-card {
+  animation: previewFloat 6s ease-in-out infinite;
+}
+.floating-card {
+  animation: cardFloat 4.5s ease-in-out infinite;
+}
+.floating-rating {
+  animation: cardFloat 5s ease-in-out 0.6s infinite;
+}
+.hero-content > * {
+  animation: heroEnter 0.65s both;
+}
+.hero-content > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.hero-content > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.hero-content > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.hero-content > :nth-child(5) {
+  animation-delay: 0.3s;
+}
+.hero-content > :nth-child(6) {
+  animation-delay: 0.36s;
+}
+.home-proof-strip strong {
+  transition:
+    color var(--transition),
+    transform var(--transition);
+}
+.home-proof-strip strong:hover {
+  color: var(--blue-600);
+  transform: translateY(-2px);
+}
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+.feature-icon {
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+.features-grid article:hover .feature-icon {
+  transform: translateY(-4px) rotate(-3deg);
+  box-shadow: 0 10px 25px rgba(47, 103, 216, 0.15);
+}
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes previewFloat {
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(-5deg) translateY(0);
+  }
+  50% {
+    transform: perspective(900px) rotateY(-5deg) translateY(-9px);
+  }
+}
+@keyframes cardFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+html[dir='rtl'] .learning-preview-card {
+  animation-name: previewFloatRtl;
+}
+@keyframes previewFloatRtl {
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(5deg) translateY(0);
+  }
+  50% {
+    transform: perspective(900px) rotateY(5deg) translateY(-9px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-preview-card,
+  .floating-card,
+  .floating-rating,
+  .hero-content > * {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (max-width: 700px) {
+  .learning-preview-card {
+    animation-name: previewFloatMobile;
+  }
+  @keyframes previewFloatMobile {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+.home-section-divider {
+  --section-divider-color: rgba(148, 163, 184, 0.3);
+  --section-divider-accent-start: #5b8def;
+  --section-divider-accent-end: #5b8def;
+  position: relative;
+  border-top: 1px solid var(--section-divider-color);
+}
+.home-section.home-section-divider {
+  margin-top: clamp(0.75rem, 2vw, 1.5rem);
+}
+.home-section-divider::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -1px auto auto 50%;
+  width: clamp(72px, 9vw, 124px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--section-divider-accent-start) 22%,
+    var(--section-divider-accent-end) 78%,
+    transparent
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.home-section-divider-dark {
+  --section-divider-color: rgba(148, 163, 184, 0.2);
+  --section-divider-accent-start: #9fd3cd;
+  --section-divider-accent-end: #a5b4fc;
+}

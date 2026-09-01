@@ -1,0 +1,3372 @@
+:root[data-theme='dark'] {
+  background: var(--canvas);
+  --theme-canvas:
+    radial-gradient(circle at 8% 0, rgba(143, 183, 255, 0.08), transparent 30rem),
+    radial-gradient(circle at 92% 18%, rgba(98, 230, 208, 0.045), transparent 28rem),
+    linear-gradient(145deg, #050b14 0%, #08111f 48%, #0a1525 100%);
+  --theme-surface: rgba(15, 27, 45, 0.88);
+  --theme-surface-raised: rgba(18, 33, 55, 0.92);
+  --theme-surface-soft: rgba(22, 36, 58, 0.72);
+  --theme-surface-muted: rgba(8, 17, 31, 0.58);
+  --theme-border: rgba(148, 163, 184, 0.2);
+  --theme-border-strong: rgba(191, 219, 254, 0.34);
+  --theme-glow-blue: rgba(143, 183, 255, 0.16);
+  --theme-glow-teal: rgba(98, 230, 208, 0.1);
+  --theme-card-shadow:
+    0 1px rgba(255, 255, 255, 0.045) inset,
+    0 18px 48px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme='dark'] body {
+  background: #050b14;
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] .app-shell {
+  background: var(--theme-canvas);
+}
+
+:root[data-theme='dark'] #main-content {
+  background: transparent;
+}
+
+:root[data-theme='dark'] :is(
+  .page,
+  .page-wrapper,
+  .auth-page,
+  .login-page,
+  .registration-page,
+  .onboarding-page,
+  .personal-home,
+  .student-dashboard,
+  .parent-page,
+  .student-utility-page,
+  .credentials-page,
+  .contact-page,
+  .reviews-page,
+  .support-page,
+  .progress-page,
+  .assessment-page,
+  .planner-page,
+  .profile-page,
+  .certificate-page,
+  .course-preview-main,
+  .course-profile-content,
+  .learning-lesson-workspace,
+  .bundle-detail-page,
+  .bundle-checkout-page
+) {
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] :is(
+  .card,
+  .panel,
+  .profile-panel,
+  .state-card,
+  .auth-card,
+  .login-card,
+  .registration-card,
+  .registration-zone-card,
+  .onboarding-card,
+  .certificate-card,
+  .certificate-document,
+  .certificate-main,
+  .verified-certificate,
+  .assessment-card,
+  .assessment-panel,
+  .assessment-question,
+  .planner-card,
+  .planner-panel,
+  .progress-card,
+  .progress-panel,
+  .course-profile-card,
+  .course-preview-card,
+  .course-preview-panel,
+  .learning-panel,
+  .lesson-panel,
+  .bundle-detail-card,
+  .bundle-checkout-card,
+  .subscription-plan-card,
+  .subscriptions-section,
+  .subscription-process li,
+  .course-card,
+  .student-course-card,
+  .credential-card,
+  .parent-student-card,
+  .parent-course-reports,
+  .personal-panel,
+  .personal-hero-card,
+  .family-linking-card,
+  .search-result-card,
+  .review-card,
+  .support-card,
+  .support-channel,
+  .support-faq-item,
+  .about-audience-grid article
+) {
+  border-color: var(--slate-200);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0)),
+    var(--theme-surface);
+  color: var(--slate-900);
+  box-shadow: var(--theme-card-shadow);
+  backdrop-filter: blur(14px);
+}
+
+:root[data-theme='dark'] :is(input, select, textarea) {
+  border-color: var(--slate-200);
+  color: var(--slate-900);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+:root[data-theme='dark'] :is(input, select, textarea)::placeholder {
+  color: var(--slate-500);
+}
+
+:root[data-theme='dark'] :is(
+  .button-secondary,
+  .app-select__control,
+  .app-select__menu,
+  .nav-user-popover,
+  .catalog-discovery,
+  .catalog-filter-rail,
+  .catalog-listing-shell,
+  .catalog-course-card,
+  .catalog-summary-card,
+  .catalog-mobile-panel,
+  .catalog-sidebar-footer,
+  .bundle-card,
+  .bundle-benefits > div,
+  .bundle-roadmap,
+  .bundle-empty-state,
+  .about-hero-code
+) {
+  border-color: var(--slate-200);
+  background:
+    linear-gradient(145deg, rgba(143, 183, 255, 0.055), rgba(255, 255, 255, 0)),
+    var(--theme-surface-soft);
+  color: var(--slate-900);
+  box-shadow: 0 1px rgba(255, 255, 255, 0.035) inset;
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-page,
+  .bundle-catalog-page,
+  .about-page,
+  .subscriptions-page,
+  .onboarding-page,
+  .student-dashboard,
+  .personal-home,
+  .parent-page,
+  .student-utility-page,
+  .profile-page,
+  .progress-page,
+  .assessment-page,
+  .planner-page,
+  .credentials-page,
+  .contact-page,
+  .reviews-page,
+  .support-page,
+  .course-preview-main,
+  .course-profile-content,
+  .learning-lesson-workspace,
+  .bundle-detail-page,
+  .bundle-checkout-page,
+  .certificate-page,
+  .certificate-verify-page,
+  .search-results-page
+) {
+  background:
+    radial-gradient(circle at 8% 0, rgba(143, 183, 255, 0.08), transparent 26rem),
+    radial-gradient(circle at 88% 10%, rgba(98, 230, 208, 0.05), transparent 24rem),
+    linear-gradient(180deg, rgba(5, 11, 20, 0.94), rgba(8, 17, 31, 0.88)),
+    var(--notebook-background);
+}
+
+:root[data-theme='dark'] :is(
+  .about-section-heading h2,
+  .catalog-section-heading h2,
+  .bundle-catalog-page h2,
+  .home-section-intro h2,
+  .section-header h2
+) {
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  dt,
+  label,
+  legend,
+  summary,
+  .profile-learning-preferences h3,
+  .profile-subscription-title strong,
+  .profile-subscription-details dd,
+  .support-page h2,
+  .support-page h3,
+  .student-utility-page h2,
+  .student-utility-page h3,
+  .parent-page h2,
+  .parent-page h3,
+  .planner-page h2,
+  .planner-page h3,
+  .assessment-page h2,
+  .assessment-page h3,
+  .course-profile-content h2,
+  .course-profile-content h3,
+  .course-preview-main h2,
+  .course-preview-main h3,
+  .learning-lesson-workspace h2,
+  .learning-lesson-workspace h3,
+  .bundle-detail-page h2,
+  .bundle-detail-page h3,
+  .bundle-checkout-page h2,
+  .bundle-checkout-page h3,
+  .subscriptions-page h2,
+  .subscriptions-page h3
+) {
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] :is(
+  p,
+  small,
+  dd,
+  .muted,
+  .help-text,
+  .form-hint,
+  .profile-page p,
+  .student-dashboard p,
+  .parent-page p,
+  .student-utility-page p,
+  .planner-page p,
+  .assessment-page p,
+  .course-preview-main p,
+  .course-profile-content p,
+  .learning-lesson-workspace p,
+  .bundle-detail-page p,
+  .bundle-checkout-page p,
+  .subscriptions-page p
+) {
+  color: var(--slate-600);
+}
+
+:root[data-theme='dark'] :is(
+  .login-intro,
+  .registration-intro,
+  .course-preview-hero,
+  .course-profile-hero,
+  .assessment-hero,
+  .planner-hero,
+  .student-dashboard-hero,
+  .profile-hero,
+  .support-hero,
+  .certificate-hero
+) {
+  color: #fff;
+}
+
+:root[data-theme='dark'] :is(
+  .login-intro p,
+  .registration-intro p,
+  .course-preview-hero p,
+  .course-profile-hero p,
+  .assessment-hero p,
+  .planner-hero p,
+  .student-dashboard-hero p,
+  .profile-hero p,
+  .support-hero p,
+  .certificate-hero p
+) {
+  color: #cbd5e1;
+}
+
+:root[data-theme='dark'] :is(
+  .badge,
+  .chip,
+  .status-pill,
+  .course-tag,
+  .profile-subscription-status,
+  .student-status-pill,
+  .catalog-chip,
+  .bundle-chip,
+  .subscription-plan-badge
+) {
+  border-color: rgba(125, 168, 247, 0.24);
+  background: rgba(125, 168, 247, 0.13);
+  color: var(--color-primary);
+}
+
+:root[data-theme='dark'] :is(
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td
+) {
+  border-color: var(--slate-200);
+}
+
+:root[data-theme='dark'] :is(
+  hr,
+  .divider,
+  .profile-account-group,
+  .course-card-footer,
+  .student-course-card footer,
+  .bundle-card-footer,
+  .registration-card > header,
+  .login-card-footer,
+  .certificate-document > footer,
+  .assessment-workspace > footer
+) {
+  border-color: var(--slate-200);
+}
+
+:root[data-theme='dark'] :is(
+  .alert,
+  .notice,
+  .empty-state,
+  .profile-subscription-empty,
+  .personal-panel-empty,
+  .support-note,
+  .network-status-banner
+) {
+  border-color: var(--slate-200);
+  background: rgba(16, 27, 46, 0.72);
+  color: var(--slate-600);
+}
+
+:root[data-theme='dark'] :is(
+  .about-principle-grid,
+  .about-mission .about-hero-code,
+  .about-audience-grid article,
+  .about-trust-grid article
+) {
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+:root[data-theme='dark'] .about-principle-grid {
+  background: rgba(16, 27, 46, 0.58);
+}
+
+:root[data-theme='dark'] .about-instructor-note {
+  background: rgba(125, 168, 247, 0.12);
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] :is(
+  .button-secondary:hover,
+  .subscription-plan-action,
+  .personal-hero-actions .button-secondary
+) {
+  border-color: rgba(125, 168, 247, 0.42);
+  background: rgba(125, 168, 247, 0.12);
+  color: var(--color-primary);
+}
+
+:root[data-theme='dark'] :is(
+  .app-select__single-value,
+  .app-select__option,
+  .app-select__placeholder,
+  .app-select__dropdown-indicator
+) {
+  color: var(--slate-900) !important;
+}
+
+:root[data-theme='dark'] .app-select__option--is-focused {
+  background: rgba(125, 168, 247, 0.14) !important;
+}
+
+:root[data-theme='dark'] .app-select__option--is-selected {
+  color: #08111f !important;
+  background: var(--color-primary) !important;
+}
+
+:root[data-theme='dark'] .auth-legal {
+  border-top-color: var(--slate-200);
+  background: rgba(8, 17, 31, 0.94);
+  color: var(--slate-500);
+}
+
+:root[data-theme='dark'] .header {
+  border-bottom-color: rgba(191, 219, 254, 0.12);
+  background:
+    linear-gradient(180deg, rgba(8, 17, 31, 0.96), rgba(8, 17, 31, 0.88));
+  box-shadow: 0 1px rgba(255, 255, 255, 0.035) inset;
+}
+
+:root[data-theme='dark'] .header-scrolled {
+  border-bottom-color: rgba(143, 183, 255, 0.2);
+  background: rgba(5, 11, 20, 0.94);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme='dark'] :is(.language-toggle, .theme-toggle, .icon-link, .nav-login-button) {
+  border-color: rgba(191, 219, 254, 0.14);
+  background: rgba(15, 27, 45, 0.72);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.045);
+}
+
+:root[data-theme='dark'] :is(.language-toggle, .theme-toggle, .icon-link, .nav-login-button):hover {
+  border-color: rgba(143, 183, 255, 0.36);
+  background: rgba(30, 58, 138, 0.24);
+}
+
+:root[data-theme='dark'] .nav-link {
+  color: #b8c7da;
+}
+
+:root[data-theme='dark'] .nav-link .icon {
+  color: #8fb7ff;
+}
+
+:root[data-theme='dark'] :is(.nav-link:hover, .nav-link.active) {
+  color: #fff;
+  background: rgba(143, 183, 255, 0.1);
+}
+
+:root[data-theme='dark'] .footer {
+  border-top-color: rgba(191, 219, 254, 0.12);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(98, 230, 208, 0.09), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(143, 183, 255, 0.13), transparent 30%),
+    linear-gradient(rgba(143, 183, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 183, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(145deg, #030712, #07111f);
+}
+
+:root[data-theme='dark'] .footer-compact {
+  background: #050b14;
+}
+
+:root[data-theme='dark'] :is(.button-secondary, .button-outline, .featured-view-all, .hero-catalog-action) {
+  border-color: rgba(143, 183, 255, 0.28);
+  color: #bfd3ff;
+  background: rgba(15, 27, 45, 0.76);
+}
+
+:root[data-theme='dark'] .button-primary {
+  border-color: rgba(143, 183, 255, 0.85);
+  color: #06101f;
+  background: linear-gradient(135deg, #bfd3ff, #8fb7ff);
+  box-shadow: 0 12px 28px rgba(143, 183, 255, 0.18);
+}
+
+:root[data-theme='dark'] .button-primary:hover {
+  color: #030712;
+  background: linear-gradient(135deg, #dbeafe, #a8c4ff);
+  box-shadow: 0 16px 34px rgba(143, 183, 255, 0.24);
+}
+
+:root[data-theme='dark'] .home-page {
+  background:
+    radial-gradient(circle at 4% 14%, rgba(143, 183, 255, 0.14), transparent 38rem),
+    radial-gradient(circle at 52% 30%, rgba(98, 230, 208, 0.08), transparent 44rem),
+    radial-gradient(circle at 96% 62%, rgba(143, 183, 255, 0.11), transparent 42rem),
+    linear-gradient(145deg, #050b14 0%, #08111f 50%, #0a1525 100%);
+}
+
+:root[data-theme='dark'] .home-page::before {
+  opacity: 0.16;
+  filter: invert(1) hue-rotate(180deg) saturate(0.8);
+}
+
+:root[data-theme='dark']
+  .home-page.home-page
+  > :is(
+    .grade-selection,
+    .featured-courses-section,
+    .home-journey-section,
+    .why-ahmed,
+    .academic-experience,
+    .audience-section,
+    .home-cta-section
+) {
+  background:
+    linear-gradient(180deg, rgba(15, 27, 45, 0.62), rgba(8, 17, 31, 0.64));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(16px);
+}
+
+:root[data-theme='dark']
+  .home-page
+  :is(
+    .featured-courses-section,
+    .subscription-instructions,
+    .why-ahmed,
+    .home-journey-section,
+    .audience-section,
+    .home-cta-section
+  )::before {
+  background:
+    linear-gradient(180deg, rgba(8, 17, 31, 0.46), rgba(8, 17, 31, 0.72)),
+    linear-gradient(90deg, rgba(8, 17, 31, 0.2), rgba(125, 168, 247, 0.08)),
+    var(--home-atmosphere-image) center / cover no-repeat;
+  opacity: 0.36;
+}
+
+:root[data-theme='dark']
+  .home-page
+  :is(
+    .home-section-intro,
+    .proof-intro,
+    .why-ahmed-header,
+    .audience-section-header,
+    .school-section-heading
+  )
+  :is(.section-kicker, .eyebrow) {
+  color: var(--color-primary);
+}
+
+:root[data-theme='dark']
+  .home-page
+  :is(
+    .home-section-intro,
+    .proof-intro,
+    .why-ahmed-header,
+    .audience-section-header,
+    .school-section-heading
+  )
+  h2,
+:root[data-theme='dark'] .home-page :is(.audience-card h3, .why-pillar h3, .featured-course-card h3) {
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark']
+  .home-page
+  :is(
+    .home-section-intro,
+    .proof-intro,
+    .why-ahmed-header,
+    .audience-section-header,
+    .school-section-heading
+  )
+  p,
+:root[data-theme='dark'] .home-page :is(.audience-card > p, .why-pillar p, .featured-course-card p) {
+  color: var(--slate-600);
+}
+
+:root[data-theme='dark']
+  .home-page
+  :is(
+    .featured-course-card,
+    .popular-proof-strip,
+    .subscription-plan-list article,
+    .why-pillar,
+    .why-trust-bar,
+    .technology-pill,
+    .audience-card
+) {
+  border-color: rgba(148, 163, 184, 0.26);
+  background:
+    linear-gradient(145deg, rgba(18, 33, 55, 0.92), rgba(11, 22, 40, 0.84)),
+    radial-gradient(circle at 0 0, rgba(143, 183, 255, 0.16), transparent 44%);
+  color: var(--slate-900);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.045),
+    0 18px 46px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+:root[data-theme='dark'] .home-page .home-cta {
+  border-color: rgba(125, 168, 247, 0.28);
+  background:
+    radial-gradient(circle at 88% 0, rgba(125, 168, 247, 0.22), transparent 36%),
+    radial-gradient(circle at 8% 100%, rgba(94, 234, 212, 0.12), transparent 38%),
+    linear-gradient(125deg, #050b16, #0a1424 62%, #101f36);
+}
+
+:root[data-theme='dark'] .home-page :is(.featured-course-card, .technology-pill) {
+  background:
+    linear-gradient(145deg, rgba(18, 33, 55, 0.94), rgba(11, 22, 40, 0.84)),
+    radial-gradient(circle at 0 0, rgba(143, 183, 255, 0.18), transparent 42%);
+}
+
+:root[data-theme='dark'] .home-page :is(.button-secondary, .button-outline, .featured-view-all, .hero-catalog-action, .grade-card-action.button) {
+  border-color: rgba(125, 168, 247, 0.3);
+  color: var(--color-primary);
+  background: rgba(16, 27, 46, 0.78);
+}
+
+:root[data-theme='dark'] .home-page :is(.button-secondary, .button-outline, .featured-view-all, .hero-catalog-action, .grade-card-action.button):hover {
+  border-color: rgba(125, 168, 247, 0.48);
+  color: #dbeafe;
+  background: rgba(30, 58, 138, 0.32);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-card, .grade-option, .grade-track-card, .subscription-step, .journey-card, .proof-card) {
+  border-color: rgba(148, 163, 184, 0.26);
+  background: rgba(16, 27, 46, 0.82);
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-card p, .grade-option p, .subscription-step p, .journey-card p, .proof-card p) {
+  color: var(--slate-600);
+}
+
+:root[data-theme='dark'] .home-page .technology-pill::before {
+  color: rgba(143, 183, 255, 0.18);
+  opacity: 0.34;
+}
+
+:root[data-theme='dark'] .home-page .technology-pill:hover::before {
+  color: rgba(143, 183, 255, 0.24);
+  opacity: 0.42;
+}
+
+:root[data-theme='dark'] .home-section-divider::after,
+:root[data-theme='dark'] .home-page .home-section-divider:not(.grade-selection)::after {
+  width: clamp(72px, 8vw, 112px);
+  height: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(98, 230, 208, 0.34) 18%,
+    rgba(143, 183, 255, 0.56) 50%,
+    rgba(165, 180, 252, 0.3) 82%,
+    transparent
+  );
+  box-shadow:
+    0 0 0 1px rgba(143, 183, 255, 0.08),
+    0 0 14px rgba(143, 183, 255, 0.16);
+  opacity: 0.82;
+}
+
+:root[data-theme='dark'] .home-section-intro .section-kicker::after {
+  background: rgba(143, 183, 255, 0.72);
+  box-shadow: 0 0 0 4px rgba(98, 230, 208, 0.08);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-hero,
+  .bundle-catalog-hero,
+  .about-hero,
+  .course-preview-hero,
+  .course-profile-hero,
+  .assessment-hero,
+  .planner-hero,
+  .student-dashboard-hero,
+  .profile-hero,
+  .support-hero
+) {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(143, 183, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 15% 105%, rgba(98, 230, 208, 0.1), transparent 30%),
+    linear-gradient(128deg, #030712, #07111f 62%, #111c3f);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-page::before,
+  .bundle-catalog-content::before,
+  .about-page::before,
+  .home-page :is(.featured-courses-section, .subscription-instructions, .why-ahmed, .home-journey-section, .audience-section, .home-cta-section)::before
+) {
+  mix-blend-mode: screen;
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-hero p,
+  .bundle-catalog-hero p,
+  .about-hero p,
+  .course-preview-hero p,
+  .course-profile-hero p
+) {
+  color: #c7d4e5;
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-course-card,
+  .course-card,
+  .featured-course-card,
+  .bundle-card,
+  .subscription-plan-card,
+  .student-course-card,
+  .course-profile-card,
+  .course-preview-card
+) {
+  border-color: rgba(143, 183, 255, 0.22);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-course-card:hover,
+  .course-card:hover,
+  .featured-course-card:hover,
+  .bundle-card:hover,
+  .subscription-plan-card:hover,
+  .student-course-card:hover
+) {
+  border-color: rgba(143, 183, 255, 0.42);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.055),
+    0 24px 60px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(143, 183, 255, 0.04);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-course-card img,
+  .featured-course-card img,
+  .course-preview-card img,
+  .hero-learning-image img
+) {
+  filter: saturate(0.9) brightness(0.82) contrast(1.08);
+}
+
+:root[data-theme='dark'] :is(
+  .home-page .semantic-lottie-background .grade-lottie,
+  .home-page .journey-lottie-background .grade-lottie,
+  .home-page .trust-lottie-background .grade-lottie,
+  .home-page .community-lottie-background .grade-lottie,
+  .catalog-hero-lottie .grade-lottie,
+  .bundle-catalog-hero-lottie .grade-lottie
+) {
+  color: #8fb7ff;
+  opacity: 0.12;
+  filter: drop-shadow(0 0 24px rgba(143, 183, 255, 0.12));
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-filter-chip,
+  .catalog-hero-categories button,
+  .home-page .technology-pill,
+  .home-page .audience-card-topline .section-kicker,
+  .why-pill,
+  .featured-course-meta span
+) {
+  border-color: rgba(143, 183, 255, 0.2);
+  background: rgba(143, 183, 255, 0.1);
+  color: #bfd3ff;
+}
+
+:root[data-theme='dark'] :is(
+  .success,
+  .is-success,
+  .status-approved,
+  .certificate-excellence
+) {
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+:root[data-theme='dark'] :is(
+  .warning,
+  .is-warning,
+  .status-pending
+) {
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+:root[data-theme='dark'] :is(
+  .error,
+  .is-error,
+  .status-rejected
+) {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+:root[data-theme='dark'] :is(
+  .auth-legal a,
+  .footer a,
+  .why-text-link,
+  .profile-subscription-link,
+  .catalog-sidebar-footer > span strong
+) {
+  color: #bfd3ff;
+}
+
+:root[data-theme='dark'] :is(
+  code,
+  pre,
+  .about-terminal,
+  .course-code,
+  .code-block
+) {
+  border-color: rgba(143, 183, 255, 0.18);
+  background: rgba(3, 7, 18, 0.72);
+  color: #dbeafe;
+}
+
+:root[data-theme='dark'] .home-page {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(143, 183, 255, 0.14), transparent 28rem),
+    radial-gradient(circle at 90% 22%, rgba(98, 230, 208, 0.08), transparent 30rem),
+    radial-gradient(circle at 48% 70%, rgba(99, 102, 241, 0.1), transparent 36rem),
+    linear-gradient(145deg, #07101d 0%, #0c1d32 48%, #111a3a 100%);
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .grade-card,
+  .featured-course-card,
+  .popular-proof-strip,
+  .technology-pill,
+  .journey-card,
+  .proof-card,
+  .why-pillar,
+  .why-trust-bar,
+  .practice-preview-card,
+  .practice-signal-list article,
+  .audience-card,
+  .subscription-plan-list article,
+  .subscription-step,
+  .grade-option,
+  .grade-track-card
+) {
+  border-color: rgba(143, 183, 255, 0.2);
+  background:
+    radial-gradient(circle at 0 0, rgba(143, 183, 255, 0.1), transparent 34%),
+    linear-gradient(150deg, rgba(22, 42, 68, 0.9), rgba(18, 34, 58, 0.86) 54%, rgba(13, 26, 46, 0.92));
+  color: var(--slate-900);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.045),
+    0 18px 44px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .grade-card-header,
+  .grade-program-stamp,
+  .grade-status,
+  .grade-outcome,
+  .grade-preview-badge,
+  .featured-view-all,
+  .popular-proof-intro > .icon,
+  .popular-stat-icon,
+  .featured-filter-icon,
+  .featured-course-meta span,
+  .technology-icon,
+  .technology-step,
+  .journey-card-footer,
+  .why-pillar-icon,
+  .why-stat-icon,
+  .audience-icon,
+  .audience-card-topline .section-kicker,
+  .subscription-plan-list article > span,
+  .subscription-step > span
+) {
+  border-color: rgba(143, 183, 255, 0.22);
+  color: #bfd3ff;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(191, 219, 254, 0.16), transparent 38%),
+    linear-gradient(135deg, rgba(143, 183, 255, 0.14), rgba(98, 230, 208, 0.08));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='dark'] .home-page html[dir='rtl'] .technology-pill,
+:root[data-theme='dark'] html[dir='rtl'] .home-page .technology-pill,
+:root[data-theme='dark'] html[dir='rtl'] .home-page .grade-card-header {
+  background:
+    radial-gradient(circle at 0 0, rgba(143, 183, 255, 0.1), transparent 34%),
+    linear-gradient(150deg, rgba(22, 42, 68, 0.9), rgba(18, 34, 58, 0.86) 54%, rgba(13, 26, 46, 0.92));
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .grade-card:hover,
+  .featured-course-card:hover,
+  .featured-course-card:focus-within,
+  .technology-pill:hover,
+  .why-pillar:hover,
+  .audience-card:hover
+) {
+  border-color: rgba(143, 183, 255, 0.38);
+  background:
+    radial-gradient(circle at 0 0, rgba(143, 183, 255, 0.14), transparent 36%),
+    linear-gradient(150deg, rgba(25, 47, 74, 0.96), rgba(20, 38, 63, 0.92) 56%, rgba(15, 29, 50, 0.96));
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.055),
+    0 22px 52px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .home-section-intro h2,
+  .proof-intro h2,
+  .why-ahmed-header h2,
+  .audience-section-header h2,
+  .school-section-heading h2,
+  .grade-card h3,
+  .grade-outcome strong,
+  .featured-course-card h3,
+  .technology-pill strong,
+  .why-pillar h3,
+  .why-trust-intro strong,
+  .audience-card h3,
+  .subscription-plan-list strong,
+  .subscription-step strong
+) {
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .home-section-intro p,
+  .proof-intro p,
+  .why-ahmed-header p,
+  .audience-section-header p,
+  .school-section-heading p,
+  .grade-card p,
+  .featured-course-card p,
+  .popular-proof-intro small,
+  .popular-proof-strip dt,
+  .technology-pill p,
+  .why-pillar p,
+  .why-trust-intro small,
+  .audience-card > p,
+  .subscription-plan-list small,
+  .subscription-step p
+) {
+  color: var(--slate-600);
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .popular-proof-strip dl div,
+  .featured-course-meta,
+  .grade-card-header,
+  .journey-card-footer,
+  .why-trust-bar dl div
+) {
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+:root[data-theme='dark'] .catalog-page {
+  --catalog-foundation: #07111f;
+  --catalog-action: #8fb7ff;
+  --catalog-emphasis: #62e6d0;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(143, 183, 255, 0.12), transparent 22rem),
+    linear-gradient(180deg, rgba(5, 11, 20, 0.82), rgba(8, 17, 31, 0.7) 34%, rgba(5, 11, 20, 0.86)),
+    url('/images/home-teacher-classroom.webp') center 24% / cover no-repeat,
+    var(--theme-canvas);
+}
+
+:root[data-theme='dark'] .catalog-content {
+  background:
+    linear-gradient(180deg, rgba(5, 11, 20, 0.18), rgba(5, 11, 20, 0.5));
+}
+
+:root[data-theme='dark'] .catalog-hero {
+  border-bottom: 1px solid rgba(143, 183, 255, 0.14);
+  background:
+    radial-gradient(circle at 82% 20%, rgba(143, 183, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 15% 105%, rgba(98, 230, 208, 0.12), transparent 30%),
+    linear-gradient(128deg, rgba(3, 7, 18, 0.94), rgba(7, 17, 31, 0.94) 62%, rgba(17, 28, 63, 0.9));
+}
+
+:root[data-theme='dark'] :is(.catalog-sidebar, .catalog-discovery, .catalog-results-toolbar) {
+  border-color: rgba(143, 183, 255, 0.18);
+  background:
+    linear-gradient(145deg, rgba(143, 183, 255, 0.055), rgba(98, 230, 208, 0.025)),
+    rgba(12, 24, 42, 0.82);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.045),
+    0 18px 44px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(18px);
+}
+
+:root[data-theme='dark'] .catalog-sidebar {
+  background:
+    linear-gradient(160deg, rgba(15, 27, 45, 0.9), rgba(8, 17, 31, 0.78)),
+    rgba(8, 17, 31, 0.82);
+}
+
+:root[data-theme='dark'] :is(.catalog-filter-panel, .catalog-radio-groups) {
+  color: var(--slate-900);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-search-field .catalog-input-shell,
+  .catalog-search-field input,
+  .catalog-select-shell,
+  .catalog-results-toolbar select
+) {
+  border-color: rgba(143, 183, 255, 0.2);
+  background: rgba(3, 7, 18, 0.48);
+  color: var(--slate-900);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+:root[data-theme='dark'] .catalog-search-field input:focus,
+:root[data-theme='dark'] .catalog-select-shell:focus-within {
+  border-color: rgba(143, 183, 255, 0.48);
+  background: rgba(5, 11, 20, 0.68);
+  box-shadow: 0 0 0 3px rgba(143, 183, 255, 0.12);
+}
+
+:root[data-theme='dark'] .catalog-select-shell:hover {
+  border-color: rgba(143, 183, 255, 0.34);
+  background: rgba(15, 27, 45, 0.68);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-filter-fields label > span:first-child,
+  .catalog-results-toolbar label > span,
+  .catalog-sidebar .catalog-search-field > span:first-child,
+  .catalog-results-toolbar p,
+  .catalog-radio-group label,
+  .catalog-filter-group-toggle > span:last-child,
+  .catalog-filter-group-toggle small,
+  .catalog-sidebar-footer > span
+) {
+  color: var(--slate-600);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-radio-group,
+  .catalog-sort-group,
+  .catalog-sidebar-footer
+) {
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+:root[data-theme='dark'] .catalog-sidebar-footer {
+  background: linear-gradient(180deg, rgba(8, 17, 31, 0.48), rgba(8, 17, 31, 0.9));
+}
+
+:root[data-theme='dark'] .catalog-radio-group label:hover,
+:root[data-theme='dark'] .catalog-filter-accordion.is-segmented label:has(input:checked),
+:root[data-theme='dark'] .catalog-sidebar .catalog-filter-toggle {
+  border-color: rgba(143, 183, 255, 0.28);
+  color: #bfd3ff;
+  background: rgba(143, 183, 255, 0.11);
+}
+
+:root[data-theme='dark'] .catalog-radio-group label span::before {
+  border-color: rgba(191, 219, 254, 0.32);
+  background: rgba(5, 11, 20, 0.72);
+  box-shadow: inset 0 0 0 3px rgba(5, 11, 20, 0.72);
+}
+
+:root[data-theme='dark'] .catalog-radio-group input:checked + span::before {
+  border-color: #8fb7ff;
+  background: #8fb7ff;
+}
+
+:root[data-theme='dark'] .catalog-course-card {
+  border-color: rgba(143, 183, 255, 0.24);
+  background:
+    linear-gradient(180deg, rgba(21, 36, 58, 0.9), rgba(12, 24, 42, 0.92)),
+    rgba(12, 24, 42, 0.9);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.055),
+    0 20px 52px rgba(0, 0, 0, 0.26);
+}
+
+:root[data-theme='dark'] .catalog-course-card:hover,
+:root[data-theme='dark'] .catalog-course-card:focus-within {
+  background:
+    linear-gradient(180deg, rgba(25, 43, 68, 0.94), rgba(14, 27, 47, 0.95)),
+    rgba(14, 27, 47, 0.95);
+}
+
+:root[data-theme='dark'] .catalog-course-cover {
+  border-bottom-color: rgba(143, 183, 255, 0.16);
+  color: #eaf2ff;
+  background:
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--course-accent) 22%, transparent), transparent 42%),
+    linear-gradient(135deg, rgba(21, 36, 58, 0.92), rgba(8, 17, 31, 0.74)),
+    linear-gradient(90deg, color-mix(in srgb, var(--course-accent) 45%, transparent) 0 5px, transparent 5px 100%),
+    var(--notebook-background);
+}
+
+:root[data-theme='dark'] .catalog-course-cover::before {
+  opacity: 0.22;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+:root[data-theme='dark'] .catalog-course-cover::after,
+:root[data-theme='dark'] :is(.catalog-cover-topline span, .catalog-cover-icon, .catalog-cover-actions .catalog-save-button) {
+  border-color: rgba(191, 219, 254, 0.16);
+  background: rgba(226, 232, 240, 0.1);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme='dark'] .catalog-code-lines i {
+  background: rgba(191, 219, 254, 0.16);
+}
+
+:root[data-theme='dark'] .catalog-code-lines i:first-child {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--course-accent) 68%, transparent), rgba(191, 219, 254, 0.16));
+}
+
+:root[data-theme='dark'] :is(.catalog-course-body > p, .catalog-course-meta, .catalog-instructor small) {
+  color: var(--slate-600);
+}
+
+:root[data-theme='dark'] :is(.catalog-course-level, .catalog-course-level-intermediate) {
+  border-color: rgba(143, 183, 255, 0.22);
+  color: #dbeafe;
+  background: rgba(143, 183, 255, 0.11);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.045);
+}
+
+:root[data-theme='dark'] :is(.catalog-course-meta > span, .catalog-course-facts div) {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(3, 7, 18, 0.24);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+:root[data-theme='dark'] :is(.catalog-instructor, .catalog-card-actions::before) {
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+:root[data-theme='dark'] .catalog-card-actions::before {
+  background: linear-gradient(90deg, transparent, rgba(143, 183, 255, 0.18), transparent);
+}
+
+:root[data-theme='dark'] .catalog-preview-link {
+  border-color: rgba(165, 180, 252, 0.24);
+  color: #d8d5ff;
+  background: rgba(99, 102, 241, 0.13);
+}
+
+:root[data-theme='dark'] .catalog-course-cta.button {
+  color: #06101f;
+  background: linear-gradient(135deg, #bfd3ff, #8fb7ff);
+}
+
+/* VS Code inspired dark theme pass. Keep dark mode charcoal-first, with blue as an accent. */
+:root[data-theme='dark'] {
+  --theme-canvas:
+    radial-gradient(circle at 12% 0, rgba(55, 148, 255, 0.055), transparent 30rem),
+    radial-gradient(circle at 92% 12%, rgba(78, 201, 176, 0.035), transparent 28rem),
+    linear-gradient(145deg, #1e1e1e 0%, #202020 50%, #1b1b1b 100%);
+  --theme-surface: rgba(37, 37, 38, 0.94);
+  --theme-surface-raised: rgba(45, 45, 48, 0.94);
+  --theme-surface-soft: rgba(45, 45, 48, 0.78);
+  --theme-surface-muted: rgba(30, 30, 30, 0.68);
+  --theme-border: #3c3c3c;
+  --theme-border-strong: #4b4b4b;
+  --theme-glow-blue: rgba(55, 148, 255, 0.12);
+  --theme-glow-teal: rgba(78, 201, 176, 0.08);
+  --theme-card-shadow:
+    0 1px rgba(255, 255, 255, 0.035) inset,
+    0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme='dark'] body,
+:root[data-theme='dark'] .app-shell {
+  background: #1e1e1e;
+}
+
+:root[data-theme='dark'] :is(
+  .home-page,
+  .catalog-page,
+  .bundle-catalog-page,
+  .subscriptions-page,
+  .about-page,
+  .login-page,
+  .registration-page,
+  .onboarding-page,
+  .student-dashboard,
+  .personal-home,
+  .parent-page,
+  .student-utility-page,
+  .profile-page,
+  .progress-page,
+  .assessment-page,
+  .planner-page,
+  .credentials-page,
+  .contact-page,
+  .reviews-page,
+  .support-page,
+  .course-preview-main,
+  .course-profile-content,
+  .learning-lesson-workspace,
+  .bundle-detail-page,
+  .bundle-checkout-page,
+  .certificate-page,
+  .certificate-verify-page,
+  .search-results-page
+) {
+  background:
+    radial-gradient(circle at 10% 0, rgba(55, 148, 255, 0.055), transparent 28rem),
+    radial-gradient(circle at 92% 16%, rgba(78, 201, 176, 0.035), transparent 28rem),
+    linear-gradient(145deg, #1e1e1e, #202020 52%, #1b1b1b);
+}
+
+:root[data-theme='dark'] .header,
+:root[data-theme='dark'] .header-scrolled,
+:root[data-theme='dark'] .subscription-shortcut-nav {
+  border-color: #2d2d30;
+  background: rgba(24, 24, 24, 0.96);
+  box-shadow: 0 1px rgba(255, 255, 255, 0.035) inset;
+}
+
+:root[data-theme='dark'] .footer,
+:root[data-theme='dark'] .footer-compact {
+  border-top-color: #2d2d30;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(78, 201, 176, 0.045), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(55, 148, 255, 0.07), transparent 30%),
+    linear-gradient(145deg, #181818, #1e1e1e);
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-hero,
+  .bundle-catalog-hero,
+  .subscriptions-hero,
+  .about-hero,
+  .course-preview-hero,
+  .course-profile-hero,
+  .assessment-hero,
+  .planner-hero,
+  .student-dashboard-hero,
+  .profile-hero,
+  .support-hero
+) {
+  border-bottom-color: #2d2d30;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(55, 148, 255, 0.12), transparent 30%),
+    radial-gradient(circle at 14% 100%, rgba(78, 201, 176, 0.055), transparent 34%),
+    linear-gradient(128deg, #181818, #1e1e1e 58%, #252526);
+}
+
+:root[data-theme='dark'] .profile-header {
+  border-color: #3c3c3c;
+  background:
+    radial-gradient(circle at 90% 18%, rgba(55, 148, 255, 0.12), transparent 24rem),
+    radial-gradient(circle at 12% 100%, rgba(78, 201, 176, 0.055), transparent 26rem),
+    linear-gradient(128deg, rgba(37, 37, 38, 0.96), rgba(30, 30, 30, 0.96));
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.035),
+    0 18px 44px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] .profile-account-group,
+:root[data-theme='dark'] .profile-subscription-details dl > div,
+:root[data-theme='dark'] .profile-learning-preferences,
+:root[data-theme='dark'] .profile-privacy-actions,
+:root[data-theme='dark'] .profile-verification {
+  border-color: #3c3c3c;
+  background: rgba(45, 45, 48, 0.88);
+}
+
+:root[data-theme='dark'] .profile-account-group {
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.03),
+    0 14px 34px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] .profile-account-group > .profile-panel + .profile-panel,
+:root[data-theme='dark'] .profile-panel-heading,
+:root[data-theme='dark'] .profile-learning-preferences,
+:root[data-theme='dark'] .profile-privacy-actions + .profile-privacy-actions {
+  border-color: #3c3c3c;
+}
+
+:root[data-theme='dark'] .profile-verification {
+  background:
+    linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(45, 45, 48, 0.92));
+}
+
+:root[data-theme='dark'] .profile-verification :is(strong, p) {
+  color: #f3d27b;
+}
+
+:root[data-theme='dark'] .profile-page :is(input, textarea, select) {
+  border-color: #4b4b4b;
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .profile-page :is(input, textarea, select)::placeholder {
+  color: #858585;
+}
+
+:root[data-theme='dark'] .support-page :is(
+  .support-create,
+  .support-reply,
+  .support-ticket-list > a,
+  .support-conversation article,
+  .support-closed,
+  .faq-support-escalation
+) {
+  border-color: #3c3c3c;
+  background: rgba(45, 45, 48, 0.92);
+  color: #d4d4d4;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.03),
+    0 14px 34px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .support-page :is(input, textarea, select) {
+  border-color: #4b4b4b;
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .support-page :is(input, textarea, select)::placeholder {
+  color: #858585;
+}
+
+:root[data-theme='dark'] .support-page input[type='file']::file-selector-button {
+  border: 0;
+  border-inline-start: 1px solid #4b4b4b;
+  background: #2d2d30;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .support-page :is(.support-create label, .support-reply label) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .support-page :is(.support-ticket-list h2, .support-conversation header strong) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .support-page :is(.support-ticket-list p, .support-conversation p, .support-conversation time, .support-closed, .faq-support-escalation p) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .support-conversation .is-user {
+  background: rgba(55, 148, 255, 0.12);
+}
+
+:root[data-theme='dark'] :is(
+  .card,
+  .panel,
+  .profile-panel,
+  .state-card,
+  .auth-card,
+  .login-card,
+  .registration-card,
+  .registration-zone-card,
+  .onboarding-card,
+  .certificate-card,
+  .certificate-document,
+  .certificate-main,
+  .verified-certificate,
+  .assessment-card,
+  .assessment-panel,
+  .assessment-question,
+  .planner-card,
+  .planner-panel,
+  .progress-card,
+  .progress-panel,
+  .course-profile-card,
+  .course-preview-card,
+  .course-preview-panel,
+  .learning-panel,
+  .lesson-panel,
+  .bundle-detail-card,
+  .bundle-checkout-card,
+  .subscription-plan-card,
+  .subscriptions-section,
+  .subscription-process li,
+  .course-card,
+  .student-course-card,
+  .credential-card,
+  .parent-student-card,
+  .parent-course-reports,
+  .personal-panel,
+  .personal-hero-card,
+  .family-linking-card,
+  .search-result-card,
+  .review-card,
+  .support-card,
+  .support-channel,
+  .support-faq-item,
+  .support-create,
+  .support-reply,
+  .support-ticket-list > a,
+  .support-conversation article,
+  .faq-support-escalation,
+  .about-audience-grid article,
+  .catalog-sidebar,
+  .catalog-discovery,
+  .catalog-results-toolbar,
+  .catalog-course-card,
+  .catalog-empty-state,
+  .bundle-card,
+  .bundle-empty-state,
+  .payment-method-grid article,
+  .subscription-policy-grid article,
+  .subscription-warning,
+  .home-page :is(.grade-card, .featured-course-card, .popular-proof-strip, .technology-pill, .journey-card, .proof-card, .why-pillar, .why-trust-bar, .practice-preview-card, .practice-signal-list article, .audience-card, .subscription-plan-list article, .subscription-step, .grade-option, .grade-track-card)
+) {
+  border-color: #3c3c3c;
+  color: #d4d4d4;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.03),
+    0 14px 34px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] :is(
+  .home-page.home-page > :is(.grade-selection, .featured-courses-section, .home-journey-section, .why-ahmed, .academic-experience, .audience-section, .home-cta-section, .subscription-instructions)
+) {
+  background:
+    radial-gradient(circle at 10% 0, rgba(55, 148, 255, 0.045), transparent 28rem),
+    linear-gradient(145deg, rgba(37, 37, 38, 0.82), rgba(30, 30, 30, 0.88));
+}
+
+:root[data-theme='dark'] :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  dt,
+  label,
+  legend,
+  summary,
+  .home-page :is(.home-section-intro h2, .proof-intro h2, .why-ahmed-header h2, .audience-section-header h2, .school-section-heading h2, .grade-card h3, .featured-course-card h3, .technology-pill strong, .why-pillar h3, .audience-card h3)
+) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] :is(
+  p,
+  small,
+  dd,
+  .muted,
+  .help-text,
+  .form-hint,
+  .home-page :is(.home-section-intro p, .proof-intro p, .why-ahmed-header p, .audience-section-header p, .school-section-heading p, .grade-card p, .featured-course-card p, .technology-pill p, .why-pillar p, .audience-card > p)
+) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] :is(
+  .section-kicker,
+  .eyebrow,
+  .catalog-kicker,
+  .bundle-catalog-kicker,
+  .subscriptions-kicker,
+  .home-page .section-kicker,
+  .home-page .eyebrow,
+  .nav-link .icon,
+  .featured-filter-icon,
+  .popular-stat-icon,
+  .why-pillar-icon,
+  .audience-icon,
+  .payment-method-icon,
+  .subscription-process li > span,
+  .payment-method-grid code
+) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] :is(
+  .badge,
+  .chip,
+  .status-pill,
+  .course-tag,
+  .catalog-filter-chip,
+  .catalog-hero-categories button,
+  .featured-course-meta span,
+  .bundle-card-meta span,
+  .subscription-plan-status,
+  .home-page :is(.grade-status, .grade-program-stamp, .grade-preview-badge, .technology-step, .journey-card-footer, .audience-card-topline .section-kicker)
+) {
+  border-color: #3c3c3c;
+  color: #3794ff;
+  background: #2d2d30;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme='dark'] :is(.button-primary, .subscription-plan-action.is-primary, .catalog-course-cta.button) {
+  border-color: #3794ff;
+  color: #ffffff;
+  background: #0e639c;
+  box-shadow: 0 8px 20px rgba(0, 122, 204, 0.2);
+}
+
+:root[data-theme='dark'] :is(.button-primary, .subscription-plan-action.is-primary, .catalog-course-cta.button):hover {
+  border-color: #4aa3ff;
+  color: #ffffff;
+  background: #1177bb;
+}
+
+:root[data-theme='dark'] :is(.button-secondary, .button-outline, .featured-view-all, .hero-catalog-action, .grade-card-action.button, .subscription-plan-action, .catalog-preview-link, .bundle-card-action) {
+  border-color: #3c3c3c;
+  color: #cccccc;
+  background: #2d2d30;
+}
+
+:root[data-theme='dark'] :is(.button-secondary, .button-outline, .featured-view-all, .hero-catalog-action, .grade-card-action.button, .subscription-plan-action, .catalog-preview-link, .bundle-card-action):hover {
+  border-color: #3794ff;
+  color: #ffffff;
+  background: #333333;
+}
+
+:root[data-theme='dark'] .home-page .home-hero-section {
+  border-bottom: 0;
+  background: transparent;
+}
+
+:root[data-theme='dark'] .home-page .hero {
+  background:
+    radial-gradient(circle at 78% 24%, rgba(55, 148, 255, 0.12), transparent 30%),
+    radial-gradient(circle at 55% 110%, rgba(78, 201, 176, 0.07), transparent 34%),
+    linear-gradient(128deg, #1b1b1b 2%, #1e1e1e 58%, #252526);
+}
+
+:root[data-theme='dark'] .home-page .hero-students-atmosphere {
+  background:
+    linear-gradient(90deg, rgba(30, 30, 30, 0.18), rgba(30, 30, 30, 0.72) 58%, transparent),
+    linear-gradient(180deg, rgba(30, 30, 30, 0.12), rgba(30, 30, 30, 0.32)),
+    url('/images/academy-students-hero.webp') center / cover no-repeat;
+}
+
+html[data-theme='dark'][dir='ltr'] .home-page .hero-students-atmosphere {
+  background:
+    linear-gradient(270deg, rgba(30, 30, 30, 0.18), rgba(30, 30, 30, 0.72) 58%, transparent),
+    linear-gradient(180deg, rgba(30, 30, 30, 0.12), rgba(30, 30, 30, 0.32)),
+    url('/images/academy-students-hero.webp') center / cover no-repeat;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-card {
+  border-color: #3c3c3c;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
+    #252526;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-cover,
+:root[data-theme='dark'] .home-page :is(.featured-cover-2, .featured-cover-3) {
+  background:
+    radial-gradient(circle at 78% 70%, rgba(55, 148, 255, 0.18), transparent 28%),
+    linear-gradient(140deg, #252526, #2d2d30 58%, #0e639c);
+}
+
+:root[data-theme='dark'] .home-page .featured-course-outcome {
+  border-inline-start-color: #3794ff;
+  color: #3794ff;
+  background:
+    linear-gradient(135deg, rgba(55, 148, 255, 0.12), rgba(78, 201, 176, 0.045)),
+    #2d2d30;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-outcome small {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-outcome p {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-proof,
+:root[data-theme='dark'] .home-page .featured-course-instructor {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-view-button.button-primary {
+  border-color: #3794ff;
+  color: #ffffff;
+  background: #0e639c;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-view-button .directional-icon {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-radio-group label {
+  color: #c8c8c8;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-radio-group label:hover {
+  color: #ffffff;
+  background: rgba(55, 148, 255, 0.08);
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-radio-group input:checked + span {
+  color: #3794ff;
+  font-weight: 850;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-radio-group label span::before {
+  border-color: #5a5a5a;
+  background: #1e1e1e;
+  box-shadow: inset 0 0 0 3px #1e1e1e;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-radio-group input:checked + span::before {
+  border-color: #3794ff;
+  background: #3794ff;
+  box-shadow:
+    inset 0 0 0 3px #1e1e1e,
+    0 0 0 2px rgba(55, 148, 255, 0.18);
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-sort-group label span::before {
+  border-radius: 5px;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-sort-group input:checked + span::before {
+  border-color: #3794ff;
+  background:
+    linear-gradient(135deg, #3794ff, #007acc);
+  box-shadow:
+    inset 0 0 0 3px #1e1e1e,
+    0 0 0 2px rgba(55, 148, 255, 0.18);
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-filter-group-toggle {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-filter-group-toggle small,
+:root[data-theme='dark'] .catalog-sidebar .catalog-filter-group-toggle > span:last-child {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-clear-button {
+  border-color: #3c3c3c;
+  color: #cccccc;
+  background: #2d2d30;
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-clear-button:not(:disabled):hover {
+  border-color: #3794ff;
+  color: #ffffff;
+  background: #333333;
+  transform: translateY(-1px);
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-clear-button:focus-visible {
+  outline: 3px solid rgba(55, 148, 255, 0.24);
+  outline-offset: 2px;
+}
+
+:root[data-theme='dark'] .catalog-sidebar .catalog-clear-button:disabled {
+  border-color: #2d2d30;
+  color: #6f6f6f;
+  background: #252526;
+  opacity: 0.85;
+}
+
+:root[data-theme='dark'] .catalog-sidebar-footer > span {
+  border-color: #3c3c3c;
+  color: #c8c8c8;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
+    #252526;
+}
+
+:root[data-theme='dark'] .catalog-sidebar-footer > span strong {
+  color: #ffffff;
+  background: #0e639c;
+}
+
+/* Simple home section separators. */
+.home-page .home-section-divider,
+.home-page .home-section.home-section-divider {
+  border-top: 0;
+}
+
+.home-section-divider::after,
+.home-page .home-section-divider:not(.grade-selection)::after {
+  width: clamp(42px, 5vw, 68px);
+  height: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(30, 30, 30, 0.72);
+  box-shadow: none;
+  opacity: 0;
+}
+
+:root[data-theme='dark'] .home-section-divider::after,
+:root[data-theme='dark'] .home-page .home-section-divider:not(.grade-selection)::after {
+  width: clamp(42px, 5vw, 68px);
+  height: 3px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
+  opacity: 0;
+}
+
+.footer::before {
+  width: clamp(42px, 5vw, 68px);
+  height: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(30, 30, 30, 0.72);
+  box-shadow: none;
+  opacity: 0;
+}
+
+:root[data-theme='dark'] .footer::before {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
+  opacity: 0;
+}
+
+/* Home cards: VS Code-like dark reference. */
+:root[data-theme='dark'] .home-page :is(.grade-card, .featured-course-card) {
+  border-color: #3c3c3c;
+  background:
+    radial-gradient(circle at 100% 0, rgba(55, 148, 255, 0.08), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
+    #252526;
+  color: #d4d4d4;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.025),
+    0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-card:hover, .grade-card:focus-within, .featured-course-card:hover, .featured-course-card:focus-within) {
+  border-color: #4b4b4b;
+  background:
+    radial-gradient(circle at 100% 0, rgba(55, 148, 255, 0.1), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.024), rgba(255, 255, 255, 0)),
+    #2d2d30;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.03),
+    0 18px 42px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme='dark'] .home-page .grade-card {
+  border-block-start-color: #3794ff;
+}
+
+:root[data-theme='dark'] .home-page .grade-card-header {
+  border-block-end-color: #3c3c3c;
+  background:
+    linear-gradient(90deg, rgba(55, 148, 255, 0.08), rgba(255, 255, 255, 0.018)),
+    #2d2d30;
+}
+
+:root[data-theme='dark'] html[dir='rtl'] .home-page .grade-card-header {
+  background:
+    linear-gradient(-90deg, rgba(55, 148, 255, 0.08), rgba(255, 255, 255, 0.018)),
+    #2d2d30;
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-program-stamp, .grade-status, .grade-preview-badge, .featured-course-meta span) {
+  border-color: #3c3c3c;
+  color: #3794ff;
+  background: rgba(55, 148, 255, 0.08);
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-card h3, .featured-course-card h3, .featured-course-card h3 a) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-card p, .featured-course-card p, .grade-card-meta, .featured-course-meta) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .home-page .featured-course-cover {
+  background:
+    radial-gradient(circle at 82% 62%, rgba(55, 148, 255, 0.16), transparent 30%),
+    linear-gradient(140deg, #2d2d30 0%, #252526 58%, #1e1e1e 100%);
+}
+
+:root[data-theme='dark'] .home-page .featured-course-outcome {
+  border: 0;
+  border-inline-start: 2px solid #3794ff;
+  color: #c8c8c8;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+:root[data-theme='dark'] .home-page .featured-course-outcome small {
+  color: #9d9d9d;
+}
+
+/* Home dark sections: remove hard full-width divider lines. */
+:root[data-theme='dark'] .home-page.home-page > section,
+:root[data-theme='dark'] .home-page.home-page > section:hover,
+:root[data-theme='dark'] .home-page.home-page > section:focus-within,
+:root[data-theme='dark'] .home-page.home-page > :is(
+  .grade-selection,
+  .featured-courses-section,
+  .subscription-instructions,
+  .home-journey-section,
+  .why-ahmed,
+  .academic-experience,
+  .audience-section,
+  .home-cta-section
+) {
+  border-top: 0;
+  border-block: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .home-page.home-page > :is(
+  .grade-selection,
+  .featured-courses-section,
+  .subscription-instructions,
+  .home-journey-section,
+  .why-ahmed,
+  .academic-experience,
+  .audience-section,
+  .home-cta-section
+) {
+  background:
+    radial-gradient(circle at 88% 0, rgba(55, 148, 255, 0.045), transparent 28rem),
+    linear-gradient(180deg, rgba(45, 45, 48, 0.72), rgba(30, 30, 30, 0.78));
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .featured-courses-section,
+  .subscription-instructions,
+  .why-ahmed,
+  .home-journey-section,
+  .audience-section,
+  .home-cta-section
+)::before {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Final dark-mode boundary reset for home section seams. */
+:root[data-theme='dark'] body .home-page.home-page > section,
+:root[data-theme='dark'] body .home-page.home-page > section:hover,
+:root[data-theme='dark'] body .home-page.home-page > section:focus-within,
+:root[data-theme='dark'] body .home-page.home-page > section.home-section-divider,
+:root[data-theme='dark'] body .home-page.home-page > section.home-section-divider:hover,
+:root[data-theme='dark'] body .home-page.home-page > section.home-section-divider:focus-within {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-block-start: 0 !important;
+  border-block-end: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+:root[data-theme='dark'] body .home-page.home-page > section::before,
+:root[data-theme='dark'] body .home-page.home-page > section::after {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-block-start: 0 !important;
+  border-block-end: 0 !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='dark'] body .home-page.home-page > section.home-section-divider::after {
+  opacity: 0 !important;
+}
+
+/* Home semi-flat pass: keep outer cards, flatten nested panels. */
+.home-page :is(
+  .grade-card-header,
+  .grade-outcome,
+  .grade-card-meta,
+  .featured-course-outcome,
+  .featured-course-meta,
+  .featured-course-action-row,
+  .journey-card-footer,
+  .popular-proof-strip dl div,
+  .why-trust-bar dl div
+) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.home-page :is(
+  .grade-program-stamp,
+  .grade-status,
+  .grade-preview-badge,
+  .featured-course-meta span,
+  .technology-step,
+  .audience-card-topline .section-kicker
+) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.home-page .grade-card-header {
+  margin: 0 0 clamp(0.75rem, 1.4vw, 1rem);
+  padding: 0;
+}
+
+.home-page .grade-card {
+  border-block-start-width: 0;
+}
+
+.home-page .grade-card::before,
+.home-page .featured-course-card::before,
+.home-page .technology-pill::after,
+.home-page .journey-card-footer::before,
+.home-page .popular-proof-strip::before {
+  display: none;
+}
+
+.home-page .grade-outcome {
+  padding: 0;
+  border-inline-start: 2px solid color-mix(in srgb, var(--grade-color, #1d4ed8) 50%, transparent);
+  padding-inline-start: 0.65rem;
+}
+
+html[dir='rtl'] .home-page .grade-outcome {
+  border-inline: 0 2px solid color-mix(in srgb, var(--grade-color, #1d4ed8) 50%, transparent);
+  padding-inline: 0 0.65rem;
+}
+
+.home-page .featured-course-outcome {
+  padding: 0;
+  border-inline-start: 2px solid rgba(29, 78, 216, 0.42);
+  padding-inline-start: 0.65rem;
+}
+
+html[dir='rtl'] .home-page .featured-course-outcome {
+  border-inline: 0 2px solid rgba(29, 78, 216, 0.42);
+  padding-inline: 0 0.65rem;
+}
+
+.home-page .featured-course-meta {
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.home-page .featured-course-meta div {
+  border-top: 0;
+  background: transparent;
+}
+
+.home-page .popular-proof-strip {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.home-page .popular-proof-intro > .icon,
+.home-page :is(.why-pillar-icon, .audience-icon, .subscription-step > span, .subscription-plan-list article > span) {
+  border: 0;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .home-page :is(
+  .grade-card-header,
+  .grade-outcome,
+  .grade-card-meta,
+  .featured-course-outcome,
+  .featured-course-meta,
+  .featured-course-action-row,
+  .journey-card-footer,
+  .popular-proof-strip dl div,
+  .why-trust-bar dl div,
+  .grade-program-stamp,
+  .grade-status,
+  .grade-preview-badge,
+  .featured-course-meta span,
+  .technology-step,
+  .audience-card-topline .section-kicker
+) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-card, .featured-course-card, .technology-pill, .why-pillar, .audience-card, .subscription-step, .subscription-plan-list article) {
+  border-color: rgba(90, 90, 90, 0.58);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-card:hover, .featured-course-card:hover, .technology-pill:hover, .why-pillar:hover, .audience-card:hover) {
+  border-color: rgba(120, 120, 120, 0.68);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme='dark'] .home-page :is(.grade-outcome, .featured-course-outcome) {
+  border-inline-start-color: rgba(55, 148, 255, 0.58);
+  color: #c8c8c8;
+}
+
+:root[data-theme='dark'] html[dir='rtl'] .home-page :is(.grade-outcome, .featured-course-outcome) {
+  border-inline-start: 0;
+  border-inline-end-color: rgba(55, 148, 255, 0.58);
+}
+
+:root[data-theme='dark'] .home-page .featured-course-meta {
+  border-top-color: rgba(90, 90, 90, 0.45);
+}
+
+/* Catalog semi-flat pass: keep primary surfaces, flatten nested content. */
+.catalog-page :is(
+  .catalog-course-cover,
+  .catalog-course-level,
+  .catalog-cover-topline span,
+  .catalog-cover-actions .catalog-save-button,
+  .catalog-cover-icon,
+  .catalog-course-meta > span,
+  .catalog-course-meta strong,
+  .catalog-instructor,
+  .catalog-instructor > span:first-child,
+  .catalog-course-facts div,
+  .catalog-card-actions,
+  .catalog-preview-link,
+  .catalog-results-toolbar,
+  .catalog-active-filters button,
+  .catalog-filter-group-toggle,
+  .catalog-filter-accordion.is-segmented label,
+  .catalog-sidebar-footer > span
+) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.catalog-page :is(.catalog-course-cover::before, .catalog-course-cover::after, .catalog-card-actions::before) {
+  display: none;
+}
+
+.catalog-page .catalog-course-card {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.catalog-page .catalog-course-card:hover,
+.catalog-page .catalog-course-card:focus-within {
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.11);
+}
+
+.catalog-page .catalog-course-cover {
+  min-height: 96px;
+  border-bottom: 0;
+  background:
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--course-accent) 12%, transparent), transparent 36%),
+    linear-gradient(135deg, rgba(248, 250, 252, 0.74), rgba(255, 255, 255, 0.42));
+}
+
+.catalog-page .catalog-cover-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.catalog-page .catalog-course-level {
+  min-height: auto;
+  padding: 0;
+}
+
+.catalog-page .catalog-course-level::before {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  box-shadow: none;
+}
+
+.catalog-page .catalog-course-meta {
+  gap: 0.65rem;
+}
+
+.catalog-page .catalog-course-meta > span {
+  min-height: auto;
+  padding: 0;
+}
+
+.catalog-page .catalog-course-meta strong {
+  width: auto;
+  height: auto;
+  display: inline;
+}
+
+.catalog-page .catalog-instructor {
+  margin-top: 0.65rem;
+  padding-top: 0;
+}
+
+.catalog-page .catalog-course-facts {
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.catalog-page .catalog-course-facts div {
+  padding: 0;
+}
+
+.catalog-page .catalog-card-actions {
+  padding-top: 0.85rem;
+}
+
+.catalog-page .catalog-preview-link {
+  min-height: 34px;
+  padding-inline: 0;
+}
+
+.catalog-page .catalog-filter-accordion > div {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.catalog-page .catalog-sidebar-footer {
+  border-top: 0;
+}
+
+:root[data-theme='dark'] .catalog-page :is(
+  .catalog-course-cover,
+  .catalog-course-level,
+  .catalog-cover-topline span,
+  .catalog-cover-actions .catalog-save-button,
+  .catalog-cover-icon,
+  .catalog-course-meta > span,
+  .catalog-course-meta strong,
+  .catalog-instructor,
+  .catalog-instructor > span:first-child,
+  .catalog-course-facts div,
+  .catalog-card-actions,
+  .catalog-preview-link,
+  .catalog-results-toolbar,
+  .catalog-active-filters button,
+  .catalog-filter-group-toggle,
+  .catalog-filter-accordion.is-segmented label,
+  .catalog-sidebar-footer > span
+) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .catalog-page .catalog-course-card {
+  border-color: rgba(90, 90, 90, 0.58);
+  background:
+    radial-gradient(circle at 100% 0, rgba(55, 148, 255, 0.07), transparent 30%),
+    #252526;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .catalog-page .catalog-course-card:hover,
+:root[data-theme='dark'] .catalog-page .catalog-course-card:focus-within {
+  border-color: rgba(120, 120, 120, 0.68);
+  background:
+    radial-gradient(circle at 100% 0, rgba(55, 148, 255, 0.09), transparent 32%),
+    #2d2d30;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme='dark'] .catalog-page .catalog-course-cover {
+  background:
+    radial-gradient(circle at 84% 20%, rgba(55, 148, 255, 0.12), transparent 34%),
+    linear-gradient(135deg, rgba(45, 45, 48, 0.72), rgba(37, 37, 38, 0.36));
+}
+
+:root[data-theme='dark'] .catalog-page :is(.catalog-course-level, .catalog-course-meta .icon, .catalog-course-facts dd .icon, .catalog-cover-icon) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .catalog-page :is(.catalog-course-meta, .catalog-instructor small, .catalog-course-facts dt, .catalog-course-body > p) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .catalog-page :is(.catalog-course-card h2, .catalog-course-card h2 a, .catalog-instructor strong, .catalog-course-facts dd) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .catalog-page .catalog-course-facts {
+  border-top-color: rgba(90, 90, 90, 0.45);
+}
+
+:root[data-theme='dark'] .catalog-page :is(.catalog-sidebar, .catalog-results-toolbar) {
+  border-color: rgba(90, 90, 90, 0.55);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
+    #252526;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* Auth pages: VS Code dark pass. */
+:root[data-theme='dark'] :is(.auth-page, .login-page, .registration-page, .onboarding-page) {
+  background: #1e1e1e;
+}
+
+:root[data-theme='dark'] .registration-page {
+  background: transparent;
+}
+
+:root[data-theme='dark'] :is(.login-shell, .registration-shell, .registration-success, .onboarding-shell, .auth-card) {
+  border-color: #3c3c3c;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.024), rgba(255, 255, 255, 0)),
+    #252526;
+  color: #d4d4d4;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme='dark'] :is(.login-intro, .registration-intro, .onboarding-header) {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    radial-gradient(circle at 20% 8%, rgba(55, 148, 255, 0.11), transparent 28%),
+    linear-gradient(145deg, #1f1f1f, #252526);
+  background-size: 34px 34px, 34px 34px, auto, auto;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] :is(.login-card, .registration-card) {
+  background: #252526;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .login-card {
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .login-shell {
+  background: #252526;
+}
+
+:root[data-theme='dark'] .login-intro {
+  background: transparent;
+}
+
+:root[data-theme='dark'] :is(.login-card > header, .login-card-footer, .registration-login-link, .registration-summary-note) {
+  border-color: #3c3c3c;
+}
+
+:root[data-theme='dark'] :is(.login-card > header, .login-card-footer) {
+  border-color: transparent;
+}
+
+:root[data-theme='dark'] :is(
+  .login-card h2,
+  .registration-card h2,
+  .registration-summary h3,
+  .registration-review strong,
+  .registration-password-ready strong,
+  .onboarding-welcome h2,
+  .onboarding-step h2,
+  .onboarding-result h2,
+  .placement-questions legend
+) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] :is(
+  .login-card .form-hint,
+  .login-field,
+  .login-card form > label,
+  .login-card-footer,
+  .registration-card > header p,
+  .registration-field > span,
+  .registration-field-hint,
+  .registration-password-toggle,
+  .registration-login-link,
+  .registration-summary dt,
+  .registration-summary dd,
+  .registration-consent,
+  .registration-review p,
+  .registration-review-confirmation,
+  .registration-password-ready small,
+  .onboarding-header p,
+  .onboarding-welcome p,
+  .onboarding-step > header p,
+  .onboarding-step legend,
+  .onboarding-result article p,
+  .onboarding-result-stats small,
+  .onboarding-result-next small
+) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] :is(
+  .login-header-label,
+  .login-intro-badge,
+  .registration-intro .registration-intro-badge,
+  .registration-card > header > span,
+  .registration-login-link a,
+  .auth-inline-link,
+  .auth-back-link,
+  .onboarding-header small,
+  .onboarding-result > small,
+  .onboarding-result-saved
+) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] :is(
+  .login-intro-badge,
+  .login-benefits > div,
+  .login-security-note,
+  .registration-intro .registration-intro-badge,
+  .registration-trust-note,
+  .registration-step-icon,
+  .registration-summary > section,
+  .registration-consent,
+  .registration-review,
+  .registration-review-confirmation,
+  .registration-success-status article,
+  .onboarding-welcome-visual,
+  .onboarding-options label,
+  .placement-questions fieldset,
+  .placement-questions label,
+  .onboarding-result-stats div
+) {
+  border-color: #3c3c3c;
+  background: rgba(45, 45, 48, 0.55);
+  color: #d4d4d4;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] :is(.onboarding-result article, .onboarding-result-next) {
+  border-color: rgba(90, 90, 90, 0.62);
+  background: transparent;
+  color: #d4d4d4;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .onboarding-result-stats div {
+  border-block-start-color: rgba(90, 90, 90, 0.62);
+  background: transparent;
+}
+
+:root[data-theme='dark'] :is(.onboarding-result-stat > span, .onboarding-result-course-icon) {
+  color: #8fb7ff;
+  background: rgba(55, 148, 255, 0.12);
+}
+
+:root[data-theme='dark'] .onboarding-result-next > span {
+  color: #4ec9b0;
+  background: rgba(78, 201, 176, 0.12);
+}
+
+:root[data-theme='dark'] :is(.onboarding-result-stats strong, .onboarding-result article h3, .onboarding-result-next strong) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .onboarding-result-saved {
+  color: #4ec9b0;
+  background: rgba(78, 201, 176, 0.12);
+}
+
+:root[data-theme='dark'] .registration-success-status article {
+  background: #252526;
+}
+
+:root[data-theme='dark'] .registration-success-status article > span:first-child {
+  border: 1px solid rgba(55, 148, 255, 0.35);
+  background: rgba(55, 148, 255, 0.12);
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .registration-success-status strong,
+:root[data-theme='dark'] .registration-success-next strong {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .registration-success-status small {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .registration-status-badge {
+  border-color: rgba(55, 148, 255, 0.38);
+  background: rgba(55, 148, 255, 0.14);
+  color: #9cdcfe !important;
+}
+
+:root[data-theme='dark'] .registration-success-next {
+  background: rgba(55, 148, 255, 0.08);
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .registration-success-actions {
+  border-top-color: #3c3c3c;
+}
+
+:root[data-theme='dark'] :is(
+  .login-intro-badge > span,
+  .registration-intro-badge > span,
+  .registration-progress .is-current .registration-step-icon,
+  .registration-progress .is-complete .registration-step-icon,
+  .onboarding-header li.active,
+  .onboarding-result > span,
+  .placement-questions legend span,
+  .placement-questions label > span
+) {
+  border-color: rgba(55, 148, 255, 0.38);
+  background: #0e639c;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .onboarding-options label:not(.selected) > span {
+  border-color: rgba(55, 148, 255, 0.72);
+  background: #fff;
+  color: transparent;
+  box-shadow: 0 6px 14px rgba(55, 148, 255, 0.14);
+}
+
+:root[data-theme='dark'] .onboarding-options label.selected > span {
+  border-color: rgba(55, 148, 255, 0.52);
+  background: #0e639c;
+  color: #fff;
+}
+
+:root[data-theme='dark'] :is(.registration-progress li, .registration-progress small) {
+  color: #858585;
+}
+
+:root[data-theme='dark'] :is(.registration-progress .is-current, .registration-progress .is-complete) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .registration-progress li:not(:last-child)::after {
+  background: #3c3c3c;
+}
+
+:root[data-theme='dark'] :is(
+  .login-card input,
+  .auth-card input,
+  .auth-card select,
+  .registration-field input,
+  .registration-field select
+) {
+  border-color: #3c3c3c;
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] :is(
+  .login-card input:hover,
+  .auth-card input:hover,
+  .auth-card select:hover,
+  .registration-field input:hover,
+  .registration-field select:hover
+) {
+  border-color: #4b4b4b;
+}
+
+:root[data-theme='dark'] :is(
+  .login-card input:focus,
+  .auth-card input:focus,
+  .auth-card select:focus,
+  .registration-field input:focus,
+  .registration-field select:focus
+) {
+  border-color: #3794ff;
+  box-shadow: 0 0 0 3px rgba(55, 148, 255, 0.14);
+}
+
+:root[data-theme='dark'] :is(
+  .registration-grade-options label,
+  .registration-relationship-options label,
+  .onboarding-options label,
+  .placement-questions label
+) {
+  border-color: #3c3c3c;
+  background: rgba(37, 37, 38, 0.72);
+  color: #c7c7c7;
+}
+
+:root[data-theme='dark'] :is(
+  .registration-grade-options label.is-selected,
+  .registration-relationship-options label.is-selected,
+  .registration-review-confirmation:has(input:checked),
+  .onboarding-options label.selected,
+  .placement-questions label.selected
+) {
+  border-color: rgba(55, 148, 255, 0.52);
+  background: rgba(14, 99, 156, 0.22);
+  color: #d4d4d4;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] :is(.login-password-field button, .registration-summary header button) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] :is(.login-password-field button:hover, .registration-summary header button:hover) {
+  color: #3794ff;
+  background: rgba(55, 148, 255, 0.12);
+}
+
+:root[data-theme='dark'] :is(.onboarding-welcome-actions .button-secondary, .auth-card .button-secondary) {
+  border-color: #3c3c3c;
+  color: #d4d4d4;
+  background: transparent;
+}
+
+:root[data-theme='dark'] :is(.onboarding-welcome-actions .button-secondary:hover, .auth-card .button-secondary:hover) {
+  border-color: rgba(55, 148, 255, 0.42);
+  color: #fff;
+  background: rgba(55, 148, 255, 0.12);
+}
+
+/* Student dashboard final dark pass: keep it on the VS Code charcoal system. */
+:root[data-theme='dark'] .student-dashboard {
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-dashboard-hero,
+:root[data-theme='dark'] .student-dashboard-metric,
+:root[data-theme='dark'] .student-dashboard-course,
+:root[data-theme='dark'] .student-dashboard-empty,
+:root[data-theme='dark'] .student-dashboard .family-link-panel {
+  border-color: #3c3c3c;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
+    #252526;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .student-dashboard-hero::before {
+  display: none;
+}
+
+:root[data-theme='dark'] .student-dashboard :is(
+  .student-dashboard-hero-progress,
+  .student-dashboard-panel,
+  .student-dashboard-quick,
+  .student-dashboard-recommendations > a,
+  .student-dashboard-quick a,
+  .student-dashboard-metric-icon,
+  .student-dashboard-achievements article > span
+) {
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .student-dashboard :is(
+  h1,
+  h2,
+  h3,
+  strong,
+  .family-link-panel h2,
+  .family-link-list strong,
+  .family-link-code strong,
+  .student-dashboard-code b
+) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-dashboard :is(
+  p,
+  small,
+  time,
+  .family-link-panel header p,
+  .family-link-list small,
+  .family-link-empty,
+  .family-link-code small,
+  .family-link-code span,
+  .student-dashboard-course-art span,
+  .student-dashboard-quick > span,
+  .student-dashboard-no-activity
+) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .student-dashboard :is(
+  .student-dashboard-eyebrow,
+  .student-dashboard-status,
+  .student-dashboard-text-link,
+  .student-dashboard-section-heading > div > span,
+  .student-dashboard-section-heading > a,
+  .student-dashboard-activity > a,
+  .student-dashboard-course-body > a,
+  .student-dashboard-code span,
+  .student-dashboard-metric-icon,
+  .student-dashboard-achievements article > span,
+  .family-link-panel > header > span,
+  .family-link-relationship,
+  .student-dashboard-quick a:hover
+) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .student-dashboard .family-link-panel > header > span,
+:root[data-theme='dark'] .student-dashboard .family-link-avatar {
+  background: rgba(55, 148, 255, 0.14);
+}
+
+:root[data-theme='dark'] .student-dashboard .family-link-list article,
+:root[data-theme='dark'] .student-dashboard .family-link-code,
+:root[data-theme='dark'] .student-dashboard .family-link-correction {
+  border-color: #3c3c3c;
+  background: #2d2d30;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-dashboard .family-link-list article.is-invitation {
+  border-color: rgba(55, 148, 255, 0.36);
+  background: rgba(55, 148, 255, 0.1);
+}
+
+:root[data-theme='dark'] .student-dashboard .family-link-correction input,
+:root[data-theme='dark'] .student-dashboard .family-link-redeem input {
+  border-color: #3c3c3c;
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-dashboard-course-art {
+  border-color: #3c3c3c;
+  background:
+    linear-gradient(135deg, rgba(55, 148, 255, 0.08), rgba(255, 255, 255, 0.015));
+}
+
+:root[data-theme='dark'] .student-dashboard :is(
+  .student-dashboard-recommendations > a,
+  .student-dashboard-activity li
+) {
+  border-color: #3c3c3c;
+}
+
+:root[data-theme='dark'] .student-dashboard :is(
+  .student-dashboard-course-progress > div,
+  .student-dashboard-achievements div > div
+) {
+  background: #3c3c3c;
+}
+
+:root[data-theme='dark'] .student-dashboard :is(
+  .student-dashboard-course-progress > div > span,
+  .student-dashboard-achievements div > div span
+) {
+  background: linear-gradient(90deg, #3794ff, #0e639c);
+}
+
+/* Personalized home final dark pass: this is the logged-in homepage shown at /. */
+:root[data-theme='dark'] .personal-home {
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .personal-home :is(
+  .personal-hero,
+  .home-kpi-grid > article,
+  .home-kpi-grid > a,
+  .personal-section,
+  .active-course-card,
+  .recommendation-panel,
+  .activity-panel,
+  .parent-student-card,
+  .personal-empty
+) {
+  border-color: #3c3c3c;
+  background: #252526;
+  color: #d4d4d4;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] .personal-home .personal-hero {
+  background:
+    radial-gradient(circle at 88% 0, rgba(55, 148, 255, 0.09), transparent 28rem),
+    linear-gradient(145deg, #252526, #1f1f1f);
+}
+
+:root[data-theme='dark'] .personal-home .personal-hero::after {
+  background: rgba(78, 201, 176, 0.06);
+}
+
+:root[data-theme='dark'] .personal-home :is(
+  .goal-card,
+  .compact-course,
+  .personal-panel-empty,
+  .student-course-tags span
+) {
+  border: 1px solid #3c3c3c;
+  background: #2d2d30;
+  color: #d4d4d4;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .personal-home .goal-card {
+  backdrop-filter: none;
+}
+
+:root[data-theme='dark'] .personal-home :is(
+  h1,
+  h2,
+  h3,
+  strong,
+  .home-progress-ring span,
+  .compact-course strong
+) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .personal-home :is(
+  p,
+  small,
+  time,
+  .goal-card span,
+  .home-kpi-grid span:last-child,
+  .compact-course small,
+  .student-card-top p
+) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .personal-home :is(
+  .personal-date,
+  .section-kicker,
+  .status-label,
+  .personal-section-heading > a,
+  .activity-panel > a,
+  .personal-empty > .icon,
+  .compact-course > .icon
+) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .personal-home .home-progress-ring {
+  background: conic-gradient(#3794ff var(--progress), #3c3c3c 0);
+}
+
+:root[data-theme='dark'] .personal-home .home-progress-ring::before {
+  background: #252526;
+}
+
+:root[data-theme='dark'] .personal-home .kpi-icon,
+:root[data-theme='dark'] .personal-home .compact-course-icon,
+:root[data-theme='dark'] .personal-home .student-avatar {
+  color: #3794ff;
+  background: rgba(55, 148, 255, 0.12);
+}
+
+:root[data-theme='dark'] .personal-home .compact-course:hover {
+  border-color: rgba(55, 148, 255, 0.42);
+  background: rgba(55, 148, 255, 0.1);
+}
+
+:root[data-theme='dark'] .personal-home .active-course-cover {
+  background: #1e1e1e;
+}
+
+:root[data-theme='dark'] .personal-home .active-course-content {
+  background: #252526;
+}
+
+:root[data-theme='dark'] .personal-home .active-progress .progress-bar {
+  background: #3c3c3c;
+}
+
+:root[data-theme='dark'] .personal-home .active-progress .progress-fill {
+  background: linear-gradient(90deg, #3794ff, #4ec9b0);
+}
+
+:root[data-theme='dark'] .personal-home .personal-hero-actions .button-secondary {
+  border-color: #3c3c3c;
+  color: #d4d4d4;
+  background: #2d2d30;
+}
+
+:root[data-theme='dark'] .personal-home .personal-hero-actions .button-secondary:hover {
+  border-color: rgba(55, 148, 255, 0.42);
+  color: #fff;
+  background: rgba(55, 148, 255, 0.12);
+}
+
+/* Student utility pages final dark pass: notifications, wishlist, and similar account tools. */
+:root[data-theme='dark'] .student-utility-page {
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-utility-page :is(
+  .student-page-header,
+  .notification-preferences,
+  .student-notification-list,
+  .student-empty,
+  .student-course-card
+) {
+  border-color: #3c3c3c;
+  background: #252526;
+  color: #d4d4d4;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] .student-utility-page :is(
+  .student-page-header h1,
+  .student-page-header-stat strong,
+  .notification-preferences h2,
+  .notification-preference-toggles strong,
+  .student-notification-list h2,
+  .student-empty h2,
+  .student-course-section-heading h2,
+  .student-course-card h3
+) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-utility-page :is(
+  .student-page-header p,
+  .student-page-header-stat small,
+  .notification-preferences header p,
+  .notification-preference-toggles small,
+  .notification-time-grid label,
+  .student-notification-list p,
+  .student-notification-list time,
+  .student-empty p,
+  .student-course-section-heading p,
+  .student-course-card p
+) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .student-utility-page :is(
+  .student-page-header > div > small,
+  .notification-preferences > header > span,
+  .student-notification-icon,
+  .student-empty > span,
+  .student-course-section-heading > span,
+  .student-notification-list footer a,
+  .student-notification-list footer button
+) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .student-utility-page :is(
+  .student-page-header-stat,
+  .notification-preferences > header > span,
+  .student-notification-icon,
+  .student-empty > span,
+  .student-course-section-heading > span,
+  .student-course-card-accent
+) {
+  background: rgba(55, 148, 255, 0.12);
+}
+
+:root[data-theme='dark'] .student-utility-page .notification-preference-toggles > label,
+:root[data-theme='dark'] .student-utility-page .student-notification-list li,
+:root[data-theme='dark'] .student-utility-page .student-pagination button {
+  border-color: #3c3c3c;
+  background: #2d2d30;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-utility-page .student-notification-list li.is-unread {
+  background: rgba(55, 148, 255, 0.1);
+}
+
+:root[data-theme='dark'] .student-utility-page .notification-time-grid :is(input, select),
+:root[data-theme='dark'] .student-utility-page .notification-time-grid .app-select-trigger {
+  border-color: #3c3c3c;
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-utility-page .notification-filters button {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .student-utility-page .notification-filters button.active {
+  background: #2d2d30;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-utility-page .notification-filters span {
+  background: rgba(55, 148, 255, 0.14);
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .student-utility-page .student-utility-feedback {
+  border-color: rgba(78, 201, 176, 0.32);
+  background: rgba(78, 201, 176, 0.1);
+  color: #8ee8d6;
+}
+
+/* Planner final dark pass. */
+:root[data-theme='dark'] .planner-page {
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .planner-page .planner-hero,
+:root[data-theme='dark'] .planner-page .planner-panel {
+  border-color: #3c3c3c;
+  background:
+    radial-gradient(circle at 86% 0, rgba(55, 148, 255, 0.075), transparent 26rem),
+    #252526;
+  color: #d4d4d4;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] .planner-page :is(
+  .planner-panel > header > span,
+  .planner-tasks article > span,
+  .planner-deadlines time,
+  .planner-achievements article > span,
+  .planner-achievements article.earned > span
+) {
+  color: #3794ff;
+  background: rgba(55, 148, 255, 0.12);
+}
+
+:root[data-theme='dark'] .planner-page :is(
+  .planner-tasks > div > article,
+  .planner-deadlines > div > article,
+  .planner-achievements article,
+  .planner-leaderboard li,
+  .student-empty,
+  .status-state
+) {
+  border: 1px solid #3c3c3c;
+  background: #2d2d30;
+  color: #d4d4d4;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .planner-page .status-state::before {
+  background: rgba(55, 148, 255, 0.12);
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .planner-page :is(
+  .streak-calendar span,
+  .planner-goal-track,
+  .planner-achievements article > div
+) {
+  background: #3c3c3c;
+}
+
+:root[data-theme='dark'] .planner-page .streak-calendar span.active {
+  color: #d4d4d4;
+  background: rgba(55, 148, 255, 0.5);
+}
+
+:root[data-theme='dark'] .planner-page :is(
+  .planner-goal-track span,
+  .planner-achievements article > div i
+) {
+  background: linear-gradient(90deg, #3794ff, #4ec9b0);
+}
+
+:root[data-theme='dark'] .planner-page :is(
+  h1,
+  h2,
+  h3,
+  strong,
+  .planner-goal-ring strong,
+  .student-empty h2,
+  .status-state h2
+) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .planner-page :is(
+  p,
+  small,
+  .student-empty p,
+  .status-state p,
+  .planner-streak > small,
+  .planner-leaderboard li,
+  .planner-leaderboard li small
+) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .planner-page :is(
+  .planner-hero small,
+  .planner-tasks a,
+  .planner-deadlines a,
+  .planner-weekly a,
+  .planner-leaderboard li.current
+) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .planner-page .planner-goal-ring {
+  background: conic-gradient(#3794ff var(--goal), #3c3c3c 0);
+}
+
+:root[data-theme='dark'] .planner-page .planner-goal-ring::before {
+  background: #252526;
+}
+
+:root[data-theme='dark'] .planner-page .planner-leaderboard li.current {
+  background: rgba(55, 148, 255, 0.1);
+}
+
+/* Course detail final dark pass. */
+:root[data-theme='dark'] .course-profile-page {
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .course-profile-hero {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    radial-gradient(circle at 82% 10%, rgba(55, 148, 255, 0.11), transparent 30%),
+    linear-gradient(128deg, #181818, #1e1e1e 58%, #252526);
+}
+
+:root[data-theme='dark'] .course-profile-page :is(
+  .course-profile-section,
+  .course-profile-enrollment
+) {
+  border-color: #3c3c3c;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
+    #252526;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .course-profile-page :is(
+  .course-profile-section-icon,
+  .course-profile-visual > span,
+  .course-outcome-grid li,
+  .course-profile-progress,
+  .course-profile-parent-note
+) {
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .course-profile-page .course-curriculum-list li {
+  border-color: #3c3c3c;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .course-profile-page :is(
+  h1,
+  h2,
+  h3,
+  strong,
+  .course-profile-highlights dd,
+  .course-lesson-copy strong
+) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .course-profile-page :is(
+  p,
+  small,
+  .course-profile-hero-copy > p,
+  .course-profile-breadcrumb,
+  .course-profile-highlights dt,
+  .course-outcome-grid li,
+  .course-lesson-copy small,
+  .course-lesson-duration,
+  .course-requirements,
+  .course-profile-assurances li,
+  .course-profile-progress > span,
+  .course-profile-parent-note
+) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .course-profile-page :is(
+  .course-profile-breadcrumb a,
+  .course-profile-highlights dt .icon,
+  .course-profile-section > header span:not(.course-profile-section-icon),
+  .course-profile-section-icon,
+  .course-outcome-grid .icon,
+  .course-lesson-duration .icon,
+  .course-profile-text-link,
+  .course-profile-assurances .icon
+) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .course-profile-page .course-profile-visual {
+  border-color: #3c3c3c;
+  background: linear-gradient(145deg, rgba(55, 148, 255, 0.08), rgba(255, 255, 255, 0.015));
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .course-profile-page :is(.button-secondary, .course-profile-preview) {
+  border-color: #3c3c3c;
+  background: #252526;
+  color: #d4d4d4;
+}
+
+/* Contact final dark pass. */
+:root[data-theme='dark'] .contact-page {
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .contact-page :is(.contact-header h1, .contact-form-card > h2, .contact-aside h2, label) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .contact-page :is(.contact-header p, .contact-aside p, label small) {
+  color: #9d9d9d;
+}
+
+:root[data-theme='dark'] .contact-page :is(.contact-header > span, .contact-aside .icon) {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .contact-page .contact-aside {
+  border-color: #3c3c3c;
+}
+
+:root[data-theme='dark'] .contact-page .contact-aside > div {
+  border-color: #3c3c3c;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .contact-page .contact-form-card {
+  border-color: #3c3c3c;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
+    #252526;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .contact-page .contact-form-card :is(input, textarea) {
+  border-color: #3c3c3c;
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .contact-page .contact-form-card :is(input, textarea):focus {
+  border-color: #3794ff;
+  box-shadow: 0 0 0 3px rgba(55, 148, 255, 0.14);
+}
+
+:root[data-theme='dark'] .contact-page :is(
+  .contact-form-header,
+  .contact-aside li + li,
+  .contact-aside-intro,
+  .contact-aside-note
+) {
+  border-color: #3c3c3c;
+}
+
+:root[data-theme='dark'] .contact-page :is(.contact-form-header > span, .contact-aside li > span) {
+  color: #3794ff;
+  background: rgba(55, 148, 255, 0.1);
+}
+
+:root[data-theme='dark'] .contact-page :is(.contact-aside-intro strong, .contact-form-header h2) {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .contact-page .contact-aside li::after {
+  color: rgba(157, 157, 157, 0.46);
+}
+
+/* Calm background pass: keep one quiet page surface and remove duplicated scenic layers. */
+:is(
+  .catalog-page,
+  .bundle-catalog-page,
+  .subscriptions-page,
+  .about-page,
+  .contact-page,
+  .faq-page,
+  .privacy-page,
+  .terms-page,
+  .course-profile-page,
+  .student-dashboard,
+  .onboarding-page
+) {
+  background: #f6f8fb !important;
+  background-image: none !important;
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-page,
+  .bundle-catalog-page,
+  .subscriptions-page,
+  .about-page,
+  .contact-page,
+  .faq-page,
+  .privacy-page,
+  .terms-page,
+  .course-profile-page,
+  .student-dashboard,
+  .onboarding-page
+) {
+  background: #1e1e1e !important;
+  background-image: none !important;
+  color: #d4d4d4;
+}
+
+:is(
+  .catalog-page,
+  .bundle-catalog-page,
+  .subscriptions-page,
+  .about-page,
+  .contact-page,
+  .faq-page,
+  .privacy-page,
+  .terms-page,
+  .course-profile-page,
+  .student-dashboard,
+  .onboarding-page
+)::before,
+:is(
+  .catalog-page,
+  .bundle-catalog-page,
+  .subscriptions-page,
+  .about-page,
+  .contact-page,
+  .faq-page,
+  .privacy-page,
+  .terms-page,
+  .course-profile-page,
+  .student-dashboard,
+  .onboarding-page
+)::after,
+:is(.bundle-catalog-content, .subscriptions-content)::before,
+:is(.bundle-catalog-content, .subscriptions-content)::after {
+  display: none !important;
+}
+
+:is(.catalog-content, .catalog-workspace, .bundle-catalog-content, .subscriptions-content) {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+:root[data-theme='dark'] :is(
+  .catalog-sidebar,
+  .catalog-discovery,
+  .catalog-results-toolbar,
+  .catalog-course-card,
+  .bundle-card,
+  .bundle-empty-state,
+  .subscriptions-section,
+  .subscription-plan-card,
+  .payment-method-grid article,
+  .subscription-policy-grid article,
+  .about-audience-grid article,
+  .about-standard-card,
+  .about-journey li,
+  .about-commitments li,
+  .contact-form-card,
+  .contact-aside > div,
+  .course-profile-section,
+  .course-profile-enrollment
+) {
+  background: #252526 !important;
+  background-image: none !important;
+  border-color: #3c3c3c !important;
+  box-shadow: none !important;
+}
+
+/* Home hero calm pass: keep the educational image, simplify the copy side. */
+.home-page .home-hero-section {
+  background: transparent !important;
+}
+
+.home-page .hero {
+  background: linear-gradient(90deg, #eef5fb 0%, #eef5fb 54%, rgba(238, 245, 251, 0.92) 100%) !important;
+  background-image: linear-gradient(90deg, #eef5fb 0%, #eef5fb 54%, rgba(238, 245, 251, 0.92) 100%) !important;
+}
+
+html[dir='rtl'] .home-page .hero {
+  background: linear-gradient(270deg, #eef5fb 0%, #eef5fb 54%, rgba(238, 245, 251, 0.92) 100%) !important;
+  background-image: linear-gradient(270deg, #eef5fb 0%, #eef5fb 54%, rgba(238, 245, 251, 0.92) 100%) !important;
+}
+
+.home-page .hero::before,
+.home-page .hero::after {
+  content: none !important;
+  display: none !important;
+}
+
+.home-page .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 610px;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.home-page .hero-content::before,
+.home-page .hero-content::after {
+  content: none !important;
+  display: none !important;
+}
+
+.home-page .hero h1 {
+  color: #0b1728;
+}
+
+.home-page .hero-content > p:not(.hero-reassurance) {
+  color: #31445c;
+}
+
+.home-page .hero-title-accent {
+  background: none !important;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #075f9d;
+}
+
+.home-page .hero .eyebrow {
+  border-color: rgba(14, 99, 156, 0.24);
+  background: rgba(14, 99, 156, 0.08);
+  color: #075f9d;
+}
+
+.home-page .typewriter {
+  border-color: rgba(14, 99, 156, 0.2);
+  background: rgba(255, 255, 255, 0.72);
+  color: #23435f;
+  box-shadow: none;
+}
+
+.home-page .typewriter-static,
+.home-page .typewriter-caret {
+  color: #0e639c;
+}
+
+.home-page .home-search {
+  border-color: rgba(38, 74, 114, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 32px rgba(31, 64, 104, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.home-page .home-search > .icon {
+  color: #55708e;
+}
+
+.home-page .home-search input {
+  color: #13263c;
+}
+
+.home-page .home-search input::placeholder {
+  color: #6b7f98;
+}
+
+.home-page .hero-academy-metrics div,
+.home-page .hero-trust-item {
+  border-color: rgba(14, 99, 156, 0.14);
+  background: rgba(255, 255, 255, 0.58);
+  color: #1e3855;
+}
+
+.home-page .hero-academy-metrics dt span,
+.home-page .hero-trust-item small {
+  color: #516880;
+}
+
+.home-page .hero-academy-metrics dd,
+.home-page .hero-trust-item strong {
+  color: #102033;
+}
+
+.home-page .hero-academy-metrics dt .icon,
+.home-page .hero-trust-item > .icon {
+  color: #0e639c;
+}
+
+:root[data-theme='dark'] .home-page .hero {
+  background: linear-gradient(90deg, #1e1e1e 0%, #1e1e1e 56%, rgba(30, 30, 30, 0.9) 100%) !important;
+  background-image: linear-gradient(90deg, #1e1e1e 0%, #1e1e1e 56%, rgba(30, 30, 30, 0.9) 100%) !important;
+}
+
+:root[data-theme='dark'][dir='rtl'] .home-page .hero {
+  background: linear-gradient(270deg, #1e1e1e 0%, #1e1e1e 56%, rgba(30, 30, 30, 0.9) 100%) !important;
+  background-image: linear-gradient(270deg, #1e1e1e 0%, #1e1e1e 56%, rgba(30, 30, 30, 0.9) 100%) !important;
+}
+
+:root[data-theme='dark'] .home-page .hero h1 {
+  color: #d4d4d4;
+}
+
+:root[data-theme='dark'] .home-page .hero-content > p:not(.hero-reassurance) {
+  color: #a7a7a7;
+}
+
+:root[data-theme='dark'] .home-page .hero-title-accent {
+  color: #3794ff;
+}
+
+:root[data-theme='dark'] .home-page .hero-reassurance {
+  color: #9da5ad !important;
+}

@@ -1,0 +1,202 @@
+.certificate-verify-page {
+  min-height: 72vh;
+  padding-bottom: 4rem;
+}
+.certificate-verify-hero {
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  text-align: center;
+}
+.certificate-verify-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.certificate-verify-hero h1 {
+  margin: 0.65rem 0 0.45rem;
+  color: var(--navy);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+.certificate-verify-hero > p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--slate-600);
+}
+.certificate-verify-hero form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  width: min(100%, 700px);
+  margin-top: 1.5rem;
+  padding: 0.45rem;
+  padding-inline-start: 1rem;
+  border: 1px solid rgb(29 78 216/20%);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 18px 46px rgb(30 64 175/10%);
+}
+.certificate-verify-hero form > .icon {
+  color: var(--slate-500);
+}
+.certificate-verify-hero input {
+  border: 0;
+  box-shadow: none !important;
+  font-family: monospace;
+}
+.certificate-verify-result {
+  max-width: 850px;
+}
+.certificate-state,
+.verified-certificate {
+  border: 1px solid rgb(148 163 184/25%);
+  border-radius: 1.4rem;
+  background: rgb(255 255 255/94%);
+  box-shadow: 0 18px 50px rgb(15 23 42/7%);
+}
+.certificate-state {
+  display: grid;
+  justify-items: center;
+  min-height: 260px;
+  align-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+.certificate-state > span {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border-radius: 1.2rem;
+  background: rgb(29 78 216/9%);
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 800;
+}
+.certificate-state h2 {
+  margin: 1rem 0 0.35rem;
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+.certificate-state p {
+  margin: 0;
+  color: var(--slate-500);
+}
+.certificate-state.is-invalid > span,
+.certificate-state.is-revoked > span {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.certificate-spinner {
+  width: 2.7rem !important;
+  height: 2.7rem !important;
+  border: 3px solid #dbeafe !important;
+  border-top-color: var(--primary) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  animation: certificate-spin 0.8s linear infinite;
+}
+.verified-certificate {
+  overflow: hidden;
+}
+.verified-certificate > header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.4rem;
+  border-bottom: 1px solid #a7f3d0;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+}
+.verified-certificate > header > span {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: #059669;
+  color: #fff;
+}
+.verified-certificate header small {
+  color: #047857;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.verified-certificate h2 {
+  margin: 0.15rem 0 0;
+  color: #064e3b;
+  font-size: 1.1rem;
+}
+.verified-certificate dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 1.4rem;
+  gap: 1rem;
+}
+.verified-certificate dl > div {
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: var(--slate-50);
+}
+.verified-certificate dt {
+  color: var(--slate-500);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.verified-certificate dd {
+  margin: 0.3rem 0 0;
+  overflow-wrap: anywhere;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.verified-certificate footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border-top: 1px solid var(--slate-200);
+}
+.verified-certificate footer span,
+.verified-certificate footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+@keyframes certificate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 580px) {
+  .certificate-verify-hero form {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .certificate-verify-hero form .button {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .verified-certificate dl {
+    grid-template-columns: 1fr;
+  }
+  .verified-certificate footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .certificate-spinner {
+    animation: none;
+  }
+}

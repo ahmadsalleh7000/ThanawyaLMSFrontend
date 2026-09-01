@@ -1,0 +1,8 @@
+.app-alert { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 0.65rem; padding: 0.75rem 0.85rem; border: 1px solid; border-radius: var(--radius-sm); font-size: 0.74rem; }
+.app-alert strong { display: block; color: var(--color-text-primary); }
+.app-alert p { margin: 0.12rem 0 0; color: var(--color-text-secondary); line-height: 1.55; }
+.app-alert button { padding: 0; border: 0; color: currentColor; background: transparent; cursor: pointer; }
+.app-alert.is-success { border-color: rgb(21 128 61 / 24%); color: var(--color-success); background: var(--color-success-light); }
+.app-alert.is-error { border-color: rgb(180 35 24 / 24%); color: var(--color-error); background: var(--color-error-light); }
+.app-alert.is-warning { border-color: rgb(184 111 11 / 24%); color: var(--color-warning); background: var(--color-warning-light); }
+.app-alert.is-info { border-color: rgb(29 78 216 / 20%); color: var(--color-info); background: var(--color-info-light); }

@@ -1,0 +1,65 @@
+.connection-status {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  border-block-end: 1px solid color-mix(in srgb, #1677ff 25%, transparent);
+  background: color-mix(in srgb, #eef5ff 94%, transparent);
+  color: #0b1739;
+  font-size: 0.82rem;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+}
+.connection-status.is-offline {
+  background: #fff7e8;
+  border-color: #f2c66d;
+}
+.connection-status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.connection-status button {
+  border: 0;
+  padding: 0.25rem 0.6rem;
+  background: transparent;
+  color: #155fd1;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.connection-status button:focus-visible {
+  outline: 3px solid #7657ff;
+  outline-offset: 2px;
+}
+.learning-media-status.is-data-saver {
+  min-height: 20rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.7rem;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #f4f8ff, #f3f5f4);
+}
+.learning-media-status.is-data-saver p {
+  margin: 0;
+  color: #59677f;
+}
+.learning-resource-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .connection-status {
+    justify-content: space-between;
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,87 @@
+import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right.mjs';
+import Award from 'lucide-react/dist/esm/icons/award.mjs';
+import Bell from 'lucide-react/dist/esm/icons/bell.mjs';
+import BookOpen from 'lucide-react/dist/esm/icons/book-open.mjs';
+import Bookmark from 'lucide-react/dist/esm/icons/bookmark.mjs';
+import ChartNoAxesColumnIncreasing from 'lucide-react/dist/esm/icons/chart-no-axes-column-increasing.mjs';
+import Check from 'lucide-react/dist/esm/icons/check.mjs';
+import Clock3 from 'lucide-react/dist/esm/icons/clock-3.mjs';
+import Code2 from 'lucide-react/dist/esm/icons/code-2.mjs';
+import Download from 'lucide-react/dist/esm/icons/download.mjs';
+import Filter from 'lucide-react/dist/esm/icons/list-filter.mjs';
+import Eye from 'lucide-react/dist/esm/icons/eye.mjs';
+import EyeOff from 'lucide-react/dist/esm/icons/eye-off.mjs';
+import LockKeyhole from 'lucide-react/dist/esm/icons/lock-keyhole.mjs';
+import Moon from 'lucide-react/dist/esm/icons/moon.mjs';
+import Pencil from 'lucide-react/dist/esm/icons/pencil.mjs';
+import Play from 'lucide-react/dist/esm/icons/play.mjs';
+import RefreshCw from 'lucide-react/dist/esm/icons/refresh-cw.mjs';
+import Search from 'lucide-react/dist/esm/icons/search.mjs';
+import SlidersHorizontal from 'lucide-react/dist/esm/icons/sliders-horizontal.mjs';
+import Star from 'lucide-react/dist/esm/icons/star.mjs';
+import Sun from 'lucide-react/dist/esm/icons/sun.mjs';
+import Upload from 'lucide-react/dist/esm/icons/upload.mjs';
+import Users from 'lucide-react/dist/esm/icons/users.mjs';
+import X from 'lucide-react/dist/esm/icons/x.mjs';
+import LogIn from 'lucide-react/dist/esm/icons/log-in.mjs';
+import LogOut from 'lucide-react/dist/esm/icons/log-out.mjs';
+import LayoutDashboard from 'lucide-react/dist/esm/icons/layout-dashboard.mjs';
+import CalendarDays from 'lucide-react/dist/esm/icons/calendar-days.mjs';
+import CircleHelp from 'lucide-react/dist/esm/icons/circle-help.mjs';
+import UserRound from 'lucide-react/dist/esm/icons/user-round.mjs';
+import WalletCards from 'lucide-react/dist/esm/icons/wallet-cards.mjs';
+import ReceiptText from 'lucide-react/dist/esm/icons/receipt-text.mjs';
+import House from 'lucide-react/dist/esm/icons/house.mjs';
+
+const icons = {
+  arrow: ArrowRight,
+  award: Award,
+  bell: Bell,
+  book: BookOpen,
+  bookmark: Bookmark,
+  chart: ChartNoAxesColumnIncreasing,
+  check: Check,
+  clock: Clock3,
+  code: Code2,
+  download: Download,
+  edit: Pencil,
+  eye: Eye,
+  eyeOff: EyeOff,
+  filter: Filter,
+  lock: LockKeyhole,
+  moon: Moon,
+  login: LogIn,
+  logout: LogOut,
+  dashboard: LayoutDashboard,
+  calendar: CalendarDays,
+  help: CircleHelp,
+  user: UserRound,
+  play: Play,
+  refresh: RefreshCw,
+  search: Search,
+  sort: SlidersHorizontal,
+  star: Star,
+  sun: Sun,
+  upload: Upload,
+  users: Users,
+  wallet: WalletCards,
+  receipt: ReceiptText,
+  home: House,
+  x: X,
+};
+
+export default function Icon({ name, size = 20, className = '', label }) {
+  const Component = icons[name];
+  if (!Component) return null;
+
+  return (
+    <Component
+      className={`icon icon-${name} ${className}`}
+      size={size}
+      strokeWidth={1.8}
+      aria-hidden={label ? undefined : true}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+    />
+  );
+}

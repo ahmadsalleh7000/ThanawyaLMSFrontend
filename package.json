@@ -1,0 +1,50 @@
+{
+  "name": "ahmed-lms-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prerender-public.mjs",
+    "generate:pwa-icons": "node scripts/generate-pwa-icons.mjs",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:integration": "playwright test --config=playwright.integration.config.js",
+    "optimize:hero": "node scripts/optimize-image.mjs public/images/academy-learning-visual.png public/images/academy-learning-visual.webp 960",
+    "check:budgets": "npm run build && node scripts/check-performance-budgets.mjs",
+    "check:release": "npm run lint && npm test -- --run && npm run check:budgets && npm run test:e2e"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.31.0",
+    "react": "^18.3.1",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.2",
+    "react-select": "^5.10.2",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.8.0",
+    "@playwright/test": "^1.45.0",
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^9.8.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.9",
+    "jsdom": "^24.1.1",
+    "prettier": "^3.3.3",
+    "vite": "^6.4.3",
+    "vitest": "^3.2.7"
+  }
+}

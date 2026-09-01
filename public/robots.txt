@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /my-courses
+Disallow: /profile
+Disallow: /checkout
+Disallow: /course-player
+Disallow: /parent-dashboard
+Sitemap: /sitemap.xml

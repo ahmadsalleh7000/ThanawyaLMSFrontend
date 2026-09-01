@@ -1,0 +1,32 @@
+import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
+import { useAuth } from '../../features/auth';
+import { useCatalog } from '../../features/catalog';
+import { useLearning } from '../../features/learning';
+import { LoadingState } from '../../shared/ui/StatusState';
+
+export function ProtectedRoute({ roles }) {
+  const { user, status } = useAuth();
+  const location = useLocation();
+  if (status === 'loading') return <LoadingState />;
+  if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
+  if (user.must_change_password && location.pathname !== '/create-password') {
+    return <Navigate to="/create-password" replace />;
+  }
+  if (roles && !roles.includes(user.role)) {
+    const destination = user.role === 'parent' ? '/parent-dashboard' : '/dashboard';
+    return <Navigate to={destination} replace />;
+  }
+  return <Outlet />;
+}
+
+export function EnrollmentRoute() {
+  const { id } = useParams();
+  const { getCourseById, status } = useCatalog();
+  const { enrolledIds, status: learningStatus } = useLearning();
+  if (status === 'loading' || learningStatus === 'loading') return <LoadingState />;
+  const course = getCourseById(id);
+  if (!course) return <Navigate to="/courses" replace />;
+  if (!enrolledIds.includes(course.id))
+    return <Navigate to={course.isFree ? `/courses/${id}` : `/checkout/${id}`} replace />;
+  return <Outlet />;
+}

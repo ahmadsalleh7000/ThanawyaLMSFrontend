@@ -1,0 +1,211 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useAuth } from '../../features/auth';
+import { useTheme } from '../../features/theme/ThemeContext';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { isNavigationTargetActive } from '../lib/navigation';
+import Icon from '../ui/Icon';
+
+function buildNavigation(t) {
+  return [
+    { path: '/', label: t('home'), icon: 'home' },
+    { path: '/courses', label: t('courses'), icon: 'book' },
+    { path: '/learning-paths', label: t('learningPaths'), icon: 'award' },
+    { path: '/subscriptions', label: t('subscriptions'), icon: 'wallet' },
+    { path: '/about', label: t('aboutAcademy'), icon: 'users' },
+  ];
+}
+
+function buildHomeSectionNavigation(t) {
+  return [
+    { id: 'home', label: t('homeShortcutOverview') },
+    { id: 'grades', label: t('homeShortcutGrades') },
+    { id: 'courses', label: t('homeShortcutCourses') },
+    { id: 'why-us', label: t('homeShortcutWhy') },
+    { id: 'journey', label: t('homeShortcutJourney') },
+    { id: 'audience', label: t('homeShortcutAudience') },
+    { id: 'start', label: t('homeShortcutStart') },
+  ];
+}
+
+export default function SiteHeader() {
+  const { t, language, toggleLanguage } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
+  const { user, logout, notifications } = useAuth();
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const links = buildNavigation(t);
+  const homeSectionLinks = buildHomeSectionNavigation(t);
+  const showHomeSections = location.pathname === '/' && !user;
+
+  useEffect(() => setMobileOpen(false), [location.pathname, location.search, location.hash]);
+
+  useEffect(() => {
+    const updateHeader = () => setIsScrolled(window.scrollY > 12);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    return () => window.removeEventListener('scroll', updateHeader);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const closeOnEscape = (event) => event.key === 'Escape' && setMobileOpen(false);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [mobileOpen]);
+
+  return (
+    <header className={`header ${isScrolled ? 'header-scrolled' : ''}`}>
+      <div className="container header-inner">
+        <div className="brand-group">
+          <Link to="/" className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              A
+            </span>
+            <span className="brand-copy">
+              <strong>{t('academyBrand')}</strong>
+              <small>{t('academyBrandTagline')}</small>
+            </span>
+          </Link>
+        </div>
+
+        <button
+          className="mobile-menu-button"
+          type="button"
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={t('toggleMenu')}
+          aria-expanded={mobileOpen}
+          aria-controls="primary-navigation"
+        >
+          <span className="menu-icon" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+        </button>
+
+        <nav
+          id="primary-navigation"
+          aria-label={t('mainNavigation')}
+          className={`nav ${mobileOpen ? 'nav-open' : ''}`}
+        >
+          <div className="nav-primary">
+            {links.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={() =>
+                  isNavigationTargetActive(item.path, location) ? 'nav-link active' : 'nav-link'
+                }
+              >
+                <Icon name={item.icon} size={15} />
+                <span>{item.label}</span>
+              </NavLink>
+            ))}
+          </div>
+          <div className="nav-actions">
+            <button
+              onClick={toggleTheme}
+              className="theme-toggle"
+              type="button"
+              aria-label={
+                language === 'ar'
+                  ? theme === 'dark'
+                    ? 'تفعيل الوضع الفاتح'
+                    : 'تفعيل الوضع الداكن'
+                  : theme === 'dark'
+                    ? 'Switch to light mode'
+                    : 'Switch to dark mode'
+              }
+              title={
+                language === 'ar'
+                  ? theme === 'dark'
+                    ? 'الوضع الفاتح'
+                    : 'الوضع الداكن'
+                  : theme === 'dark'
+                    ? 'Light mode'
+                    : 'Dark mode'
+              }
+            >
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+            </button>
+            <button onClick={toggleLanguage} className="language-toggle" type="button">
+              <span className="language-icon" aria-hidden="true">
+                文
+              </span>
+              <span>{language === 'en' ? 'العربية' : 'EN'}</span>
+            </button>
+            {user ? (
+              <div className="nav-account">
+                <NavLink to="/notifications" className="icon-link" aria-label={t('notifications')}>
+                  <span className="notification-dot" aria-hidden="true" />
+                  <Icon name="bell" size={18} />
+                </NavLink>
+                <details className="nav-user-menu">
+                  <summary>
+                    <span className="nav-user-avatar" aria-hidden="true">
+                      {user.name?.trim().charAt(0).toUpperCase() || 'A'}
+                    </span>
+                    <span className="nav-user-copy">
+                      <strong>{user.name}</strong>
+                      <small>{t(user.role === 'parent' ? 'parent' : 'student')}</small>
+                    </span>
+                    <span className="nav-user-chevron" aria-hidden="true">
+                      ⌄
+                    </span>
+                  </summary>
+                  <div className="nav-user-popover">
+                    <NavLink to="/dashboard"><Icon name="dashboard" size={16} /><span>{t('dashboard')}</span></NavLink>
+                    <NavLink to="/my-courses"><Icon name="book" size={16} /><span>{t('myCourses')}</span></NavLink>
+                    {user.role === 'student' && (
+                      <NavLink to="/planner"><Icon name="calendar" size={16} /><span>{t('learningPlanner')}</span></NavLink>
+                    )}
+                    {user.role === 'parent' && (
+                      <NavLink to="/parent-dashboard"><Icon name="users" size={16} /><span>{t('parentDashboard')}</span></NavLink>
+                    )}
+                    <NavLink to="/profile"><Icon name="user" size={16} /><span>{t('profile')}</span></NavLink>
+                    <NavLink to="/support"><Icon name="help" size={16} /><span>{t('support')}</span></NavLink>
+                    <button onClick={logout} className="logout-link" type="button">
+                      <Icon name="logout" size={16} /><span>{t('logout')}</span>
+                    </button>
+                  </div>
+                </details>
+              </div>
+            ) : (
+              <NavLink
+                to="/login"
+                className={({ isActive }) =>
+                  isActive ? 'nav-login-button active' : 'nav-login-button'
+                }
+              >
+                {t('login')} <Icon name="arrow" size={16} />
+              </NavLink>
+            )}
+          </div>
+        </nav>
+      </div>
+      {showHomeSections && (
+        <nav className="home-shortcut-nav" aria-label={t('homeSectionsNavigation')}>
+          <div className="container home-shortcut-track">
+            {homeSectionLinks.map((item) => (
+              <Link
+                key={item.id}
+                to={`/#${item.id}`}
+                onClick={() =>
+                  window.setTimeout(
+                    () => document.getElementById(item.id)?.scrollIntoView({ block: 'start' }),
+                    0,
+                  )
+                }
+                className={`home-shortcut-link ${location.hash === `#${item.id}` ? 'active' : ''}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}

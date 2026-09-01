@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family:
+    'Cairo',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--canvas);
+  color: var(--slate-900);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 420px;
+  background:
+    radial-gradient(circle at 15% 0, rgba(29, 78, 216, 0.055), transparent 36%),
+    radial-gradient(circle at 85% 8%, rgba(15, 118, 110, 0.035), transparent 32%);
+  pointer-events: none;
+  z-index: -1;
+}
+:root[data-theme='dark'] body::before {
+  background:
+    radial-gradient(circle at 15% 0, rgba(125, 168, 247, 0.08), transparent 36%),
+    radial-gradient(circle at 85% 8%, rgba(94, 234, 212, 0.055), transparent 32%);
+}
+body.ar {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+body.en {
+  direction: ltr;
+  text-align: left;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+img {
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+p {
+  color: var(--slate-600);
+}
+::selection {
+  background: #eaf2ff;
+  color: var(--navy-950);
+}
+:root[data-theme='dark'] ::selection {
+  background: rgba(125, 168, 247, 0.42);
+  color: #fff;
+}
+.container {
+  width: auto;
+  margin-inline: var(--page-gutter);
+}
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.app-shell.is-auth-layout {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.is-auth-layout #main-content {
+  min-height: 0;
+  flex: 1;
+  background:
+    radial-gradient(circle at 12% 18%, rgb(29 78 216 / 7%), transparent 28%),
+    radial-gradient(circle at 88% 82%, rgb(15 118 110 / 5%), transparent 25%), #f6f8fc;
+}
+.is-auth-layout .page-wrapper {
+  height: 100%;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding-bottom: 42px;
+}
+.is-auth-layout .auth-page,
+.is-auth-layout .registration-page {
+  min-height: 0;
+  height: auto;
+  flex: 1;
+  padding-block: clamp(0.6rem, 1.5vh, 1rem);
+}
+.is-auth-layout .registration-page {
+  display: grid;
+  place-items: center;
+}
+.is-auth-layout .registration-shell {
+  min-height: 0;
+  height: min(100%, 760px);
+  max-height: 760px;
+}
+.is-auth-layout .registration-intro,
+.is-auth-layout .registration-card {
+  min-height: 0;
+}
+.is-auth-layout .registration-intro {
+  overflow: hidden;
+}
+.is-auth-layout .registration-card {
+  overflow: visible;
+}
+.auth-legal {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  padding: 0.35rem var(--page-gutter) 0.55rem;
+  border-top: 1px solid rgb(148 163 184 / 22%);
+  background: rgb(248 250 252 / 96%);
+  box-shadow: 0 -8px 24px rgb(15 23 42 / 4%);
+  backdrop-filter: blur(10px);
+  color: var(--slate-500);
+  font-size: 0.65rem;
+}
+@supports not (backdrop-filter: blur(10px)) {
+  .auth-legal {
+    background: #f8fafc;
+  }
+}
+.auth-legal nav {
+  display: inline-flex;
+  gap: 0.85rem;
+}
+.auth-legal a {
+  color: var(--slate-600);
+  font-weight: 700;
+  text-decoration: none;
+}
+.auth-legal a:hover {
+  color: var(--primary);
+}
+.auth-legal a:focus-visible {
+  outline: 3px solid rgb(29 78 216 / 20%);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+main {
+  flex: 1;
+}
+.page {
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+}
+.page-wrapper {
+  animation: pageFade 0.35s ease;
+}
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

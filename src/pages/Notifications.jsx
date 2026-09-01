@@ -1,0 +1,173 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../i18n/LanguageContext';
+import { useEngagement } from '../features/engagement';
+import { useAuth } from '../features/auth';
+import NotificationPreferences from '../features/engagement/components/NotificationPreferences';
+import { ErrorState, LoadingState } from '../shared/ui/StatusState';
+import StudentPageHeader from '../shared/ui/StudentPageHeader';
+import Icon from '../shared/ui/Icon';
+import '../styles/student-utility.css';
+
+const PAGE_SIZE = 10;
+export default function Notifications() {
+  const { t, language } = useLanguage();
+  const { user } = useAuth();
+  const { notifications, status, error, reload, markNotificationRead, markAllNotificationsRead } =
+    useEngagement();
+  const [busyId, setBusyId] = useState(null),
+    [feedback, setFeedback] = useState(''),
+    [filter, setFilter] = useState('all'),
+    [page, setPage] = useState(1);
+  const unreadCount = notifications.filter((item) => !item.isRead).length;
+  const filtered = useMemo(
+    () =>
+      notifications.filter(
+        (item) => filter === 'all' || (filter === 'unread' ? !item.isRead : item.isRead),
+      ),
+    [filter, notifications],
+  );
+  const lastPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const run = async (action, id = 'all') => {
+    setBusyId(id);
+    setFeedback('');
+    try {
+      await action();
+      setFeedback(t('notificationUpdated'));
+    } catch {
+      setFeedback(t('notificationUpdateFailed'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+  if (status === 'loading') return <LoadingState message={t('loading')} />;
+  if (status === 'error') return <ErrorState message={error} onRetry={reload} />;
+  const action =
+    unreadCount > 0 ? (
+      <button
+        className="button button-secondary notification-read-all"
+        type="button"
+        disabled={busyId !== null}
+        onClick={() => run(markAllNotificationsRead)}
+      >
+        {t('markAllAsRead')}
+        <span>{unreadCount}</span>
+      </button>
+    ) : null;
+  return (
+    <main className="container page student-utility-page">
+      <StudentPageHeader
+        icon="bell"
+        eyebrow={t('updatesCenter')}
+        title={t('notifications')}
+        description={t('notificationsDescription')}
+        stat={{ value: unreadCount.toLocaleString(language), label: t('unread') }}
+        action={action}
+      />
+      <NotificationPreferences language={language} role={user?.role} />
+      {feedback && (
+        <p className="student-utility-feedback" role="status">
+          {feedback}
+        </p>
+      )}
+      <nav className="notification-filters" aria-label={t('notificationFilters')}>
+        {[
+          ['all', t('all')],
+          ['unread', t('unread')],
+          ['read', t('read')],
+        ].map(([value, label]) => (
+          <button
+            type="button"
+            key={value}
+            className={filter === value ? 'active' : ''}
+            aria-pressed={filter === value}
+            onClick={() => {
+              setFilter(value);
+              setPage(1);
+            }}
+          >
+            {label}
+            <span>
+              {(value === 'all'
+                ? notifications
+                : value === 'unread'
+                  ? notifications.filter((n) => !n.isRead)
+                  : notifications.filter((n) => n.isRead)
+              ).length.toLocaleString(language)}
+            </span>
+          </button>
+        ))}
+      </nav>
+      {visible.length ? (
+        <ul className="student-notification-list">
+          {visible.map((notice) => {
+            const title = language === 'ar' ? notice.titleAr || notice.title : notice.title;
+            const message = language === 'ar' ? notice.messageAr || notice.message : notice.message;
+            const date = new Date(notice.date);
+            const actionUrl =
+              typeof notice.actionUrl === 'string' && notice.actionUrl.startsWith('/')
+                ? notice.actionUrl
+                : null;
+            return (
+              <li key={notice.id} className={notice.isRead ? 'is-read' : 'is-unread'}>
+                <span className="student-notification-icon">
+                  <Icon name={notice.type === 'course' ? 'book' : 'bell'} size={19} />
+                </span>
+                <div>
+                  <header>
+                    {title && <h2>{title}</h2>}
+                    <time dateTime={notice.date}>
+                      {Number.isNaN(date.getTime())
+                        ? ''
+                        : new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(date)}
+                    </time>
+                  </header>
+                  <p>{message}</p>
+                  <footer>
+                    {actionUrl && (
+                      <Link to={actionUrl}>
+                        {t('openNotification')}
+                        <Icon name="arrow" size={14} className="directional-icon" />
+                      </Link>
+                    )}
+                    {!notice.isRead && (
+                      <button
+                        type="button"
+                        disabled={busyId !== null}
+                        onClick={() => run(() => markNotificationRead(notice.id), notice.id)}
+                      >
+                        {busyId === notice.id ? t('processing') : t('markAsRead')}
+                      </button>
+                    )}
+                  </footer>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <section className="student-empty">
+          <span>
+            <Icon name="bell" size={28} />
+          </span>
+          <h2>{t('noNotifications')}</h2>
+          <p>{t('noNotificationsHint')}</p>
+        </section>
+      )}
+      {lastPage > 1 && (
+        <nav className="student-pagination" aria-label={t('pagination')}>
+          <button disabled={page === 1} onClick={() => setPage((value) => value - 1)}>
+            {t('previous')}
+          </button>
+          <span>
+            {page.toLocaleString(language)} / {lastPage.toLocaleString(language)}
+          </span>
+          <button disabled={page === lastPage} onClick={() => setPage((value) => value + 1)}>
+            {t('next')}
+          </button>
+        </nav>
+      )}
+    </main>
+  );
+}

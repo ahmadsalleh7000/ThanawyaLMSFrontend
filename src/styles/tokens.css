@@ -1,0 +1,165 @@
+:root {
+  /* Egyptian secondary-school identity: ink blue, chalk teal, paper, and achievement gold. */
+  --color-primary: #1f4f8f;
+  --color-primary-hover: #183f73;
+  --color-primary-light: #eaf2fb;
+  --color-primary-dark: #17335f;
+  --color-secondary: #16746a;
+  --color-secondary-light: #e7f3ef;
+  --color-accent: #b7791f;
+  --color-accent-light: #fff6df;
+  --color-background: #f7f6ef;
+  --color-surface: #fff;
+  --color-surface-subtle: #f3f5f4;
+  --color-text-primary: #132238;
+  --color-text-secondary: #46566b;
+  --color-text-muted: #68778b;
+  --color-text-disabled: #94a3b8;
+  --color-border: #dce3e8;
+  --color-border-strong: #b9c5cf;
+  --color-success: #15803d;
+  --color-success-light: #edf8f0;
+  --color-warning: #b86f0b;
+  --color-warning-light: #fff7e6;
+  --color-error: #b42318;
+  --color-error-light: #fff1f0;
+  --color-info: #1d4ed8;
+  --color-info-light: #eaf2ff;
+
+  /* Compatibility aliases keep existing features stable while using the new system. */
+  --brand-navy: #10243f;
+  --brand-blue: var(--color-primary);
+  --brand-violet: var(--color-primary-dark);
+  --brand-blue-light: #6d94c8;
+  --brand-violet-light: #8ba7c8;
+  --brand-blue-soft: var(--color-primary-light);
+  --brand-violet-soft: #f1f5fb;
+  --primary: var(--color-primary);
+  --navy: var(--brand-navy);
+  --navy-950: #07162b;
+  --navy-900: var(--brand-navy);
+  --navy-800: #153052;
+  --blue-600: var(--color-primary);
+  --blue-500: #2f67d8;
+  --cyan-400: #6d94c8;
+  --violet-400: #8ba7c8;
+  --violet-500: var(--color-primary-dark);
+  --green-500: var(--color-success);
+  --amber-500: var(--color-accent);
+  --red-600: var(--color-error);
+  --slate-900: var(--color-text-primary);
+  --slate-800: #26384d;
+  --slate-700: #36485d;
+  --slate-600: var(--color-text-secondary);
+  --slate-500: var(--color-text-muted);
+  --slate-400: var(--color-text-disabled);
+  --slate-300: var(--color-border-strong);
+  --slate-200: var(--color-border);
+  --slate-100: var(--color-surface-subtle);
+  --slate-50: #fbfaf5;
+  --paper: #fffdf7;
+  --paper-warm: #fbf6e8;
+  --chalk: var(--color-secondary);
+  --ink: var(--brand-navy);
+  --study-line: rgba(31, 79, 143, 0.09);
+  --surface: var(--color-surface);
+  --canvas: var(--color-background);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 28px 70px rgba(2, 8, 23, 0.16);
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --page-gutter: clamp(1rem, 2.5vw, 3rem);
+  --notebook-background:
+    linear-gradient(var(--study-line) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 116, 106, 0.045) 1px, transparent 1px), var(--paper);
+  --notebook-size: 100% 30px, 30px 100%, auto;
+  --home-blueprint-background:
+    radial-gradient(circle at 10% 18%, rgba(22, 116, 106, 0.055), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(31, 79, 143, 0.065), transparent 30%),
+    var(--notebook-background);
+  --home-blueprint-size: auto, auto, var(--notebook-size);
+  --skeleton-page-background: color-mix(in srgb, var(--paper) 86%, transparent);
+  --skeleton-surface: color-mix(in srgb, var(--color-surface) 82%, var(--color-primary-light));
+  --skeleton-line: #e3eaf1;
+  --skeleton-line-soft: #eef3f6;
+  --skeleton-highlight: rgba(255, 255, 255, 0.78);
+  --skeleton-border: rgba(31, 79, 143, 0.13);
+  --skeleton-shadow: 0 18px 48px rgba(15, 23, 42, 0.07);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary: #3794ff;
+  --color-primary-hover: #4aa3ff;
+  --color-primary-light: rgba(55, 148, 255, 0.16);
+  --color-primary-dark: #007acc;
+  --color-secondary: #4ec9b0;
+  --color-secondary-light: rgba(78, 201, 176, 0.13);
+  --color-accent: #f2c96d;
+  --color-accent-light: rgba(242, 201, 109, 0.14);
+  --color-background: #1e1e1e;
+  --color-surface: #252526;
+  --color-surface-subtle: #2d2d30;
+  --color-text-primary: #d4d4d4;
+  --color-text-secondary: #c8c8c8;
+  --color-text-muted: #9d9d9d;
+  --color-text-disabled: #6f6f6f;
+  --color-border: #3c3c3c;
+  --color-border-strong: #4b4b4b;
+  --color-success: #4ade80;
+  --color-success-light: rgba(74, 222, 128, 0.13);
+  --color-warning: #fbbf24;
+  --color-warning-light: rgba(251, 191, 36, 0.13);
+  --color-error: #f87171;
+  --color-error-light: rgba(248, 113, 113, 0.13);
+  --color-info: #93c5fd;
+  --color-info-light: rgba(147, 197, 253, 0.14);
+
+  --brand-navy: #252526;
+  --brand-violet: #2d2d30;
+  --brand-blue-light: #3794ff;
+  --brand-violet-light: #646695;
+  --brand-blue-soft: rgba(55, 148, 255, 0.13);
+  --brand-violet-soft: rgba(100, 102, 149, 0.15);
+  --navy: #d4d4d4;
+  --navy-950: #181818;
+  --navy-900: #1e1e1e;
+  --navy-800: #252526;
+  --blue-600: #007acc;
+  --blue-500: #3794ff;
+  --cyan-400: #67e8f9;
+  --violet-400: #c4b5fd;
+  --violet-500: #a5b4fc;
+  --slate-800: #cccccc;
+  --slate-700: #bbbbbb;
+  --slate-100: #2d2d30;
+  --slate-50: #252526;
+  --paper: #252526;
+  --paper-warm: #2d2d30;
+  --chalk: var(--color-secondary);
+  --ink: #d4d4d4;
+  --study-line: rgba(255, 255, 255, 0.045);
+  --surface: var(--color-surface);
+  --canvas: var(--color-background);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 20px 52px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 34px 90px rgba(0, 0, 0, 0.42);
+  --notebook-background:
+    linear-gradient(var(--study-line) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 234, 212, 0.045) 1px, transparent 1px), var(--paper);
+  --home-blueprint-background:
+    radial-gradient(circle at 10% 18%, rgba(78, 201, 176, 0.055), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(55, 148, 255, 0.07), transparent 30%),
+    var(--notebook-background);
+  --skeleton-page-background: color-mix(in srgb, #252526 86%, transparent);
+  --skeleton-surface: #252526;
+  --skeleton-line: #333337;
+  --skeleton-line-soft: #2d2d30;
+  --skeleton-highlight: rgba(75, 75, 80, 0.72);
+  --skeleton-border: #3c3c3c;
+  --skeleton-shadow: 0 18px 54px rgba(0, 0, 0, 0.26);
+}

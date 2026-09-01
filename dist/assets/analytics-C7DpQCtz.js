@@ -1,0 +1,1 @@
+function i(n,t={}){if(typeof window>"u")return;const a={name:n,...t};window.dispatchEvent(new window.CustomEvent("lms:analytics",{detail:a})),Array.isArray(window.dataLayer)&&window.dataLayer.push({event:n,...t})}export{i as t};
