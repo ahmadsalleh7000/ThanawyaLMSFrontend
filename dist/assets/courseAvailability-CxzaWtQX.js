@@ -1,1 +1,0 @@
-const t=new Set(["open","upcoming","closed","full"]);function a(n){return t.has(n==null?void 0:n.availability)?n.availability:(n==null?void 0:n.enrollmentOpen)===!1?"closed":"open"}function e(n){return a(n)==="open"}function f(n){var l;return((l=n==null?void 0:n.lessons)==null?void 0:l.find(i=>i.preview===!0))??null}export{f as a,e as c,a as g};

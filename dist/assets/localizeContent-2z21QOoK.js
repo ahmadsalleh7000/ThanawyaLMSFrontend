@@ -1,1 +1,0 @@
-function u(r,a,c){const o=r==null?void 0:r[a];return o&&typeof o=="object"&&!Array.isArray(o)?o[c]??o.ar??o.en??"":c==="en"?(r==null?void 0:r[`${a}En`])??o??"":(r==null?void 0:r[`${a}Ar`])??o??""}export{u as l};
