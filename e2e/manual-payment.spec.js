@@ -24,6 +24,6 @@ test('student selects a transfer channel and submits payment evidence', async ({
     });
   await page.getByRole('button', { name: /إرسال للمراجعة|Submit for review/ }).click();
   await expect(
-    page.getByRole('heading', { name: /تم استلام إثبات الدفع|Payment evidence received/ }),
+    page.getByText(/ستراجع الإدارة التحويل|The team will verify the transfer/),
   ).toBeVisible();
 });

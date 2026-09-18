@@ -57,7 +57,9 @@ async function completePaidRegistration(page, learner) {
   await page.getByLabel(/student whatsapp number|رقم واتساب الطالب/i).fill(learner.studentPhone);
   await page.getByLabel(/second secondary|الثاني الثانوي/i).check();
   await page.getByLabel(/second semester|الفصل الدراسي الثاني/i).check();
-  await page.getByLabel(/guardian whatsapp number|رقم واتساب ولي الأمر/i).fill(learner.guardianPhone);
+  await page
+    .getByLabel(/guardian whatsapp number|رقم واتساب ولي الأمر/i)
+    .fill(learner.guardianPhone);
   await page
     .getByLabel(/I confirm this is my guardian's number|أؤكد أن هذا رقم ولي الأمر/i)
     .check();
@@ -78,8 +80,10 @@ async function completePaidRegistration(page, learner) {
 
   await expect(page.getByRole('heading', { level: 2, name: /Payment details/i })).toBeVisible();
   await page.getByLabel(/transaction id|رقم العملية/i).fill(learner.transactionId);
-  await page.getByLabel(/sender number|sender account|رقم أو حساب المرسل/i).fill(learner.studentPhone);
-  await page.getByPlaceholder(/select transfer time|اختر وقت التحويل/i).fill(recentTransferTime());
+  await page
+    .getByLabel(/sender number|sender account|رقم أو حساب المرسل/i)
+    .fill(learner.studentPhone);
+  await page.getByLabel(/transfer time|وقت التحويل/i).fill(recentTransferTime());
   await page.locator('#registration-receipt').setInputFiles({
     name: 'phase-one-registration-receipt.png',
     mimeType: 'image/png',
@@ -98,7 +102,9 @@ async function completePaidRegistration(page, learner) {
 
   expect(response.status(), JSON.stringify(body)).toBe(201);
   expect(body.application.status).toBe('pending_payment_review');
-  await expect(page.getByRole('heading', { name: /Registration application received/i })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Registration application received/i }),
+  ).toBeVisible();
   await expect(page.getByText(/Receipt received/i)).toBeVisible();
   await expect(page.getByText(/Administrator review pending/i)).toBeVisible();
 
@@ -115,7 +121,10 @@ async function adminLogin(page) {
 async function approveRegistration(page, learner, orderReference) {
   await adminLogin(page);
   await page.goto(`${BACKEND_URL}/admin/payment-reviews?search=${orderReference}`);
-  const reviewHref = await page.getByRole('link', { name: 'مراجعة', exact: true }).first().getAttribute('href');
+  const reviewHref = await page
+    .getByRole('link', { name: 'مراجعة', exact: true })
+    .first()
+    .getAttribute('href');
   await page.goto(reviewHref);
   await expect(page.getByText(learner.name)).toBeVisible();
   await expect(page.getByText(learner.transactionId)).toBeVisible();
@@ -146,6 +155,14 @@ async function assertActivatedRegistrationAccess(page, request, learner) {
   expect(learningPayload.academicScopes[0].semester.code).toBe('semester-2');
   await page.goto('/dashboard');
   await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto('/subscriptions');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /Your study subscription/i }),
+  ).toBeVisible();
+  await expect(page.getByText('Active', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Current plan/i })).toBeDisabled();
+  await expect(page.getByRole('link', { name: /Go to my courses/i })).toBeVisible();
 }
 
 test.describe.serial('Laravel-backed LMS journeys', () => {
@@ -165,7 +182,19 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
     await page.getByLabel(/email|البريد/i).fill(learner.email);
     await page.getByRole('textbox', { name: /^password$|^كلمة المرور$/i }).fill(learner.password);
     await page.getByRole('button', { name: /login|تسجيل الدخول/i }).click();
-    await expect(page.getByText(/still under review|ما زال قيد المراجعة/i)).toBeVisible();
+    await expect(page).toHaveURL(/\/payment-history$/);
+    await expect(
+      page.getByRole('heading', { name: /Payment history|سجل المدفوعات/i }),
+    ).toBeVisible();
+    const pendingToken = await accessToken(page);
+    const pendingHeaders = { Authorization: `Bearer ${pendingToken}`, Accept: 'application/json' };
+    const pendingOrders = await request.get(`${API_URL}/me/orders`, { headers: pendingHeaders });
+    expect(pendingOrders.ok(), await pendingOrders.text()).toBeTruthy();
+    expect((await pendingOrders.json()).data[0].status).toBe('submitted');
+    const blockedLearning = await request.get(`${API_URL}/me/learning`, {
+      headers: pendingHeaders,
+    });
+    expect(blockedLearning.status()).toBe(403);
 
     const unauthenticatedAdminReview = await request.get(
       `${BACKEND_URL}/admin/payment-reviews?search=${orderReference}`,
@@ -194,6 +223,62 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
 
     await page.goto(`/course-player/${freeCourseId}`);
     await expect(page).toHaveURL(new RegExp(`/course-player/${freeCourseId}`));
+    const completionTrigger = page.getByRole('button', {
+      name: /mark lesson complete|تسجيل إكمال الدرس/i,
+    });
+    await completionTrigger.click();
+    const milestone = page.getByRole('dialog', {
+      name: /new milestone|إنجاز جديد/i,
+    });
+    await expect(milestone).toBeVisible();
+    const milestoneActions = milestone.getByRole('link').or(milestone.getByRole('button'));
+    await expect(milestoneActions.first()).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(milestoneActions.last()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(milestoneActions.first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(milestone).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /completed lesson|درس مكتمل/i })).toBeFocused();
+  });
+
+  test('publishes a targeted banner once on the student dashboard', async ({ page }) => {
+    const suffix = Date.now();
+    const title = `Academy maintenance ${suffix}`;
+    const titleAr = `صيانة الأكاديمية ${suffix}`;
+    await adminLogin(page);
+    await page.goto(`${BACKEND_URL}/admin/announcements`);
+    await page.getByText('إنشاء إعلان', { exact: true }).click();
+    await page.getByLabel('العنوان العربي').fill(titleAr);
+    await page.getByLabel('English title').fill(title);
+    await page.getByLabel('الرسالة العربية').fill('ستتوفر المنصة مجدداً بعد فترة قصيرة.');
+    await page.getByLabel('English message').fill('The platform will return shortly.');
+    await page.locator('select[name="target_type"]').selectOption('students');
+    await page.getByLabel(/عرض بارز/).check();
+    await page
+      .getByLabel('الانتهاء')
+      .fill(new Date(Date.now() + 3_600_000).toISOString().slice(0, 16));
+    await page.locator('#announcement-composer').getByRole('button', { name: 'نشر الآن' }).click();
+
+    await loginThroughUi(page, learner.email, learner.password);
+    await page.goto('/dashboard');
+    const announcement = page
+      .locator('.dashboard-announcements article')
+      .filter({ hasText: title });
+    await expect(announcement).toBeVisible();
+    await expect(announcement).toHaveClass(/is-banner/);
+
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.evaluate(() => localStorage.setItem('language', 'ar'));
+    await page.reload();
+    await expect(page.getByText(titleAr)).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    await page.getByRole('button', { name: 'تحديد كمقروء' }).click();
+    await expect(page.getByText(titleAr)).not.toBeVisible();
+    await page.reload();
+    await expect(page.getByText(titleAr)).not.toBeVisible();
   });
 
   test('persists learning, passes assessment, and issues a verifiable certificate', async ({
@@ -230,12 +315,161 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
     expect(result.passed).toBeTruthy();
     expect(result.certificateId).toBeTruthy();
 
+    await page.goto('/assessment-history');
+    await expect(
+      page.getByRole('heading', { name: /assessment history|سجل التقييمات/i }),
+    ).toBeVisible();
+    await expect(
+      page.locator('.assessment-history-list').getByText(`${result.score}%`).first(),
+    ).toBeVisible();
+    await expect(
+      page
+        .locator('.assessment-history-list')
+        .getByText(/passed|ناجح/i)
+        .first(),
+    ).toBeVisible();
+    for (const language of ['en', 'ar']) {
+      await page.evaluate(
+        (selectedLanguage) => localStorage.setItem('language', selectedLanguage),
+        language,
+      );
+      for (const width of [375, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto('/assessment-history');
+        await expect(
+          page.getByRole('heading', { name: /assessment history|سجل التقييمات/i }),
+        ).toBeVisible();
+        await expect(page.locator('html')).toHaveAttribute(
+          'dir',
+          language === 'ar' ? 'rtl' : 'ltr',
+        );
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+      }
+    }
+
     const verification = await request.get(
       `${API_URL}/certificates/verify/${result.certificateId}`,
     );
     expect(verification.ok()).toBeTruthy();
     await page.goto(`/certificates/verify/${result.certificateId}`);
     await expect(page.locator('main').getByText(learner.name)).toBeVisible();
+  });
+
+  test('uses the real lesson discussion and rejects comment ID manipulation', async ({
+    page,
+    request,
+  }) => {
+    await loginThroughUi(page, learner.email, learner.password);
+    const learnerToken = await accessToken(page);
+    const learnerHeaders = { Authorization: `Bearer ${learnerToken}`, Accept: 'application/json' };
+    const courseResponse = await request.get(`${API_URL}/courses/${freeCourseId}`, {
+      headers: learnerHeaders,
+    });
+    const coursePayload = await courseResponse.json();
+    const course = coursePayload.data ?? coursePayload;
+    const lesson = course.lessons[0];
+    const suffix = Date.now();
+    const original = `Integration lesson question ${suffix}`;
+    const updated = `Updated integration lesson question ${suffix}`;
+
+    await page.goto(`/course-player/${freeCourseId}?lesson=${lesson.id}`);
+    await page.getByRole('tab', { name: /discussion|النقاش/i }).click();
+    const composer = page.getByLabel(/write a comment|اكتب تعليقًا/i);
+    await composer.fill(original);
+    await page.getByRole('button', { name: /post comment|نشر التعليق/i }).click();
+    const ownComment = page.locator('.discussion-comment').filter({ hasText: original }).first();
+    await expect(ownComment).toBeVisible();
+
+    await ownComment
+      .locator(':scope > .discussion-comment-row')
+      .getByRole('button', { name: /comment options|خيارات التعليق/i })
+      .click();
+    await ownComment.getByRole('menuitem', { name: /edit|تعديل/i }).click();
+    await ownComment.getByLabel(/edit|تعديل/i).fill(updated);
+    await ownComment.getByRole('button', { name: /save|حفظ/i }).click();
+    await expect(ownComment.getByText(updated)).toBeVisible();
+    await expect(ownComment.getByText(/edited|معدّل/i)).toBeVisible();
+
+    await ownComment.getByRole('button', { name: /reply|رد/i }).click();
+    await ownComment.getByLabel(/reply|رد/i).fill(`Follow-up ${suffix}`);
+    await ownComment
+      .getByRole('button', { name: /^reply$|^رد$/i })
+      .last()
+      .click();
+    await expect(ownComment.getByText(`Follow-up ${suffix}`)).toBeVisible();
+
+    const secondLogin = await request.post(`${API_URL}/auth/login`, {
+      data: {
+        identity: 'student@ahmed-lms.local',
+        password: 'password123',
+        device_name: 'idor-test',
+      },
+    });
+    expect(secondLogin.ok(), await secondLogin.text()).toBeTruthy();
+    const secondToken = (await secondLogin.json()).token;
+    const otherCommentResponse = await request.post(
+      `${API_URL}/courses/${freeCourseId}/lessons/${lesson.id}/comments`,
+      {
+        headers: { Authorization: `Bearer ${secondToken}`, Accept: 'application/json' },
+        data: { content: `Another student's question ${suffix}` },
+      },
+    );
+    expect(otherCommentResponse.status()).toBe(201);
+    const otherComment = (await otherCommentResponse.json()).data;
+    const updateAttempt = await request.patch(
+      `${API_URL}/courses/${freeCourseId}/lessons/${lesson.id}/comments/${otherComment.id}`,
+      { headers: learnerHeaders, data: { content: 'Unauthorized edit' } },
+    );
+    expect(updateAttempt.status()).toBe(403);
+    const deleteAttempt = await request.delete(
+      `${API_URL}/courses/${freeCourseId}/lessons/${lesson.id}/comments/${otherComment.id}`,
+      { headers: learnerHeaders },
+    );
+    expect(deleteAttempt.status()).toBe(403);
+
+    await ownComment
+      .locator(':scope > .discussion-comment-row')
+      .getByRole('button', { name: /comment options|خيارات التعليق/i })
+      .click();
+    await ownComment.getByRole('menuitem', { name: /delete|حذف/i }).click();
+    await ownComment.getByRole('button', { name: /yes, delete|نعم، احذف/i }).click();
+    await expect(page.getByText(updated)).not.toBeVisible();
+  });
+
+  test('keeps lesson discussion responsive in Arabic and English', async ({ page, request }) => {
+    await loginThroughUi(page, learner.email, learner.password);
+    const token = await accessToken(page);
+    const courseResponse = await request.get(`${API_URL}/courses/${freeCourseId}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+    });
+    const coursePayload = await courseResponse.json();
+    const lesson = (coursePayload.data ?? coursePayload).lessons[0];
+
+    for (const language of ['en', 'ar']) {
+      await page.evaluate(
+        (selectedLanguage) => localStorage.setItem('language', selectedLanguage),
+        language,
+      );
+      for (const width of [375, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/course-player/${freeCourseId}?lesson=${lesson.id}`);
+        await page.getByRole('tab', { name: /discussion|النقاش/i }).click();
+        await expect(
+          page.getByRole('region', { name: /Lesson discussion|مناقشة الدرس/i }),
+        ).toBeVisible();
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+        await expect(page.locator('html')).toHaveAttribute(
+          'dir',
+          language === 'ar' ? 'rtl' : 'ltr',
+        );
+      }
+    }
   });
 
   test('submits real course-payment evidence and gains access only after admin approval', async ({
@@ -281,6 +515,78 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
 
     await page.goto('http://127.0.0.1:4174/course-player/dashboard-published');
     await expect(page).toHaveURL(/\/course-player\/dashboard-published$/);
+  });
+
+  test('resubmits corrected evidence on the same order after finance requests changes', async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(60_000);
+    await loginThroughUi(page, learner.email, learner.password);
+    const token = await accessToken(page);
+    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/json' };
+    const checkoutResponse = await request.post(`${API_URL}/payments/checkout`, {
+      headers,
+      data: { course_id: paidCourseId, payment_method: 'instapay' },
+    });
+    expect(checkoutResponse.status(), await checkoutResponse.text()).toBe(201);
+    const checkout = await checkoutResponse.json();
+    const originalReference = `${learner.transactionId}-CORRECTION`;
+    const submissionResponse = await request.post(`${API_URL}/payments/manual/submit`, {
+      headers,
+      multipart: {
+        session_id: checkout.session_id,
+        channel: 'instapay',
+        transaction_id: originalReference,
+        sender_identifier: learner.studentPhone,
+        transferred_at: recentTransferTime(),
+        submitted_amount: String(checkout.amount),
+        receipt: {
+          name: 'receipt-needing-correction.png',
+          mimeType: 'image/png',
+          buffer: uniqueReceiptBuffer(`${originalReference}-first`),
+        },
+      },
+    });
+    const submission = await submissionResponse.json();
+    expect(submissionResponse.status(), JSON.stringify(submission)).toBe(201);
+
+    await adminLogin(page);
+    await page.goto(`${BACKEND_URL}/admin/payment-reviews/${submission.id}`);
+    await page.getByRole('button', { name: 'طلب معلومات', exact: true }).click();
+    const informationDialog = page.getByRole('dialog', { name: 'طلب معلومات إضافية' });
+    await informationDialog
+      .getByRole('textbox')
+      .fill('Please upload a clearer receipt with the complete transaction reference.');
+    await informationDialog.getByRole('button', { name: 'إرسال الطلب' }).click();
+
+    await loginThroughUi(page, learner.email, learner.password);
+    await page.goto('/payment-history');
+    await expect(page.getByText('More information required', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Please upload a clearer receipt/)).toBeVisible();
+    await page.getByRole('button', { name: 'Resubmit' }).click();
+    const correctedReference = `${learner.transactionId}-CORRECTED`;
+    await page.getByLabel(/Transaction ID/i).fill(correctedReference);
+    await page.getByLabel(/Sender phone/i).fill(learner.studentPhone);
+    await page.getByLabel(/Transfer time/i).fill(recentTransferTime());
+    await page.getByLabel(/Receipt image/i).setInputFiles({
+      name: 'corrected-receipt.png',
+      mimeType: 'image/png',
+      buffer: uniqueReceiptBuffer(`${correctedReference}-second`),
+    });
+    const resubmitResponse = page.waitForResponse(
+      (response) => response.url().includes('/payments/manual/submit') && response.status() === 201,
+    );
+    await page.getByRole('button', { name: 'Submit again' }).click();
+    await resubmitResponse;
+    await expect(page.getByText('Under review', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Resubmit' })).toHaveCount(0);
+
+    const ordersResponse = await request.get(`${API_URL}/me/orders`, { headers });
+    const orders = (await ordersResponse.json()).data;
+    const correctedOrder = orders.find((order) => order.id === checkout.order_id);
+    expect(correctedOrder.status).toBe('submitted');
+    expect(correctedOrder.submissionStatus).toBe('submitted');
   });
 
   test('allows a parent to see linked students but rejects unassigned checkout', async ({

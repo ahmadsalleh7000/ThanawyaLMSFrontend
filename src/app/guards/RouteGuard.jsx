@@ -13,7 +13,12 @@ export function ProtectedRoute({ roles }) {
     return <Navigate to="/create-password" replace />;
   }
   if (roles && !roles.includes(user.role)) {
-    const destination = user.role === 'parent' ? '/parent-dashboard' : '/dashboard';
+    const destination =
+      user.role === 'parent'
+        ? '/parent-dashboard'
+        : user.role === 'teacher'
+          ? '/teacher-dashboard'
+          : '/dashboard';
     return <Navigate to={destination} replace />;
   }
   return <Outlet />;

@@ -8,10 +8,10 @@
   min-height: 620px;
   margin-inline: auto;
   overflow: hidden;
-  border: 1px solid rgb(29 78 216 / 16%);
-  border-radius: 1.6rem;
-  background: rgb(255 255 255 / 96%);
-  box-shadow: 0 24px 70px rgb(15 23 42 / 10%);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-xl);
+  background: var(--ui-surface);
+  box-shadow: var(--shadow-md);
 }
 .registration-shell.is-expanded-step {
   grid-template-columns: minmax(280px, 0.68fr) minmax(0, 1.6fr);
@@ -178,21 +178,21 @@
   width: 100%;
 }
 .registration-card > header > span {
-  color: var(--primary);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 .registration-card h2 {
   margin-block: 0.4rem;
-  color: var(--navy);
-  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  color: var(--ui-text);
+  font-size: var(--type-h2);
 }
 .registration-card > header p {
   margin: 0 0 1.5rem;
-  color: var(--slate-500);
-  font-size: 0.8rem;
+  color: var(--ui-text-muted);
+  font-size: var(--type-body-sm);
   line-height: 1.7;
 }
 .registration-fields,
@@ -205,22 +205,22 @@
   gap: 0.38rem;
 }
 .registration-field > span {
-  color: var(--slate-700);
-  font-size: 0.76rem;
-  font-weight: 800;
+  color: var(--ui-text);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-bold);
 }
 .registration-field input,
 .registration-field select {
   min-height: 46px;
-  background: #fbfdff;
+  background: var(--ui-control);
 }
 .registration-field.has-error input,
 .registration-field.has-error select {
-  border-color: var(--error, #dc2626);
+  border-color: var(--color-error);
 }
 .registration-field-hint {
-  color: var(--slate-500);
-  font-size: 0.65rem;
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
   line-height: 1.55;
 }
 .registration-grade-options {
@@ -233,19 +233,19 @@
   display: grid;
   min-height: 46px;
   place-items: center;
-  border: 1px solid var(--slate-200);
-  border-radius: 0.75rem;
-  background: #fbfdff;
-  color: var(--slate-600);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-sm);
+  background: var(--ui-control);
+  color: var(--ui-text-muted);
   cursor: pointer;
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
 }
 .registration-grade-options label.is-selected {
-  border-color: var(--primary);
-  background: rgb(29 78 216 / 6%);
-  color: var(--primary);
-  box-shadow: inset 0 0 0 1px var(--primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
 }
 .registration-grade-options input {
   position: absolute;
@@ -254,7 +254,7 @@
   opacity: 0;
 }
 .registration-grade-options label:has(input:focus-visible) {
-  outline: 3px solid rgb(29 78 216 / 24%);
+  outline: 3px solid var(--ui-focus);
   outline-offset: 2px;
 }
 .registration-relationship-options {
@@ -269,13 +269,13 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.55rem 0.7rem;
-  border: 1px solid var(--slate-200);
-  border-radius: 0.7rem;
-  background: #fff;
-  color: var(--slate-600);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-sm);
+  background: var(--ui-control);
+  color: var(--ui-text-muted);
   cursor: pointer;
-  font-size: 0.7rem;
-  font-weight: 750;
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
   transition:
     border-color var(--transition),
     background-color var(--transition),
@@ -285,9 +285,9 @@
   border-color: var(--color-border-strong);
 }
 .registration-relationship-options label.is-selected {
-  border-color: var(--primary);
-  background: rgb(29 78 216 / 6%);
-  color: var(--primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 .registration-relationship-options input {
   width: 0.95rem;
@@ -298,25 +298,25 @@
   margin: 0;
   padding: 0;
   box-shadow: none;
-  accent-color: var(--primary);
+  accent-color: var(--color-primary);
 }
 .registration-relationship-options label:has(input:focus-visible) {
-  outline: 3px solid rgb(29 78 216 / 24%);
+  outline: 3px solid var(--ui-focus);
   outline-offset: 2px;
 }
 .registration-password-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--slate-600);
+  color: var(--ui-text-muted);
   cursor: pointer;
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
 }
 .registration-password-toggle input {
   width: 1rem;
   height: 1rem;
-  accent-color: var(--primary);
+  accent-color: var(--color-primary);
 }
 .registration-summary {
   display: grid;
@@ -340,9 +340,9 @@
 }
 .registration-summary > section {
   padding: 0.8rem;
-  border: 1px solid var(--slate-200);
-  border-radius: 0.85rem;
-  background: #fbfdff;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  background: var(--ui-surface-muted);
 }
 .registration-summary section > header {
   display: flex;
@@ -354,8 +354,8 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0;
-  color: var(--navy);
-  font-size: 0.82rem;
+  color: var(--ui-text);
+  font-size: var(--type-body-sm);
 }
 .registration-summary h3 > span {
   display: grid;
@@ -363,7 +363,7 @@
   height: 1.8rem;
   place-items: center;
   border-radius: 0.5rem;
-  color: var(--primary);
+  color: var(--color-primary);
   background: var(--color-primary-light);
 }
 .registration-summary header button {
@@ -372,11 +372,11 @@
   gap: 0.3rem;
   border: 0;
   background: transparent;
-  color: var(--primary);
+  color: var(--color-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
   text-decoration: underline;
   text-underline-offset: 0.2rem;
 }
@@ -390,15 +390,15 @@
   min-width: 0;
 }
 .registration-summary dt {
-  color: var(--slate-500);
-  font-size: 0.61rem;
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
 }
 .registration-summary dd {
   overflow-wrap: anywhere;
   margin: 0.12rem 0 0;
-  color: var(--slate-700);
-  font-size: 0.72rem;
-  font-weight: 750;
+  color: var(--ui-text);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
 }
 .registration-summary-note {
   display: flex;
@@ -406,13 +406,13 @@
   gap: 0.4rem;
   margin: 0.65rem 0 0;
   padding-top: 0.55rem;
-  border-top: 1px solid var(--slate-200);
-  color: var(--slate-500);
-  font-size: 0.64rem;
+  border-top: 1px solid var(--ui-border);
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
 }
 .registration-summary-note .icon {
   flex: 0 0 auto;
-  color: var(--primary);
+  color: var(--color-primary);
 }
 .registration-password-ready {
   display: flex;
@@ -432,13 +432,13 @@
   display: block;
 }
 .registration-password-ready strong {
-  color: var(--slate-700);
-  font-size: 0.7rem;
+  color: var(--ui-text);
+  font-size: var(--type-caption);
 }
 .registration-password-ready small {
   margin-top: 0.1rem;
-  color: var(--slate-500);
-  font-size: 0.62rem;
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
 }
 .registration-consent {
   display: grid;
@@ -447,37 +447,37 @@
   gap: 0.75rem;
   min-height: 50px;
   padding: 0.75rem 0.9rem;
-  border: 1px solid var(--slate-200);
+  border: 1px solid var(--ui-border);
   border-radius: 8px;
-  background: #f8fbff;
-  color: var(--slate-600);
-  font-size: 0.7rem;
+  background: var(--ui-surface-muted);
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
   line-height: 1.65;
 }
 .registration-consent input {
   width: 1.05rem;
   height: 1.05rem;
   margin: 0;
-  accent-color: var(--primary);
+  accent-color: var(--color-primary);
 }
 .registration-review {
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
   padding: 0.9rem;
-  border: 1px solid rgb(29 78 216 / 16%);
-  border-radius: 0.85rem;
-  background: rgb(29 78 216 / 5%);
-  color: var(--primary);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 .registration-review strong {
-  color: var(--navy);
-  font-size: 0.78rem;
+  color: var(--ui-text);
+  font-size: var(--type-body-sm);
 }
 .registration-review p {
   margin: 0.2rem 0 0;
-  color: var(--slate-500);
-  font-size: 0.68rem;
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
   line-height: 1.6;
 }
 .registration-review-confirmation {
@@ -486,23 +486,23 @@
   gap: 0.7rem;
   min-height: 52px;
   padding: 0.82rem 0.95rem;
-  border: 1px solid rgb(29 78 216 / 34%);
-  border-radius: 0.75rem;
-  color: var(--navy);
-  background: rgb(29 78 216 / 6%);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ui-text);
+  background: var(--color-primary-light);
   cursor: pointer;
-  font-size: 0.7rem;
-  font-weight: 750;
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
 }
 .registration-review-confirmation:has(input:checked) {
-  border-color: rgb(29 78 216 / 56%);
-  background: rgb(29 78 216 / 10%);
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 .registration-review-confirmation input {
   width: 1rem;
   height: 1rem;
   flex: 0 0 auto;
-  accent-color: var(--primary);
+  accent-color: var(--color-primary);
 }
 .registration-review-confirmation span {
   flex: 1;
@@ -511,10 +511,10 @@
   flex: 0 0 auto;
   padding: 0.18rem 0.45rem;
   border-radius: 999px;
-  color: var(--primary);
-  background: rgb(29 78 216 / 10%);
-  font-size: 0.58rem;
-  font-weight: 850;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
 }
 .registration-actions,
 .registration-success-actions {
@@ -574,15 +574,16 @@
   margin-inline: auto;
   padding: clamp(1.75rem, 3.5vw, 3rem);
   overflow: hidden;
-  border: 1px solid rgb(29 78 216 / 16%);
-  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
+  border-radius: var(--radius-xl);
   background:
-    linear-gradient(rgb(37 99 235 / 2.5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(37 99 235 / 2.5%) 1px, transparent 1px), #fff;
+    linear-gradient(color-mix(in srgb, var(--color-primary) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 3%, transparent) 1px, transparent 1px),
+    var(--ui-surface);
   background-size: 32px 32px;
   box-shadow:
-    0 24px 65px rgb(15 23 42 / 10%),
-    0 3px 12px rgb(29 78 216 / 5%);
+    var(--shadow-md),
+    0 3px 12px color-mix(in srgb, var(--color-primary) 5%, transparent);
 }
 .registration-success > * {
   position: relative;
@@ -624,15 +625,15 @@
   height: 4rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(29 78 216 / 18%);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
   border-radius: 50%;
-  background: rgb(29 78 216 / 8%);
-  color: var(--primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 .registration-success.is-approved .registration-success-icon {
-  border-color: rgb(16 185 129 / 26%);
-  color: #059669;
-  background: rgb(16 185 129 / 10%);
+  border-color: color-mix(in srgb, var(--color-success) 26%, transparent);
+  color: var(--color-success);
+  background: var(--color-success-light);
 }
 .registration-success-heading > div {
   min-width: 0;
@@ -640,18 +641,18 @@
 .registration-success-heading .eyebrow {
   width: fit-content;
   margin: 0 0 0.45rem;
-  color: var(--primary);
+  color: var(--color-primary);
 }
 .registration-success h1 {
   margin: 0 0 0.4rem;
-  color: var(--navy);
+  color: var(--ui-text);
   font-size: clamp(1.55rem, 2.6vw, 2.15rem);
   line-height: 1.25;
 }
 .registration-success-heading p:last-child {
   margin: 0;
   max-width: 62ch;
-  color: var(--slate-500);
+  color: var(--ui-text-muted);
   font-size: 0.8rem;
   line-height: 1.7;
 }
@@ -671,55 +672,55 @@
   gap: 0.7rem;
   min-height: 6.25rem;
   padding: 1.1rem 1.2rem;
-  border: 1px solid var(--slate-200);
-  border-radius: 0.9rem;
-  background: rgb(248 250 252 / 88%);
-  box-shadow: 0 8px 22px rgb(15 23 42 / 4%);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  background: var(--ui-surface-muted);
+  box-shadow: var(--shadow-sm);
 }
 .registration-success.is-approved .registration-success-status article {
-  border-color: rgb(16 185 129 / 18%);
-  background: linear-gradient(145deg, rgb(16 185 129 / 7%), rgb(248 250 252 / 88%));
+  border-color: color-mix(in srgb, var(--color-success) 18%, transparent);
+  background: linear-gradient(145deg, var(--color-success-light), var(--ui-surface-muted));
 }
 .registration-success-status article > span:first-child {
   display: grid;
   width: 2.2rem;
   height: 2.2rem;
   place-items: center;
-  border-radius: 0.6rem;
-  color: var(--primary);
-  background: rgb(29 78 216 / 7%);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 .registration-success.is-approved .registration-success-status article > span:first-child {
-  color: #059669;
-  background: rgb(16 185 129 / 9%);
+  color: var(--color-success);
+  background: var(--color-success-light);
 }
 .registration-success-status strong,
 .registration-success-status small {
   display: block;
 }
 .registration-success-status strong {
-  color: var(--navy);
+  color: var(--ui-text);
   font-size: 0.82rem;
 }
 .registration-success-status small {
   margin-top: 0.12rem;
-  color: var(--slate-500);
+  color: var(--ui-text-muted);
   font-size: 0.69rem;
   line-height: 1.55;
 }
 .registration-success-status article > .icon {
-  color: var(--primary);
+  color: var(--color-primary);
 }
 .registration-success.is-approved .registration-success-status article > .icon {
-  color: #059669;
+  color: var(--color-success);
 }
 .registration-status-badge {
   margin: 0 !important;
   padding: 0.25rem 0.5rem;
-  border: 1px solid rgb(29 78 216 / 16%);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
   border-radius: 999px;
-  color: var(--primary) !important;
-  background: #fff;
+  color: var(--color-primary) !important;
+  background: var(--ui-surface);
   font-weight: 800;
 }
 .registration-success-next {
@@ -728,32 +729,32 @@
   gap: 0.6rem;
   margin-top: 1.15rem;
   padding: 1rem 1.15rem;
-  border-inline-start: 3px solid var(--primary);
-  border-radius: 0 0.65rem 0.65rem 0;
-  background: rgb(29 78 216 / 5%);
+  border-inline-start: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-primary-light);
 }
 .registration-success.is-approved .registration-success-next {
-  border-inline-start-color: #059669;
-  background: rgb(16 185 129 / 7%);
+  border-inline-start-color: var(--color-success);
+  background: var(--color-success-light);
 }
 .registration-success-next span {
-  color: var(--primary);
+  color: var(--color-primary);
   font-size: 0.62rem;
   font-weight: 800;
 }
 .registration-success-next strong {
-  color: var(--slate-700);
+  color: var(--ui-text);
   font-size: 0.73rem;
 }
 .registration-success.is-approved .registration-success-next span {
-  color: #059669;
+  color: var(--color-success);
 }
 .registration-success-actions {
   justify-content: flex-start;
   flex-wrap: wrap;
   margin-top: clamp(1.5rem, 4vh, 2.25rem);
   padding-top: 1.25rem;
-  border-top: 1px solid var(--slate-200);
+  border-top: 1px solid var(--ui-border);
 }
 .registration-success-actions .button {
   min-height: 46px;
@@ -889,16 +890,16 @@
   display: grid;
   gap: 0.75rem;
   padding: 0.9rem;
-  border: 1px solid var(--slate-200);
-  border-radius: 0.9rem;
-  background: #fbfdff;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  background: var(--ui-surface-raised);
 }
 .registration-payment-group-heading {
   display: flex;
   align-items: center;
   gap: 0.65rem;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--ui-border);
 }
 .registration-payment-group-heading > span {
   display: grid;
@@ -907,17 +908,17 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 0.65rem;
-  color: var(--primary);
+  color: var(--color-primary);
   background: var(--color-primary-light);
 }
 .registration-payment-group-heading h3 {
   margin: 0;
-  color: var(--navy);
+  color: var(--ui-text);
   font-size: 0.82rem;
 }
 .registration-payment-group-heading p {
   margin: 0.12rem 0 0;
-  color: var(--slate-500);
+  color: var(--ui-text-muted);
   font-size: 0.65rem;
   line-height: 1.5;
 }
@@ -929,9 +930,9 @@
   gap: 0.65rem;
   min-height: 4rem;
   padding: 0.7rem 0.8rem;
-  border: 1px solid var(--border-color, #d8e1ef);
-  border-radius: 0.8rem;
-  background: #fff;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  background: var(--ui-control);
   cursor: pointer;
   transition:
     border-color 180ms ease,
@@ -940,13 +941,13 @@
 }
 .registration-plan-options label:hover,
 .registration-payment-methods label:hover {
-  border-color: #9eb2d3;
+  border-color: var(--ui-border-strong);
 }
 .registration-plan-options label.is-selected,
 .registration-payment-methods label.is-selected {
-  border-color: var(--primary, #2457d6);
-  background: #f2f6ff;
-  box-shadow: 0 0 0 2px rgba(36, 87, 214, 0.1);
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 .registration-plan-options input,
 .registration-payment-methods input {
@@ -957,7 +958,7 @@
 }
 .registration-plan-options label:has(input:focus-visible),
 .registration-payment-methods label:has(input:focus-visible) {
-  outline: 3px solid rgb(29 78 216 / 24%);
+  outline: 3px solid var(--ui-focus);
   outline-offset: 2px;
 }
 .registration-option-icon {
@@ -967,7 +968,7 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 0.65rem;
-  color: var(--primary);
+  color: var(--color-primary);
   background: var(--color-primary-light);
 }
 .registration-option-copy {
@@ -977,7 +978,7 @@
   gap: 0.15rem;
 }
 .registration-option-copy strong {
-  color: var(--navy);
+  color: var(--ui-text);
   font-size: 0.75rem;
 }
 .registration-option-copy small {
@@ -989,21 +990,21 @@
   height: 1.35rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid var(--slate-300);
+  border: 1px solid var(--ui-border-strong);
   border-radius: 50%;
   color: transparent;
   background:
-    radial-gradient(circle at 92% 8%, rgb(29 78 216 / 4%), transparent 28%),
-    linear-gradient(180deg, #fff 0%, #fbfdff 100%);
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--color-primary) 4%, transparent), transparent 28%),
+    linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-surface-raised) 100%);
 }
 .is-selected .registration-option-check {
-  border-color: var(--primary);
-  color: #fff;
-  background: var(--primary);
+  border-color: var(--color-primary);
+  color: var(--ui-surface);
+  background: var(--color-primary);
 }
 .registration-plan-options small,
 .registration-payment-methods small {
-  color: var(--text-muted, #667085);
+  color: var(--ui-text-muted);
   font-size: 0.72rem;
 }
 .registration-promo-box {
@@ -1017,9 +1018,9 @@
   justify-content: space-between;
   gap: 0.85rem;
   padding: 0.7rem 0.75rem;
-  border: 1px solid rgba(148, 163, 184, 0.32);
-  border-radius: 10px;
-  background: rgba(248, 250, 252, 0.72);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  background: var(--ui-surface-muted);
 }
 .registration-promo-question div {
   display: grid;
@@ -1027,11 +1028,11 @@
   min-width: 0;
 }
 .registration-promo-question strong {
-  color: var(--navy);
+  color: var(--ui-text);
   font-size: 0.78rem;
 }
 .registration-promo-question small {
-  color: var(--slate-500);
+  color: var(--ui-text-muted);
   font-size: 0.66rem;
   line-height: 1.55;
 }
@@ -1042,18 +1043,18 @@
   align-items: center;
   justify-content: center;
   padding: 0.42rem 0.75rem;
-  border: 1px solid rgba(29, 78, 216, 0.24);
-  border-radius: 8px;
-  color: var(--primary);
-  background: rgba(29, 78, 216, 0.06);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 24%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
   font-size: 0.68rem;
   font-weight: 850;
   cursor: pointer;
 }
 .registration-promo-toggle:hover,
 .registration-promo-toggle.is-active {
-  border-color: rgba(29, 78, 216, 0.42);
-  background: rgba(29, 78, 216, 0.12);
+  border-color: color-mix(in srgb, var(--color-primary) 42%, transparent);
+  background: var(--color-primary-light);
 }
 .registration-promo-control {
   display: grid;
@@ -1066,18 +1067,18 @@
   white-space: nowrap;
 }
 .registration-promo-action {
-  border: 1px solid rgba(29, 78, 216, 0.3);
-  border-radius: 8px;
-  color: var(--primary);
-  background: rgba(29, 78, 216, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
   box-shadow: none;
   font-size: 0.68rem;
   font-weight: 850;
 }
 .registration-promo-action:hover {
-  border-color: rgba(29, 78, 216, 0.48);
-  color: #0f3fa3;
-  background: rgba(29, 78, 216, 0.13);
+  border-color: color-mix(in srgb, var(--color-primary) 48%, transparent);
+  color: var(--color-primary-hover);
+  background: var(--color-primary-light);
   box-shadow: none;
 }
 .registration-promo-action:disabled {
@@ -1085,36 +1086,36 @@
   cursor: wait;
 }
 .registration-promo-action.is-remove {
-  border-color: rgba(100, 116, 139, 0.28);
-  color: #475569;
-  background: rgba(100, 116, 139, 0.08);
+  border-color: var(--ui-border);
+  color: var(--ui-text-muted);
+  background: var(--ui-surface-muted);
 }
 .registration-promo-action.is-remove:hover {
-  border-color: rgba(100, 116, 139, 0.44);
-  color: #334155;
-  background: rgba(100, 116, 139, 0.12);
+  border-color: var(--ui-border-strong);
+  color: var(--ui-text);
+  background: var(--ui-control-hover);
 }
 .registration-field.has-error .registration-promo-control input {
-  border-color: rgba(220, 38, 38, 0.82);
-  color: #991b1b;
-  background: linear-gradient(180deg, rgba(254, 242, 242, 0.98), rgba(255, 250, 250, 0.98));
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  border-color: var(--color-error);
+  color: var(--color-error);
+  background: var(--color-error-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 10%, transparent);
 }
 .registration-field.has-error .registration-promo-control input::placeholder {
-  color: rgba(153, 27, 27, 0.58);
+  color: color-mix(in srgb, var(--color-error) 58%, transparent);
 }
 .registration-field.has-error .registration-promo-control .registration-promo-action:not(.is-remove) {
-  border-color: rgba(220, 38, 38, 0.38);
-  color: #b91c1c;
-  background: rgba(220, 38, 38, 0.08);
+  border-color: color-mix(in srgb, var(--color-error) 38%, transparent);
+  color: var(--color-error);
+  background: var(--color-error-light);
 }
 .registration-price-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
   padding: 0.55rem;
-  border-radius: 10px;
-  background: rgb(29 78 216 / 4%);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
 }
 .registration-price-summary span {
   display: grid;
@@ -1122,25 +1123,25 @@
   min-width: 0;
 }
 .registration-price-summary small {
-  color: var(--slate-500);
+  color: var(--ui-text-muted);
   font-size: 0.6rem;
   font-weight: 800;
 }
 .registration-price-summary strong {
-  color: var(--navy);
+  color: var(--ui-text);
   font-size: 0.72rem;
 }
 .registration-price-summary .has-discount strong {
-  color: #047857;
+  color: var(--color-success);
 }
 .registration-zero-payment-card {
   display: flex;
   align-items: center;
   gap: 0.8rem;
   padding: 0.85rem 0.9rem;
-  border: 1px solid rgba(16, 185, 129, 0.24);
-  border-radius: 10px;
-  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-success) 24%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--color-success-light);
 }
 .registration-zero-payment-card > span {
   display: grid;
@@ -1148,18 +1149,18 @@
   height: 2.15rem;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 9px;
-  color: #047857;
-  background: rgba(16, 185, 129, 0.12);
+  border-radius: var(--radius-sm);
+  color: var(--color-success);
+  background: var(--color-success-light);
 }
 .registration-zero-payment-card strong {
   display: block;
-  color: var(--navy);
+  color: var(--ui-text);
   font-size: 0.84rem;
 }
 .registration-zero-payment-card p {
   margin: 0.12rem 0 0;
-  color: var(--slate-500);
+  color: var(--ui-text-muted);
   font-size: 0.72rem;
   line-height: 1.65;
 }
@@ -1170,25 +1171,25 @@
 }
 .registration-payment-methods.is-disabled label {
   border-style: dashed;
-  background: rgba(148, 163, 184, 0.08);
+  background: var(--ui-surface-muted);
 }
 .registration-payment-methods.is-disabled label:hover {
-  border-color: var(--slate-300);
+  border-color: var(--ui-border-strong);
   box-shadow: none;
   transform: none;
 }
 .registration-transfer-grid.is-disabled :is(input, .registration-date-picker-input) {
-  color: var(--slate-500);
-  background: rgba(148, 163, 184, 0.08);
+  color: var(--ui-text-muted);
+  background: var(--ui-surface-muted);
 }
 .registration-receipt-upload.is-disabled {
   pointer-events: none;
   opacity: 1;
   cursor: default;
   border-style: solid;
-  border-color: rgba(16, 185, 129, 0.28);
-  color: #047857;
-  background: rgba(16, 185, 129, 0.08);
+  border-color: color-mix(in srgb, var(--color-success) 28%, transparent);
+  color: var(--color-success);
+  background: var(--color-success-light);
   justify-content: flex-start;
 }
 .registration-transfer-grid {
@@ -1217,9 +1218,9 @@
   height: 46px;
   min-height: 46px;
   padding: 0.65rem 0.8rem;
-  border: 1px dashed #9bb0d1;
-  border-radius: 0.75rem;
-  background: #f8faff;
+  border: 1px dashed var(--ui-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--ui-surface-raised);
   cursor: pointer;
 }
 .registration-receipt-upload input {
@@ -1241,10 +1242,10 @@
   width: 1.05rem;
   height: 1.05rem;
   flex: 0 0 auto;
-  color: #047857;
+  color: var(--color-success);
 }
 .registration-receipt-upload.is-disabled span {
-  color: #065f46;
+  color: var(--color-success);
   font-weight: 850;
 }
 .registration-review-eta {
@@ -1252,7 +1253,7 @@
   align-items: center;
   gap: 0.4rem;
   margin: 0;
-  color: var(--text-muted, #667085);
+  color: var(--ui-text-muted);
   font-size: 0.78rem;
 }
 @media (max-width: 700px) {
@@ -1779,9 +1780,7 @@
   font-size: clamp(1.25rem, 2vw, 1.55rem);
   line-height: 1.35;
 }
-.registration-card h2:focus {
-  outline: none;
-}
+.registration-card h2:focus,
 .registration-card h2:focus-visible {
   border-radius: 0.25rem;
   outline: 3px solid rgb(29 78 216 / 22%);
@@ -2126,7 +2125,7 @@
 
 /* Register page dark-mode cleanup after registration-specific refinements. */
 :root[data-theme='dark'] .is-auth-layout #main-content:has(.registration-page) {
-  background: #1e1e1e;
+  background: var(--ui-page);
 }
 
 :root[data-theme='dark'] .registration-page {
@@ -2134,7 +2133,7 @@
 }
 
 :root[data-theme='dark'] .registration-page-lottie-background {
-  color: #3794ff;
+  color: var(--color-primary);
   opacity: 0.8;
 }
 
@@ -2165,7 +2164,7 @@
 
 :root[data-theme='dark'] .registration-card-step-1 .registration-fields + .registration-fields,
 :root[data-theme='dark'] .registration-card-step-2 .registration-payment-step {
-  border-color: #3c3c3c;
+  border-color: var(--ui-border);
 }
 
 :root[data-theme='dark'] .registration-actions {
@@ -2174,7 +2173,7 @@
 }
 
 :root[data-theme='dark'] .registration-draft-note .icon {
-  color: #3794ff;
+  color: var(--color-primary);
 }
 
 :root[data-theme='dark'] .registration-draft-note {
@@ -2182,20 +2181,20 @@
 }
 
 :root[data-theme='dark'] .registration-field > label {
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-field > label::before {
-  background: #3794ff;
+  background: var(--color-primary);
 }
 
 :root[data-theme='dark'] .registration-grade-options label,
 :root[data-theme='dark'] .registration-relationship-options label,
 :root[data-theme='dark'] .registration-review-confirmation,
 :root[data-theme='dark'] .registration-consent {
-  border-color: #3c3c3c;
+  border-color: var(--ui-border);
   background: rgba(30, 30, 30, 0.62);
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-grade-options label.is-selected,
@@ -2208,9 +2207,9 @@
 
 :root[data-theme='dark'] .registration-field input,
 :root[data-theme='dark'] .registration-field select {
-  border-color: #3c3c3c;
-  background: #1e1e1e;
-  color: #d4d4d4;
+  border-color: var(--ui-border);
+  background: var(--ui-page);
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-card > header {
@@ -2220,7 +2219,7 @@
 :root[data-theme='dark'] .registration-header-icon {
   border-color: rgba(55, 148, 255, 0.28);
   background: rgba(55, 148, 255, 0.1);
-  color: #d4d4d4;
+  color: var(--ui-text);
   box-shadow: none;
 }
 
@@ -2271,7 +2270,7 @@
 }
 
 :root[data-theme='dark'] .registration-trust-note {
-  border-color: #3c3c3c;
+  border-color: var(--ui-border);
   background: rgba(30, 30, 30, 0.42);
 }
 
@@ -2533,7 +2532,7 @@
 
 /* Keep registration form readable over the auth page artwork. */
 :root[data-theme='dark'] .registration-card {
-  background: #252526;
+  background: var(--ui-surface);
   box-shadow: none;
 }
 
@@ -2548,7 +2547,7 @@
 
 :root[data-theme='dark'] .registration-field input,
 :root[data-theme='dark'] .registration-field select {
-  background: #1e1e1e;
+  background: var(--ui-page);
 }
 
 :root[data-theme='dark'] .registration-grade-options label,
@@ -2563,7 +2562,7 @@
 
 :root[data-theme='dark'] .registration-payment-group {
   border-color: rgba(90, 90, 90, 0.72);
-  background: #1e1e1e;
+  background: var(--ui-page);
 }
 
 :root[data-theme='dark'] .registration-payment-group-heading {
@@ -2572,20 +2571,20 @@
 
 :root[data-theme='dark'] .registration-payment-group-heading h3,
 :root[data-theme='dark'] .registration-option-copy strong {
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-payment-group-heading p,
 :root[data-theme='dark'] .registration-plan-options small,
 :root[data-theme='dark'] .registration-payment-methods small {
-  color: #9d9d9d;
+  color: var(--ui-text-muted);
 }
 
 :root[data-theme='dark'] .registration-plan-options label,
 :root[data-theme='dark'] .registration-payment-methods label {
   border-color: rgba(90, 90, 90, 0.72);
   background: rgba(30, 30, 30, 0.78);
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-plan-options label.is-selected,
@@ -2602,24 +2601,24 @@
 
 :root[data-theme='dark'] .registration-option-check {
   border-color: rgba(90, 90, 90, 0.86);
-  background: #252526;
+  background: var(--ui-surface);
 }
 
 :root[data-theme='dark'] .registration-consent {
   border-color: rgba(90, 90, 90, 0.72);
-  background: #1e1e1e;
-  color: #d4d4d4;
+  background: var(--ui-page);
+  color: var(--ui-text);
   box-shadow: 0 0 0 1px rgba(30, 30, 30, 0.92) inset;
 }
 
 :root[data-theme='dark'] .registration-consent input {
-  accent-color: #3794ff;
+  accent-color: var(--color-primary);
 }
 
 :root[data-theme='dark'] .registration-review-confirmation {
   border-color: rgba(55, 148, 255, 0.62);
   background: rgba(14, 99, 156, 0.16);
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-review-confirmation:has(input:checked) {
@@ -2633,7 +2632,7 @@
 }
 
 :root[data-theme='dark'] .registration-card.registration-card-step-1 {
-  background: #252526;
+  background: var(--ui-surface);
 }
 
 /* Semi-flat subscription-plan chooser: avoid a box inside another box. */
@@ -2671,26 +2670,26 @@
 
 :root[data-theme='dark'] .registration-plan-options label {
   border-color: rgba(90, 90, 90, 0.56);
-  background: #252526;
+  background: var(--ui-surface);
 }
 
 :root[data-theme='dark'] .registration-plan-options label.is-selected {
-  border-color: #3794ff;
-  background: #252526;
+  border-color: var(--color-primary);
+  background: var(--ui-surface);
   box-shadow: inset 0 0 0 1px rgba(55, 148, 255, 0.28);
 }
 
 :root[data-theme='dark'] .registration-promo-question {
   border-color: rgba(90, 90, 90, 0.58);
-  background: #252526;
+  background: var(--ui-surface);
 }
 
 :root[data-theme='dark'] .registration-promo-question strong {
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-promo-question small {
-  color: #9d9d9d;
+  color: var(--ui-text-muted);
 }
 
 :root[data-theme='dark'] .registration-promo-toggle {
@@ -2702,7 +2701,7 @@
 :root[data-theme='dark'] .registration-promo-toggle:hover,
 :root[data-theme='dark'] .registration-promo-toggle.is-active {
   border-color: rgba(55, 148, 255, 0.68);
-  color: #d4d4d4;
+  color: var(--ui-text);
   background: rgba(55, 148, 255, 0.18);
 }
 
@@ -2714,7 +2713,7 @@
 
 :root[data-theme='dark'] .registration-promo-action:hover {
   border-color: rgba(55, 148, 255, 0.62);
-  color: #d4d4d4;
+  color: var(--ui-text);
   background: rgba(55, 148, 255, 0.16);
 }
 
@@ -2726,7 +2725,7 @@
 
 :root[data-theme='dark'] .registration-promo-action.is-remove:hover {
   border-color: rgba(157, 157, 157, 0.42);
-  color: #d4d4d4;
+  color: var(--ui-text);
   background: rgba(157, 157, 157, 0.12);
 }
 
@@ -2752,15 +2751,15 @@
 }
 
 :root[data-theme='dark'] .registration-price-summary small {
-  color: #9d9d9d;
+  color: var(--ui-text-muted);
 }
 
 :root[data-theme='dark'] .registration-price-summary strong {
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-price-summary .has-discount strong {
-  color: #4ec9b0;
+  color: var(--color-secondary);
 }
 
 :root[data-theme='dark'] .registration-zero-payment-card {
@@ -2769,38 +2768,38 @@
 }
 
 :root[data-theme='dark'] .registration-zero-payment-card > span {
-  color: #4ec9b0;
+  color: var(--color-secondary);
   background: rgba(78, 201, 176, 0.12);
 }
 
 :root[data-theme='dark'] .registration-zero-payment-card strong {
-  color: #d4d4d4;
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark'] .registration-zero-payment-card p {
-  color: #9d9d9d;
+  color: var(--ui-text-muted);
 }
 
 :root[data-theme='dark'] .registration-payment-methods.is-disabled label {
   border-color: rgba(90, 90, 90, 0.52);
-  background: #252526;
+  background: var(--ui-surface);
 }
 
 :root[data-theme='dark'] .registration-transfer-grid.is-disabled :is(input, .registration-date-picker-input),
 :root[data-theme='dark'] .registration-receipt-upload.is-disabled {
   border-color: rgba(90, 90, 90, 0.52);
-  color: #9d9d9d;
-  background: #252526;
+  color: var(--ui-text-muted);
+  background: var(--ui-surface);
 }
 
 :root[data-theme='dark'] .registration-receipt-upload.is-disabled {
   border-color: rgba(78, 201, 176, 0.34);
-  color: #4ec9b0;
+  color: var(--color-secondary);
   background: rgba(78, 201, 176, 0.08);
 }
 
 :root[data-theme='dark'] .registration-receipt-upload.is-disabled .icon {
-  color: #4ec9b0;
+  color: var(--color-secondary);
 }
 
 :root[data-theme='dark'] .registration-receipt-upload.is-disabled span {
@@ -2809,369 +2808,20 @@
 
 :root[data-theme='dark'] .registration-receipt-upload {
   border: 1px solid rgba(90, 90, 90, 0.72);
-  background: #1e1e1e;
-  color: #d4d4d4;
+  background: var(--ui-page);
+  color: var(--ui-text);
   box-shadow: none;
 }
 
 :root[data-theme='dark'] .registration-receipt-upload:hover {
-  border-color: #4b4b4b;
+  border-color: var(--ui-border-strong);
 }
 
 :root[data-theme='dark'] .registration-receipt-upload:has(input:focus-visible) {
-  border-color: #3794ff;
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(55, 148, 255, 0.14);
 }
 
 :root[data-theme='dark'] .registration-receipt-upload .icon {
   color: #8fb7ff;
-}
-
-.registration-date-picker {
-  display: block;
-  width: 100%;
-}
-
-.registration-date-picker .react-datepicker__input-container {
-  display: block;
-}
-
-.registration-date-picker .react-datepicker__close-icon {
-  right: auto;
-  left: 0.56rem;
-  display: grid;
-  width: 1.6rem;
-  height: 100%;
-  padding: 0;
-  place-items: center;
-}
-
-.registration-date-picker .react-datepicker__close-icon::after {
-  display: grid;
-  width: 1.15rem;
-  height: 1.15rem;
-  place-items: center;
-  padding: 0;
-  background: var(--primary);
-  color: #fff;
-  font-size: 0.72rem;
-  line-height: 1;
-}
-
-.registration-date-picker-input {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.65rem 0.8rem 0.65rem 2.35rem;
-  border: 1px solid #bdc9da;
-  border-radius: 0.7rem;
-  background: #fbfdff;
-  color: var(--navy);
-  font: inherit;
-}
-
-.registration-date-picker-input:hover {
-  border-color: #9eb0ca;
-}
-
-.registration-date-picker-input:focus-visible {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgb(29 78 216 / 11%);
-  outline: 3px solid rgb(29 78 216 / 14%);
-  outline-offset: 1px;
-}
-
-.registration-date-popper {
-  z-index: 60;
-}
-
-.registration-date-calendar {
-  border: 1px solid rgb(148 163 184 / 34%);
-  border-radius: 14px;
-  background: #fff;
-  overflow: hidden;
-  box-shadow: 0 20px 48px rgb(15 23 42 / 18%);
-  font-family: inherit;
-}
-
-.registration-date-calendar .react-datepicker {
-  width: auto;
-  border: 0;
-  background: transparent;
-  color: var(--slate-700);
-}
-
-.registration-date-calendar .react-datepicker__month-container {
-  width: 16.25rem;
-  padding: 0.55rem 0.65rem 0.7rem;
-}
-
-.registration-date-calendar .react-datepicker__day-names,
-.registration-date-calendar .react-datepicker__week {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.12rem;
-  margin: 0;
-}
-
-.registration-date-calendar .react-datepicker__day-name,
-.registration-date-calendar .react-datepicker__day {
-  display: grid;
-  place-items: center;
-  width: auto;
-  min-width: 0;
-  height: 1.95rem;
-  margin: 0;
-  border-radius: 0.55rem;
-  font-size: 0.72rem;
-  line-height: 1;
-}
-
-.registration-date-calendar .react-datepicker__day-name {
-  overflow: hidden;
-  height: 1.6rem;
-  color: var(--slate-500);
-  font-size: 0.64rem;
-  font-weight: 800;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.registration-date-calendar .react-datepicker__day:hover {
-  background: rgb(29 78 216 / 8%);
-  color: var(--primary);
-}
-
-.registration-date-calendar .react-datepicker__day--outside-month {
-  color: var(--slate-400);
-}
-
-.registration-date-calendar .react-datepicker__day--today {
-  box-shadow: inset 0 0 0 1px rgb(29 78 216 / 35%);
-  color: var(--primary);
-  font-weight: 850;
-}
-
-.registration-date-calendar .react-datepicker__time-container {
-  width: 5.45rem;
-  border-left-color: rgb(148 163 184 / 28%);
-}
-
-.registration-date-calendar .react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box {
-  width: 5.45rem;
-}
-
-.registration-date-calendar .react-datepicker__time {
-  background: transparent;
-}
-
-.registration-date-calendar .react-datepicker__time-list {
-  scrollbar-width: thin;
-}
-
-.registration-date-calendar .react-datepicker__time-list-item {
-  display: grid;
-  min-height: 2rem !important;
-  place-items: center;
-  color: var(--slate-600);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.registration-date-calendar .react-datepicker__time-list-item:hover {
-  background: rgb(29 78 216 / 8%) !important;
-  color: var(--primary);
-}
-
-.registration-date-calendar .react-datepicker__header {
-  position: relative;
-  border: 0;
-  background: transparent;
-}
-
-.registration-date-calendar .react-datepicker__header--time {
-  display: grid;
-  min-height: 3rem;
-  place-items: center;
-  border-bottom: 1px solid rgb(148 163 184 / 22%);
-  background: rgb(248 250 252 / 72%);
-}
-
-.registration-date-calendar .react-datepicker-time__header {
-  color: var(--slate-700);
-  font-size: 0.72rem;
-  font-weight: 850;
-}
-
-.registration-date-calendar .react-datepicker__current-month {
-  display: flex;
-  width: calc(100% - 4.7rem);
-  min-height: 2.25rem;
-  align-items: center;
-  justify-content: center;
-  margin-inline: auto;
-  padding-inline: 0;
-  direction: rtl;
-  color: var(--slate-900);
-  font-size: 0.86rem;
-  font-weight: 850;
-  line-height: 1.2;
-  text-align: center;
-  unicode-bidi: plaintext;
-}
-
-.registration-date-calendar .react-datepicker__navigation {
-  top: 0.95rem;
-  display: grid;
-  width: 1.45rem;
-  height: 1.45rem;
-  place-items: center;
-  border: 1px solid rgb(148 163 184 / 28%);
-  border-radius: 0.45rem;
-  background: rgb(255 255 255 / 78%);
-  overflow: visible;
-}
-
-.registration-date-calendar .react-datepicker__navigation::before {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 0.42rem;
-  height: 0.42rem;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  content: '';
-  transform-origin: center;
-}
-
-.registration-date-calendar .react-datepicker__navigation:hover {
-  border-color: rgb(29 78 216 / 34%);
-  background: rgb(29 78 216 / 8%);
-}
-
-.registration-date-calendar .react-datepicker__navigation-icon {
-  display: none;
-}
-
-.registration-date-calendar .react-datepicker__navigation-icon::before {
-  content: none;
-}
-
-.registration-date-calendar .react-datepicker__navigation--previous::before {
-  transform: translate(-50%, -50%) rotate(225deg);
-}
-
-.registration-date-calendar .react-datepicker__navigation--next::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.registration-date-calendar .react-datepicker__navigation--previous {
-  right: auto !important;
-  left: 0.8rem !important;
-}
-
-.registration-date-calendar .react-datepicker__navigation--next {
-  right: calc(5.45rem + 0.8rem) !important;
-  left: auto !important;
-}
-
-[dir='rtl'] .registration-date-calendar .react-datepicker__navigation--previous {
-  right: auto !important;
-  left: 0.8rem !important;
-}
-
-[dir='rtl'] .registration-date-calendar .react-datepicker__navigation--next {
-  right: calc(5.45rem + 0.8rem) !important;
-  left: auto !important;
-}
-
-.registration-date-calendar .react-datepicker__day--selected,
-.registration-date-calendar .react-datepicker__day--keyboard-selected,
-.registration-date-calendar .react-datepicker__time-list-item--selected {
-  background: var(--primary) !important;
-  color: #fff !important;
-  font-weight: 850;
-}
-
-:root[data-theme='dark'] .registration-date-picker-input {
-  border-color: rgba(90, 90, 90, 0.72);
-  background: #1e1e1e;
-  color: #d4d4d4;
-  box-shadow: none;
-}
-
-:root[data-theme='dark'] .registration-date-picker-input:hover {
-  border-color: #4b4b4b;
-}
-
-:root[data-theme='dark'] .registration-date-picker-input:focus-visible {
-  border-color: #3794ff;
-  box-shadow: 0 0 0 3px rgba(55, 148, 255, 0.14);
-  outline-color: rgba(55, 148, 255, 0.18);
-}
-
-:root[data-theme='dark'] .registration-date-calendar {
-  border-color: #3c3c3c;
-  background: #252526;
-  color: #d4d4d4;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__header,
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__time-container,
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__time,
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__time-box {
-  border-color: #3c3c3c;
-  background: #252526;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__month-container {
-  background: #252526;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__header--time {
-  border-bottom-color: #3c3c3c;
-  background: #2d2d30;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__navigation {
-  border-color: #4b4b4b;
-  background: #2d2d30;
-  color: #d4d4d4;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__navigation:hover {
-  border-color: rgba(55, 148, 255, 0.45);
-  background: rgba(55, 148, 255, 0.14);
-  color: #fff;
-}
-
-:root[data-theme='dark'] .registration-date-calendar :is(
-  .react-datepicker__current-month,
-  .react-datepicker-time__header,
-  .react-datepicker__day-name,
-  .react-datepicker__day,
-  .react-datepicker__time-list-item
-) {
-  color: #d4d4d4;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__day-name,
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__day--outside-month {
-  color: #8f8f8f;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__day--today {
-  box-shadow: inset 0 0 0 1px rgba(55, 148, 255, 0.42);
-  color: #79b8ff;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__day:hover,
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__time-list-item:hover {
-  background: #333337 !important;
-  color: #fff;
-}
-
-:root[data-theme='dark'] .registration-date-calendar .react-datepicker__day--disabled {
-  color: #6a6a6a;
 }

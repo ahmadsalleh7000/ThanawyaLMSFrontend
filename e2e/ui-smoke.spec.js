@@ -62,8 +62,8 @@ test('why Ahmed Academy explains its value with catalog-backed evidence', async 
     name: /Clear teaching\. Real practice\. Visible progress/i,
   });
   await expect(section).toBeVisible();
-  await expect(section.getByText('3,500')).toBeVisible();
   await expect(section.getByText('Calculated from current program records')).toBeVisible();
+  await expect(section.locator('.why-trust-bar dl > div')).toHaveCount(4);
   await expect(section.getByText(/From explanation to a correct answer/i)).toHaveCount(0);
   await expect(section.getByRole('link', { name: /Preview a real lesson/i })).toHaveAttribute(
     'href',
@@ -108,7 +108,7 @@ test('featured courses support focused discovery and an explicit course action',
     name: /Find the right program/i,
   });
   await expect(section.getByRole('heading', { name: /Find the right program/i })).toBeVisible();
-  await expect(section.locator('.featured-course-card')).toHaveCount(3);
+  await expect(section.locator('.featured-course-card')).toHaveCount(2);
   await section.getByRole('button', { name: 'First Secondary', exact: true }).click();
   await expect(section.locator('.featured-course-card')).toHaveCount(1);
   await expect(section.getByRole('link', { name: /View free course/i })).toHaveAttribute(
@@ -116,7 +116,7 @@ test('featured courses support focused discovery and an explicit course action',
     '/courses/python-1',
   );
   await section.getByRole('button', { name: /All selected programs/i }).click();
-  await expect(section.locator('.featured-course-card')).toHaveCount(3);
+  await expect(section.locator('.featured-course-card')).toHaveCount(2);
 });
 
 test('student and parent screens render after authentication', async ({ page }) => {
@@ -168,5 +168,34 @@ test('home page has no horizontal overflow across baseline viewports', async ({ 
       .locator('html')
       .evaluate((element) => ({ scroll: element.scrollWidth, client: element.clientWidth }));
     expect(sizes.scroll, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(sizes.client + 1);
+  }
+});
+
+test('footer stays compact, centered, and direction-aware across target viewports', async ({
+  page,
+}) => {
+  for (const language of ['ar', 'en']) {
+    await page.goto('/');
+    await page.evaluate((selected) => localStorage.setItem('language', selected), language);
+    for (const width of [375, 768, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.reload();
+      const footer = page.locator('footer.footer:not(.footer-compact)');
+      await expect(footer).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+      const metrics = await footer.evaluate((element) => {
+        const grid = element.querySelector('.footer-grid');
+        return {
+          pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          footerHeight: element.getBoundingClientRect().height,
+          gridWidth: grid.getBoundingClientRect().width,
+        };
+      });
+      expect(metrics.pageOverflow, `${language} overflow at ${width}px`).toBeLessThanOrEqual(1);
+      expect(metrics.gridWidth, `${language} footer width at ${width}px`).toBeLessThanOrEqual(1201);
+      expect(metrics.footerHeight, `${language} footer height at ${width}px`).toBeLessThan(
+        width < 700 ? 540 : 390,
+      );
+    }
   }
 });

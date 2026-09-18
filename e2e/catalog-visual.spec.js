@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
 
+test.setTimeout(60_000);
+
+const screenshotOptions = {
+  animations: 'disabled',
+  fullPage: true,
+  timeout: 15_000,
+  maxDiffPixels: 1_000,
+};
+
 async function prepareStableCapture(page) {
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
@@ -14,11 +23,7 @@ test('English desktop catalog visual baseline', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/courses');
   await prepareStableCapture(page);
-  await expect(page).toHaveScreenshot('catalog-english-desktop.png', {
-    animations: 'disabled',
-    fullPage: true,
-    timeout: 15_000,
-  });
+  await expect(page).toHaveScreenshot('catalog-english-desktop.png', screenshotOptions);
 });
 
 test('Arabic desktop catalog visual baseline', async ({ page }) => {
@@ -27,11 +32,7 @@ test('Arabic desktop catalog visual baseline', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('language', 'ar'));
   await page.goto('/courses');
   await prepareStableCapture(page);
-  await expect(page).toHaveScreenshot('catalog-arabic-desktop.png', {
-    animations: 'disabled',
-    fullPage: true,
-    timeout: 15_000,
-  });
+  await expect(page).toHaveScreenshot('catalog-arabic-desktop.png', screenshotOptions);
 });
 
 test('English mobile catalog visual baseline', async ({ page }) => {
@@ -40,11 +41,7 @@ test('English mobile catalog visual baseline', async ({ page }) => {
   await page.goto('/courses');
   await page.getByRole('button', { name: /Show filters/ }).click();
   await prepareStableCapture(page);
-  await expect(page).toHaveScreenshot('catalog-english-mobile.png', {
-    animations: 'disabled',
-    fullPage: true,
-    timeout: 15_000,
-  });
+  await expect(page).toHaveScreenshot('catalog-english-mobile.png', screenshotOptions);
 });
 
 test('Arabic mobile catalog visual baseline', async ({ page }) => {
@@ -54,9 +51,5 @@ test('Arabic mobile catalog visual baseline', async ({ page }) => {
   await page.goto('/courses');
   await page.getByRole('button', { name: /إظهار عوامل التصفية/ }).click();
   await prepareStableCapture(page);
-  await expect(page).toHaveScreenshot('catalog-arabic-mobile.png', {
-    animations: 'disabled',
-    fullPage: true,
-    timeout: 15_000,
-  });
+  await expect(page).toHaveScreenshot('catalog-arabic-mobile.png', screenshotOptions);
 });

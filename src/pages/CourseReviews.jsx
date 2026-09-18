@@ -9,6 +9,7 @@ import { localizeContent } from '../shared/lib/localizeContent';
 import Icon from '../shared/ui/Icon';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import AppSelect from '../shared/ui/AppSelect';
+import { formatLocalizedDate, formatLocalizedNumber } from '../shared/lib/formatLocale';
 import '../styles/contact-reviews.css';
 
 export default function CourseReviews() {
@@ -99,7 +100,7 @@ export default function CourseReviews() {
         <h1>{localizeContent(course, 'title', language)}</h1>
         <div className="reviews-score">
           <strong>
-            {Number(state.meta.averageRating || 0).toLocaleString(language, {
+            {formatLocalizedNumber(Number(state.meta.averageRating || 0), language, {
               maximumFractionDigits: 1,
             })}
           </strong>
@@ -114,7 +115,9 @@ export default function CourseReviews() {
           <div className="reviews-toolbar">
             <h2 id="reviews-list-title">{t('studentExperiences')}</h2>
             <div>
-              <label className="sr-only" htmlFor="review-sort">{t('sortReviews')}</label>
+              <label className="sr-only" htmlFor="review-sort">
+                {t('sortReviews')}
+              </label>
               <AppSelect
                 id="review-sort"
                 value={sort}
@@ -144,11 +147,7 @@ export default function CourseReviews() {
                     </span>
                     <div>
                       <h3>{review.name}</h3>
-                      <small>
-                        {new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(
-                          new Date(review.date),
-                        )}
-                      </small>
+                      <small>{formatLocalizedDate(review.date, language)}</small>
                     </div>
                     <span className="review-rating">
                       <Icon name="star" size={14} />
@@ -178,7 +177,8 @@ export default function CourseReviews() {
                 {t('previous')}
               </button>
               <span>
-                {page.toLocaleString(language)} / {state.lastPage.toLocaleString(language)}
+                {formatLocalizedNumber(page, language)} /{' '}
+                {formatLocalizedNumber(state.lastPage, language)}
               </span>
               <button
                 type="button"

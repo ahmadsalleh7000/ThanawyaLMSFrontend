@@ -2,21 +2,27 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { translations } from './translations';
 
 const LanguageContext = createContext();
+const STORAGE_KEY = 'language';
+
+function getInitialLanguage() {
+  if (typeof window === 'undefined') return 'en';
+  return localStorage.getItem(STORAGE_KEY) === 'ar' ? 'ar' : 'en';
+}
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(localStorage.getItem('language') || 'en');
+  const [language, setLanguage] = useState(getInitialLanguage);
 
   useEffect(() => {
     document.body.classList.remove('en', 'ar');
     document.body.classList.add(language);
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem(STORAGE_KEY, language);
   }, [language]);
 
   const toggleLanguage = useCallback(() => {
     setLanguage((current) => {
       const next = current === 'en' ? 'ar' : 'en';
-      localStorage.setItem('language', next);
       return next;
     });
   }, []);

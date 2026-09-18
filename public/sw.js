@@ -35,7 +35,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin || isPrivateRequest(url)) return;
 
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match('/offline.html')));
+    event.respondWith(fetch(event.request).catch(async () => (await caches.match('/')) || (await caches.match('/offline.html'))));
     return;
   }
 

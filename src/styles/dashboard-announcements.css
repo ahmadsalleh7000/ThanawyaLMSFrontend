@@ -1,0 +1,133 @@
+.dashboard-announcements {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.dashboard-announcements article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c9d9eb;
+  border-inline-start: 4px solid #2877c7;
+  border-radius: 8px;
+  color: #172033;
+  background: #f5f9fe;
+}
+
+.dashboard-announcements article.is-banner {
+  border-color: #d5a846;
+  border-inline-start-color: #a96e00;
+  background: #fff9e9;
+}
+
+.dashboard-announcement-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #1769b6;
+  background: #e4f0fc;
+}
+
+.is-banner .dashboard-announcement-icon {
+  color: #895900;
+  background: #f8e9bd;
+}
+
+.dashboard-announcements small {
+  color: #607189;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.dashboard-announcements h2 {
+  margin: 0.12rem 0;
+  font-size: 0.95rem;
+}
+
+.dashboard-announcements p {
+  margin: 0;
+  color: #4e5d72;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.dashboard-announcement-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dashboard-announcement-actions .button {
+  min-height: 34px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.72rem;
+}
+
+.dashboard-announcement-actions > button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  color: #607189;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dashboard-announcement-actions > button:hover {
+  color: #172033;
+  background: rgb(23 32 51 / 8%);
+}
+
+.dashboard-announcement-loading {
+  min-height: 82px;
+  border-radius: 8px;
+  background: #edf1f6;
+}
+
+:root[data-theme='dark'] .dashboard-announcements article {
+  border-color: #40566e;
+  border-inline-start-color: #70b7ff;
+  color: #f2f5f8;
+  background: #242b34;
+}
+
+:root[data-theme='dark'] .dashboard-announcements article.is-banner {
+  border-color: #806b3d;
+  border-inline-start-color: #e0b654;
+  background: #302d25;
+}
+
+:root[data-theme='dark'] .dashboard-announcements :is(small, p) {
+  color: #b8c3d0;
+}
+
+:root[data-theme='dark'] .dashboard-announcement-icon {
+  color: #9acaff;
+  background: #293d52;
+}
+
+:root[data-theme='dark'] .is-banner .dashboard-announcement-icon {
+  color: #f0c96e;
+  background: #494027;
+}
+
+:root[data-theme='dark'] .dashboard-announcement-actions > button {
+  color: #b8c3d0;
+}
+
+@media (max-width: 600px) {
+  .dashboard-announcements article {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .dashboard-announcement-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}

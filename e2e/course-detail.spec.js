@@ -34,9 +34,10 @@ test('paid course action preserves protected secure checkout', async ({ page }) 
     ),
   );
   await page.reload();
-  await expect(
-    page.getByRole('link', { name: /Continue to secure payment/ }).first(),
-  ).toHaveAttribute('href', '/checkout/web-1');
+  await expect(page.getByRole('link', { name: /Subscriptions/ }).first()).toHaveAttribute(
+    'href',
+    '/subscriptions',
+  );
 });
 
 test('parent course view explains the current assignment boundary', async ({ page }) => {

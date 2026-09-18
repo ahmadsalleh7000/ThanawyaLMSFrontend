@@ -7,18 +7,23 @@ export function resolveLessonVideoSource(value) {
   if (!url) return { type: 'none', url: '' };
 
   try {
-    const parsed = new URL(url);
+    const parsed = new globalThis.URL(url);
     const host = parsed.hostname.replace(/^www\./, '');
     const path = parsed.pathname;
 
     if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be') {
-      const videoId = host === 'youtu.be' ? path.split('/').filter(Boolean)[0] : parsed.searchParams.get('v');
-      return videoId ? { type: 'embed', url: `https://www.youtube.com/embed/${videoId}` } : { type: 'direct', url };
+      const videoId =
+        host === 'youtu.be' ? path.split('/').filter(Boolean)[0] : parsed.searchParams.get('v');
+      return videoId
+        ? { type: 'embed', url: `https://www.youtube.com/embed/${videoId}` }
+        : { type: 'direct', url };
     }
 
     if (host === 'vimeo.com') {
       const videoId = path.split('/').filter(Boolean)[0];
-      return videoId ? { type: 'embed', url: `https://player.vimeo.com/video/${videoId}` } : { type: 'direct', url };
+      return videoId
+        ? { type: 'embed', url: `https://player.vimeo.com/video/${videoId}` }
+        : { type: 'direct', url };
     }
 
     if (host === 'drive.google.com' && path.includes('/file/d/')) {

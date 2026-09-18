@@ -23,7 +23,7 @@ for (const scenario of [
     await expect(page.locator('.student-dashboard')).toBeVisible();
     await expect(page).toHaveScreenshot(
       `student-dashboard-${scenario.language}-${scenario.viewport.width}.png`,
-      { fullPage: true, animations: 'disabled' },
+      { fullPage: true, animations: 'disabled', timeout: 15_000 },
     );
   });
 }

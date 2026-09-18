@@ -28,7 +28,7 @@ export default function Contact() {
     if (!state.error && !state.reference) return undefined;
     const timer = window.setTimeout(dismissFeedback, 8000);
     return () => window.clearTimeout(timer);
-  }, [state.error, state.reference]);
+  }, [dismissFeedback, state.error, state.reference]);
 
   const submit = async (event) => {
     event.preventDefault();

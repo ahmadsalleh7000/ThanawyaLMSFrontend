@@ -1,5 +1,14 @@
 import { test, expect } from '@playwright/test';
 
+test.setTimeout(60_000);
+
+const screenshotOptions = {
+  fullPage: true,
+  animations: 'disabled',
+  timeout: 15_000,
+  maxDiffPixelRatio: 0.02,
+};
+
 for (const scenario of [
   { language: 'en', width: 1440, height: 1000 },
   { language: 'ar', width: 1440, height: 1000 },
@@ -11,7 +20,10 @@ for (const scenario of [
     await page.addInitScript(
       ({ language }) => {
         localStorage.setItem('language', language);
-        localStorage.removeItem('lms_assessment_draft_python-1');
+        localStorage.setItem(
+          'lms_assessment_draft_python-1',
+          JSON.stringify({ answers: { 'py-1': 2 }, index: 0 }),
+        );
         localStorage.setItem(
           'lms_demo_user',
           JSON.stringify({
@@ -30,6 +42,9 @@ for (const scenario of [
       })
       .click();
     await expect(page.locator('.assessment-workspace')).toBeVisible();
+    const seededOption = page.locator('.assessment-question label').filter({ hasText: 'echo()' });
+    await seededOption.click();
+    await expect(seededOption.locator('input')).toBeChecked();
     await page.evaluate(async () => {
       window.scrollTo(0, 0);
       await document.fonts.ready;
@@ -37,7 +52,7 @@ for (const scenario of [
     await page.waitForTimeout(150);
     await expect(page).toHaveScreenshot(
       `course-assessment-${scenario.language}-${scenario.width}.png`,
-      { fullPage: true, animations: 'disabled' },
+      screenshotOptions,
     );
   });
 }

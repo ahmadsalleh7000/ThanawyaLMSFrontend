@@ -31,17 +31,26 @@ export default function Login() {
       const user = await login({ ...form, identity: form.email });
       const defaultDestination = user.must_change_password
         ? '/create-password'
-        : user.role === 'parent'
-          ? '/parent-dashboard'
-          : '/dashboard';
+        : user.payment_only
+          ? '/payment-history'
+          : user.role === 'parent'
+            ? '/parent-dashboard'
+            : user.role === 'teacher'
+              ? '/teacher-dashboard'
+              : '/dashboard';
       const requestedDestination = searchParams.get('redirect');
       const safeDestination =
         requestedDestination?.startsWith('/') && !requestedDestination.startsWith('//')
           ? requestedDestination
           : null;
-      navigate(location.state?.from?.pathname || safeDestination || defaultDestination, {
-        replace: true,
-      });
+      navigate(
+        user.payment_only
+          ? '/payment-history'
+          : location.state?.from?.pathname || safeDestination || defaultDestination,
+        {
+          replace: true,
+        },
+      );
     } catch (err) {
       setErrors({ form: err.message });
     } finally {

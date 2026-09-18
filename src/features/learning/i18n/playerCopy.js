@@ -32,6 +32,8 @@ export const playerCopy = {
     lessonPdfDescription:
       'اقرأ محتوى الدرس من الملف المعتمد، ويمكنك فتحه في نافذة مستقلة للمذاكرة.',
     openPdf: 'فتح الملف',
+    expandPdf: 'عرض بملء المتصفح',
+    collapsePdf: 'العودة إلى الدرس',
     loadingLessonPdf: 'جارٍ تحميل ملف الدرس…',
     lessonPdfError: 'تعذّر تحميل ملف الدرس',
     lessonTranscript: 'ملخص الدرس',
@@ -114,6 +116,7 @@ export const playerCopy = {
     sectionTable: 'جدول',
     sectionImage: 'صورة',
     sectionCode: 'كود',
+    sectionFormula: 'صيغة رياضية',
     sectionActivity: 'نشاط',
     sectionQuestion: 'تحقق من فهمك',
     sectionQuestionGroup: 'أسئلة',
@@ -169,6 +172,8 @@ export const playerCopy = {
     lessonPdfDescription:
       'Read the approved lesson file here, or open it in a separate window for study.',
     openPdf: 'Open PDF',
+    expandPdf: 'Full browser view',
+    collapsePdf: 'Return to lesson',
     loadingLessonPdf: 'Loading lesson PDF…',
     lessonPdfError: 'The lesson PDF could not load',
     lessonTranscript: 'Lesson outline',
@@ -251,6 +256,7 @@ export const playerCopy = {
     sectionTable: 'Table',
     sectionImage: 'Image',
     sectionCode: 'Code',
+    sectionFormula: 'Formula',
     sectionActivity: 'Activity',
     sectionQuestion: 'Check your understanding',
     sectionQuestionGroup: 'Questions',

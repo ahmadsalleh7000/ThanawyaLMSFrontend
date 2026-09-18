@@ -128,6 +128,7 @@ export function CommerceProvider({ children }) {
                   submissionStatus: 'submitted',
                   submittedAt: result.submittedAt,
                   reviewNote: null,
+                  resubmissionAllowed: false,
                 }
               : order,
           ),

@@ -1,29 +1,16 @@
+import { useEffect, useState } from 'react';
 import Icon from '../../../shared/ui/Icon';
 import { useLanguage } from '../../../i18n/LanguageContext';
+import { getApiError } from '../../../shared/api/client';
+import { lmsApi } from '../../../shared/api/lmsApi';
 
-const defaultAssignments = [
-  {
-    id: 'assignment-1',
-    title: 'Mini reflection',
-    type: 'reflection',
-    dueDate: '2026-09-03',
-    status: 'ready',
-    description:
-      'Write 150-200 words explaining the concept you found most useful in this lesson and how you plan to apply it.',
-  },
-  {
-    id: 'assignment-2',
-    title: 'Practice task',
-    type: 'task',
-    dueDate: '2026-09-07',
-    status: 'submitted',
-    description:
-      'Complete the guided exercise and upload a short result summary or screenshot before the deadline.',
-  },
-];
-
-export default function LessonAssignments({ assignments = [], lessonTitle = '' }) {
+export default function LessonAssignments({ assignments = [], lessonTitle = '', courseId = '', lessonId = '' }) {
   const { language } = useLanguage();
+  const [items, setItems] = useState(assignments);
+  const [openId, setOpenId] = useState(null);
+  const [drafts, setDrafts] = useState({});
+  const [busyId, setBusyId] = useState(null);
+  const [error, setError] = useState('');
 
   const labels =
     language === 'ar'
@@ -36,7 +23,13 @@ export default function LessonAssignments({ assignments = [], lessonTitle = '' }
           submitted: 'مُرسل',
           overdue: 'متأخر',
           review: 'قيد المراجعة',
+          returned: 'يحتاج تعديل',
+          resubmitted: 'تمت إعادة الإرسال',
           action: 'عرض المهمة',
+          submit: 'إرسال الحل',
+          saving: 'جارٍ الإرسال...',
+          chooseFile: 'اختيار ملف',
+          textPlaceholder: 'اكتب إجابتك...',
           noAssignments: 'لا توجد مهام لهذا الدرس بعد.',
           fallbackTitle: 'مهمة قصيرة',
         }
@@ -49,12 +42,36 @@ export default function LessonAssignments({ assignments = [], lessonTitle = '' }
           submitted: 'Submitted',
           overdue: 'Overdue',
           review: 'In review',
+          returned: 'Revision requested',
+          resubmitted: 'Resubmitted',
           action: 'View task',
+          submit: 'Submit work',
+          saving: 'Submitting...',
+          chooseFile: 'Choose a file',
+          textPlaceholder: 'Write your response...',
           noAssignments: 'No assignments are available for this lesson yet.',
           fallbackTitle: 'Short task',
         };
 
-  const safeAssignments = assignments.length ? assignments : defaultAssignments;
+  const safeAssignments = assignments;
+
+  useEffect(() => setItems(assignments), [assignments]);
+
+  const submit = async (assignment) => {
+    const draft = drafts[assignment.id] || {};
+    if (!draft.body?.trim() && !draft.file) return;
+    setBusyId(assignment.id);
+    setError('');
+    try {
+      const updated = await lmsApi.submitAssignment(courseId, lessonId, assignment.id, draft);
+      setItems((current) => current.map((item) => item.id === assignment.id ? updated : item));
+      setOpenId(null);
+    } catch (requestError) {
+      setError(getApiError(requestError));
+    } finally {
+      setBusyId(null);
+    }
+  };
 
   const formatDate = (value) => {
     if (!value) return language === 'ar' ? 'بدون تاريخ' : 'No date';
@@ -69,6 +86,8 @@ export default function LessonAssignments({ assignments = [], lessonTitle = '' }
       submitted: labels.submitted,
       overdue: labels.overdue,
       review: labels.review,
+      returned: labels.returned,
+      resubmitted: labels.resubmitted,
     };
     return map[status] || labels.ready;
   };
@@ -83,6 +102,7 @@ export default function LessonAssignments({ assignments = [], lessonTitle = '' }
       </header>
       <p className="lesson-assignments-subtitle">{labels.subtitle}</p>
 
+      {error && <p className="assignment-submit-error" role="alert">{error}</p>}
       {safeAssignments.length === 0 ? (
         <div className="learning-panel-empty">
           <Icon name="check" size={22} />
@@ -90,7 +110,7 @@ export default function LessonAssignments({ assignments = [], lessonTitle = '' }
         </div>
       ) : (
         <div className="assignment-list">
-          {safeAssignments.map((assignment) => {
+          {items.map((assignment) => {
             const status = assignment.status || 'ready';
             const type = assignment.type || labels.fallbackTitle;
 
@@ -99,10 +119,10 @@ export default function LessonAssignments({ assignments = [], lessonTitle = '' }
                 <div className="assignment-main">
                   <div className="assignment-heading">
                     <span className="assignment-badge">{type}</span>
-                    <h3>{assignment.title || labels.fallbackTitle}</h3>
+                    <h3>{language === 'ar' ? assignment.title : assignment.titleEn || assignment.title || labels.fallbackTitle}</h3>
                   </div>
                   <p className="assignment-description">
-                    {assignment.description ||
+                    {(language === 'ar' ? assignment.description : assignment.descriptionEn || assignment.description) ||
                       (language === 'ar'
                         ? 'راجع المحتوى ثم أجب عن هذا التحدي القصير.'
                         : 'Review the lesson content and complete this short challenge.')}
@@ -120,9 +140,14 @@ export default function LessonAssignments({ assignments = [], lessonTitle = '' }
                   </div>
                 </div>
 
-                <button type="button" className="button button-secondary assignment-action">
-                  {labels.action}
+                <button type="button" className="button button-secondary assignment-action" onClick={() => setOpenId(openId === assignment.id ? null : assignment.id)}>
+                  {labels.submit}
                 </button>
+                {openId === assignment.id && <form className="assignment-submit-form" onSubmit={(event) => { event.preventDefault(); submit(assignment); }}>
+                  <textarea value={drafts[assignment.id]?.body || ''} onChange={(event) => setDrafts((current) => ({ ...current, [assignment.id]: { ...current[assignment.id], body: event.target.value } }))} placeholder={labels.textPlaceholder} maxLength={20000} />
+                  <label>{labels.chooseFile}<input type="file" accept=".pdf,.doc,.docx,.txt,.zip" onChange={(event) => setDrafts((current) => ({ ...current, [assignment.id]: { ...current[assignment.id], file: event.target.files?.[0] } }))} /></label>
+                  <button type="submit" className="button button-primary" disabled={busyId === assignment.id}>{busyId === assignment.id ? labels.saving : labels.submit}</button>
+                </form>}
               </article>
             );
           })}

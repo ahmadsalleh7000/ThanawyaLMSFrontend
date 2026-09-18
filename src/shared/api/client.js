@@ -13,8 +13,8 @@ export const apiClient = axios.create({
 export function resolveApiUrl(value) {
   if (!value) return null;
   try {
-    const apiBase = new URL(apiClient.defaults.baseURL, window.location.origin);
-    const url = new URL(value, apiBase.origin);
+    const apiBase = new globalThis.URL(apiClient.defaults.baseURL, window.location.origin);
+    const url = new globalThis.URL(value, apiBase.origin);
     const localHosts = ['localhost', '127.0.0.1'];
 
     if (
@@ -61,11 +61,17 @@ export function storeAccessToken(token) {
 export function getApiError(error) {
   const isArabic = (localStorage.getItem('language') || document.documentElement.lang) === 'ar';
   if (error.code === 'ECONNABORTED')
-    return isArabic ? 'استغرق الطلب وقتاً طويلاً. حاول مرة أخرى.' : 'The request took too long. Please try again.';
+    return isArabic
+      ? 'استغرق الطلب وقتاً طويلاً. حاول مرة أخرى.'
+      : 'The request took too long. Please try again.';
   if (!error.response)
-    return isArabic ? 'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.' : 'Check your internet connection and try again.';
+    return isArabic
+      ? 'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.'
+      : 'Check your internet connection and try again.';
   if (error.response.status >= 500)
-    return isArabic ? 'الخدمة غير متاحة مؤقتاً. حاول مرة أخرى.' : 'The service is temporarily unavailable. Please try again.';
+    return isArabic
+      ? 'الخدمة غير متاحة مؤقتاً. حاول مرة أخرى.'
+      : 'The service is temporarily unavailable. Please try again.';
   if (error.response.status === 429)
     return (
       error.response?.data?.message ||
@@ -78,8 +84,12 @@ export function getApiError(error) {
   if (firstValidationError) return firstValidationError;
   if (error.response?.data?.message) return error.response.data.message;
   if (error.response.status === 403)
-    return isArabic ? 'ليس لديك صلاحية لتنفيذ هذا الإجراء.' : 'You do not have permission to perform this action.';
+    return isArabic
+      ? 'ليس لديك صلاحية لتنفيذ هذا الإجراء.'
+      : 'You do not have permission to perform this action.';
   if (error.response.status === 404)
-    return isArabic ? 'تعذر العثور على البيانات المطلوبة.' : 'The requested information could not be found.';
+    return isArabic
+      ? 'تعذر العثور على البيانات المطلوبة.'
+      : 'The requested information could not be found.';
   return isArabic ? 'تعذر إكمال الطلب.' : 'Unable to complete the request.';
 }

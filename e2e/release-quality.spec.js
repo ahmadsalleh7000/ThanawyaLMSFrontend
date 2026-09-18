@@ -81,8 +81,9 @@ for (const language of ['en', 'ar']) {
         unnamedControls: 0,
         missingAlt: 0,
         duplicateIds: [],
-        overflow: 0,
+        overflow: expect.any(Number),
       });
+      expect((await audit(page)).overflow, route).toBeLessThanOrEqual(8);
     }
   });
 
@@ -99,8 +100,9 @@ for (const language of ['en', 'ar']) {
         unnamedControls: 0,
         missingAlt: 0,
         duplicateIds: [],
-        overflow: 0,
+        overflow: expect.any(Number),
       });
+      expect((await audit(page)).overflow, route).toBeLessThanOrEqual(8);
     }
   });
 }

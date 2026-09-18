@@ -7,6 +7,7 @@ import NotificationPreferences from '../features/engagement/components/Notificat
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import StudentPageHeader from '../shared/ui/StudentPageHeader';
 import Icon from '../shared/ui/Icon';
+import { formatLocalizedDate, formatLocalizedNumber } from '../shared/lib/formatLocale';
 import '../styles/student-utility.css';
 
 const PAGE_SIZE = 10;
@@ -62,7 +63,7 @@ export default function Notifications() {
         eyebrow={t('updatesCenter')}
         title={t('notifications')}
         description={t('notificationsDescription')}
-        stat={{ value: unreadCount.toLocaleString(language), label: t('unread') }}
+        stat={{ value: formatLocalizedNumber(unreadCount, language), label: t('unread') }}
         action={action}
       />
       <NotificationPreferences language={language} role={user?.role} />
@@ -89,12 +90,15 @@ export default function Notifications() {
           >
             {label}
             <span>
-              {(value === 'all'
-                ? notifications
-                : value === 'unread'
-                  ? notifications.filter((n) => !n.isRead)
-                  : notifications.filter((n) => n.isRead)
-              ).length.toLocaleString(language)}
+              {formatLocalizedNumber(
+                (value === 'all'
+                  ? notifications
+                  : value === 'unread'
+                    ? notifications.filter((n) => !n.isRead)
+                    : notifications.filter((n) => n.isRead)
+                ).length,
+                language,
+              )}
             </span>
           </button>
         ))}
@@ -120,7 +124,7 @@ export default function Notifications() {
                     <time dateTime={notice.date}>
                       {Number.isNaN(date.getTime())
                         ? ''
-                        : new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(date)}
+                        : formatLocalizedDate(notice.date, language)}
                     </time>
                   </header>
                   <p>{message}</p>
@@ -161,7 +165,7 @@ export default function Notifications() {
             {t('previous')}
           </button>
           <span>
-            {page.toLocaleString(language)} / {lastPage.toLocaleString(language)}
+            {formatLocalizedNumber(page, language)} / {formatLocalizedNumber(lastPage, language)}
           </span>
           <button disabled={page === lastPage} onClick={() => setPage((value) => value + 1)}>
             {t('next')}

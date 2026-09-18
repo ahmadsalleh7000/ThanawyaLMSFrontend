@@ -1,3 +1,12 @@
+.skip-link,
+:focus-visible {
+  --focus-ring: var(--ui-focus);
+}
+
+:root[data-theme='dark'] :is(.skip-link, :focus-visible) {
+  --focus-ring: var(--ui-focus);
+}
+
 .skip-link {
   position: absolute;
   inset-inline-start: -9999px;
@@ -17,11 +26,11 @@
   inset-inline-start: 1rem;
   top: 1rem;
   z-index: 1000;
-  background: #fff;
+  background: var(--ui-control);
   padding: 0.75rem;
 }
 :focus-visible {
-  outline: 3px solid #1d4ed8;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 [aria-invalid='true'] {

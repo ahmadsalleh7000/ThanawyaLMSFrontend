@@ -35,15 +35,14 @@ test('learning-path catalogue presents value, sequence, and next action', async 
   await expect(page.getByText('HTML foundations')).toBeVisible();
   await expect(page.getByRole('link', { name: 'View learning path' })).toHaveAttribute(
     'href',
-    '/bundles/7',
+    '/learning-paths/7',
   );
 });
 
 test('learning-path catalogue remains readable in Arabic on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('language', 'ar'));
   await page.goto('/bundles');
-  await page.getByRole('button', { name: 'Toggle menu' }).click();
-  await page.getByRole('button', { name: 'العربية' }).click();
 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByRole('heading', { name: bundle.name })).toBeVisible();

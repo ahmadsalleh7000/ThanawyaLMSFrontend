@@ -9,6 +9,7 @@ import '../styles/credentials.css';
 import { isDemoMode } from '../shared/api/repository';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import { getSafeHttpUrl } from '../shared/lib/safeUrl';
+import { formatLocalizedDate, formatLocalizedNumber } from '../shared/lib/formatLocale';
 
 const copy = {
   en: {
@@ -57,7 +58,7 @@ export default function Credentials() {
         eyebrow={text.eyebrow}
         title={text.title}
         description={text.description}
-        stat={{ value: items.length.toLocaleString(language), label: text.earned }}
+        stat={{ value: formatLocalizedNumber(items.length, language), label: text.earned }}
       />
       {items.length ? (
         <section className="credentials-grid" aria-label={text.title}>
@@ -74,9 +75,7 @@ export default function Credentials() {
                   <div>
                     <dt>{text.issued}</dt>
                     <dd>
-                      {new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(
-                        new Date(certificate.issuedAt),
-                      )}
+                      {formatLocalizedDate(certificate.issuedAt, language, { dateStyle: 'long' })}
                     </dd>
                   </div>
                   <div>

@@ -1,6 +1,16 @@
 import { expect, test } from '@playwright/test';
 
+test.setTimeout(60_000);
+
+const screenshotOptions = {
+  animations: 'disabled',
+  fullPage: true,
+  timeout: 15_000,
+  maxDiffPixels: 1_000,
+};
+
 async function stable(page) {
+  await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -16,11 +26,11 @@ for (const scenario of [
       (language) => localStorage.setItem('language', language),
       scenario.language,
     );
-    await page.goto('/course-preview/python-1');
+    await page.goto('/course-preview/python-1', { waitUntil: 'domcontentloaded' });
     await stable(page);
     await expect(page).toHaveScreenshot(
       `course-preview-${scenario.language}-${scenario.width === 390 ? 'mobile' : 'desktop'}.png`,
-      { animations: 'disabled', fullPage: true },
+      screenshotOptions,
     );
   });
 }

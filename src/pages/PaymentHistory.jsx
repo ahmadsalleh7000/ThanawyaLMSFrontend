@@ -3,7 +3,8 @@ import { useCatalog } from '../features/catalog';
 import { useCommerce } from '../features/commerce';
 import { useLanguage } from '../i18n/LanguageContext';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
-import { formatCoursePrice } from '../shared/lib/formatCurrency';
+import { formatPaymentAmount } from '../shared/lib/formatCurrency';
+import { formatLocalizedDate } from '../shared/lib/formatLocale';
 import PaymentEvidenceForm from '../features/commerce/components/PaymentEvidenceForm';
 import Icon from '../shared/ui/Icon';
 
@@ -90,11 +91,7 @@ export default function PaymentHistory() {
                 return (
                   <Fragment key={payment.id}>
                     <tr>
-                      <td>
-                        {new Intl.DateTimeFormat(language === 'ar' ? 'ar-EG' : 'en-GB', {
-                          dateStyle: 'medium',
-                        }).format(new Date(payment.date))}
-                      </td>
+                      <td>{formatLocalizedDate(payment.date, language)}</td>
                       <td>
                         <strong>{payment.productTitle || course?.title || payment.courseId}</strong>
                         {payment.beneficiary && (
@@ -104,7 +101,11 @@ export default function PaymentHistory() {
                           </small>
                         )}
                       </td>
-                      <td>{formatCoursePrice(payment.amount, language)}</td>
+                      <td>
+                        <bdi>
+                          {formatPaymentAmount(payment.amount, language, payment.currency || 'EGP')}
+                        </bdi>
+                      </td>
                       <td>
                         <span className={`badge payment-status payment-status-${payment.status}`}>
                           {statusLabels[payment.status] || payment.status}
@@ -118,10 +119,10 @@ export default function PaymentHistory() {
                             {language === 'ar'
                               ? 'المراجعة المتوقعة قبل'
                               : 'Expected review by'}{' '}
-                            {new Intl.DateTimeFormat(language === 'ar' ? 'ar-EG' : 'en-GB', {
+                            {formatLocalizedDate(payment.estimatedReviewAt, language, {
                               dateStyle: 'medium',
                               timeStyle: 'short',
-                            }).format(new Date(payment.estimatedReviewAt))}
+                            })}
                           </small>
                         )}
                         <div

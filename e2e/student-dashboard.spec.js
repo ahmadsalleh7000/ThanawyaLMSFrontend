@@ -28,12 +28,12 @@ test('student dashboard prioritizes the next lesson and real learning progress',
     'href',
     '/course-player/python-1?lesson=lesson-2',
   );
-  await expect(page.getByRole('region', { name: 'Learning overview' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Learning analytics' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Pick up where you left off' })).toBeVisible();
-  await expect(page.locator('.student-dashboard-course')).toHaveCount(2);
+  await expect(page.locator('.student-dashboard-course')).toHaveCount(1);
   await expect(page.getByRole('progressbar', { name: 'Overall progress' })).toHaveAttribute(
     'aria-valuenow',
-    '42',
+    '33',
   );
 });
 

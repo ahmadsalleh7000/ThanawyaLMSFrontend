@@ -22,6 +22,8 @@ export default function AssessmentQuiz({
     secondsLeft === null
       ? '--:--'
       : `${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')}`;
+  const multiple = question.type === 'multiple_select';
+  const textAnswer = question.type === 'short_answer' || question.type === 'fill_in_blank';
   return (
     <section className="assessment-workspace">
       <header>
@@ -70,16 +72,26 @@ export default function AssessmentQuiz({
             <legend className="sr-only">
               {language === 'ar' ? question.promptAr : question.prompt}
             </legend>
-            {question.options.map((_, optionIndex) => (
+            {textAnswer ? (
+              <label className="assessment-text-answer">
+                <input
+                  type="text"
+                  value={answers[question.id] || ''}
+                  onChange={(event) => onAnswer(question.id, event.target.value, false)}
+                  maxLength={1000}
+                  autoComplete="off"
+                />
+              </label>
+            ) : question.options.map((_, optionIndex) => (
               <label
                 key={optionIndex}
-                className={answers[question.id] === optionIndex ? 'is-selected' : ''}
+                className={multiple ? ((answers[question.id] || []).includes(optionIndex) ? 'is-selected' : '') : answers[question.id] === optionIndex ? 'is-selected' : ''}
               >
                 <input
-                  type="radio"
+                  type={multiple ? 'checkbox' : 'radio'}
                   name={question.id}
-                  checked={answers[question.id] === optionIndex}
-                  onChange={() => onAnswer(question.id, optionIndex)}
+                  checked={multiple ? (answers[question.id] || []).includes(optionIndex) : answers[question.id] === optionIndex}
+                  onChange={() => onAnswer(question.id, optionIndex, multiple)}
                 />
                 <span>{String.fromCharCode(65 + optionIndex)}</span>
                 <strong>{optionText(question, optionIndex)}</strong>

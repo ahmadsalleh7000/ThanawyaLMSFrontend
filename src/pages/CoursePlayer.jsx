@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import useDialogFocus from '../shared/hooks/useDialogFocus';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCatalog } from '../features/catalog';
 import LessonMedia from '../features/learning/components/LessonMedia';
@@ -16,9 +17,12 @@ import { getSafeHttpUrl, navigateToSafeUrl } from '../shared/lib/safeUrl';
 import CourseCurriculumSidebar from '../features/learning/components/CourseCurriculumSidebar';
 import LearningWorkspaceSummary from '../features/learning/components/LearningWorkspaceSummary';
 import LessonAssignments from '../features/learning/components/LessonAssignments';
+import LessonFeedback from '../features/learning/components/LessonFeedback';
+import CourseDiscussion from '../features/learning/components/CourseDiscussion';
 import LessonDiscussion from '../features/learning/components/LessonDiscussion';
 import '../styles/course-player.css';
 import '../styles/lesson-assignments.css';
+import '../styles/lesson-feedback.css';
 import '../styles/lesson-discussion.css';
 
 const sectionLabels = {
@@ -34,6 +38,7 @@ const sectionLabels = {
   example: 'sectionExample',
   worked_example: 'sectionWorkedExample',
   comparison: 'sectionComparison',
+  formula: 'sectionFormula',
   table: 'sectionTable',
   image: 'sectionImage',
   code: 'sectionCode',
@@ -68,6 +73,7 @@ function LessonSectionBlock({ section, t }) {
   const commonMistake = section.content?.common_mistake || {};
   const workedExample = section.content?.worked_example || {};
   const codeExample = section.content?.code_example || {};
+  const formula = section.content?.formula || '';
   const tableRows = Array.isArray(section.content?.table?.rows) ? section.content.table.rows : [];
   const image = section.content?.image || {};
   const question = section.content?.question || {};
@@ -167,6 +173,10 @@ function LessonSectionBlock({ section, t }) {
             </table>
           </div>
         </>
+      ) : section.type === 'formula' && formula ? (
+        <div className="lesson-formula" dir="ltr" role="math" aria-label={title}>
+          <code>{formula}</code>
+        </div>
       ) : section.type === 'code' ? (
         <>
           {codeExample.problem && (
@@ -264,13 +274,16 @@ export default function CoursePlayer() {
   const { id } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const { t: translate, language } = useLanguage();
-  const t = (key, values = {}) => {
-    const template = playerCopy[language]?.[key] ?? translate(key);
-    return Object.entries(values).reduce(
-      (result, [name, value]) => result.replace(`{${name}}`, value),
-      template,
-    );
-  };
+  const t = useCallback(
+    (key, values = {}) => {
+      const template = playerCopy[language]?.[key] ?? translate(key);
+      return Object.entries(values).reduce(
+        (result, [name, value]) => result.replace(`{${name}}`, value),
+        template,
+      );
+    },
+    [language, translate],
+  );
   const { getCourseById } = useCatalog();
   const {
     completedLessons,
@@ -290,12 +303,24 @@ export default function CoursePlayer() {
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [celebration, setCelebration] = useState('');
+  const completionTriggerRef = useRef(null);
+  const completionFocusRef = useRef(null);
+  const closeCelebration = useCallback(() => {
+    setCelebration('');
+    window.requestAnimationFrame(() => completionTriggerRef.current?.focus());
+  }, []);
+  const celebrationRef = useDialogFocus(
+    Boolean(celebration),
+    closeCelebration,
+    completionTriggerRef,
+  );
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
   const [noteStatus, setNoteStatus] = useState('');
   const [transcriptQuery, setTranscriptQuery] = useState('');
   const [pdfReaderUrl, setPdfReaderUrl] = useState('');
   const [pdfReaderState, setPdfReaderState] = useState('idle');
+  const [pdfExpanded, setPdfExpanded] = useState(false);
   const [practice, setPractice] = useState(null);
   const [practiceAnswers, setPracticeAnswers] = useState({});
   const [practiceResult, setPracticeResult] = useState(null);
@@ -303,6 +328,7 @@ export default function CoursePlayer() {
   const curriculumRef = useRef(null);
   const toggleRef = useRef(null);
   const openedContentRef = useRef('');
+  const pdfExpandButtonRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -331,6 +357,19 @@ export default function CoursePlayer() {
   const currentLesson = currentIndex >= 0 ? course.lessons[currentIndex] : null;
   const workspaceKey = currentLesson ? `${course?.id}.${currentLesson.id}` : '';
   const currentWorkspace = lessonWorkspace[workspaceKey] || {};
+  const persistWorkspace = useCallback(
+    async (details, successMessage = '') => {
+      setError('');
+      try {
+        const saved = await saveLessonWorkspace(course.id, currentLesson.id, details);
+        if (successMessage)
+          setNoteStatus(saved?.pendingSync ? t('noteSavedOffline') : successMessage);
+      } catch (saveError) {
+        setError(saveError.message || t('workspaceSaveFailed'));
+      }
+    },
+    [course?.id, currentLesson?.id, saveLessonWorkspace, t],
+  );
 
   useEffect(() => {
     if (!course?.lessons?.length) return;
@@ -405,6 +444,7 @@ export default function CoursePlayer() {
     setNoteStatus('');
     setPdfReaderUrl(contentPdf.mediaId ? '' : contentPdfUrl || '');
     setPdfReaderState(hasPdfContent && contentPdf.mediaId ? 'loading' : 'ready');
+    setPdfExpanded(false);
     setPractice(null);
     setPracticeAnswers({});
     setPracticeResult(null);
@@ -435,6 +475,23 @@ export default function CoursePlayer() {
   }, [hasPdfContent, contentPdf.mediaId]);
 
   useEffect(() => {
+    if (!pdfExpanded) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const expandButton = pdfExpandButtonRef.current;
+    document.body.style.overflow = 'hidden';
+    const closeExpandedReader = (event) => {
+      if (event.key === 'Escape') setPdfExpanded(false);
+    };
+    document.addEventListener('keydown', closeExpandedReader);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', closeExpandedReader);
+      expandButton?.focus();
+    };
+  }, [pdfExpanded]);
+
+  useEffect(() => {
     if (
       !hasPdfContent ||
       activeTab !== 'content' ||
@@ -444,7 +501,7 @@ export default function CoursePlayer() {
       return;
     openedContentRef.current = currentLesson.id;
     persistWorkspace({ content_opened: true }).catch(() => {});
-  }, [activeTab, currentLesson, hasPdfContent]);
+  }, [activeTab, currentLesson, hasPdfContent, persistWorkspace]);
 
   useEffect(() => {
     if (!lessonPractice || activeTab !== 'practice' || practice?.id === lessonPractice.id) return;
@@ -599,12 +656,6 @@ export default function CoursePlayer() {
       ? currentLesson.tasks
       : [];
 
-  const lessonThreads = Array.isArray(currentLesson.discussions)
-    ? currentLesson.discussions
-    : Array.isArray(currentLesson.community)
-      ? currentLesson.community
-      : [];
-
   const selectLesson = (lessonId) => {
     setSearchParams({ lesson: lessonId });
     if (isMobile) setCurriculumOpen(false);
@@ -623,17 +674,6 @@ export default function CoursePlayer() {
       setError(completionError.message || t('lessonCompletionFailed'));
     } finally {
       setBusy(false);
-    }
-  };
-
-  const persistWorkspace = async (details, successMessage = '') => {
-    setError('');
-    try {
-      const saved = await saveLessonWorkspace(course.id, currentLesson.id, details);
-      if (successMessage)
-        setNoteStatus(saved?.pendingSync ? t('noteSavedOffline') : successMessage);
-    } catch (saveError) {
-      setError(saveError.message || t('workspaceSaveFailed'));
     }
   };
 
@@ -813,7 +853,10 @@ export default function CoursePlayer() {
                 role="tabpanel"
               >
                 {activeTab === 'content' && hasPdfContent && (
-                  <section className="learning-pdf-reader" aria-label={t('lessonPdfContent')}>
+                  <section
+                    className={`learning-pdf-reader ${pdfExpanded ? 'is-full-browser' : ''}`}
+                    aria-label={t('lessonPdfContent')}
+                  >
                     <header>
                       <div>
                         <span>{t('lessonPdfBadge')}</span>
@@ -821,14 +864,26 @@ export default function CoursePlayer() {
                         <p dir="auto">{pdfDescription}</p>
                       </div>
                       {pdfReaderUrl && (
-                        <a
-                          className="button button-secondary"
-                          href={pdfReaderUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <Icon name="arrow" size={16} /> {t('openPdf')}
-                        </a>
+                        <div className="learning-pdf-actions">
+                          <button
+                            ref={pdfExpandButtonRef}
+                            type="button"
+                            className="button button-secondary"
+                            aria-pressed={pdfExpanded}
+                            onClick={() => setPdfExpanded((expanded) => !expanded)}
+                          >
+                            <Icon name={pdfExpanded ? 'minimize' : 'maximize'} size={16} />
+                            {t(pdfExpanded ? 'collapsePdf' : 'expandPdf')}
+                          </button>
+                          <a
+                            className="button button-secondary"
+                            href={pdfReaderUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <Icon name="arrow" size={16} /> {t('openPdf')}
+                          </a>
+                        </div>
                       )}
                     </header>
                     <div className="learning-pdf-frame" aria-busy={pdfReaderState === 'loading'}>
@@ -1127,10 +1182,20 @@ export default function CoursePlayer() {
                   </section>
                 )}
                 {activeTab === 'assignments' && (
-                  <LessonAssignments assignments={lessonAssignments} lessonTitle={lessonTitle} />
+                  <LessonAssignments assignments={lessonAssignments} lessonTitle={lessonTitle} courseId={course.id} lessonId={currentLesson.databaseId || currentLesson.id} />
                 )}
                 {activeTab === 'discussion' && (
-                  <LessonDiscussion threads={lessonThreads} lessonTitle={lessonTitle} />
+                  <LessonFeedback courseId={course.id} lessonId={currentLesson.id} />
+                )}
+                {activeTab === 'discussion' && (
+                  <CourseDiscussion courseId={course.id} />
+                )}
+                {activeTab === 'discussion' && (
+                  <LessonDiscussion
+                    courseId={course.id}
+                    lessonId={currentLesson.id}
+                    lessonTitle={lessonTitle}
+                  />
                 )}
                 {activeTab === 'transcript' &&
                   (transcriptItems.length ? (
@@ -1269,9 +1334,10 @@ export default function CoursePlayer() {
                   {translate('previousLesson')}
                 </button>
                 <button
+                  ref={completionTriggerRef}
                   type="button"
                   className="button button-primary"
-                  disabled={busy || currentCompleted || completionBlocked}
+                  disabled={busy || completionBlocked}
                   onClick={completeLesson}
                   title={completionBlocked ? t('completeRequirementsFirst') : undefined}
                 >
@@ -1395,7 +1461,11 @@ export default function CoursePlayer() {
                 <h2>{t('courseComplete')}</h2>
                 <p>{t('courseCompleteDescription')}</p>
               </div>
-              <Link to={`/student-progress/${course.id}`} className="button button-secondary">
+              <Link
+                ref={completionFocusRef}
+                to={`/student-progress/${course.id}`}
+                className="button button-secondary"
+              >
                 {t('viewProgress')}
               </Link>
             </section>
@@ -1403,6 +1473,8 @@ export default function CoursePlayer() {
           {celebration && (
             <div
               className="learning-celebration"
+              ref={celebrationRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-labelledby="celebration-title"
@@ -1415,11 +1487,7 @@ export default function CoursePlayer() {
                 <Link className="button button-primary" to="/planner">
                   {t('viewAchievements')}
                 </Link>
-                <button
-                  className="button button-quiet"
-                  type="button"
-                  onClick={() => setCelebration('')}
-                >
+                <button className="button button-quiet" type="button" onClick={closeCelebration}>
                   {t('continueLearning')}
                 </button>
               </div>

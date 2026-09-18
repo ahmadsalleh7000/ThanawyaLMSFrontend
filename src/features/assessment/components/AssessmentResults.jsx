@@ -63,7 +63,9 @@ export default function AssessmentResults({
           const chosen = answers[item.id];
           const review = serverResult?.review?.find((entry) => entry.questionId === item.id);
           const correctOption = demo ? item.correct : review?.correctOption;
-          const correct = chosen === correctOption;
+          const correctOptions = demo ? null : review?.correctOptions;
+          const correctAnswer = demo ? null : review?.correctAnswer;
+          const correct = demo ? chosen === correctOption : Boolean(review?.correct);
           const explanation = demo
             ? language === 'ar'
               ? item.explanationAr
@@ -81,12 +83,12 @@ export default function AssessmentResults({
                 <p>
                   {text.yourAnswer}:{' '}
                   <strong>
-                    {chosen === undefined ? text.unanswered : optionText(item, chosen)}
+                    {chosen === undefined ? text.unanswered : Array.isArray(chosen) ? chosen.map((option) => optionText(item, option)).join(', ') : optionText(item, chosen)}
                   </strong>
                 </p>
                 {!correct && (
                   <p>
-                    {text.correctAnswer}: <strong>{optionText(item, correctOption)}</strong>
+                    {text.correctAnswer}: <strong>{correctAnswer || (Array.isArray(correctOptions) ? correctOptions.map((option) => optionText(item, option)).join(', ') : optionText(item, correctOption))}</strong>
                   </p>
                 )}
                 <small>

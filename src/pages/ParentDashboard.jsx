@@ -94,7 +94,10 @@ export default function ParentDashboard() {
         </div>
       </header>
       <FamilyLinkingPanel role="parent" onLinked={reload} />
-      <section className="parent-family-overview" aria-label={language === 'ar' ? 'ملخص العائلة' : 'Family overview'}>
+      <section
+        className="parent-family-overview"
+        aria-label={language === 'ar' ? 'ملخص العائلة' : 'Family overview'}
+      >
         <article className="family-overview-card">
           <small>{language === 'ar' ? 'متوسط التقدم' : 'Average progress'}</small>
           <strong>{average}%</strong>
@@ -120,6 +123,29 @@ export default function ParentDashboard() {
         <section className="parent-student-grid" aria-label={t('linkedStudents')}>
           {linkedStudents.map((student) => {
             const courses = (student.courses || []).map(getCourseById).filter(Boolean);
+            const subscription = student.subscription;
+            const subscriptionLabels =
+              language === 'ar'
+                ? {
+                    title: 'حالة الاشتراك والدفع',
+                    active: 'نشط',
+                    pending_review: 'قيد المراجعة',
+                    pending_payment: 'بانتظار الدفع',
+                    rejected: 'يحتاج متابعة',
+                    expired: 'منتهي',
+                    none: 'لا يوجد اشتراك',
+                    latest: 'آخر طلب',
+                  }
+                : {
+                    title: 'Subscription and payment',
+                    active: 'Active',
+                    pending_review: 'Under review',
+                    pending_payment: 'Payment pending',
+                    rejected: 'Needs attention',
+                    expired: 'Expired',
+                    none: 'No subscription',
+                    latest: 'Latest order',
+                  };
             return (
               <article className="parent-student-card" key={student.id}>
                 <header>
@@ -168,6 +194,35 @@ export default function ParentDashboard() {
                   ))}
                   {courses.length === 0 && <small>{t('noActiveCourses')}</small>}
                 </div>
+                {subscription && (
+                  <div className="parent-subscription-summary">
+                    <div>
+                      <small>{subscriptionLabels.title}</small>
+                      <strong>
+                        {subscriptionLabels[subscription.state] || subscription.state}
+                      </strong>
+                    </div>
+                    {subscription.current?.plan && (
+                      <span>
+                        {localizeContent(
+                          {
+                            title: subscription.current.plan.name_en,
+                            title_en: subscription.current.plan.name_en,
+                            title_ar: subscription.current.plan.name_ar,
+                          },
+                          'title',
+                          language,
+                        )}
+                      </span>
+                    )}
+                    {!subscription.current && subscription.orders?.[0] && (
+                      <span>
+                        {subscriptionLabels.latest}: {subscription.orders[0].amount}{' '}
+                        {subscription.orders[0].currency}
+                      </span>
+                    )}
+                  </div>
+                )}
                 <footer>
                   <span>
                     <Icon name="book" size={15} />

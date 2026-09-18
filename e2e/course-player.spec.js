@@ -31,11 +31,16 @@ test('lesson navigation, tabs, completion, and course completion work together',
 
   await page.getByRole('button', { name: /Variables and control flow/ }).click();
   await expect(page).toHaveURL(/lesson=lesson-2/);
-  await page.getByRole('tab', { name: 'Lesson outline' }).click();
+  const outlineTab = page.getByRole('tab', { name: 'Lesson outline' });
+  await expect(outlineTab).toBeVisible();
+  await outlineTab.click();
+  await expect(outlineTab).toHaveAttribute('aria-selected', 'true');
   await expect(
     page.getByText('A text outline has not been added for this lesson yet.'),
   ).toBeVisible();
-  await page.getByRole('tab', { name: 'Lesson resources' }).click();
+  const resourcesTab = page.getByRole('tab', { name: 'Lesson resources' });
+  await resourcesTab.click();
+  await expect(resourcesTab).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByText('This lesson has no additional resources.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Mark lesson complete' }).click();

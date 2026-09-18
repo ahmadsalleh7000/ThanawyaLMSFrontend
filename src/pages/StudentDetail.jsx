@@ -4,6 +4,7 @@ import { useCatalog } from '../features/catalog';
 import { useEngagement } from '../features/engagement';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getApiError } from '../shared/api/client';
+import { lmsApi } from '../shared/api/lmsApi';
 import { localizeContent } from '../shared/lib/localizeContent';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
@@ -16,8 +17,10 @@ export default function StudentDetail() {
   const { getCourseById } = useCatalog();
   const { getStudentReport } = useEngagement();
   const [state, setState] = useState({ status: 'loading', student: null, error: '' });
+  const [assignmentState, setAssignmentState] = useState({ status: 'loading', items: [] });
   const load = () => {
     setState({ status: 'loading', student: null, error: '' });
+    setAssignmentState({ status: 'loading', items: [] });
     getStudentReport(studentId)
       .then((student) =>
         setState(
@@ -33,10 +36,15 @@ export default function StudentDetail() {
             : { status: 'error', student: null, error: getApiError(error) },
         ),
       );
+    lmsApi
+      .parentStudentAssignments(studentId)
+      .then((items) => setAssignmentState({ status: 'ready', items: items || [] }))
+      .catch(() => setAssignmentState({ status: 'error', items: [] }));
   };
   useEffect(() => {
     let active = true;
     setState({ status: 'loading', student: null, error: '' });
+    setAssignmentState({ status: 'loading', items: [] });
     getStudentReport(studentId)
       .then((student) => {
         if (active)
@@ -53,6 +61,14 @@ export default function StudentDetail() {
               ? { status: 'not-found', student: null, error: '' }
               : { status: 'error', student: null, error: getApiError(error) },
           );
+      });
+    lmsApi
+      .parentStudentAssignments(studentId)
+      .then((items) => {
+        if (active) setAssignmentState({ status: 'ready', items: items || [] });
+      })
+      .catch(() => {
+        if (active) setAssignmentState({ status: 'error', items: [] });
       });
     return () => {
       active = false;
@@ -237,6 +253,45 @@ export default function StudentDetail() {
             <p className="parent-inline-empty">{t('noActiveCourses')}</p>
           )}
         </div>
+      </section>
+      <section className="parent-report-section parent-assignment-report">
+        <div className="parent-section-heading">
+          <div>
+            <small>{language === 'ar' ? 'متابعة المهام' : 'Assignment follow-up'}</small>
+            <h2>{language === 'ar' ? 'المهام الدراسية' : 'Assignments'}</h2>
+          </div>
+          <span className="parent-report-count">{assignmentState.items.length}</span>
+        </div>
+        {assignmentState.status === 'loading' ? (
+          <p className="parent-inline-empty">{t('loading')}</p>
+        ) : assignmentState.status === 'error' ? (
+          <p className="parent-inline-empty">
+            {language === 'ar' ? 'تعذر تحميل حالة المهام.' : 'Assignment status is temporarily unavailable.'}
+          </p>
+        ) : assignmentState.items.length ? (
+          <div className="parent-assignment-list">
+            {assignmentState.items.map((assignment) => {
+              const statusLabels =
+                language === 'ar'
+                  ? { ready: 'لم يبدأ', submitted: 'قيد المراجعة', graded: 'تم التصحيح', returned: 'يحتاج تعديل' }
+                  : { ready: 'Not started', submitted: 'Under review', graded: 'Graded', returned: 'Revision requested' };
+              return (
+                <article key={assignment.id}>
+                  <div>
+                    <strong>{language === 'ar' ? assignment.title : assignment.titleEn}</strong>
+                    <small>{language === 'ar' ? assignment.course : assignment.courseEn}</small>
+                  </div>
+                  <div className={`parent-assignment-status is-${assignment.status}`}>
+                    <span>{statusLabels[assignment.status] || assignment.status}</span>
+                    {assignment.score !== null && assignment.score !== undefined && <strong>{assignment.score}%</strong>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="parent-inline-empty">{language === 'ar' ? 'لا توجد مهام منشورة.' : 'No published assignments yet.'}</p>
+        )}
       </section>
       <div className="parent-detail-columns">
         <section className="parent-report-section">

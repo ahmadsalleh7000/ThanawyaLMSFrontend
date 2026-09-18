@@ -11,6 +11,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { localizeContent } from '../shared/lib/localizeContent';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
+import { formatLocalizedDate } from '../shared/lib/formatLocale';
 
 const copy = {
   en: {
@@ -131,7 +132,7 @@ export default function Certificate() {
     : assessmentResult?.submittedAt
       ? new Date(assessmentResult.submittedAt)
       : new Date();
-  const date = new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(issuedDate);
+  const date = formatLocalizedDate(issuedDate, language, { dateStyle: 'long' });
   const credentialId =
     remoteCertificate?.id ||
     `DEMO-${id.replace(/[^a-z0-9]/gi, '').toUpperCase()}-${assessmentResult?.percent || 0}`;

@@ -43,9 +43,9 @@ test('public home records the current conversion destinations', async ({ page })
     'href',
     '/#grades',
   );
-  await expect(finalCta.getByRole('link', { name: 'Create free account' })).toHaveAttribute(
+  await expect(finalCta.getByRole('link', { name: 'Watch a free lesson' })).toHaveAttribute(
     'href',
-    '/register',
+    '/courses',
   );
 });
 

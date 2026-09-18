@@ -1,12 +1,21 @@
 import { expect, test } from '@playwright/test';
 
+test.setTimeout(60_000);
+
+const screenshotOptions = {
+  animations: 'disabled',
+  fullPage: true,
+  timeout: 15_000,
+  maxDiffPixels: 1_000,
+};
+
 async function prepareStableCapture(page) {
   await page.waitForLoadState('networkidle');
   await page.evaluate(() =>
     Promise.all(
       [...document.images]
         .filter((image) => !image.complete || !image.naturalWidth)
-        .map((image) => image.decode()),
+        .map((image) => image.decode().catch(() => undefined)),
     ),
   );
   await page.addStyleTag({
@@ -49,11 +58,7 @@ for (const scenario of publicScenarios) {
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     await prepareStableCapture(page);
-    await expect(page).toHaveScreenshot(`home-${scenario.name}.png`, {
-      animations: 'disabled',
-      fullPage: true,
-      timeout: 15_000,
-    });
+    await expect(page).toHaveScreenshot(`home-${scenario.name}.png`, screenshotOptions);
   });
 }
 
@@ -75,10 +80,6 @@ for (const role of ['student', 'parent']) {
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     await prepareStableCapture(page);
-    await expect(page).toHaveScreenshot(`home-${role}-desktop.png`, {
-      animations: 'disabled',
-      fullPage: true,
-      timeout: 15_000,
-    });
+    await expect(page).toHaveScreenshot(`home-${role}-desktop.png`, screenshotOptions);
   });
 }

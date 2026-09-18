@@ -9,6 +9,7 @@ import Clock3 from 'lucide-react/dist/esm/icons/clock-3.mjs';
 import Code2 from 'lucide-react/dist/esm/icons/code-2.mjs';
 import Download from 'lucide-react/dist/esm/icons/download.mjs';
 import Filter from 'lucide-react/dist/esm/icons/list-filter.mjs';
+import Flag from 'lucide-react/dist/esm/icons/flag.mjs';
 import Eye from 'lucide-react/dist/esm/icons/eye.mjs';
 import EyeOff from 'lucide-react/dist/esm/icons/eye-off.mjs';
 import LockKeyhole from 'lucide-react/dist/esm/icons/lock-keyhole.mjs';
@@ -32,6 +33,12 @@ import UserRound from 'lucide-react/dist/esm/icons/user-round.mjs';
 import WalletCards from 'lucide-react/dist/esm/icons/wallet-cards.mjs';
 import ReceiptText from 'lucide-react/dist/esm/icons/receipt-text.mjs';
 import House from 'lucide-react/dist/esm/icons/house.mjs';
+import Maximize2 from 'lucide-react/dist/esm/icons/maximize-2.mjs';
+import Minimize2 from 'lucide-react/dist/esm/icons/minimize-2.mjs';
+import MessageCircle from 'lucide-react/dist/esm/icons/message-circle.mjs';
+import Reply from 'lucide-react/dist/esm/icons/reply.mjs';
+import Trash2 from 'lucide-react/dist/esm/icons/trash-2.mjs';
+import Ellipsis from 'lucide-react/dist/esm/icons/ellipsis.mjs';
 
 const icons = {
   arrow: ArrowRight,
@@ -48,6 +55,7 @@ const icons = {
   eye: Eye,
   eyeOff: EyeOff,
   filter: Filter,
+  flag: Flag,
   lock: LockKeyhole,
   moon: Moon,
   login: LogIn,
@@ -67,6 +75,12 @@ const icons = {
   wallet: WalletCards,
   receipt: ReceiptText,
   home: House,
+  maximize: Maximize2,
+  minimize: Minimize2,
+  comment: MessageCircle,
+  reply: Reply,
+  trash: Trash2,
+  more: Ellipsis,
   x: X,
 };
 

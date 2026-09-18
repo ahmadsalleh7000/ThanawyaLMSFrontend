@@ -5,6 +5,7 @@ import { useCatalog } from '../features/catalog';
 import { useLearning } from '../features/learning';
 import { useEngagement } from '../features/engagement';
 import FamilyLinkingPanel from '../features/engagement/components/FamilyLinkingPanel';
+import DashboardAnnouncements from '../features/engagement/components/DashboardAnnouncements';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizeContent } from '../shared/lib/localizeContent';
 import Icon from '../shared/ui/Icon';
@@ -17,11 +18,14 @@ import {
 } from '../features/learning/components/DashboardOverview';
 import DashboardCourseGrid from '../features/learning/components/DashboardCourseGrid';
 import DashboardAnalyticsRow from '../features/learning/components/DashboardAnalyticsRow';
+import WeakTopicRecommendations from '../features/learning/components/WeakTopicRecommendations';
 import WeeklyActivityChart from '../features/learning/components/WeeklyActivityChart';
 import GoalTracker from '../features/learning/components/GoalTracker';
 import '../styles/dashboard-analytics.css';
 import '../styles/weekly-activity-chart.css';
 import '../styles/goal-tracker.css';
+import '../styles/dashboard-announcements.css';
+import '../styles/weak-topic-recommendations.css';
 
 const copy = {
   en: {
@@ -64,6 +68,7 @@ const copy = {
     achievementProgress: '{progress} of {target}',
     earned: 'Earned',
     credentials: 'View certificates',
+    assessmentHistory: 'Assessment history',
   },
   ar: {
     eyebrow: 'مساحة تعلمك',
@@ -105,6 +110,7 @@ const copy = {
     achievementProgress: '{progress} من {target}',
     earned: 'مكتمل',
     credentials: 'عرض الشهادات',
+    assessmentHistory: 'سجل التقييمات',
   },
 };
 
@@ -189,6 +195,7 @@ export default function Dashboard() {
         completedCount={completedCount}
         lessonCount={lessonCount}
       />
+      <DashboardAnnouncements />
       <DashboardAnalyticsRow
         streakDays={learningSummary?.streak ?? 0}
         totalMinutes={learningSummary?.totalMinutes ?? 0}
@@ -196,6 +203,7 @@ export default function Dashboard() {
         averageProgress={averageProgress}
       />
       <WeeklyActivityChart weeklyActivity={learningSummary?.weeklyActivity} />
+      <WeakTopicRecommendations />
       <GoalTracker
         goals={learningSummary?.goals || []}
         onAddGoal={(newGoal) => {
@@ -297,6 +305,10 @@ export default function Dashboard() {
         <Link to="/credentials">
           <Icon name="award" />
           {text.credentials}
+        </Link>
+        <Link to="/assessment-history">
+          <Icon name="chart" />
+          {text.assessmentHistory}
         </Link>
       </nav>
     </main>

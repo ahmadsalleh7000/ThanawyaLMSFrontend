@@ -28,9 +28,37 @@ function buildHomeSectionNavigation(t) {
   ];
 }
 
+function getThemeToggleCopy(language, themePreference, theme) {
+  const isArabic = language === 'ar';
+  const current =
+    themePreference === 'system'
+      ? isArabic
+        ? `النظام (${theme === 'dark' ? 'داكن' : 'فاتح'})`
+        : `System (${theme})`
+      : isArabic
+        ? themePreference === 'dark'
+          ? 'داكن'
+          : 'فاتح'
+        : themePreference;
+  const next =
+    themePreference === 'dark'
+      ? isArabic
+        ? 'النظام'
+        : 'system mode'
+      : themePreference === 'system'
+        ? isArabic
+          ? 'الفاتح'
+          : 'light mode'
+        : isArabic
+          ? 'الداكن'
+          : 'dark mode';
+
+  return isArabic ? `الوضع الحالي: ${current}. التبديل إلى ${next}` : `Current theme: ${current}. Switch to ${next}`;
+}
+
 export default function SiteHeader() {
   const { t, language, toggleLanguage } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, themePreference, toggleTheme } = useTheme();
   const { user, logout, notifications } = useAuth();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -38,6 +66,7 @@ export default function SiteHeader() {
   const links = buildNavigation(t);
   const homeSectionLinks = buildHomeSectionNavigation(t);
   const showHomeSections = location.pathname === '/' && !user;
+  const themeToggleLabel = getThemeToggleCopy(language, themePreference, theme);
 
   useEffect(() => setMobileOpen(false), [location.pathname, location.search, location.hash]);
 
@@ -109,26 +138,10 @@ export default function SiteHeader() {
               onClick={toggleTheme}
               className="theme-toggle"
               type="button"
-              aria-label={
-                language === 'ar'
-                  ? theme === 'dark'
-                    ? 'تفعيل الوضع الفاتح'
-                    : 'تفعيل الوضع الداكن'
-                  : theme === 'dark'
-                    ? 'Switch to light mode'
-                    : 'Switch to dark mode'
-              }
-              title={
-                language === 'ar'
-                  ? theme === 'dark'
-                    ? 'الوضع الفاتح'
-                    : 'الوضع الداكن'
-                  : theme === 'dark'
-                    ? 'Light mode'
-                    : 'Dark mode'
-              }
+              aria-label={themeToggleLabel}
+              title={themeToggleLabel}
             >
-              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+              <Icon name={themePreference === 'system' ? 'refresh' : theme === 'dark' ? 'sun' : 'moon'} size={16} />
             </button>
             <button onClick={toggleLanguage} className="language-toggle" type="button">
               <span className="language-icon" aria-hidden="true">
@@ -156,18 +169,47 @@ export default function SiteHeader() {
                     </span>
                   </summary>
                   <div className="nav-user-popover">
-                    <NavLink to="/dashboard"><Icon name="dashboard" size={16} /><span>{t('dashboard')}</span></NavLink>
-                    <NavLink to="/my-courses"><Icon name="book" size={16} /><span>{t('myCourses')}</span></NavLink>
+                    <NavLink to="/dashboard">
+                      <Icon name="dashboard" size={16} />
+                      <span>{t('dashboard')}</span>
+                    </NavLink>
+                    <NavLink to="/my-courses">
+                      <Icon name="book" size={16} />
+                      <span>{t('myCourses')}</span>
+                    </NavLink>
                     {user.role === 'student' && (
-                      <NavLink to="/planner"><Icon name="calendar" size={16} /><span>{t('learningPlanner')}</span></NavLink>
+                      <>
+                        <NavLink to="/planner">
+                          <Icon name="calendar" size={16} />
+                          <span>{t('learningPlanner')}</span>
+                        </NavLink>
+                        <NavLink to="/calendar">
+                          <Icon name="calendar" size={16} />
+                          <span>{t('learningCalendar')}</span>
+                        </NavLink>
+                        <NavLink to="/assessment-history">
+                          <Icon name="chart" size={16} />
+                          <span>{t('assessmentHistory')}</span>
+                        </NavLink>
+                      </>
                     )}
                     {user.role === 'parent' && (
-                      <NavLink to="/parent-dashboard"><Icon name="users" size={16} /><span>{t('parentDashboard')}</span></NavLink>
+                      <NavLink to="/parent-dashboard">
+                        <Icon name="users" size={16} />
+                        <span>{t('parentDashboard')}</span>
+                      </NavLink>
                     )}
-                    <NavLink to="/profile"><Icon name="user" size={16} /><span>{t('profile')}</span></NavLink>
-                    <NavLink to="/support"><Icon name="help" size={16} /><span>{t('support')}</span></NavLink>
+                    <NavLink to="/profile">
+                      <Icon name="user" size={16} />
+                      <span>{t('profile')}</span>
+                    </NavLink>
+                    <NavLink to="/support">
+                      <Icon name="help" size={16} />
+                      <span>{t('support')}</span>
+                    </NavLink>
                     <button onClick={logout} className="logout-link" type="button">
-                      <Icon name="logout" size={16} /><span>{t('logout')}</span>
+                      <Icon name="logout" size={16} />
+                      <span>{t('logout')}</span>
                     </button>
                   </div>
                 </details>

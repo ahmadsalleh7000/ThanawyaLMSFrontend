@@ -62,6 +62,45 @@ export const lmsApi = {
   enrollFree: (courseId) => apiClient.post(`/courses/${courseId}/enroll`).then(({ data }) => data),
   learning: () => apiClient.get('/me/learning').then(({ data }) => data),
   learningSummary: () => apiClient.get('/me/learning-summary').then(({ data }) => data.data),
+  weakTopicRecommendations: () =>
+    apiClient.get('/me/recommendations/weak-topics').then(({ data }) => data.data ?? []),
+  assessmentHistory: (params = {}) =>
+    apiClient.get('/me/assessment-attempts', { params }).then(({ data }) => data),
+  subscription: () => apiClient.get('/me/subscription').then(({ data }) => data.data),
+  teacherCourses: () => apiClient.get('/teacher/courses').then(({ data }) => data.data ?? data),
+  teacherCourse: (courseId) =>
+    apiClient.get(`/teacher/courses/${courseId}`).then(({ data }) => data.data ?? data),
+  teacherQuestions: () => apiClient.get('/teacher/questions').then(({ data }) => data.data ?? data),
+  teacherReplyToQuestion: (courseId, lessonSlug, commentId, content) =>
+    apiClient
+      .post(`/teacher/courses/${courseId}/lessons/${lessonSlug}/comments/${commentId}/reply`, {
+        content,
+      })
+      .then(({ data }) => data.data ?? data),
+  teacherCourseOutcomes: (courseId) =>
+    apiClient.get(`/teacher/courses/${courseId}/outcomes`).then(({ data }) => data.data ?? data),
+  teacherCourseAnalytics: (courseId) =>
+    apiClient.get(`/teacher/courses/${courseId}/analytics`).then(({ data }) => data.data ?? data),
+  teacherCourseGradebook: (courseId) =>
+    apiClient.get(`/teacher/courses/${courseId}/gradebook`).then(({ data }) => data.data ?? data),
+  teacherCourseGradebookExport: (courseId) =>
+    apiClient.get(`/teacher/courses/${courseId}/gradebook/export`, { responseType: 'blob' }),
+  teacherReviewAssessmentAttempt: (courseId, attemptId, details) =>
+    apiClient
+      .patch(`/teacher/courses/${courseId}/attempts/${attemptId}/review`, details)
+      .then(({ data }) => data.data ?? data),
+  teacherAssignmentSubmissions: (courseId) =>
+    apiClient
+      .get(`/teacher/courses/${courseId}/assignments/submissions`)
+      .then(({ data }) => data.data ?? data),
+  teacherGradeAssignmentSubmission: (courseId, submissionId, details) =>
+    apiClient
+      .patch(`/teacher/courses/${courseId}/assignments/submissions/${submissionId}/grade`, details)
+      .then(({ data }) => data.data ?? data),
+  teacherEscalateToGuardians: (courseId, studentId, reason) =>
+    apiClient
+      .post(`/teacher/courses/${courseId}/students/${studentId}/guardian-escalation`, { reason })
+      .then(({ data }) => data.data ?? data),
   planner: () => apiClient.get('/student/planner').then(({ data }) => data.data),
   setLeaderboardPreference: (enabled) =>
     apiClient.put('/student/planner/leaderboard', { enabled }).then(({ data }) => data.data),
@@ -85,6 +124,61 @@ export const lmsApi = {
     apiClient
       .post(`/courses/${courseId}/lessons/${lessonId}/practice/${trainingId}`, { answers })
       .then(({ data }) => data.data),
+  lessonFeedback: (courseId, lessonId) =>
+    apiClient
+      .get(`/courses/${courseId}/lessons/${lessonId}/feedback`)
+      .then(({ data }) => data.data ?? data),
+  submitLessonFeedback: (courseId, lessonId, details) =>
+    apiClient
+      .put(`/courses/${courseId}/lessons/${lessonId}/feedback`, details)
+      .then(({ data }) => data.data ?? data),
+  lessonComments: (courseId, lessonId, page = 1) =>
+    apiClient
+      .get(`/courses/${courseId}/lessons/${lessonId}/comments`, { params: { page } })
+      .then(({ data }) => data),
+  courseDiscussion: (courseId, page = 1) =>
+    apiClient.get(`/courses/${courseId}/discussion`, { params: { page } }).then(({ data }) => data),
+  createCourseDiscussion: (courseId, content) =>
+    apiClient.post(`/courses/${courseId}/discussion`, { content }).then(({ data }) => data.data),
+  replyToCourseDiscussion: (courseId, commentId, content) =>
+    apiClient
+      .post(`/courses/${courseId}/discussion/${commentId}/replies`, { content })
+      .then(({ data }) => data.data),
+  createLessonComment: (courseId, lessonId, content) =>
+    apiClient
+      .post(`/courses/${courseId}/lessons/${lessonId}/comments`, { content })
+      .then(({ data }) => data.data),
+  replyToLessonComment: (courseId, lessonId, commentId, content) =>
+    apiClient
+      .post(`/courses/${courseId}/lessons/${lessonId}/comments/${commentId}/replies`, {
+        content,
+      })
+      .then(({ data }) => data.data),
+  updateLessonComment: (courseId, lessonId, commentId, content) =>
+    apiClient
+      .patch(`/courses/${courseId}/lessons/${lessonId}/comments/${commentId}`, { content })
+      .then(({ data }) => data.data),
+  deleteLessonComment: (courseId, lessonId, commentId) =>
+    apiClient.delete(`/courses/${courseId}/lessons/${lessonId}/comments/${commentId}`),
+  reportLessonComment: (courseId, lessonId, commentId, details) =>
+    apiClient
+      .post(`/courses/${courseId}/lessons/${lessonId}/comments/${commentId}/reports`, details)
+      .then(({ data }) => data.data ?? data),
+  assignment: (courseId, lessonId, assignmentId) =>
+    apiClient
+      .get(`/courses/${courseId}/lessons/${lessonId}/assignments/${assignmentId}`)
+      .then(({ data }) => data.data ?? data),
+  submitAssignment: (courseId, lessonId, assignmentId, details) => {
+    const form = new globalThis.FormData();
+    if (details.body) form.append('body', details.body);
+    if (details.file) form.append('file', details.file);
+    return apiClient
+      .post(
+        `/courses/${courseId}/lessons/${lessonId}/assignments/${assignmentId}/submissions`,
+        form,
+      )
+      .then(({ data }) => data.data ?? data);
+  },
   assessment: (courseId) =>
     apiClient.get(`/courses/${courseId}/assessment`).then(({ data }) => data),
   startAssessment: (courseId) =>
@@ -101,6 +195,10 @@ export const lmsApi = {
   students: () => apiClient.get('/parent/students').then(({ data }) => data.data ?? data),
   student: (studentId) =>
     apiClient.get(`/parent/students/${studentId}`).then(({ data }) => data.data ?? data),
+  parentStudentAssignments: (studentId) =>
+    apiClient
+      .get(`/parent/students/${studentId}/assignments`)
+      .then(({ data }) => data.data ?? data),
   createStudentLinkCode: () => apiClient.post('/student/link-code').then(({ data }) => data.data),
   studentLinkRequests: () => apiClient.get('/student/link-requests').then(({ data }) => data.data),
   studentGuardianInvitations: () =>
@@ -129,6 +227,7 @@ export const lmsApi = {
   wishlist: () => apiClient.get('/me/wishlist').then(({ data }) => data.data ?? data),
   toggleWishlist: (courseId) => apiClient.post(`/me/wishlist/${courseId}`).then(({ data }) => data),
   notifications: () => apiClient.get('/me/notifications').then(({ data }) => data.data ?? data),
+  announcements: () => apiClient.get('/me/announcements').then(({ data }) => data.data),
   markNotificationRead: (notificationId) =>
     apiClient
       .patch(`/me/notifications/${notificationId}/read`)

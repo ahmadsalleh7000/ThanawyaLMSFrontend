@@ -1,6 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import DatePicker, { registerLocale } from 'react-datepicker';
-import { ar, enUS } from 'date-fns/locale';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RegistrationField from '../features/auth/components/RegistrationField';
 import RegistrationProgress from '../features/auth/components/RegistrationProgress';
@@ -12,11 +10,7 @@ import { normalizeEgyptianPhone } from '../shared/lib/egyptianPhone';
 import Icon from '../shared/ui/Icon';
 import AppAlert from '../shared/ui/AppAlert';
 import { lmsApi } from '../shared/api/lmsApi';
-import 'react-datepicker/dist/react-datepicker.css';
 import '../styles/registration.css';
-
-registerLocale('ar', ar);
-registerLocale('en', enUS);
 
 const initialForm = {
   name: '',
@@ -82,30 +76,6 @@ function clearRegistrationDraft() {
   }
 }
 
-function formatTransferDateTime(date) {
-  if (!date) return '';
-  const pad = (value) => String(value).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
-    date.getHours(),
-  )}:${pad(date.getMinutes())}`;
-}
-
-function parseTransferDateTime(value) {
-  if (!value) return null;
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
-}
-
-const arabicWeekdayAbbreviations = {
-  الأحد: 'أحد',
-  الاثنين: 'اثن',
-  الثلاثاء: 'ثلا',
-  الأربعاء: 'أرب',
-  الخميس: 'خمي',
-  الجمعة: 'جمع',
-  السبت: 'سبت',
-};
-
 export default function Register() {
   const { t, language } = useLanguage();
   const { register } = useAuth();
@@ -133,7 +103,8 @@ export default function Register() {
   const stepHeadingRef = useRef(null);
   const validationRun = useRef(0);
   const selectedPlan = useMemo(
-    () => paymentOptions.plans.find((plan) => String(plan.id) === String(form.subscription_plan_id)),
+    () =>
+      paymentOptions.plans.find((plan) => String(plan.id) === String(form.subscription_plan_id)),
     [form.subscription_plan_id, paymentOptions.plans],
   );
   const formatMoney = (amount, currency = selectedPlan?.currency || 'EGP') =>
@@ -224,23 +195,26 @@ export default function Register() {
     firstError?.focus();
   }, [errors, step]);
 
-  const realtimeValidationError = (key, error) => {
-    const message = String(error?.response?.data?.message || '');
-    const fieldMessages = error?.response?.data?.errors?.value;
-    const first = Array.isArray(fieldMessages) ? fieldMessages[0] : fieldMessages || message;
-    if (/required/i.test(first)) return '';
-    if (/taken|unique|already/i.test(first)) {
-      if (key === 'email') return t('emailAlreadyRegistered');
-      if (key === 'student_phone') return t('studentPhoneAlreadyRegistered');
-      if (key === 'transaction_id') return t('transactionAlreadyUsed');
-    }
-    if (key === 'parent_phone' && /different/i.test(first)) return t('phoneNumbersMustDiffer');
-    if (key === 'email') return t('validEmailRequired');
-    if (key === 'student_phone') return t('validStudentPhoneRequired');
-    if (key === 'parent_phone') return t('validGuardianPhoneRequired');
-    if (key === 'transaction_id') return t('transactionRequired');
-    return t('registrationInvalidDataError');
-  };
+  const realtimeValidationError = useCallback(
+    (key, error) => {
+      const message = String(error?.response?.data?.message || '');
+      const fieldMessages = error?.response?.data?.errors?.value;
+      const first = Array.isArray(fieldMessages) ? fieldMessages[0] : fieldMessages || message;
+      if (/required/i.test(first)) return '';
+      if (/taken|unique|already/i.test(first)) {
+        if (key === 'email') return t('emailAlreadyRegistered');
+        if (key === 'student_phone') return t('studentPhoneAlreadyRegistered');
+        if (key === 'transaction_id') return t('transactionAlreadyUsed');
+      }
+      if (key === 'parent_phone' && /different/i.test(first)) return t('phoneNumbersMustDiffer');
+      if (key === 'email') return t('validEmailRequired');
+      if (key === 'student_phone') return t('validStudentPhoneRequired');
+      if (key === 'parent_phone') return t('validGuardianPhoneRequired');
+      if (key === 'transaction_id') return t('transactionRequired');
+      return t('registrationInvalidDataError');
+    },
+    [t],
+  );
 
   useEffect(() => {
     const values = {
@@ -303,7 +277,14 @@ export default function Register() {
     }, 550);
 
     return () => globalThis.clearTimeout(timer);
-  }, [form.email, form.parent_phone, form.student_phone, form.transaction_id, t]);
+  }, [
+    form.email,
+    form.parent_phone,
+    form.student_phone,
+    form.transaction_id,
+    realtimeValidationError,
+    t,
+  ]);
 
   const field = (key) => (event) => {
     const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
@@ -364,7 +345,8 @@ export default function Register() {
       if (!normalizeEgyptianPhone(form.student_phone))
         next.student_phone = t('validStudentPhoneRequired');
       if (!['grade-1', 'grade-2'].includes(form.grade)) next.grade = t('gradeRequired');
-      if (!['semester-1', 'semester-2'].includes(form.semester)) next.semester = t('semesterRequired');
+      if (!['semester-1', 'semester-2'].includes(form.semester))
+        next.semester = t('semesterRequired');
     }
     if (targetStep === 1) {
       const studentPhone = normalizeEgyptianPhone(form.student_phone);
@@ -520,11 +502,19 @@ export default function Register() {
             </span>
             <div>
               <p className="eyebrow">
-                {t(isApprovedRegistration ? 'registrationApprovedEyebrow' : 'registrationSubmitted')}
+                {t(
+                  isApprovedRegistration ? 'registrationApprovedEyebrow' : 'registrationSubmitted',
+                )}
               </p>
-              <h1 id="registration-success-title">{t(isApprovedRegistration ? 'registrationActivated' : 'registrationComplete')}</h1>
+              <h1 id="registration-success-title">
+                {t(isApprovedRegistration ? 'registrationActivated' : 'registrationComplete')}
+              </h1>
               <p>
-                {t(isApprovedRegistration ? 'registrationApprovedMessage' : 'registrationPendingMessage').replace('{name}', form.name.trim().split(' ')[0])}
+                {t(
+                  isApprovedRegistration
+                    ? 'registrationApprovedMessage'
+                    : 'registrationPendingMessage',
+                ).replace('{name}', form.name.trim().split(' ')[0])}
               </p>
             </div>
           </div>
@@ -544,7 +534,9 @@ export default function Register() {
           </div>
           <div className="registration-success-next">
             <span>{t('successNextStep')}</span>
-            <strong>{t(isApprovedRegistration ? 'successLoginNextStep' : 'successApprovalNextStep')}</strong>
+            <strong>
+              {t(isApprovedRegistration ? 'successLoginNextStep' : 'successApprovalNextStep')}
+            </strong>
           </div>
           <div className="registration-success-actions">
             <Link className="button button-primary" to={isApprovedRegistration ? '/login' : '/'}>
@@ -924,9 +916,7 @@ export default function Register() {
                               </span>
                               <span className="registration-option-copy">
                                 <strong>{language === 'ar' ? plan.nameAr : plan.nameEn}</strong>
-                                <small>
-                                  {formatMoney(plan.price, plan.currency)}
-                                </small>
+                                <small>{formatMoney(plan.price, plan.currency)}</small>
                               </span>
                               <span className="registration-option-check" aria-hidden="true">
                                 <Icon name="check" size={13} />
@@ -970,7 +960,11 @@ export default function Register() {
                                 dir="ltr"
                               />
                               {promoQuote ? (
-                                <button type="button" className="button button-secondary registration-promo-action is-remove" onClick={removePromoCode}>
+                                <button
+                                  type="button"
+                                  className="button button-secondary registration-promo-action is-remove"
+                                  onClick={removePromoCode}
+                                >
                                   {t('removePromoCode')}
                                 </button>
                               ) : (
@@ -990,11 +984,15 @@ export default function Register() {
                           <div className="registration-price-summary" aria-live="polite">
                             <span>
                               <small>{t('subscriptionSubtotal')}</small>
-                              <strong>{formatMoney(selectedPlan?.price, selectedPlan?.currency)}</strong>
+                              <strong>
+                                {formatMoney(selectedPlan?.price, selectedPlan?.currency)}
+                              </strong>
                             </span>
                             <span className="has-discount">
                               <small>{t('promoDiscount')}</small>
-                              <strong>- {formatMoney(promoQuote.discount, promoQuote.currency)}</strong>
+                              <strong>
+                                - {formatMoney(promoQuote.discount, promoQuote.currency)}
+                              </strong>
                             </span>
                             <span>
                               <small>{t('amountToTransfer')}</small>
@@ -1033,9 +1031,15 @@ export default function Register() {
                       <RegistrationField
                         label={t('choosePaymentMethod')}
                         error={errors.payment_channel}
-                        hint={isZeroDue ? t('promoCoversPaymentMethodHint') : t('paymentDestinationHint')}
+                        hint={
+                          isZeroDue
+                            ? t('promoCoversPaymentMethodHint')
+                            : t('paymentDestinationHint')
+                        }
                       >
-                        <div className={`registration-payment-methods${isZeroDue ? ' is-disabled' : ''}`}>
+                        <div
+                          className={`registration-payment-methods${isZeroDue ? ' is-disabled' : ''}`}
+                        >
                           {paymentOptions.paymentMethods.map((method) => (
                             <label
                               key={method.code}
@@ -1092,7 +1096,9 @@ export default function Register() {
                           </div>
                         </div>
                       )}
-                      <div className={`registration-transfer-grid${isZeroDue ? ' is-disabled' : ''}`}>
+                      <div
+                        className={`registration-transfer-grid${isZeroDue ? ' is-disabled' : ''}`}
+                      >
                         <RegistrationField
                           label={t('transactionId')}
                           error={errors.transaction_id}
@@ -1128,29 +1134,12 @@ export default function Register() {
                           />
                         </RegistrationField>
                         <RegistrationField label={t('transferDate')} error={errors.transferred_at}>
-                          <DatePicker
-                            selected={parseTransferDateTime(form.transferred_at)}
-                            onChange={(date) => {
-                              setForm((current) => ({
-                                ...current,
-                                transferred_at: formatTransferDateTime(date),
-                              }));
-                              setErrors((current) => ({ ...current, transferred_at: '' }));
-                            }}
-                            locale={language === 'ar' ? 'ar' : 'en'}
-                            showTimeSelect
-                            timeFormat="HH:mm"
-                            timeIntervals={5}
-                            dateFormat={language === 'ar' ? 'd MMMM yyyy، HH:mm' : 'MMM d, yyyy, HH:mm'}
-                            formatWeekDay={(day) =>
-                              language === 'ar' ? arabicWeekdayAbbreviations[day] || day.slice(0, 3) : day.slice(0, 3)
-                            }
-                            placeholderText={language === 'ar' ? 'اختر وقت التحويل' : 'Select transfer time'}
+                          <input
+                            type="datetime-local"
+                            value={form.transferred_at}
+                            onChange={field('transferred_at')}
                             className="registration-date-picker-input"
-                            wrapperClassName="registration-date-picker"
-                            calendarClassName="registration-date-calendar"
-                            popperClassName="registration-date-popper"
-                            isClearable
+                            dir="ltr"
                             required={!isZeroDue}
                             disabled={isZeroDue}
                           />
@@ -1171,7 +1160,10 @@ export default function Register() {
                               <span>{t('promoCoveredNoPayment')}</span>
                             </div>
                           ) : (
-                            <label className="registration-receipt-upload" htmlFor="registration-receipt">
+                            <label
+                              className="registration-receipt-upload"
+                              htmlFor="registration-receipt"
+                            >
                               <Icon name="upload" size={20} />
                               <span>{form.receipt?.name || t('chooseReceiptFile')}</span>
                               <input
@@ -1270,19 +1262,23 @@ export default function Register() {
                     <dl>
                       <div>
                         <dt>{t('chooseSubscriptionPlan')}</dt>
-                        <dd>
-                          {language === 'ar' ? selectedPlan?.nameAr : selectedPlan?.nameEn}
-                        </dd>
+                        <dd>{language === 'ar' ? selectedPlan?.nameAr : selectedPlan?.nameEn}</dd>
                       </div>
                       <div>
                         <dt>{t('amountToTransfer')}</dt>
-                        <dd>{formatMoney(promoQuote?.total ?? selectedPlan?.price, selectedPlan?.currency)}</dd>
+                        <dd>
+                          {formatMoney(
+                            promoQuote?.total ?? selectedPlan?.price,
+                            selectedPlan?.currency,
+                          )}
+                        </dd>
                       </div>
                       {promoQuote && (
                         <div>
                           <dt>{t('promoCode')}</dt>
                           <dd dir="ltr">
-                            {promoQuote.code} · -{formatMoney(promoQuote.discount, promoQuote.currency)}
+                            {promoQuote.code} · -
+                            {formatMoney(promoQuote.discount, promoQuote.currency)}
                           </dd>
                         </div>
                       )}

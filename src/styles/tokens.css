@@ -25,6 +25,55 @@
   --color-error-light: #fff1f0;
   --color-info: #1d4ed8;
   --color-info-light: #eaf2ff;
+  --color-focus-ring: rgba(29, 78, 216, 0.24);
+
+  /* Semantic surface tokens keep page-level theme overrides consistent. */
+  --ui-page: var(--color-background);
+  --ui-surface: var(--color-surface);
+  --ui-surface-raised: #fffdf7;
+  --ui-surface-muted: var(--color-surface-subtle);
+  --ui-text: var(--color-text-primary);
+  --ui-text-muted: var(--color-text-muted);
+  --ui-border: var(--color-border);
+  --ui-border-strong: var(--color-border-strong);
+  --ui-control: #fff;
+  --ui-control-hover: var(--color-primary-light);
+  --ui-focus: var(--color-focus-ring);
+
+  --font-arabic: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-latin: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-body: 1.65;
+  --line-height-arabic: 1.85;
+  --type-display: clamp(2.25rem, 4.5vw, 3.75rem);
+  --type-h1: clamp(1.9rem, 3.5vw, 3rem);
+  --type-h2: clamp(1.45rem, 2.6vw, 2rem);
+  --type-h3: clamp(1.18rem, 2vw, 1.45rem);
+  --type-h4: 1.05rem;
+  --type-body-lg: 1.06rem;
+  --type-body: 1rem;
+  --type-body-sm: 0.9rem;
+  --type-label: 0.82rem;
+  --type-caption: 0.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
   /* Compatibility aliases keep existing features stable while using the new system. */
   --brand-navy: #10243f;
@@ -64,10 +113,6 @@
   --study-line: rgba(31, 79, 143, 0.09);
   --surface: var(--color-surface);
   --canvas: var(--color-background);
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.04);
   --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 28px 70px rgba(2, 8, 23, 0.16);
@@ -118,6 +163,19 @@
   --color-error-light: rgba(248, 113, 113, 0.13);
   --color-info: #93c5fd;
   --color-info-light: rgba(147, 197, 253, 0.14);
+  --color-focus-ring: rgba(147, 197, 253, 0.32);
+
+  --ui-page: var(--color-background);
+  --ui-surface: var(--color-surface);
+  --ui-surface-raised: #2d2d30;
+  --ui-surface-muted: var(--color-surface-subtle);
+  --ui-text: var(--color-text-primary);
+  --ui-text-muted: var(--color-text-muted);
+  --ui-border: var(--color-border);
+  --ui-border-strong: var(--color-border-strong);
+  --ui-control: #252526;
+  --ui-control-hover: rgba(55, 148, 255, 0.16);
+  --ui-focus: #93c5fd;
 
   --brand-navy: #252526;
   --brand-violet: #2d2d30;

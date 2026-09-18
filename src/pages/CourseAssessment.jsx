@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import useDialogFocus from '../shared/hooks/useDialogFocus';
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../features/catalog';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -115,6 +116,9 @@ export default function CourseAssessment() {
   const [error, setError] = useState('');
   const [serverResult, setServerResult] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const confirmationRef = useDialogFocus(confirming, () => {
+    if (!submitting) setConfirming(false);
+  });
   const [draft, setDraft] = useState(null);
   const [draftStatus, setDraftStatus] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(null);
@@ -251,7 +255,7 @@ export default function CourseAssessment() {
         const weakTopics = assessment.questions
           .filter((item) =>
             response.review?.some(
-              (review) => review.questionId === item.id && review.selected !== review.correctOption,
+              (review) => review.questionId === item.id && !review.correct,
             ),
           )
           .map((item) => item.topic);
@@ -312,8 +316,13 @@ export default function CourseAssessment() {
           text={t}
           optionText={optionText}
           onIndexChange={setIndex}
-          onAnswer={(questionId, optionIndex) =>
-            setAnswers((previous) => ({ ...previous, [questionId]: optionIndex }))
+          onAnswer={(questionId, optionIndex, multiple) =>
+            setAnswers((previous) => {
+              if (!multiple) return { ...previous, [questionId]: optionIndex };
+              const selected = new Set(previous[questionId] || []);
+              selected.has(optionIndex) ? selected.delete(optionIndex) : selected.add(optionIndex);
+              return { ...previous, [questionId]: [...selected].sort((a, b) => a - b) };
+            })
           }
           onConfirm={() => setConfirming(true)}
         />
@@ -338,8 +347,10 @@ export default function CourseAssessment() {
         </p>
       )}
       {confirming && (
-        <div className="assessment-dialog-backdrop" onMouseDown={() => setConfirming(false)}>
+        <div className="assessment-dialog-backdrop" onMouseDown={() => { if (!submitting) setConfirming(false); }}>
           <div
+            ref={confirmationRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="submit-dialog-title"

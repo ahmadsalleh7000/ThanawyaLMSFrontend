@@ -191,6 +191,30 @@
   min-width: 140px;
 }
 
+.assignment-submit-form {
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  gap: 0.75rem;
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.assignment-submit-form textarea {
+  min-height: 7rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.assignment-submit-form input[type='file'] {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.assignment-submit-error {
+  color: var(--danger, #b42318);
+}
+
 @media (max-width: 760px) {
   .assignment-card {
     grid-template-columns: 1fr;

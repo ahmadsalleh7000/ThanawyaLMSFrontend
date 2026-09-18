@@ -49,8 +49,12 @@ const Bundles = lazy(() => import('../../pages/Bundles'));
 const BundleDetails = lazy(() => import('../../pages/BundleDetails'));
 const BundleCheckout = lazy(() => import('../../pages/BundleCheckout'));
 const Planner = lazy(() => import('../../pages/Planner'));
+const Calendar = lazy(() => import('../../pages/Calendar'));
 const Subscriptions = lazy(() => import('../../pages/Subscriptions'));
 const ForcedPassword = lazy(() => import('../../pages/ForcedPassword'));
+const AssessmentHistory = lazy(() => import('../../pages/AssessmentHistory'));
+const TeacherDashboard = lazy(() => import('../../pages/TeacherDashboard'));
+const TeacherCourseWorkspace = lazy(() => import('../../pages/TeacherCourseWorkspace'));
 
 function LegacyBundleRedirect() {
   const { id } = useParams();
@@ -105,7 +109,9 @@ export default function AppRouter() {
                 <Route element={<ProtectedRoute roles={['student']} />}>
                   <Route path="onboarding" element={<Onboarding />} />
                   <Route path="planner" element={<Planner />} />
+                  <Route path="calendar" element={<Calendar />} />
                   <Route path="credentials" element={<Credentials />} />
+                  <Route path="assessment-history" element={<AssessmentHistory />} />
                 </Route>
                 <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
                   <Route path="checkout/:id" element={<Checkout />} />
@@ -120,6 +126,12 @@ export default function AppRouter() {
                   <Route path="course-assessment/:id" element={<CourseAssessment />} />
                 </Route>
               </Route>
+            </Route>
+          </Route>
+          <Route element={<ProtectedRoute roles={['teacher']} />}>
+            <Route element={<StudentLayout />}>
+              <Route path="teacher-dashboard" element={<TeacherDashboard />} />
+              <Route path="teacher/courses/:id" element={<TeacherCourseWorkspace />} />
             </Route>
           </Route>
           <Route element={<ProtectedRoute roles={['parent']} />}>

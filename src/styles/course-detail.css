@@ -1,20 +1,45 @@
 .course-profile-page {
+  --course-detail-hero-text: #fff;
+  --course-detail-hero-muted: #cbd5e1;
+  --course-detail-hero-subtle: #94a3b8;
+  --course-detail-hero-link: #bfdbfe;
+  --course-detail-hero-accent: #93c5fd;
+  --course-detail-hero-secondary: #b9c5cf;
+  --course-detail-hero-highlight: #60a5fa;
+  --course-detail-hero-base: linear-gradient(128deg, #07162b, #0b1f3a 58%, #172554);
+  --course-detail-hero-background:
+    linear-gradient(color-mix(in srgb, var(--course-detail-hero-text) 2.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--course-detail-hero-text) 2.5%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--color-primary) 28%, transparent), transparent 28%),
+    var(--course-detail-hero-base);
+  --course-detail-page-background:
+    radial-gradient(circle at 8% 28%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 30rem),
+    radial-gradient(circle at 92% 60%, color-mix(in srgb, var(--color-primary) 7%, transparent), transparent 34rem),
+    var(--ui-page);
+  --course-detail-hero-grid-border: color-mix(in srgb, var(--ui-border-strong) 16%, transparent);
+  --course-detail-hero-chip-border: color-mix(in srgb, var(--course-detail-hero-accent) 25%, transparent);
+  --course-detail-hero-chip-bg: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --course-detail-hero-visual-bg: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 12%, transparent), color-mix(in srgb, var(--color-primary) 12%, transparent));
+  --course-detail-hero-visual-overlay: linear-gradient(145deg, color-mix(in srgb, var(--ui-text) 42%, transparent), color-mix(in srgb, var(--color-primary) 45%, transparent));
+  --course-detail-hero-visual-surface: color-mix(in srgb, var(--course-detail-hero-text) 7%, transparent);
+  --course-detail-panel-shadow: 0 10px 32px color-mix(in srgb, var(--ui-text) 5.5%, transparent);
+  --course-detail-mobile-surface: color-mix(in srgb, var(--ui-surface) 96%, transparent);
+  --course-detail-mobile-shadow: 0 16px 46px color-mix(in srgb, var(--ui-text) 20%, transparent);
+  --course-detail-radius-chip: 999px;
+  --course-detail-radius-visual: 24px;
+  --course-detail-radius-panel: 18px;
+  --course-detail-radius-mobile: 15px;
+  --course-detail-radius-icon: 14px;
   min-height: 80vh;
   padding-bottom: 5rem;
-  background:
-    radial-gradient(circle at 8% 28%, rgba(29, 78, 216, 0.08), transparent 30rem),
-    radial-gradient(circle at 92% 60%, rgba(29, 78, 216, 0.07), transparent 34rem), #f5f7fc;
+  background: var(--course-detail-page-background);
 }
 
 .course-profile-hero {
   position: relative;
   overflow: hidden;
-  color: #fff;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    radial-gradient(circle at 82% 10%, rgba(29, 78, 216, 0.28), transparent 28%),
-    linear-gradient(128deg, #07162b, #0b1f3a 58%, #172554);
+  color: var(--course-detail-hero-text);
+  background: var(--course-detail-hero-background);
   background-size:
     34px 34px,
     34px 34px,
@@ -51,12 +76,12 @@
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 2rem;
-  color: #94a3b8;
+  color: var(--course-detail-hero-subtle);
   font-size: 0.7rem;
 }
 
 .course-profile-breadcrumb a {
-  color: #bfdbfe;
+  color: var(--course-detail-hero-link);
 }
 .course-profile-breadcrumb span {
   overflow: hidden;
@@ -78,16 +103,16 @@
 }
 .course-profile-labels span {
   padding: 0.34rem 0.65rem;
-  border: 1px solid rgba(147, 197, 253, 0.25);
-  border-radius: 999px;
-  color: #bfdbfe;
-  background: rgba(29, 78, 216, 0.1);
+  border: 1px solid var(--course-detail-hero-chip-border);
+  border-radius: var(--course-detail-radius-chip);
+  color: var(--course-detail-hero-link);
+  background: var(--course-detail-hero-chip-bg);
   font-size: 0.66rem;
   font-weight: 800;
 }
 .course-profile-labels .is-availability {
-  color: #b9c5cf;
-  border-color: rgba(196, 181, 253, 0.35);
+  color: var(--course-detail-hero-secondary);
+  border-color: color-mix(in srgb, var(--color-primary-dark) 35%, transparent);
 }
 
 .course-profile-hero h1 {
@@ -95,7 +120,7 @@
   margin: 1rem 0 0.65rem;
   font-size: clamp(2rem, 4vw, 3.25rem);
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
 }
 
 body.en .course-profile-hero h1 {
@@ -104,7 +129,7 @@ body.en .course-profile-hero h1 {
 .course-profile-hero-copy > p {
   max-width: 680px;
   margin: 0;
-  color: #cbd5e1;
+  color: var(--course-detail-hero-muted);
   font-size: 0.94rem;
   line-height: 1.85;
 }
@@ -115,11 +140,11 @@ body.en .course-profile-hero h1 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 1.7rem 0 0;
   padding-top: 1rem;
-  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  border-top: 1px solid var(--course-detail-hero-grid-border);
 }
 .course-profile-highlights div {
   padding-inline: 0.75rem;
-  border-inline-start: 1px solid rgba(148, 163, 184, 0.13);
+  border-inline-start: 1px solid color-mix(in srgb, var(--ui-border-strong) 13%, transparent);
 }
 .course-profile-highlights div:first-child {
   padding-inline-start: 0;
@@ -129,15 +154,15 @@ body.en .course-profile-hero h1 {
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  color: #94a3b8;
+  color: var(--course-detail-hero-subtle);
   font-size: 0.6rem;
 }
 .course-profile-highlights dt .icon {
-  color: #60a5fa;
+  color: var(--course-detail-hero-highlight);
 }
 .course-profile-highlights dd {
   margin: 0.28rem 0 0;
-  color: #fff;
+  color: var(--course-detail-hero-text);
   font-size: 0.82rem;
   font-weight: 850;
 }
@@ -149,10 +174,10 @@ body.en .course-profile-hero h1 {
   place-items: center;
   align-content: center;
   gap: 1rem;
-  border: 1px solid rgba(147, 197, 253, 0.18);
-  border-radius: 24px;
-  background: linear-gradient(145deg, rgba(29, 78, 216, 0.12), rgba(29, 78, 216, 0.12));
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+  border: 1px solid color-mix(in srgb, var(--course-detail-hero-accent) 18%, transparent);
+  border-radius: var(--course-detail-radius-visual);
+  background: var(--course-detail-hero-visual-bg);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--course-detail-hero-text) 8%, transparent);
   overflow: hidden;
 }
 .course-profile-visual img {
@@ -167,7 +192,7 @@ body.en .course-profile-hero h1 {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.42), rgba(29, 78, 216, 0.45));
+  background: var(--course-detail-hero-visual-overlay);
 }
 .course-profile-visual > span {
   position: relative;
@@ -176,16 +201,16 @@ body.en .course-profile-hero h1 {
   height: 92px;
   display: grid;
   place-items: center;
-  border-radius: 28px;
-  color: #93c5fd;
-  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--course-detail-radius-visual);
+  color: var(--course-detail-hero-accent);
+  background: var(--course-detail-hero-visual-surface);
 }
 .course-profile-visual code {
   position: relative;
   z-index: 1;
   direction: ltr;
   unicode-bidi: isolate;
-  color: #b9c5cf;
+  color: var(--course-detail-hero-secondary);
   font-size: 0.68rem;
   text-align: left;
 }
@@ -203,10 +228,10 @@ body.en .course-profile-hero h1 {
 }
 .course-profile-section,
 .course-profile-enrollment {
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.055);
+  border: 1px solid color-mix(in srgb, var(--ui-border-strong) 25%, transparent);
+  border-radius: var(--course-detail-radius-panel);
+  background: color-mix(in srgb, var(--ui-surface) 92%, transparent);
+  box-shadow: var(--course-detail-panel-shadow);
 }
 .course-profile-section {
   padding: clamp(1.15rem, 2vw, 1.6rem);
@@ -222,7 +247,7 @@ body.en .course-profile-hero h1 {
   flex: 1;
 }
 .course-profile-section > header span:not(.course-profile-section-icon) {
-  color: #1d4ed8;
+  color: var(--color-primary);
   font-size: 0.61rem;
   font-weight: 850;
   text-transform: uppercase;
@@ -230,7 +255,7 @@ body.en .course-profile-hero h1 {
 }
 .course-profile-section h2 {
   margin: 0.16rem 0 0;
-  color: #132238;
+  color: var(--ui-text);
   font-size: 1rem;
 }
 .course-profile-section-icon {
@@ -240,12 +265,12 @@ body.en .course-profile-hero h1 {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 11px;
-  color: #1d4ed8;
-  background: #eaf2ff;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 .course-profile-overview > p {
   margin: 0 0 1rem;
-  color: #68778b;
+  color: var(--ui-text-muted);
   font-size: 0.82rem;
   line-height: 1.8;
 }
@@ -264,19 +289,19 @@ body.en .course-profile-hero h1 {
   gap: 0.45rem;
   padding: 0.7rem;
   border-radius: 11px;
-  color: #334155;
-  background: #f8fafc;
+  color: var(--color-text-secondary);
+  background: var(--ui-surface-muted);
   font-size: 0.74rem;
   line-height: 1.55;
 }
 .course-outcome-grid .icon {
   flex: 0 0 auto;
   margin-top: 0.1rem;
-  color: #1d4ed8;
+  color: var(--color-primary);
 }
 
 .course-profile-section > header > small {
-  color: #68778b;
+  color: var(--ui-text-muted);
   font-size: 0.65rem;
 }
 .course-curriculum-list {
@@ -292,12 +317,12 @@ body.en .course-profile-hero h1 {
   align-items: center;
   gap: 0.75rem;
   padding: 0.72rem 0.8rem;
-  border: 1px solid #dce3e8;
+  border: 1px solid var(--ui-border);
   border-radius: 12px;
-  background: #f8fafc;
+  background: var(--ui-surface-muted);
 }
 .course-lesson-number {
-  color: #1e3a8a;
+  color: var(--color-primary-dark);
   font-size: 0.6rem;
   font-weight: 900;
 }
@@ -306,22 +331,22 @@ body.en .course-profile-hero h1 {
   gap: 0.18rem;
 }
 .course-lesson-copy strong {
-  color: #1e293b;
+  color: var(--ui-text);
   font-size: 0.75rem;
 }
 .course-lesson-copy small {
-  color: #68778b;
+  color: var(--ui-text-muted);
   font-size: 0.58rem;
 }
 .course-lesson-duration {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #68778b;
+  color: var(--ui-text-muted);
   font-size: 0.63rem;
 }
 .course-lesson-duration .icon {
-  color: #1d4ed8;
+  color: var(--color-primary);
 }
 
 .course-profile-support-grid {
@@ -334,11 +359,11 @@ body.en .course-profile-hero h1 {
   gap: 0.6rem;
   margin: 0;
   padding-inline-start: 1.15rem;
-  color: #46566b;
+  color: var(--ui-text-muted);
   font-size: 0.73rem;
 }
 .course-requirements li::marker {
-  color: #1e3a8a;
+  color: var(--color-primary-dark);
 }
 .course-instructor-profile {
   display: flex;
@@ -351,18 +376,18 @@ body.en .course-profile-hero h1 {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 14px;
-  color: #fff;
-  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  border-radius: var(--course-detail-radius-icon);
+  color: var(--course-detail-hero-text);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
   font-weight: 900;
 }
 .course-instructor-profile strong {
-  color: #132238;
+  color: var(--ui-text);
   font-size: 0.8rem;
 }
 .course-instructor-profile p {
   margin: 0.22rem 0 0;
-  color: #68778b;
+  color: var(--ui-text-muted);
   font-size: 0.67rem;
   line-height: 1.55;
 }
@@ -371,19 +396,19 @@ body.en .course-profile-hero h1 {
   margin-bottom: 0.65rem;
 }
 .course-profile-reviews > header > strong {
-  color: #1e3a8a;
+  color: var(--color-primary-dark);
   font-size: 0.9rem;
 }
 .course-profile-reviews > p {
   margin: 0 0 0.65rem;
-  color: #68778b;
+  color: var(--ui-text-muted);
   font-size: 0.74rem;
 }
 .course-profile-text-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #1d4ed8;
+  color: var(--color-primary);
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -414,8 +439,8 @@ body.en .course-profile-hero h1 {
   margin: 0;
   padding: 0.6rem;
   border-radius: 10px;
-  color: #166534;
-  background: #f0fdf4;
+  color: var(--color-success);
+  background: var(--color-success-light);
   font-size: 0.67rem;
 }
 .course-profile-progress {
@@ -423,12 +448,12 @@ body.en .course-profile-hero h1 {
   gap: 0.45rem;
   padding: 0.65rem;
   border-radius: 11px;
-  background: #f8fafc;
+  background: var(--ui-surface-muted);
 }
 .course-profile-progress > span {
   display: flex;
   justify-content: space-between;
-  color: #46566b;
+  color: var(--ui-text-muted);
   font-size: 0.65rem;
 }
 .course-profile-assurances {
@@ -436,20 +461,20 @@ body.en .course-profile-hero h1 {
   gap: 0.55rem;
   margin: 0.2rem 0 0;
   padding: 0.75rem 0 0;
-  border-top: 1px solid #dce3e8;
+  border-top: 1px solid var(--ui-border);
   list-style: none;
 }
 .course-profile-assurances li {
   display: flex;
   align-items: flex-start;
   gap: 0.4rem;
-  color: #68778b;
+  color: var(--ui-text-muted);
   font-size: 0.64rem;
   line-height: 1.5;
 }
 .course-profile-assurances .icon {
   flex: 0 0 auto;
-  color: #1d4ed8;
+  color: var(--color-primary);
 }
 .course-profile-parent-note {
   display: flex;
@@ -457,8 +482,8 @@ body.en .course-profile-hero h1 {
   margin: 0;
   padding: 0.65rem;
   border-radius: 10px;
-  color: #1e3a8a;
-  background: #f3f5f4;
+  color: var(--color-primary-dark);
+  background: var(--ui-surface-muted);
   font-size: 0.64rem;
   line-height: 1.5;
 }
@@ -479,16 +504,16 @@ body.en .course-profile-hero h1 {
   height: 64px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
-  color: #1d4ed8;
-  background: #eaf2ff;
+  border-radius: var(--course-detail-radius-panel);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 .course-profile-missing h1,
 .course-profile-missing p {
   margin: 0;
 }
 .course-profile-missing p {
-  color: #68778b;
+  color: var(--ui-text-muted);
 }
 
 @media (max-width: 900px) {
@@ -536,7 +561,7 @@ body.en .course-profile-hero h1 {
     grid-template-columns: 1fr;
   }
   .course-profile-section {
-    border-radius: 15px;
+    border-radius: var(--course-detail-radius-mobile);
   }
   .course-profile-enrollment {
     display: none;
@@ -550,10 +575,10 @@ body.en .course-profile-hero h1 {
     align-items: center;
     gap: 0.75rem;
     padding: 0.65rem;
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 16px 46px rgba(15, 23, 42, 0.2);
+    border: 1px solid color-mix(in srgb, var(--course-detail-hero-accent) 35%, transparent);
+    border-radius: var(--course-detail-radius-mobile);
+    background: var(--course-detail-mobile-surface);
+    box-shadow: var(--course-detail-mobile-shadow);
     backdrop-filter: blur(16px);
   }
   .course-profile-mobile-action > span {
@@ -561,11 +586,11 @@ body.en .course-profile-hero h1 {
     min-width: 72px;
   }
   .course-profile-mobile-action small {
-    color: #68778b;
+    color: var(--ui-text-muted);
     font-size: 0.55rem;
   }
   .course-profile-mobile-action strong {
-    color: #132238;
+    color: var(--ui-text);
     font-size: 0.82rem;
   }
   .course-profile-mobile-action .course-profile-cta {
@@ -582,24 +607,38 @@ body.en .course-profile-hero h1 {
 
 /* Semi-flat course detail pass. */
 .course-profile-page {
-  --course-detail-surface: #ffffff;
-  --course-detail-soft: #f8fafc;
-  --course-detail-border: rgba(148, 163, 184, 0.28);
-  --course-detail-text: #132238;
-  --course-detail-muted: #68778b;
-  --course-detail-accent: #1d4ed8;
+  --course-detail-surface: var(--ui-surface);
+  --course-detail-soft: var(--ui-surface-muted);
+  --course-detail-border: color-mix(in srgb, var(--ui-border-strong) 28%, transparent);
+  --course-detail-text: var(--ui-text);
+  --course-detail-muted: var(--ui-text-muted);
+  --course-detail-accent: var(--color-primary);
+  --course-detail-flat-shadow: 0 10px 28px color-mix(in srgb, var(--ui-text) 5.5%, transparent);
+  --course-detail-enrollment-shadow: 0 10px 28px color-mix(in srgb, var(--ui-text) 6%, transparent);
+  --course-detail-visual-flat: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 9%, transparent), color-mix(in srgb, var(--ui-surface) 2%, transparent));
+  --course-detail-dark-hero-background:
+    linear-gradient(color-mix(in srgb, var(--course-detail-hero-text) 2.2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--course-detail-hero-text) 2.2%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--color-primary) 11%, transparent), transparent 30%),
+    linear-gradient(128deg, var(--navy-950), var(--ui-page) 58%, var(--ui-surface));
+  --course-detail-dark-section-background:
+    linear-gradient(145deg, color-mix(in srgb, var(--course-detail-hero-text) 1.8%, transparent), transparent),
+    var(--course-detail-surface);
+  --course-detail-dark-section-shadow: 0 14px 30px color-mix(in srgb, black 22%, transparent);
+  --course-detail-dark-visual-background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 8%, transparent), color-mix(in srgb, var(--ui-surface) 1.5%, transparent));
+  --course-detail-success-dark: color-mix(in srgb, var(--color-success) 8%, transparent);
 }
 
 .course-profile-section,
 .course-profile-enrollment {
   border-color: var(--course-detail-border);
   background: var(--course-detail-surface);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.055);
+  box-shadow: var(--course-detail-flat-shadow);
 }
 
 .course-profile-visual {
-  border-color: rgba(147, 197, 253, 0.2);
-  background: linear-gradient(145deg, rgba(29, 78, 216, 0.09), rgba(255, 255, 255, 0.02));
+  border-color: color-mix(in srgb, var(--course-detail-hero-accent) 20%, transparent);
+  background: var(--course-detail-visual-flat);
   box-shadow: none;
 }
 
@@ -652,7 +691,7 @@ body.en .course-profile-hero h1 {
 }
 
 .course-profile-enrollment {
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  box-shadow: var(--course-detail-enrollment-shadow);
 }
 
 .course-profile-assurances {
@@ -668,22 +707,18 @@ body.en .course-profile-hero h1 {
 }
 
 :root[data-theme='dark'] .course-profile-page {
-  --course-detail-surface: #252526;
-  --course-detail-soft: #1f1f1f;
-  --course-detail-border: #3c3c3c;
-  --course-detail-text: #d4d4d4;
-  --course-detail-muted: #9d9d9d;
-  --course-detail-accent: #3794ff;
-  background: #1e1e1e;
+  --course-detail-surface: var(--ui-surface);
+  --course-detail-soft: var(--ui-surface-muted);
+  --course-detail-border: var(--ui-border);
+  --course-detail-text: var(--ui-text);
+  --course-detail-muted: var(--ui-text-muted);
+  --course-detail-accent: var(--color-primary);
+  background: var(--ui-page);
   color: var(--course-detail-text);
 }
 
 :root[data-theme='dark'] .course-profile-hero {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    radial-gradient(circle at 82% 10%, rgba(55, 148, 255, 0.11), transparent 30%),
-    linear-gradient(128deg, #181818, #1e1e1e 58%, #252526);
+  background: var(--course-detail-dark-hero-background);
   background-size: 34px 34px, 34px 34px, auto, auto;
 }
 
@@ -691,7 +726,7 @@ body.en .course-profile-hero h1 {
 :root[data-theme='dark'] .course-profile-breadcrumb,
 :root[data-theme='dark'] .course-profile-highlights dt,
 :root[data-theme='dark'] .course-profile-visual code {
-  color: #9d9d9d;
+  color: var(--ui-text-muted);
 }
 
 :root[data-theme='dark'] .course-profile-breadcrumb a,
@@ -708,10 +743,8 @@ body.en .course-profile-hero h1 {
 :root[data-theme='dark'] .course-profile-section,
 :root[data-theme='dark'] .course-profile-enrollment {
   border-color: var(--course-detail-border);
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
-    var(--course-detail-surface);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  background: var(--course-detail-dark-section-background);
+  box-shadow: var(--course-detail-dark-section-shadow);
 }
 
 :root[data-theme='dark'] .course-profile-section :is(h2, h3, strong),
@@ -736,7 +769,7 @@ body.en .course-profile-hero h1 {
 
 :root[data-theme='dark'] .course-profile-visual {
   border-color: var(--course-detail-border);
-  background: linear-gradient(145deg, rgba(55, 148, 255, 0.08), rgba(255, 255, 255, 0.015));
+  background: var(--course-detail-dark-visual-background);
 }
 
 :root[data-theme='dark'] .course-profile-visual > span,
@@ -757,11 +790,11 @@ body.en .course-profile-hero h1 {
 :root[data-theme='dark'] .course-profile-preview,
 :root[data-theme='dark'] .course-profile-mobile-action {
   border-color: var(--course-detail-border);
-  background: #252526;
+  background: var(--ui-surface);
   color: var(--course-detail-text);
 }
 
 :root[data-theme='dark'] .course-profile-success {
-  color: #9bd6ad;
-  background: rgba(74, 222, 128, 0.08);
+  color: var(--color-success);
+  background: var(--course-detail-success-dark);
 }

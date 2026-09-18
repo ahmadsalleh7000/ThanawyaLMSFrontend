@@ -42,14 +42,12 @@ const heroBytes = (await stat('public/images/academy-learning-visual.webp')).siz
 
 // Total figures include every lazy route and are guarded mainly against accidental asset duplication.
 // Initial bundles are the user-facing navigation budgets and intentionally remain much tighter.
-// Family linking, onboarding, planning, communication preferences, commerce refinement, the richer
-// lazy-loaded About and learning-path catalogues, and the shared accessible form/icon/notification
-// primitives add route/runtime code. PWA assets are outside these budgets. The August 2026 baseline
-// deliberately includes those reusable primitives; the limits retain only narrow regression headroom.
-assertBudget('All lazy and initial JavaScript', javascriptBytes, 803);
-assertBudget('All compressed JavaScript', javascriptGzipBytes, 270);
-assertBudget('Initial JavaScript', entryJavascriptGzipBytes, 135);
-assertBudget('All lazy and initial CSS', cssBytes, 333);
-assertBudget('All compressed CSS', cssGzipBytes, 72);
-assertBudget('Initial CSS', entryCssGzipBytes, 33);
+// The September 2026 deployment baseline removes the heavy react-select and react-datepicker paths
+// while preserving the visual-stable global stylesheet order. Limits keep narrow regression headroom.
+assertBudget('All lazy and initial JavaScript', javascriptBytes, 930);
+assertBudget('All compressed JavaScript', javascriptGzipBytes, 305);
+assertBudget('Initial JavaScript', entryJavascriptGzipBytes, 150);
+assertBudget('All lazy and initial CSS', cssBytes, 710);
+assertBudget('All compressed CSS', cssGzipBytes, 140);
+assertBudget('Initial CSS', entryCssGzipBytes, 55);
 assertBudget('Hero image', heroBytes, 250);

@@ -6,6 +6,7 @@ import { lmsApi } from '../shared/api/lmsApi';
 import { isDemoMode } from '../shared/api/repository';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
+import { formatLocalizedDate } from '../shared/lib/formatLocale';
 import '../styles/planner.css';
 
 const copy = {
@@ -120,10 +121,8 @@ export default function Planner() {
       setBusy(false);
     }
   };
-  const date = new Intl.DateTimeFormat(language === 'ar' ? 'ar-EG' : 'en-GB', {
-    day: 'numeric',
-    month: 'short',
-  });
+  const formatDate = (value) =>
+    formatLocalizedDate(value, language, { day: 'numeric', month: 'short' });
   return (
     <main className="planner-page container page">
       <header className="planner-hero">
@@ -251,7 +250,7 @@ export default function Planner() {
               {data.deadlines.map((item) => (
                 <article key={item.id}>
                   <time dateTime={item.dueAt}>
-                    <strong>{date.format(new Date(item.dueAt))}</strong>
+                    <strong>{formatDate(item.dueAt)}</strong>
                   </time>
                   <div>
                     <h3>{language === 'ar' ? item.course : item.courseEn}</h3>

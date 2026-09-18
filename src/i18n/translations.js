@@ -525,6 +525,7 @@ export const translations = {
     learningPaths: 'مسارات التعلم',
     subscriptions: 'الاشتراكات',
     learningPlanner: 'مخطط التعلم',
+    learningCalendar: 'تقويم التعلم',
     milestoneReached: 'إنجاز جديد!',
     milestoneReachedHint: 'أكملت محطة مهمة. استمر على هذا الزخم.',
     viewAchievements: 'عرض إنجازاتي',
@@ -649,7 +650,8 @@ export const translations = {
     paymentStatus: 'حالة الدفع',
     promoCoversPaymentTitle: 'الكود يغطي الاشتراك بالكامل',
     promoCoversPaymentMethodHint: 'لا تحتاج إلى اختيار طريقة تحويل لهذا الطلب.',
-    promoCoversPaymentDetailsHint: 'لا تحتاج إلى إدخال رقم عملية أو رفع إيصال لأن المبلغ المطلوب أصبح صفراً.',
+    promoCoversPaymentDetailsHint:
+      'لا تحتاج إلى إدخال رقم عملية أو رفع إيصال لأن المبلغ المطلوب أصبح صفراً.',
     promoCoveredNoPayment: 'مغطى بالكامل بكود الخصم',
     subscriptionPlanRequired: 'اختر خطة الاشتراك.',
     paymentMethodRequired: 'اختر طريقة دفع متاحة.',
@@ -665,8 +667,7 @@ export const translations = {
     registrationApprovedEyebrow: 'تم تفعيل الاشتراك',
     registrationPendingMessage:
       'شكراً {name}. سنراجع بيانات التسجيل وإثبات الدفع قبل تفعيل الحساب.',
-    registrationApprovedMessage:
-      'شكراً {name}. تم تفعيل حسابك لأن كود الخصم غطى الاشتراك بالكامل.',
+    registrationApprovedMessage: 'شكراً {name}. تم تفعيل حسابك لأن كود الخصم غطى الاشتراك بالكامل.',
     successReceiptSubmitted: 'تم استلام الإيصال',
     successReceiptSubmittedHint: 'حُفظ الإيصال بأمان للمراجعة فقط.',
     successFullPromoApplied: 'تم تطبيق كود الخصم',
@@ -851,7 +852,7 @@ export const translations = {
     structuredLearningPath: 'مسار تعلم منظم',
     serverVerifiedEvidence: 'أرقام مؤكدة من الخادم',
     catalogDerivedEvidence: 'محسوبة من بيانات البرامج الحالية',
-    footerDescription: 'شرح وتدريب ومتابعة في البرمجة لطلاب المرحلة الثانوية وأولياء أمورهم.',
+    footerDescription: 'شرح مبسط، تدريب عملي، ومتابعة مستمرة في البرمجة لطلاب المرحلة الثانوية.',
     footerLearning: 'التعلّم',
     footerAcademy: 'الأكاديمية',
     footerAccount: 'حسابك',
@@ -1663,6 +1664,7 @@ export const translations = {
     learningPaths: 'Learning paths',
     subscriptions: 'Subscriptions',
     learningPlanner: 'Learning planner',
+    learningCalendar: 'Learning calendar',
     milestoneReached: 'New milestone!',
     milestoneReachedHint: 'You completed an important milestone. Keep the momentum going.',
     viewAchievements: 'View my achievements',
@@ -1793,7 +1795,8 @@ export const translations = {
     paymentStatus: 'Payment status',
     promoCoversPaymentTitle: 'The code covers the full subscription',
     promoCoversPaymentMethodHint: 'You do not need to choose a transfer method for this request.',
-    promoCoversPaymentDetailsHint: 'No transaction ID or receipt is required because the amount due is now zero.',
+    promoCoversPaymentDetailsHint:
+      'No transaction ID or receipt is required because the amount due is now zero.',
     promoCoveredNoPayment: 'Fully covered by promo code',
     subscriptionPlanRequired: 'Choose a subscription plan.',
     paymentMethodRequired: 'Choose an available payment method.',
@@ -1823,9 +1826,11 @@ export const translations = {
     successSubscriptionActive: 'Subscription is ready',
     successSubscriptionActiveHint: 'Access to the selected plan was opened immediately.',
     successPaymentSkipped: 'No payment review',
-    successPaymentSkippedHint: 'The code covered the full subscription and was recorded on the order.',
+    successPaymentSkippedHint:
+      'The code covered the full subscription and was recorded on the order.',
     successGuardianInviteQueued: 'Guardian invite is ready',
-    successGuardianInviteQueuedHint: 'We will send the secure linking invitation using the submitted details.',
+    successGuardianInviteQueuedHint:
+      'We will send the secure linking invitation using the submitted details.',
     successApprovalNextStep:
       'After approval, you can sign in and the guardian invitation will be sent.',
     successLoginNextStep: 'You can sign in now, and the guardian invitation will be sent securely.',
@@ -2005,7 +2010,7 @@ export const translations = {
     serverVerifiedEvidence: 'Server-verified figures',
     catalogDerivedEvidence: 'Calculated from current program records',
     footerDescription:
-      'Programming explanation, practice, and progress visibility for secondary students and parents.',
+      'Clear programming lessons, practical training, and continuous support for secondary students.',
     footerLearning: 'Learning',
     footerAcademy: 'Academy',
     footerAccount: 'Your account',

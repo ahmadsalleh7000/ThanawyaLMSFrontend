@@ -6,7 +6,6 @@ import Icon from '../ui/Icon';
 const PUBLIC_FOOTER_GROUPS = [
   {
     title: 'footerLearning',
-    icon: 'book',
     links: [
       ['courses', '/courses', 'book'],
       ['learningPaths', '/learning-paths', 'award'],
@@ -14,7 +13,6 @@ const PUBLIC_FOOTER_GROUPS = [
   },
   {
     title: 'footerAcademy',
-    icon: 'users',
     links: [
       ['aboutAcademy', '/about', 'users'],
       ['faq', '/faq', 'award'],
@@ -26,21 +24,22 @@ const PUBLIC_FOOTER_GROUPS = [
 export default function SiteFooter({ variant = 'full' }) {
   const { t } = useLanguage();
   const { user } = useAuth();
-  const groups = user
-    ? [
-        ...PUBLIC_FOOTER_GROUPS,
-        {
-          title: 'footerAccount',
-          icon: 'user',
-          links: [
-            ['myCourses', '/my-courses', 'book'],
-            ['profile', '/profile', 'user'],
-            ['notifications', '/notifications', 'bell'],
-            ['support', '/support', 'help'],
-          ],
-        },
-      ]
-    : PUBLIC_FOOTER_GROUPS;
+  const accountGroup = {
+    title: 'footerAccount',
+    links: user
+      ? [
+          ['myCourses', '/my-courses', 'book'],
+          ['profile', '/profile', 'user'],
+          ['notifications', '/notifications', 'bell'],
+          ['support', '/support', 'help'],
+        ]
+      : [
+          ['login', '/login', 'login'],
+          ['createAccount', '/register', 'user'],
+          ['support', '/contact', 'help'],
+        ],
+  };
+  const groups = [...PUBLIC_FOOTER_GROUPS, accountGroup];
   const followFooterLink = () => window.scrollTo({ top: 0, behavior: 'auto' });
   const backToTop = () => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -54,10 +53,16 @@ export default function SiteFooter({ variant = 'full' }) {
             <span className="brand-mark">A</span>
             <strong>{t('academyBrand')}</strong>
           </Link>
-          <span>© {new Date().getFullYear()} {t('academyBrand')}</span>
+          <span>
+            © {new Date().getFullYear()} {t('academyBrand')}
+          </span>
           <nav className="footer-legal" aria-label={t('footerTrust')}>
-            <Link to="/privacy" onClick={followFooterLink}>{t('privacyPolicy')}</Link>
-            <Link to="/terms" onClick={followFooterLink}>{t('termsOfService')}</Link>
+            <Link to="/privacy" onClick={followFooterLink}>
+              {t('privacyPolicy')}
+            </Link>
+            <Link to="/terms" onClick={followFooterLink}>
+              {t('termsOfService')}
+            </Link>
           </nav>
         </div>
       </footer>
@@ -76,9 +81,7 @@ export default function SiteFooter({ variant = 'full' }) {
         </div>
         {groups.map((group) => (
           <nav className="footer-link-group" key={group.title} aria-label={t(group.title)}>
-            <h2>
-              <Icon name={group.icon} size={16} /> {t(group.title)}
-            </h2>
+            <h2>{t(group.title)}</h2>
             {group.links.map(([label, path, icon]) => (
               <Link to={path} key={path} onClick={followFooterLink}>
                 <Icon name={icon} size={15} /> {t(label)}
@@ -88,10 +91,16 @@ export default function SiteFooter({ variant = 'full' }) {
         ))}
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} {t('academyBrand')}. {t('allRightsReserved')}</span>
+        <span>
+          © {new Date().getFullYear()} {t('academyBrand')}. {t('allRightsReserved')}
+        </span>
         <nav className="footer-legal" aria-label={t('footerTrust')}>
-          <Link to="/privacy" onClick={followFooterLink}>{t('privacyPolicy')}</Link>
-          <Link to="/terms" onClick={followFooterLink}>{t('termsOfService')}</Link>
+          <Link to="/privacy" onClick={followFooterLink}>
+            {t('privacyPolicy')}
+          </Link>
+          <Link to="/terms" onClick={followFooterLink}>
+            {t('termsOfService')}
+          </Link>
         </nav>
         <button type="button" onClick={backToTop}>
           {t('backToTop')} <Icon name="arrow" size={14} />

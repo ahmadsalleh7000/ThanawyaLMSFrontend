@@ -1,4 +1,3 @@
-import Select from 'react-select';
 import { useLanguage } from '../../i18n/LanguageContext';
 import '../../styles/form-controls.css';
 
@@ -18,26 +17,32 @@ export default function AppSelect({
   menuPlacement = 'auto',
 }) {
   const { language, t } = useLanguage();
-  const selected = value === undefined ? undefined : options.find((option) => option.value === value) ?? null;
-  const initial = options.find((option) => option.value === defaultValue) ?? null;
+  const hasControlledValue = value !== undefined;
+  const selectValue = hasControlledValue ? value ?? '' : undefined;
+  const initialValue = defaultValue ?? '';
 
   return (
-    <Select
-      inputId={id}
+    <select
+      id={id}
       name={name}
-      value={selected}
-      defaultValue={initial}
-      options={options}
-      onChange={(option) => onChange?.(option?.value ?? '')}
-      placeholder={placeholder || t('selectOption')}
-      isDisabled={disabled}
-      isSearchable={searchable}
-      isRtl={language === 'ar'}
+      value={selectValue}
+      defaultValue={hasControlledValue ? undefined : initialValue}
+      onChange={(event) => onChange?.(event.target.value)}
+      disabled={disabled}
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
       className={`app-select ${error ? 'has-error' : ''} ${className}`.trim()}
-      classNamePrefix="app-select"
-      menuPlacement={menuPlacement}
       aria-label={ariaLabel}
-      noOptionsMessage={() => t('noSelectOptions')}
-    />
+      data-searchable={searchable ? 'true' : undefined}
+      data-menu-placement={menuPlacement}
+    >
+      <option value="" disabled>
+        {placeholder || t('selectOption')}
+      </option>
+      {options.map((option) => (
+        <option key={option.value} value={option.value} disabled={option.disabled}>
+          {option.label}
+        </option>
+      ))}
+    </select>
   );
 }

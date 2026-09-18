@@ -12,6 +12,7 @@ export default function SubscriptionPlanCard({
   current = false,
   currentLabel = '',
   unavailable = false,
+  actionTo = '/register',
 }) {
   const name = language === 'ar' ? plan.nameAr : plan.nameEn;
   const price = plan.price.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-EG');
@@ -19,7 +20,9 @@ export default function SubscriptionPlanCard({
   const statusLabel = current ? currentLabel : recommended ? recommendedLabel : '';
 
   return (
-    <article className={`subscription-plan-card${recommended ? ' is-recommended' : ''}${current ? ' is-current' : ''}`}>
+    <article
+      className={`subscription-plan-card${recommended ? ' is-recommended' : ''}${current ? ' is-current' : ''}`}
+    >
       {statusLabel && (
         <span className={`subscription-plan-status${current ? ' is-current-status' : ''}`}>
           {statusLabel}
@@ -50,7 +53,10 @@ export default function SubscriptionPlanCard({
           <span>{current ? currentLabel : actionLabel}</span>
         </button>
       ) : (
-        <Link className={`subscription-plan-action${recommended ? ' is-primary' : ''}`} to="/register">
+        <Link
+          className={`subscription-plan-action${recommended ? ' is-primary' : ''}`}
+          to={actionTo}
+        >
           <span>{actionLabel}</span>
           <Icon name="arrow" className="directional-icon" size={16} />
         </Link>

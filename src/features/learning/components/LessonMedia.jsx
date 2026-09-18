@@ -5,6 +5,16 @@ import { useNetworkPreferences } from '../../settings/model/NetworkPreferencesCo
 import AppSelect from '../../../shared/ui/AppSelect';
 import { resolveLessonVideoSource } from '../../../shared/lib/videoUrls';
 
+const captionsToVtt = (captions) => {
+  const cues = (Array.isArray(captions) ? captions : []).filter(
+    (cue) => cue?.start && cue?.end && cue?.text,
+  );
+  if (!cues.length) return '';
+  return `WEBVTT\n\n${cues
+    .map((cue, index) => `${index + 1}\n${cue.start} --> ${cue.end}\n${cue.text}`)
+    .join('\n\n')}\n`;
+};
+
 export default function LessonMedia({
   lesson,
   title,
@@ -19,6 +29,7 @@ export default function LessonMedia({
   const privateVideoId = privateVideo?.id;
   const privateVideoMimeType = privateVideo?.mimeType;
   const [videoUrl, setVideoUrl] = useState(lesson.videoUrl || '');
+  const [captionsUrl, setCaptionsUrl] = useState(lesson.captionsUrl || '');
   const videoSource = resolveLessonVideoSource(videoUrl);
   const [mediaState, setMediaState] = useState(
     lesson.videoUrl || privateVideo ? 'loading' : 'ready',
@@ -28,6 +39,17 @@ export default function LessonMedia({
   const videoRef = useRef(null);
   const lastSavedSecond = useRef(resumeSeconds);
   const [selectedPlaybackRate, setSelectedPlaybackRate] = useState(Number(playbackRate) || 1);
+
+  useEffect(() => {
+    const vtt = captionsToVtt(lesson.captions);
+    if (!vtt) {
+      setCaptionsUrl(lesson.captionsUrl || '');
+      return undefined;
+    }
+    const url = globalThis.URL.createObjectURL(new globalThis.Blob([vtt], { type: 'text/vtt' }));
+    setCaptionsUrl(url);
+    return () => globalThis.URL.revokeObjectURL(url);
+  }, [lesson.id, lesson.captions, lesson.captionsUrl]);
 
   useEffect(() => {
     const rate = Number(playbackRate) || 1;
@@ -139,8 +161,8 @@ export default function LessonMedia({
             onPause={(event) => onProgress?.(Math.floor(event.currentTarget.currentTime))}
           >
             <source src={videoSource.url} type={privateVideoMimeType || lesson.videoType || 'video/mp4'} />
-            {lesson.captionsUrl && (
-              <track kind="captions" src={lesson.captionsUrl} srcLang="en" label="English" />
+            {captionsUrl && (
+              <track kind="captions" src={captionsUrl} srcLang="en" label="English" />
             )}
           </video>
         )}

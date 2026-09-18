@@ -4,20 +4,23 @@
  */
 
 .goal-tracker {
+  --goal-primary: var(--color-primary);
+  --goal-primary-dark: var(--color-primary-dark);
+  --goal-cta-text: #fff;
+  --goal-gradient: linear-gradient(135deg, var(--goal-primary), var(--goal-primary-dark));
+  --goal-success-gradient: linear-gradient(135deg, var(--color-success), color-mix(in srgb, var(--color-success) 78%, var(--ui-text)));
+  --goal-form-background: linear-gradient(135deg, color-mix(in srgb, var(--goal-primary) 5%, transparent), color-mix(in srgb, var(--goal-primary-dark) 5%, transparent));
+  --goal-completed-background: linear-gradient(135deg, color-mix(in srgb, var(--color-success) 5%, transparent), color-mix(in srgb, var(--color-success) 2%, transparent));
+  --goal-complete-chip: linear-gradient(135deg, color-mix(in srgb, var(--color-success) 20%, transparent), color-mix(in srgb, var(--color-success) 14%, transparent));
+  --goal-shadow-action: 0 4px 12px color-mix(in srgb, var(--goal-primary) 30%, transparent);
+  --goal-shadow-item: 0 2px 8px color-mix(in srgb, var(--goal-primary) 15%, transparent);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e0e0e0);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
   border-radius: 8px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-tracker {
-    background: #1a1a1a;
-    border-color: #333;
-  }
 }
 
 /* Header */
@@ -36,29 +39,17 @@
 
 .goal-tracker-header small {
   font-size: 0.8rem;
-  color: var(--text-secondary, #666);
+  color: var(--ui-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 500;
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-tracker-header small {
-    color: #999;
-  }
 }
 
 .goal-tracker-header h3 {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--text-primary, #000);
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-tracker-header h3 {
-    color: #fff;
-  }
+  color: var(--ui-text);
 }
 
 /* Add Goal Button */
@@ -67,8 +58,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
+  background: var(--goal-gradient);
+  color: var(--goal-cta-text);
   border: none;
   border-radius: 6px;
   font-weight: 600;
@@ -78,15 +69,9 @@
   white-space: nowrap;
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-add-button {
-    background: linear-gradient(135deg, #6366f1, #a855f7);
-  }
-}
-
 .goal-add-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  box-shadow: var(--goal-shadow-action);
 }
 
 .goal-add-button .add-text {
@@ -106,8 +91,8 @@
 /* Goal Form */
 .goal-form {
   padding: 1.5rem;
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.05));
-  border: 1px solid rgba(79, 70, 229, 0.2);
+  background: var(--goal-form-background);
+  border: 1px solid color-mix(in srgb, var(--goal-primary) 20%, transparent);
   border-radius: 6px;
   animation: slide-down 200ms ease;
 }
@@ -123,13 +108,6 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-form {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
-    border-color: rgba(99, 102, 241, 0.3);
-  }
-}
-
 .goal-form fieldset {
   display: grid;
   gap: 1rem;
@@ -141,13 +119,7 @@
 .goal-form legend {
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: var(--text-primary, #000);
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-form legend {
-    color: #fff;
-  }
+  color: var(--ui-text);
 }
 
 .form-group {
@@ -159,43 +131,27 @@
 .form-group label {
   font-weight: 500;
   font-size: 0.875rem;
-  color: var(--text-primary, #000);
-}
-
-@media (prefers-color-scheme: dark) {
-  .form-group label {
-    color: #fff;
-  }
+  color: var(--ui-text);
 }
 
 .form-group select,
 .form-group input[type='date'],
 .form-group input[type='number'] {
   padding: 0.75rem;
-  border: 1px solid var(--border-color, #d0d0d0);
+  border: 1px solid var(--ui-border);
   border-radius: 4px;
   font-size: 0.9rem;
   font-family: inherit;
-  background: var(--input-bg, #ffffff);
-  color: var(--text-primary, #000);
-}
-
-@media (prefers-color-scheme: dark) {
-  .form-group select,
-  .form-group input[type='date'],
-  .form-group input[type='number'] {
-    background: #2a2a2a;
-    border-color: #444;
-    color: #fff;
-  }
+  background: var(--ui-control);
+  color: var(--ui-text);
 }
 
 .form-group select:focus,
 .form-group input[type='date']:focus,
 .form-group input[type='number']:focus {
   outline: none;
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  border-color: var(--goal-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--goal-primary) 10%, transparent);
 }
 
 /* Form Actions */
@@ -222,34 +178,21 @@
   grid-template-columns: 1fr auto;
   gap: 1rem;
   padding: 1rem;
-  background: var(--goal-item-bg, #f9f9f9);
-  border: 1px solid var(--border-color, #e5e5e5);
+  background: var(--ui-surface-muted);
+  border: 1px solid var(--ui-border);
   border-radius: 6px;
-  border-left: 4px solid #4f46e5;
+  border-left: 4px solid var(--goal-primary);
   transition: all 200ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-item {
-    background: #2a2a2a;
-    border-color: #404040;
-  }
-}
-
 .goal-item:hover {
-  border-left-color: #7c3aed;
-  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
+  border-left-color: var(--goal-primary-dark);
+  box-shadow: var(--goal-shadow-item);
 }
 
 .goal-item.is-completed {
-  border-left-color: #10b981;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.02));
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-item.is-completed {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
-  }
+  border-left-color: var(--color-success);
+  background: var(--goal-completed-background);
 }
 
 /* Goal Content */
@@ -270,13 +213,7 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text-primary, #000);
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-title {
-    color: #fff;
-  }
+  color: var(--ui-text);
 }
 
 .goal-item.is-completed .goal-title {
@@ -288,14 +225,8 @@
   margin: 0;
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-secondary, #666);
+  color: var(--ui-text-muted);
   white-space: nowrap;
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-progress {
-    color: #999;
-  }
 }
 
 /* Goal Progress Bar */
@@ -308,46 +239,28 @@
 .goal-bar {
   flex: 1;
   height: 8px;
-  background: var(--goal-bar-bg, #e5e7eb);
+  background: var(--ui-border);
   border-radius: 4px;
   overflow: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-bar {
-    background: #404040;
-  }
-}
-
 .goal-bar-fill {
   height: 100%;
-  background: linear-gradient(to right, #4f46e5, #7c3aed);
+  background: var(--goal-gradient);
   border-radius: 4px;
   transition: width 300ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-bar-fill {
-    background: linear-gradient(to right, #6366f1, #a855f7);
-  }
-}
-
 .goal-item.is-completed .goal-bar-fill {
-  background: linear-gradient(to right, #10b981, #059669);
+  background: var(--goal-success-gradient);
 }
 
 .goal-percentage {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-primary, #000);
+  color: var(--ui-text);
   min-width: 35px;
   text-align: right;
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-percentage {
-    color: #fff;
-  }
 }
 
 /* Goal Meta (deadline, motivation) */
@@ -360,23 +273,16 @@
 
 .goal-deadline {
   padding: 0.25rem 0.75rem;
-  background: rgba(251, 191, 36, 0.1);
-  color: #b45309;
+  background: var(--color-warning-light);
+  color: var(--color-warning);
   border-radius: 3px;
   font-weight: 500;
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-deadline {
-    background: rgba(251, 191, 36, 0.15);
-    color: #fbbf24;
-  }
-}
-
 .goal-complete {
   padding: 0.25rem 0.75rem;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
-  color: #059669;
+  background: var(--goal-complete-chip);
+  color: var(--color-success);
   border-radius: 3px;
   font-weight: 600;
   animation: scale-in 300ms ease;
@@ -393,22 +299,9 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-complete {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.2));
-    color: #10b981;
-  }
-}
-
 .goal-motivation {
-  color: var(--text-secondary, #666);
+  color: var(--ui-text-muted);
   font-style: italic;
-}
-
-@media (prefers-color-scheme: dark) {
-  .goal-motivation {
-    color: #999;
-  }
 }
 
 /* Increment Button */
@@ -419,8 +312,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
+  background: var(--goal-gradient);
+  color: var(--goal-cta-text);
   border: none;
   border-radius: 6px;
   cursor: pointer;
@@ -429,15 +322,9 @@
   font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
-  .goal-increment {
-    background: linear-gradient(135deg, #6366f1, #a855f7);
-  }
-}
-
 .goal-increment:hover {
   transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  box-shadow: var(--goal-shadow-action);
 }
 
 .goal-increment:active {
@@ -456,7 +343,7 @@
 }
 
 .goals-empty .icon {
-  color: var(--text-secondary, #999);
+  color: var(--ui-text-muted);
   opacity: 0.5;
 }
 
@@ -464,25 +351,13 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 500;
-  color: var(--text-primary, #000);
-}
-
-@media (prefers-color-scheme: dark) {
-  .goals-empty p {
-    color: #fff;
-  }
+  color: var(--ui-text);
 }
 
 .goals-empty small {
   margin: 0;
-  color: var(--text-secondary, #666);
+  color: var(--ui-text-muted);
   font-size: 0.85rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  .goals-empty small {
-    color: #999;
-  }
 }
 
 /* Responsive */

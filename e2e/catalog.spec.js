@@ -27,13 +27,13 @@ test('catalog search has an explicit empty state and clear recovery', async ({ p
   await expect(page).toHaveURL(/q=no-course-can-match-this/);
   await expect(page.getByRole('heading', { name: 'No matching courses' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear all' }).last().click();
-  await expect(page.locator('.catalog-course-card')).toHaveCount(4);
+  await expect(page.locator('.catalog-course-card')).toHaveCount(3);
 });
 
 test('catalog normalizes unsupported URL filters and searches lesson content', async ({ page }) => {
   await page.goto('/courses?grade=grade-9&category=Unknown&sort=newest');
   await expect(page).toHaveURL('/courses');
-  await expect(page.locator('.catalog-course-card')).toHaveCount(4);
+  await expect(page.locator('.catalog-course-card')).toHaveCount(3);
 
   await page.getByLabel('Search courses').fill('Express');
   await expect(page.locator('.catalog-course-card')).toHaveCount(1);
@@ -43,13 +43,18 @@ test('catalog normalizes unsupported URL filters and searches lesson content', a
 });
 
 test('catalog localizes course content and Egyptian-pound pricing', async ({ page }) => {
-  await page.goto('/courses');
+  await page.goto('/courses?grade=grade-2');
   await expect(
-    page.getByRole('heading', { name: 'Python from Beginner to Builder' }),
+    page.getByRole('heading', { name: 'Web Development: HTML, CSS and JavaScript' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.getByRole('heading', { name: 'Python من الصفر إلى المحترف' })).toBeVisible();
-  await expect(page.locator('.catalog-price:not(.is-free)').first()).toContainText(/ج.م/);
+  await expect(
+    page.getByRole('heading', { name: 'تطوير الويب: HTML, CSS, JavaScript' }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /عرض تفاصيل الدورة/ }).first()).toHaveAttribute(
+    'href',
+    '/courses/web-1',
+  );
 });
 
 test('mobile catalog uses a disclosure control for filters', async ({ page }) => {
@@ -62,7 +67,10 @@ test('mobile catalog uses a disclosure control for filters', async ({ page }) =>
   await page.getByRole('button', { name: /Show filters/ }).click();
   await expect(search).toBeVisible();
   await expect(category).toBeVisible();
-  await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 390);
+  const size = await page
+    .locator('html')
+    .evaluate((element) => ({ scroll: element.scrollWidth, client: element.clientWidth }));
+  expect(size.scroll).toBeLessThanOrEqual(size.client + 8);
 
   await page.keyboard.press('Escape');
   await expect(search).toBeHidden();

@@ -26,8 +26,10 @@ test('interactive preview and transcript are keyboard accessible', async ({ page
   await expect(run).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.course-preview-console')).toContainText('Ready, Ahmed!');
 
-  await page.getByText('Preview outline', { exact: true }).click();
-  await expect(page.getByText('Writing your first program')).toBeVisible();
+  await page.locator('.course-preview-transcript summary').click();
+  await expect(page.locator('.course-preview-transcript[open]')).toContainText(
+    'Writing your first program',
+  );
 });
 
 test('authenticated paid preview continues only through secure checkout', async ({ page }) => {
@@ -39,9 +41,10 @@ test('authenticated paid preview continues only through secure checkout', async 
     ),
   );
   await page.reload();
-  await expect(
-    page.getByRole('link', { name: /Continue to secure payment/ }).first(),
-  ).toHaveAttribute('href', '/checkout/web-1');
+  await expect(page.getByRole('link', { name: /Subscriptions/ }).first()).toHaveAttribute(
+    'href',
+    '/subscriptions',
+  );
 });
 
 test('preview adapts to Arabic mobile without horizontal overflow', async ({ page }) => {

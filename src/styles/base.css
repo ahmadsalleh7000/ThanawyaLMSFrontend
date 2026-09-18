@@ -6,14 +6,10 @@ html {
 }
 body {
   margin: 0;
-  font-family:
-    'Cairo',
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: var(--font-arabic);
   background: var(--canvas);
   color: var(--slate-900);
-  line-height: 1.65;
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
   transition:
     background-color 180ms ease,
@@ -38,16 +34,14 @@ body::before {
 body.ar {
   direction: rtl;
   text-align: right;
-  font-family: 'Cairo', system-ui, sans-serif;
+  font-family: var(--font-arabic);
+  line-height: var(--line-height-arabic);
 }
 body.en {
   direction: ltr;
   text-align: left;
-  font-family:
-    'Inter',
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: var(--font-latin);
+  line-height: var(--line-height-body);
 }
 a {
   color: inherit;
@@ -76,17 +70,24 @@ p {
 h1,
 h2,
 h3 {
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+  letter-spacing: 0;
+  line-height: var(--line-height-tight);
 }
 h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: var(--type-h1);
 }
 h2 {
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-size: var(--type-h2);
+}
+h3 {
+  font-size: var(--type-h3);
+}
+h4 {
+  font-size: var(--type-h4);
 }
 p {
   color: var(--slate-600);
+  font-size: var(--type-body);
 }
 ::selection {
   background: #eaf2ff;
@@ -188,7 +189,7 @@ p {
   color: var(--primary);
 }
 .auth-legal a:focus-visible {
-  outline: 3px solid rgb(29 78 216 / 20%);
+  outline: 3px solid var(--ui-focus);
   outline-offset: 3px;
   border-radius: 0.2rem;
 }
