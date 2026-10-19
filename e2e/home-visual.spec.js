@@ -9,6 +9,37 @@ const screenshotOptions = {
   maxDiffPixels: 1_000,
 };
 
+const registrationOptions = {
+  plans: [
+    {
+      id: 1,
+      nameAr: 'اشتراك فصل دراسي',
+      nameEn: 'Semester subscription',
+      price: 750,
+      currency: 'EGP',
+    },
+    {
+      id: 2,
+      nameAr: 'اشتراك عام دراسي',
+      nameEn: 'Full-year subscription',
+      price: 1400,
+      currency: 'EGP',
+    },
+  ],
+  paymentMethods: [{ code: 'instapay', label: 'InstaPay', destination: 'payments' }],
+  reviewEtaHours: 24,
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/auth/registration-options', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ data: registrationOptions }),
+    }),
+  );
+});
+
 async function prepareStableCapture(page) {
   await page.waitForLoadState('networkidle');
   await page.evaluate(() =>

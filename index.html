@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#0b1739" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ahmed LMS" />
-    <meta property="og:title" content="Learn programming with confidence | Ahmed LMS" />
+    <meta property="og:site_name" content="TIBYAN" />
+    <meta property="og:title" content="Learn programming with confidence | TIBYAN" />
     <meta
       property="og:description"
       content="Structured programming courses for Egyptian secondary students."
@@ -21,26 +21,14 @@
     <meta name="twitter:image" content="/images/ahmed-lms-social-preview.webp" />
     <link rel="canonical" href="/" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <title>Learn programming with confidence | Ahmed LMS</title>
+    <link rel="icon" href="/images/branding/tibyan-icon-blue-dark.png" type="image/png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/images/branding/tibyan-icon-blue-light.png" type="image/png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/images/branding/tibyan-icon-blue-light.png" />
+    <link rel="preload" href="/images/main-hero-image.webp" as="image" type="image/webp" fetchpriority="high" />
+    <title>Learn programming with confidence | TIBYAN</title>
   </head>
   <body>
-    <script>
-      (() => {
-        const storage = window.localStorage;
-        const language = storage.getItem('language') === 'ar' ? 'ar' : 'en';
-        const savedTheme = storage.getItem('theme') || 'system';
-        const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-        const theme = savedTheme === 'dark' || (savedTheme === 'system' && prefersDark) ? 'dark' : 'light';
-
-        document.documentElement.lang = language;
-        document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.dataset.themePreference = savedTheme;
-        document.documentElement.style.colorScheme = theme;
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

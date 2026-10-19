@@ -1,0 +1,89 @@
+/* Keep page-specific and lazy-loaded styles from changing the shared header band. */
+:root:root:root:root :is(
+  .personal-hero, .student-dashboard-hero, .catalog-hero,
+  .bundle-catalog-hero, .bundle-detail-hero, .subscriptions-hero,
+  .about-hero, .course-profile-hero, .course-preview-hero,
+  .search-results-hero, .faq-hero, .privacy-hero, .terms-hero,
+  .planner-hero, .calendar-hero, .progress-hero, .parent-hero,
+  .parent-detail-hero, .support-hero, .certificate-verify-hero,
+  .contact-header, .reviews-header, .onboarding-header,
+  .student-page-header, .support-detail-header
+) {
+  --page-header-text: #fff;
+  --page-header-muted: #dbeafe;
+  position: relative;
+  isolation: isolate;
+  color: var(--page-header-text) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(circle at 82% 20%, rgb(29 78 216 / 24%), transparent 28%),
+    radial-gradient(circle at 15% 105%, rgb(29 78 216 / 24%), transparent 30%),
+    linear-gradient(128deg, #0b1739, #0d2548 60%, #143863) !important;
+  box-shadow: none !important;
+
+  &::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgb(255 255 255 / 2.5%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 2.5%) 1px, transparent 1px) !important;
+    background-size: 34px 34px !important;
+    mask-image: linear-gradient(90deg, transparent, var(--surface) 20%, var(--surface) 80%, transparent);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  & :is(h1, h2, h3) {
+    color: var(--page-header-text) !important;
+    letter-spacing: 0;
+  }
+
+  & p {
+    color: var(--page-header-muted) !important;
+  }
+}
+
+:root:root:root:root[data-theme='dark'] :is(
+  .personal-hero, .student-dashboard-hero, .catalog-hero,
+  .bundle-catalog-hero, .bundle-detail-hero, .subscriptions-hero,
+  .about-hero, .course-profile-hero, .course-preview-hero,
+  .search-results-hero, .faq-hero, .privacy-hero, .terms-hero,
+  .planner-hero, .calendar-hero, .progress-hero, .parent-hero,
+  .parent-detail-hero, .support-hero, .certificate-verify-hero,
+  .contact-header, .reviews-header, .onboarding-header,
+  .student-page-header, .support-detail-header
+) {
+  background: #252526 !important;
+
+  &::before {
+    display: none !important;
+  }
+}
+
+:root:root:root:root :is(
+  .catalog-hero-inner, .bundle-catalog-hero-inner, .subscriptions-hero-inner,
+  .about-hero-inner, .course-profile-hero-inner, .course-preview-hero-inner,
+  .search-results-hero-inner, .bundle-detail-hero-grid
+) {
+  min-height: var(--standard-page-hero-height) !important;
+  padding-block: clamp(1.65rem, 3.5vw, 2.7rem) !important;
+}
+
+@media (max-width: 700px) {
+  :root:root:root:root :is(
+    .catalog-hero-inner, .bundle-catalog-hero-inner, .subscriptions-hero-inner,
+    .about-hero-inner, .course-profile-hero-inner, .course-preview-hero-inner,
+    .search-results-hero-inner, .bundle-detail-hero-grid
+  ) {
+    min-height: var(--standard-page-hero-height-mobile) !important;
+    padding-block: 1.65rem !important;
+  }
+}

@@ -1099,8 +1099,8 @@ details p {
     overflow: visible;
   }
   .is-auth-layout .page-wrapper {
-    min-height: calc(100dvh - 68px);
-    padding-bottom: 76px;
+    min-height: 0;
+    padding-bottom: 0;
   }
   .auth-legal {
     flex-wrap: wrap;
@@ -1155,7 +1155,7 @@ details p {
     margin-bottom: 0.4rem;
   }
   .footer-link-group a {
-    min-height: 26px;
+    min-height: 44px;
   }
   .footer-compact-inner {
     min-height: 58px;

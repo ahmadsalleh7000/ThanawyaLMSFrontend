@@ -3,6 +3,7 @@ import { useAuth } from '../features/auth';
 import { useCatalog } from '../features/catalog';
 import { useLanguage } from '../i18n/LanguageContext';
 import Icon from '../shared/ui/Icon';
+import HeaderTechArt from '../shared/ui/HeaderTechArt';
 import '../styles/about.css';
 
 const content = {
@@ -87,7 +88,7 @@ const content = {
     dashboard: 'Open my learning space',
   },
   ar: {
-    eyebrow: 'عن أكاديمية أحمد',
+    eyebrow: 'عن تِبيان',
     title: 'تعليم البرمجة بهدف واضح.',
     intro:
       'نساعد طلاب المرحلة الثانوية في مصر على فهم البرمجة وتطبيقها ورؤية تقدمهم دون تعقيد غير ضروري.',
@@ -165,6 +166,7 @@ export default function About() {
   return (
     <main className="about-page">
       <section className="about-hero" aria-labelledby="about-title">
+        <HeaderTechArt variant="about" />
         <div className="container about-hero-inner">
           <div className="about-hero-copy">
             <span className="about-eyebrow">

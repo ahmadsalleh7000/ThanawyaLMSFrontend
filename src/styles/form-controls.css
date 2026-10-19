@@ -10,7 +10,7 @@
   color: var(--color-text-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: var(--type-body-sm);
   padding: 0.7rem 2rem 0.7rem 0.8rem;
   transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
   appearance: none;

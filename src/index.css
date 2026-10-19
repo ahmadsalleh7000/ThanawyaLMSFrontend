@@ -5,8 +5,6 @@
 @import './styles/pages.css';
 @import './styles/home.css';
 @import './styles/home-effects.css';
-@import './styles/hero-upgrade.css';
-@import './styles/typewriter.css';
 @import './styles/post-hero.css';
 @import './styles/why-ahmed.css';
 @import './styles/featured-courses.css';
@@ -24,3 +22,5 @@
 @import './styles/network-status.css';
 @import './styles/standard-page-heroes.css';
 @import './styles/theme.css';
+@import './styles/continuous-canvas.css';
+@import './styles/shared-page-headers.css';

@@ -42,7 +42,7 @@
   color: var(--slate-900);
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1.08;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
 }
 .proof-intro p {
   max-width: 590px;
@@ -114,7 +114,7 @@ html[dir='rtl'] .technology-rail::before {
   font:
     900 3.8rem/1 ui-monospace,
     monospace;
-  letter-spacing: -0.08em;
+  letter-spacing: 0;
   opacity: 0.22;
   pointer-events: none;
   transition:

@@ -1,0 +1,17 @@
+{
+  "count": 12,
+  "roles": [
+    "student",
+    "parent",
+    "teacher"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "widths": [
+    1440,
+    390
+  ],
+  "language": "ar"
+}

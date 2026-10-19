@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:integration": "playwright test --config=playwright.integration.config.js",
-    "optimize:hero": "node scripts/optimize-image.mjs public/images/academy-learning-visual.png public/images/academy-learning-visual.webp 960",
+    "optimize:hero": "node scripts/optimize-image.mjs assets/source/main-hero-image.png public/images/main-hero-image.webp 960",
     "check:style-drift": "node scripts/check-style-drift.mjs",
     "check:budgets": "npm run build && node scripts/check-performance-budgets.mjs",
     "check:release": "npm run lint && npm test -- --run && npm run check:budgets && npm run test:e2e"

@@ -33,8 +33,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    var(--featured-section-wash);
+  background: var(--featured-section-wash);
   pointer-events: none;
 }
 .featured-courses-section .container {
@@ -107,7 +106,12 @@ html[dir='rtl'] .featured-view-all:hover .directional-icon {
   inset-block: 12px;
   inset-inline-start: 0;
   border-radius: var(--featured-radius-pill);
-  background: linear-gradient(180deg, var(--color-primary), var(--color-primary-dark), var(--color-primary));
+  background: linear-gradient(
+    180deg,
+    var(--color-primary),
+    var(--color-primary-dark),
+    var(--color-primary)
+  );
   content: '';
 }
 .popular-proof-lottie-background {
@@ -222,7 +226,7 @@ html[dir='rtl'] .featured-view-all:hover .directional-icon {
 }
 .featured-category-filters button {
   position: relative;
-  min-height: 38px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -365,8 +369,7 @@ html[dir='rtl'] .featured-view-all:hover .directional-icon {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    var(--featured-cover-overlay);
+  background: var(--featured-cover-overlay);
 }
 .featured-cover-2,
 .featured-cover-3 {

@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 const SITE_NAMES = {
-  en: 'Ahmed LMS',
-  ar: 'أكاديمية أحمد للبرمجة',
+  en: 'TIBYAN',
+  ar: 'تِبيان',
 };
 const SITE_URL = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '');
 const SOCIAL_IMAGE = `${SITE_URL}/images/ahmed-lms-social-preview.webp`;
@@ -151,8 +151,8 @@ export default function RouteMetadata() {
     const description =
       values[isArabic ? 3 : 2] ||
       (isArabic
-        ? 'تعلم البرمجة خطوة بخطوة مع Ahmed LMS.'
-        : 'Learn programming step by step with Ahmed LMS.');
+        ? 'تعلم البرمجة خطوة بخطوة مع TIBYAN.'
+        : 'Learn programming step by step with TIBYAN.');
 
     const fullTitle = `${title} | ${siteName}`;
     const canonical = new window.URL(pathname, SITE_URL).toString();

@@ -29,16 +29,17 @@ test('public home records the current conversion destinations', async ({ page })
   await page.goto('/');
 
   const hero = page.locator('.home-hero-section');
-  await expect(hero.getByRole('link', { name: 'Choose your grade', exact: true })).toHaveAttribute(
+  await expect(hero.getByRole('link', { name: 'Start learning' })).toHaveAttribute(
     'href',
     '/#grades',
   );
-  await expect(hero.getByRole('link', { name: 'Explore courses', exact: true })).toHaveAttribute(
+  await expect(hero.getByRole('link', { name: 'Browse Courses', exact: true })).toHaveAttribute(
     'href',
     '/courses',
   );
 
   const finalCta = page.locator('.home-cta');
+  await expect(finalCta.locator('blockquote')).not.toHaveAttribute('cite');
   await expect(finalCta.getByRole('link', { name: 'Choose your grade' })).toHaveAttribute(
     'href',
     '/#grades',
@@ -82,7 +83,9 @@ test('language switch applies persistent Arabic RTL layout', async ({ page }) =>
   await page.getByRole('button', { name: 'العربية' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.getByRole('heading', { name: /اتعلم البرمجة.*وانجح بثقة/ })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /نتعلم اليوم.*لنصنع تقنيات المستقبل/ }),
+  ).toBeVisible();
 
   const journeyHeader = page.locator('.home-proof-panel .home-section-intro');
   await expect(journeyHeader).toHaveCSS('text-align', 'right');

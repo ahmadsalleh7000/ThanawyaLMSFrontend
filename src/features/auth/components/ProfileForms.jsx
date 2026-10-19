@@ -54,6 +54,7 @@ export function PersonalDetailsForm({ profile, setProfile, state, onSubmit, t })
           {t('email')}
           <input
             type="email"
+            dir="ltr"
             value={profile.email}
             onChange={(event) => setProfile({ ...profile, email: event.target.value })}
             autoComplete="email"
@@ -61,6 +62,7 @@ export function PersonalDetailsForm({ profile, setProfile, state, onSubmit, t })
         </label>
         <p className="profile-form-note">{t('emailChangeNotice')}</p>
         <button className="button button-primary" type="submit" disabled={state.busy}>
+          <Icon name="check" size={16} />
           {state.busy ? t('processing') : t('saveChanges')}
         </button>
       </form>
@@ -73,7 +75,7 @@ export function PasswordForm({ password, setPassword, state, onSubmit, t }) {
   return (
     <section className="profile-panel" aria-labelledby="security-title">
       <PanelHeading
-        icon="code"
+        icon="lock"
         id="security-title"
         title={t('accountSecurity')}
         hint={t('accountSecurityHint')}
@@ -111,6 +113,7 @@ export function PasswordForm({ password, setPassword, state, onSubmit, t }) {
           />
         </label>
         <button className="button button-secondary" type="submit" disabled={state.busy}>
+          <Icon name="lock" size={16} />
           {state.busy ? t('processing') : t('changePassword')}
         </button>
       </form>
@@ -146,6 +149,7 @@ export function PrivacyPanel({ privacy, setPrivacy, onDownload, onManageDeletion
           disabled={privacy.busy}
           onClick={onDownload}
         >
+          <Icon name="download" size={16} />
           {t('downloadData')}
         </button>
       </div>

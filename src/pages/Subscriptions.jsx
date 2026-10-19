@@ -7,6 +7,7 @@ import { formatLocalizedDate } from '../shared/lib/formatLocale';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
+import HeaderTechArt from '../shared/ui/HeaderTechArt';
 import SubscriptionPlanCard from '../features/commerce/components/SubscriptionPlanCard';
 import '../styles/subscriptions.css';
 
@@ -209,25 +210,28 @@ export default function Subscriptions() {
         <div className="subscriptions-hero-code" aria-hidden="true">
           {'{ plan: "learn", payment: "verified" }'}
         </div>
+        <HeaderTechArt variant="payments" />
         <div className="container subscriptions-hero-inner">
-          <span className="subscriptions-kicker">
-            <Icon name="wallet" size={15} />
-            {user ? text.managementTitle : text.eyebrow}
-          </span>
-          <h1>{user ? (state === 'active' ? text.managementTitle : stateLabel) : text.title}</h1>
-          <p>{user ? text.managementIntro : text.intro}</p>
-          {!user && (
-            <div className="subscriptions-hero-trust">
-              <span>
-                <Icon name="lock" size={16} />
-                {text.secureTitle}
-              </span>
-              <span>
-                <Icon name="clock" size={16} />
-                {text.hours.replace('{hours}', options.reviewEtaHours)}
-              </span>
-            </div>
-          )}
+          <div className="subscriptions-hero-copy">
+            <span className="subscriptions-kicker">
+              <Icon name="wallet" size={15} />
+              {user ? text.managementTitle : text.eyebrow}
+            </span>
+            <h1>{user ? (state === 'active' ? text.managementTitle : stateLabel) : text.title}</h1>
+            <p>{user ? text.managementIntro : text.intro}</p>
+            {!user && (
+              <div className="subscriptions-hero-trust">
+                <span>
+                  <Icon name="lock" size={16} />
+                  {text.secureTitle}
+                </span>
+                <span>
+                  <Icon name="clock" size={16} />
+                  {text.hours.replace('{hours}', options.reviewEtaHours)}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 

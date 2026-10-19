@@ -16,9 +16,9 @@ import { useCatalog } from '../features/catalog';
 import { useAuth } from '../features/auth';
 import { useEngagement } from '../features/engagement';
 import { useLearning } from '../features/learning';
-import GradeLottie from '../features/home/components/GradeLottie';
 import { useLanguage } from '../i18n/LanguageContext';
 import Icon from '../shared/ui/Icon';
+import HeaderTechArt from '../shared/ui/HeaderTechArt';
 import { trackUiEvent } from '../shared/lib/analytics';
 import '../styles/catalog.css';
 
@@ -138,9 +138,7 @@ export default function Courses() {
   return (
     <main className="catalog-page">
       <header className="catalog-hero">
-        <div className="catalog-hero-lottie" aria-hidden="true">
-          <GradeLottie tone="section" />
-        </div>
+        <HeaderTechArt variant="about" />
         <div className="container catalog-hero-inner">
           <div>
             <span className="catalog-kicker">{t('catalogKicker')}</span>
@@ -184,10 +182,13 @@ export default function Courses() {
           />
 
           <div className="catalog-results-area">
-            <p className="sr-only" role="status" aria-live="polite">
-              {t(visibleCourses.length === 1 ? 'catalogResults' : 'catalogResultsPlural')}:{' '}
-              {visibleCourses.length.toLocaleString(language)}
-            </p>
+            <div className="catalog-results-summary" role="status" aria-live="polite">
+              <Icon name="book" size={16} />
+              <span>
+                <strong>{visibleCourses.length.toLocaleString(language)}</strong>{' '}
+                {t(visibleCourses.length === 1 ? 'catalogResults' : 'catalogResultsPlural')}
+              </span>
+            </div>
             {activeFilters.length > 0 && (
               <div className="catalog-active-filters" aria-label={t('activeFilters')}>
                 {activeFilters.map(([key, value]) => {
@@ -221,11 +222,10 @@ export default function Courses() {
                   <section key={group.key} className="catalog-course-group">
                     {group.title && <h2 className="catalog-course-group-title">{group.title}</h2>}
                     <div className="catalog-course-grid">
-                      {group.courses.map((course, index) => (
+                      {group.courses.map((course) => (
                         <CatalogCourseCard
                           key={course.id}
                           course={course}
-                          index={index}
                           enrolled={Boolean(user) && enrolledIds.includes(course.id)}
                           saved={wishlistIds.includes(course.id)}
                           onToggleSaved={handleToggleSaved}

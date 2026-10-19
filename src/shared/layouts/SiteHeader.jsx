@@ -3,8 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../features/auth';
 import { useTheme } from '../../features/theme/ThemeContext';
 import { useLanguage } from '../../i18n/LanguageContext';
+import GradeLottie from '../../features/home/components/GradeLottie';
 import { isNavigationTargetActive } from '../lib/navigation';
 import Icon from '../ui/Icon';
+import BrandMark from '../ui/BrandMark';
 
 function buildNavigation(t) {
   return [
@@ -89,14 +91,14 @@ export default function SiteHeader() {
       <div className="container header-inner">
         <div className="brand-group">
           <Link to="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              A
-            </span>
+            <BrandMark />
             <span className="brand-copy">
               <strong>{t('academyBrand')}</strong>
-              <small>{t('academyBrandTagline')}</small>
             </span>
           </Link>
+          {showHomeSections && (
+            <GradeLottie tone="violet" className="header-tech-lottie" />
+          )}
         </div>
 
         <button
@@ -143,10 +145,8 @@ export default function SiteHeader() {
             >
               <Icon name={themePreference === 'system' ? 'refresh' : theme === 'dark' ? 'sun' : 'moon'} size={16} />
             </button>
-            <button onClick={toggleLanguage} className="language-toggle" type="button">
-              <span className="language-icon" aria-hidden="true">
-                文
-              </span>
+            <button onClick={toggleLanguage} className="language-toggle" type="button" dir={language === 'ar' ? 'ltr' : 'rtl'}>
+              <Icon name="globe" size={16} />
               <span>{language === 'en' ? 'العربية' : 'EN'}</span>
             </button>
             {user ? (

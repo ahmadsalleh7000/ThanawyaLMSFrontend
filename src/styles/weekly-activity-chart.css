@@ -8,16 +8,10 @@
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  border: 1px solid var(--border-color, #e0e0e0);
+  border: 1px solid var(--ui-border);
   border-radius: 8px;
-  background: var(--card-bg, #ffffff);
-}
-
-@media (prefers-color-scheme: dark) {
-  .weekly-activity-chart {
-    border-color: #333;
-    background: #1a1a1a;
-  }
+  background: var(--ui-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .weekly-activity-chart .section-heading {
@@ -28,42 +22,24 @@
 
 .weekly-activity-chart .section-heading small {
   font-size: 0.875rem;
-  color: var(--text-secondary, #666);
+  color: var(--ui-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 500;
-}
-
-@media (prefers-color-scheme: dark) {
-  .weekly-activity-chart .section-heading small {
-    color: #aaa;
-  }
 }
 
 .weekly-activity-chart .section-heading h3 {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
-  color: var(--text-primary, #000);
-}
-
-@media (prefers-color-scheme: dark) {
-  .weekly-activity-chart .section-heading h3 {
-    color: #fff;
-  }
+  color: var(--ui-text);
 }
 
 .weekly-activity-chart .no-data {
   text-align: center;
-  color: var(--text-secondary, #666);
+  color: var(--ui-text-muted);
   font-size: 0.9rem;
   padding: 2rem 1rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  .weekly-activity-chart .no-data {
-    color: #aaa;
-  }
 }
 
 /* Weekly Chart Grid */
@@ -104,17 +80,10 @@
   width: 100%;
   max-width: 32px;
   minimum-height: 8px;
-  background: linear-gradient(to top, #4f46e5, #7c3aed);
+  background: linear-gradient(to top, var(--color-primary), var(--color-primary-dark));
   border-radius: 4px 4px 0 0;
   transition: all 200ms ease;
   box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
-}
-
-@media (prefers-color-scheme: dark) {
-  .weekly-chart .bar {
-    background: linear-gradient(to top, #6366f1, #a855f7);
-    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
-  }
 }
 
 .weekly-chart .day-column:hover .bar {
@@ -127,44 +96,26 @@
 .weekly-chart .count {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-primary, #000);
+  color: var(--ui-text);
   min-height: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  .weekly-chart .count {
-    color: #fff;
-  }
-}
-
 /* Day label (S M T W T F S or اح, ...) */
 .weekly-chart .day-label {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-secondary, #666);
+  color: var(--ui-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .weekly-chart .day-label {
-    color: #999;
-  }
-}
-
 /* "Today" marker */
 .weekly-chart .day-column:last-child .day-label {
-  color: #f59e0b;
+  color: var(--color-accent);
   font-weight: 600;
-}
-
-@media (prefers-color-scheme: dark) {
-  .weekly-chart .day-column:last-child .day-label {
-    color: #fbbf24;
-  }
 }
 
 /* Responsive: stack on small screens if needed */

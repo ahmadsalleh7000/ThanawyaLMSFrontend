@@ -45,16 +45,13 @@ function useCountUp(target, active, duration = 1200) {
 function AnimatedStat({ rawValue, label, icon, active, language }) {
   const numericValue = typeof rawValue === 'number' ? rawValue : parseFloat(rawValue);
   const isDecimal = !Number.isInteger(numericValue);
-  const countedValue = useCountUp(
-    isDecimal ? Math.round(numericValue * 10) : numericValue,
-    active,
-  );
+  const countedValue = useCountUp(isDecimal ? Math.round(numericValue * 10) : numericValue, active);
   const displayValue =
     rawValue === '—'
       ? '—'
       : isDecimal
-      ? (countedValue / 10).toFixed(1)
-      : countedValue.toLocaleString(language);
+        ? (countedValue / 10).toFixed(1)
+        : countedValue.toLocaleString(language);
 
   return (
     <div>
@@ -69,7 +66,7 @@ function AnimatedStat({ rawValue, label, icon, active, language }) {
   );
 }
 
-export default function WhyAhmedSection({ courses, evidence }) {
+export default function WhyAhmedSection({ courses, evidence, showEvidence = true }) {
   const { t, language } = useLanguage();
   const sectionRef = useRef(null);
   const [hasEntered, setHasEntered] = useState(false);
@@ -138,45 +135,43 @@ export default function WhyAhmedSection({ courses, evidence }) {
         </div>
 
         {/* Trust bar with count-up animation on viewport entry */}
-        <div
-          className="why-trust-bar"
-          aria-label={t('whyEvidenceLabel')}
-          ref={sectionRef}
-        >
-          <div className="why-trust-intro">
-            <Icon name="users" size={20} />
-            <span>
-              <strong>{t('whyEvidenceTitle')}</strong>
-              <small>
-                {t(
-                  evidence.source === 'server'
-                    ? 'serverVerifiedEvidence'
-                    : 'catalogDerivedEvidence',
-                )}
-              </small>
-            </span>
+        {showEvidence && (
+          <div className="why-trust-bar" aria-label={t('whyEvidenceLabel')} ref={sectionRef}>
+            <div className="why-trust-intro">
+              <Icon name="users" size={20} />
+              <span>
+                <strong>{t('whyEvidenceTitle')}</strong>
+                <small>
+                  {t(
+                    evidence.source === 'server'
+                      ? 'serverVerifiedEvidence'
+                      : 'catalogDerivedEvidence',
+                  )}
+                </small>
+              </span>
+            </div>
+            <dl>
+              {statistics.map(({ value, label, icon }) => (
+                <AnimatedStat
+                  key={label}
+                  rawValue={value}
+                  label={label}
+                  icon={icon}
+                  active={hasEntered}
+                  language={language}
+                />
+              ))}
+            </dl>
+            <div className="why-actions">
+              <Link to={previewHref} className="button button-primary">
+                <Icon name="play" size={16} /> {t('whyPreviewLesson')}
+              </Link>
+              <Link to="/courses" className="why-text-link">
+                {t('viewAllCourses')} <Icon name="arrow" size={16} className="directional-icon" />
+              </Link>
+            </div>
           </div>
-          <dl>
-            {statistics.map(({ value, label, icon }) => (
-              <AnimatedStat
-                key={label}
-                rawValue={value}
-                label={label}
-                icon={icon}
-                active={hasEntered}
-                language={language}
-              />
-            ))}
-          </dl>
-          <div className="why-actions">
-            <Link to={previewHref} className="button button-primary">
-              <Icon name="play" size={16} /> {t('whyPreviewLesson')}
-            </Link>
-            <Link to="/courses" className="why-text-link">
-              {t('viewAllCourses')} <Icon name="arrow" size={16} className="directional-icon" />
-            </Link>
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

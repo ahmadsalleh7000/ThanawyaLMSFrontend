@@ -1,6 +1,6 @@
 {
-  "name": "Ahmed LMS",
-  "short_name": "Ahmed LMS",
+  "name": "TIBYAN",
+  "short_name": "TIBYAN",
   "description": "Structured programming learning for Egyptian secondary students.",
   "lang": "ar",
   "dir": "rtl",
@@ -12,27 +12,20 @@
   "theme_color": "#0b1739",
   "categories": ["education", "productivity"],
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    {
-      "src": "/icons/maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "/images/branding/tibyan-icon-blue-light.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any" }
   ],
   "shortcuts": [
     {
       "name": "Browse courses",
       "short_name": "Courses",
       "url": "/courses",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/images/branding/tibyan-icon-blue-light.png", "sizes": "1254x1254" }]
     },
     {
       "name": "My courses",
       "short_name": "Learning",
       "url": "/my-courses",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/images/branding/tibyan-icon-blue-light.png", "sizes": "1254x1254" }]
     }
   ]
 }

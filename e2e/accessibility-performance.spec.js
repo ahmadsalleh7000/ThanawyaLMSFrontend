@@ -84,15 +84,37 @@ test('home exposes keyboard focus and respects reduced motion', async ({ page })
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
-  await expect(page.locator('.typewriter-text')).toHaveText('Understand the idea');
-  const duration = await page
-    .locator('.learning-preview-card')
-    .evaluate((element) => Number.parseFloat(getComputedStyle(element).animationDuration));
-  const caretDuration = await page
-    .locator('.typewriter-caret')
-    .evaluate((element) => Number.parseFloat(getComputedStyle(element).animationDuration));
-  expect(duration).toBeLessThanOrEqual(0.001);
-  expect(caretDuration).toBeLessThanOrEqual(0.001);
+  await expect(page.locator('.learning-hero-preview')).toBeVisible();
+  const motionDurations = await page
+    .locator(
+      '.learning-hero-content, .learning-hero-illustration, .home-hero-edge-art *, .grade-lottie *',
+    )
+    .evaluateAll((elements) =>
+      elements.map((element) => {
+        const style = getComputedStyle(element);
+        const toSeconds = (duration) => {
+          const value = Number.parseFloat(duration);
+          return duration.trim().endsWith('ms') ? value / 1000 : value;
+        };
+        return Math.max(
+          ...style.animationDuration.split(',').map(toSeconds),
+          ...style.transitionDuration.split(',').map(toSeconds),
+        );
+      }),
+    );
+  expect(Math.max(...motionDurations)).toBeLessThanOrEqual(0.001);
+});
+
+test('home keeps decorative motion within responsive density limits', async ({ page }) => {
+  for (const [width, limit] of [
+    [390, 8],
+    [1440, 11],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.learning-hero-preview')).toBeVisible();
+    await expect(page.locator('.grade-lottie:visible')).toHaveCount(limit);
+  }
 });
 
 test('home stays within runtime image and layout-stability budgets', async ({ page }) => {
@@ -107,15 +129,17 @@ test('home stays within runtime image and layout-stability budgets', async ({ pa
     }).observe({ type: 'layout-shift', buffered: true });
   });
   await page.goto('/');
-  await page.locator('.hero-learning-image img').evaluate((image) => image.decode());
+  await page.locator('.learning-hero-preview').evaluate((image) => image.decode());
   await page.waitForTimeout(400);
   const metrics = await page.evaluate(() => {
     const resource = performance
       .getEntriesByType('resource')
-      .find((entry) => entry.name.endsWith('/images/academy-learning-visual.webp'));
-    return { imageBytes: resource?.transferSize ?? 0, cls: window.__layoutShiftScore ?? 0 };
+      .find((entry) => entry.name.endsWith('/images/main-hero-image.webp'));
+    const imageBytes = resource ? resource.transferSize || resource.encodedBodySize : 0;
+    return { imageBytes, cls: window.__layoutShiftScore ?? 0 };
   });
   expect(runtimeErrors).toEqual([]);
+  expect(metrics.imageBytes).toBeGreaterThan(0);
   expect(metrics.imageBytes).toBeLessThan(250 * 1024);
   expect(metrics.cls).toBeLessThan(0.1);
 });

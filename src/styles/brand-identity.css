@@ -160,7 +160,7 @@
 }
 
 .nav-user-menu summary {
-  min-height: 42px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1064,8 +1064,9 @@ html[dir='rtl'] .home-page .audience-action.button {
 /* Homepage button system: same visual language, sized by context. */
 .home-page .button,
 .home-page .featured-view-all,
-.home-page .why-text-link {
-  min-height: 40px;
+.home-page .why-text-link,
+.home-page .journey-step-cta {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1117,7 +1118,7 @@ html[dir='rtl'] .home-page .audience-action.button {
 
 .home-page .hero .button,
 .home-page .home-cta .button {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0.62rem 0.95rem;
 }
 
@@ -1141,7 +1142,7 @@ html[dir='rtl'] .home-page .audience-action.button {
 
 .home-page .featured-course-action-row .button {
   flex: 0 0 auto;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0.52rem 0.78rem;
 }
 
@@ -1169,7 +1170,7 @@ html[dir='rtl'] .home-page .audience-action.button {
 }
 
 .home-page .grade-card-action.button {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0.5rem 0.78rem;
   border-color: rgba(31, 79, 143, 0.16);
   color: var(--primary);
@@ -1208,10 +1209,10 @@ html[dir='rtl'] .home-page .subscription-instructions-grid > .button {
 }
 
 .home-page .why-text-link {
-  min-height: 32px;
   padding: 0.3rem 0.45rem;
   color: var(--primary);
 }
+
 
 .home-page .audience-action.button {
   min-width: 150px;

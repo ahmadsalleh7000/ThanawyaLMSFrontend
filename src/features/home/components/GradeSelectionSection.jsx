@@ -32,7 +32,7 @@ function formatUnitCount(count, language) {
   return `${count.toLocaleString(language)} ${count === 1 ? 'Unit' : 'Units'}`;
 }
 
-function GradeTrackCard({ grade, courses, language, t }) {
+function GradeTrackCard({ grade, courses, language, t, catalogReady }) {
   const gradeCourses = courses.filter((course) => course.grade === grade.id);
   const hasPreview = gradeCourses.some((course) =>
     course.lessons?.some((lesson) => lesson.preview),
@@ -44,7 +44,7 @@ function GradeTrackCard({ grade, courses, language, t }) {
       <div className="grade-card-header">
         <div className="grade-track-identity">
           <span className="grade-icon" aria-hidden="true">
-            <GradeLottie tone={grade.tone} />
+            <Icon name="code" size={22} />
           </span>
           <span className="grade-track-text">
             <span className="grade-track-number" aria-hidden="true">
@@ -55,10 +55,12 @@ function GradeTrackCard({ grade, courses, language, t }) {
             </span>
           </span>
         </div>
-        <span className="grade-program-stamp">
-          <Icon name="book" size={13} />
-          {formatUnitCount(gradeCourses.length, language)}
-        </span>
+        {catalogReady && (
+          <span className="grade-program-stamp">
+            <Icon name="book" size={13} />
+            {formatUnitCount(gradeCourses.length, language)}
+          </span>
+        )}
       </div>
 
       <div className="grade-card-copy">
@@ -88,7 +90,7 @@ function GradeTrackCard({ grade, courses, language, t }) {
   );
 }
 
-export default function GradeSelectionSection({ courses }) {
+export default function GradeSelectionSection({ courses, catalogReady = true }) {
   const { t, language } = useLanguage();
 
   return (
@@ -133,6 +135,7 @@ export default function GradeSelectionSection({ courses }) {
               courses={courses}
               language={language}
               t={t}
+              catalogReady={catalogReady}
             />
           ))}
         </div>

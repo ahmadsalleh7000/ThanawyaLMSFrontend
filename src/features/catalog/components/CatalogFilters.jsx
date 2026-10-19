@@ -4,6 +4,7 @@ import Icon from '../../../shared/ui/Icon';
 const CATEGORY_LABELS = {
   All: 'categoryAll',
   Programming: 'categoryProgramming',
+  'Programming and Artificial Intelligence': 'categoryProgrammingAi',
   'Web Development': 'categoryWebDevelopment',
   Backend: 'categoryBackend',
 };

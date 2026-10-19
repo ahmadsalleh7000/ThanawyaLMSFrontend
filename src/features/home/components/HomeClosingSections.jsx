@@ -71,10 +71,10 @@ export function HomeCallToAction() {
       <div className="container">
         <div className="home-cta">
           <GradeLottie tone="section" className="home-cta-lottie home-cta-lottie-start" />
-          <GradeLottie tone="section" className="home-cta-lottie home-cta-lottie-end" />
+          <GradeLottie tone="community" className="home-cta-lottie home-cta-lottie-end" />
           <div className="home-cta-content">
             {/* Student testimonial — addresses remaining hesitation instead of repeating hero */}
-            <blockquote className="home-cta-testimonial" cite="#">
+            <blockquote className="home-cta-testimonial">
               <p>{t('studentTestimonial')}</p>
               <footer>— {t('studentTestimonialAuthor')}</footer>
             </blockquote>

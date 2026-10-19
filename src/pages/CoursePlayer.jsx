@@ -432,11 +432,46 @@ export default function CoursePlayer() {
     ? `${pdfReaderUrl}${pdfReaderUrl.includes('#') ? '' : '#view=FitH'}`
     : '';
   const lessonPractice = currentLesson?.trainings?.find((training) => training.questionsCount > 0);
+  const lessonPracticeId = lessonPractice?.id;
+  const practiceAttempt = lessonPractice?.bestAttempt || null;
+  const requestedTab = searchParams.get('tab');
+  const requestedSolvePractice = searchParams.get('solvePractice');
+  const solvePracticeMode =
+    requestedTab === 'practice' && requestedSolvePractice === String(lessonPractice?.id);
+  useEffect(() => {
+    if (solvePracticeMode) return;
+    let active = true;
+    const refreshTrainingStatus = () => {
+      if (document.visibilityState !== 'visible') return;
+      lmsApi
+        .course(id)
+        .then((data) => {
+          if (active) setCourseDetail(data);
+        })
+        .catch(() => {});
+    };
+    window.addEventListener('focus', refreshTrainingStatus);
+    document.addEventListener('visibilitychange', refreshTrainingStatus);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', refreshTrainingStatus);
+      document.removeEventListener('visibilitychange', refreshTrainingStatus);
+    };
+  }, [id, solvePracticeMode]);
+  const practiceSolveUrl = lessonPractice
+    ? `/course-player/${course.id}?lesson=${currentLesson.id}&tab=practice&solvePractice=${lessonPractice.id}`
+    : '';
   const learningState = currentLesson?.learningState || {};
   const completionRules = currentLesson?.completionRules || {};
 
   useEffect(() => {
-    setActiveTab(hasPdfContent ? 'content' : 'overview');
+    setActiveTab(
+      requestedTab === 'practice' && lessonPracticeId
+        ? 'practice'
+        : hasPdfContent
+          ? 'content'
+          : 'overview',
+    );
     setFeedback('');
     setError('');
     setTranscriptQuery('');
@@ -450,7 +485,15 @@ export default function CoursePlayer() {
     setPracticeResult(null);
     setPracticeState('idle');
     openedContentRef.current = '';
-  }, [currentLesson?.id, currentWorkspace.note, hasPdfContent, contentPdf.mediaId, contentPdfUrl]);
+  }, [
+    currentLesson?.id,
+    currentWorkspace.note,
+    hasPdfContent,
+    contentPdf.mediaId,
+    contentPdfUrl,
+    lessonPracticeId,
+    requestedTab,
+  ]);
 
   useEffect(() => {
     if (!hasPdfContent || !contentPdf.mediaId) return undefined;
@@ -504,7 +547,13 @@ export default function CoursePlayer() {
   }, [activeTab, currentLesson, hasPdfContent, persistWorkspace]);
 
   useEffect(() => {
-    if (!lessonPractice || activeTab !== 'practice' || practice?.id === lessonPractice.id) return;
+    if (
+      !lessonPractice ||
+      !solvePracticeMode ||
+      activeTab !== 'practice' ||
+      practice?.id === lessonPractice.id
+    )
+      return;
     setPracticeState('loading');
     lmsApi
       .lessonPractice(course.id, currentLesson.id, lessonPractice.id)
@@ -515,7 +564,7 @@ export default function CoursePlayer() {
       .catch(() => {
         setPracticeState('error');
       });
-  }, [activeTab, course?.id, currentLesson?.id, lessonPractice, practice?.id]);
+  }, [activeTab, course?.id, currentLesson?.id, lessonPractice, practice?.id, solvePracticeMode]);
 
   useEffect(() => {
     const navigateLessons = (event) => {
@@ -697,6 +746,357 @@ export default function CoursePlayer() {
       setPracticeState('ready');
     }
   };
+
+  const practicePanel = (
+    <section className="learning-practice" aria-label={t('lessonPractice')}>
+      {!solvePracticeMode && (
+        <div
+          className={`learning-practice-status ${practiceAttempt ? (practiceAttempt.passed ? 'is-solved is-passed' : 'is-needs-retry') : 'is-empty'}`}
+          role="status"
+        >
+          <span className="learning-practice-status-icon" aria-hidden="true">
+            <Icon
+              name={practiceAttempt ? (practiceAttempt.passed ? 'award' : 'refresh') : 'help'}
+              size={22}
+            />
+          </span>
+          <div>
+            <span>
+              {practiceAttempt
+                ? t(practiceAttempt.passed ? 'practicePassed' : 'practiceNeedsRetry')
+                : language === 'ar'
+                  ? 'لم تبدأ التدريب بعد'
+                  : 'Training not started'}
+            </span>
+            <h2 dir="auto">{localizeContent(lessonPractice, 'title', language)}</h2>
+            {practiceAttempt ? (
+              <>
+                <div className="learning-practice-earned-score">
+                  <strong>{Math.round(practiceAttempt.score)}%</strong>
+                  <span>{language === 'ar' ? 'أفضل درجة' : 'Best score'}</span>
+                </div>
+                <p>
+                  {practiceAttempt.passed
+                    ? language === 'ar'
+                      ? 'أتممت التدريب بنجاح. يمكنك متابعة الدرس أو إعادة التدريب لتحسين درجتك.'
+                      : 'You passed this training. Continue your lesson or try again to improve your score.'
+                    : language === 'ar'
+                      ? 'أكملت المحاولة ولم تصل إلى درجة النجاح بعد. راجع إجاباتك ثم حاول مرة أخرى.'
+                      : 'You completed an attempt but have not reached the passing score yet. Review your answers and try again.'}
+                </p>
+              </>
+            ) : (
+              <p>
+                {language === 'ar'
+                  ? 'لم تحل أسئلة هذا التدريب بعد. افتح الأسئلة في تبويب مستقل عندما تكون جاهزاً.'
+                  : 'You have not solved this training yet. Open the questions in a separate tab when you are ready.'}
+              </p>
+            )}
+          </div>
+          <a
+            className="button button-primary"
+            href={practiceSolveUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon name={practiceAttempt ? 'refresh' : 'arrow'} size={17} />
+            {practiceAttempt
+              ? language === 'ar'
+                ? 'إعادة التدريب'
+                : 'Try again'
+              : language === 'ar'
+                ? 'ابدأ حل الأسئلة'
+                : 'Start questions'}
+          </a>
+        </div>
+      )}
+      {solvePracticeMode && practiceState === 'loading' && (
+        <div className="learning-media-status">{t('loadingPractice')}</div>
+      )}
+      {solvePracticeMode && practiceState === 'error' && (
+        <div className="learning-media-status is-error" role="alert">
+          <Icon name="check" size={30} />
+          <strong>{t('practiceLoadFailed')}</strong>
+          <p>{t('lessonMediaErrorDescription')}</p>
+        </div>
+      )}
+      {solvePracticeMode && practice && (
+        <>
+          {(() => {
+            const answeredCount = practice.questions.filter(
+              (question) => practiceAnswers[question.id] !== undefined,
+            ).length;
+            const totalQuestions = practice.questions.length;
+            const firstUnanswered = practice.questions.find(
+              (question) => practiceAnswers[question.id] === undefined,
+            );
+            const correctCount = practiceResult?.review?.filter(
+              (item) => item.selected === item.correctOption,
+            ).length;
+            const progressPercent = totalQuestions
+              ? Math.round((answeredCount / totalQuestions) * 100)
+              : 0;
+            const labels =
+              language === 'ar'
+                ? {
+                    progress: 'تقدم التدريب',
+                    answered: 'تمت الإجابة',
+                    unanswered: 'بانتظار الإجابة',
+                    ready: 'جاهز للتصحيح',
+                    choose: 'اختر إجابة واحدة',
+                    correct: 'إجابة صحيحة',
+                    wrong: 'تحتاج مراجعة',
+                    submit: 'تصحيح التدريب',
+                  }
+                : {
+                    progress: 'Practice progress',
+                    answered: 'Answered',
+                    unanswered: 'Waiting for answer',
+                    ready: 'Ready to check',
+                    choose: 'Choose one answer',
+                    correct: 'Correct answer',
+                    wrong: 'Needs review',
+                    submit: 'Check practice',
+                  };
+
+            return (
+              <>
+                <header>
+                  <div>
+                    <span>{t('practiceBadge')}</span>
+                    <h2 dir="auto">{localizeContent(practice, 'title', language)}</h2>
+                    {localizeContent(practice, 'instructions', language) && (
+                      <p dir="auto">{localizeContent(practice, 'instructions', language)}</p>
+                    )}
+                  </div>
+                  <strong>{t('practicePassingScore', { score: practice.passingScore })}</strong>
+                </header>
+                <dl className="learning-training-summary">
+                  <div>
+                    <dt>{language === 'ar' ? 'الأسئلة' : 'Questions'}</dt>
+                    <dd>{totalQuestions}</dd>
+                  </div>
+                  <div>
+                    <dt>{labels.answered}</dt>
+                    <dd>{answeredCount}</dd>
+                  </div>
+                  <div>
+                    <dt>{language === 'ar' ? 'المتبقي' : 'Remaining'}</dt>
+                    <dd>{totalQuestions - answeredCount}</dd>
+                  </div>
+                </dl>
+                {practiceResult && (
+                  <div
+                    className={`learning-practice-result ${practiceResult.passed ? 'is-passed' : ''}`}
+                    role="status"
+                  >
+                    <Icon name={practiceResult.passed ? 'award' : 'refresh'} size={28} />
+                    <strong>{practiceResult.score}%</strong>
+                    <div>
+                      <span>
+                        {t(practiceResult.passed ? 'practicePassed' : 'practiceNeedsRetry')}
+                      </span>
+                      {correctCount !== undefined && (
+                        <small>
+                          {language === 'ar'
+                            ? `${correctCount} من ${totalQuestions} إجابات صحيحة`
+                            : `${correctCount} of ${totalQuestions} answers correct`}
+                        </small>
+                      )}
+                    </div>
+                  </div>
+                )}
+                <div className="learning-practice-progress" aria-label={labels.progress}>
+                  <div>
+                    <strong>
+                      {answeredCount}/{totalQuestions}
+                    </strong>
+                    <span>{answeredCount === totalQuestions ? labels.ready : labels.answered}</span>
+                  </div>
+                  <span
+                    className="learning-practice-progress-track"
+                    role="progressbar"
+                    aria-label={labels.progress}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={progressPercent}
+                  >
+                    <span style={{ width: `${progressPercent}%` }} />
+                  </span>
+                </div>
+                <nav
+                  className="learning-training-question-nav"
+                  aria-label={language === 'ar' ? 'الأسئلة' : 'Questions'}
+                >
+                  {practice.questions.map((question, index) => {
+                    const review = practiceResult?.review?.find(
+                      (item) => item.questionId === question.id,
+                    );
+                    const answered = practiceAnswers[question.id] !== undefined;
+                    const state = review
+                      ? review.selected === review.correctOption
+                        ? 'is-correct'
+                        : 'is-wrong'
+                      : answered
+                        ? 'is-answered'
+                        : '';
+                    return (
+                      <a
+                        key={question.id}
+                        href={`#training-question-${question.id}`}
+                        className={state}
+                        aria-label={`${language === 'ar' ? 'السؤال' : 'Question'} ${index + 1}: ${review ? (review.selected === review.correctOption ? labels.correct : labels.wrong) : answered ? labels.answered : labels.unanswered}`}
+                      >
+                        {index + 1}
+                      </a>
+                    );
+                  })}
+                </nav>
+                <div className="learning-practice-questions">
+                  {practice.questions.map((question, questionIndex) => {
+                    const review = practiceResult?.review?.find(
+                      (item) => item.questionId === question.id,
+                    );
+                    const selectedAnswer = practiceAnswers[question.id];
+                    const isAnswered = selectedAnswer !== undefined;
+                    const isCorrect = review && review.selected === review.correctOption;
+                    return (
+                      <fieldset
+                        key={question.id}
+                        id={`training-question-${question.id}`}
+                        disabled={practiceState === 'submitting'}
+                        className={`${isAnswered ? 'is-answered' : ''} ${review ? (isCorrect ? 'is-correct' : 'is-wrong') : ''}`}
+                      >
+                        <legend>
+                          <span>{questionIndex + 1}</span>
+                          <div>
+                            <strong dir="auto">
+                              {localizeContent(question, 'prompt', language)}
+                            </strong>
+                            <small>
+                              {review
+                                ? isCorrect
+                                  ? labels.correct
+                                  : labels.wrong
+                                : isAnswered
+                                  ? labels.answered
+                                  : labels.choose}
+                            </small>
+                          </div>
+                        </legend>
+                        <div className="learning-practice-options">
+                          {(localizeContent(question, 'options', language) || []).map(
+                            (option, optionIndex) => (
+                              <label
+                                key={`${question.id}-${optionIndex}`}
+                                className={`${selectedAnswer === optionIndex ? 'is-selected' : ''} ${review && optionIndex === review.correctOption ? 'is-correct-option' : ''} ${review && selectedAnswer === optionIndex && !isCorrect ? 'is-wrong-option' : ''}`}
+                              >
+                                <input
+                                  type="radio"
+                                  name={`practice-${question.id}`}
+                                  checked={practiceAnswers[question.id] === optionIndex}
+                                  onChange={() => {
+                                    setPracticeResult(null);
+                                    setPracticeAnswers((previous) => ({
+                                      ...previous,
+                                      [question.id]: optionIndex,
+                                    }));
+                                  }}
+                                />
+                                <span
+                                  className="learning-practice-option-marker"
+                                  aria-hidden="true"
+                                >
+                                  {String.fromCharCode(65 + optionIndex)}
+                                </span>
+                                <span dir="auto">{option}</span>
+                                {review &&
+                                  (optionIndex === review.correctOption ||
+                                    selectedAnswer === optionIndex) && (
+                                    <Icon
+                                      name={optionIndex === review.correctOption ? 'check' : 'x'}
+                                      size={18}
+                                      label={
+                                        optionIndex === review.correctOption
+                                          ? labels.correct
+                                          : labels.wrong
+                                      }
+                                    />
+                                  )}
+                              </label>
+                            ),
+                          )}
+                        </div>
+                        {review && (
+                          <div className="learning-practice-explanation">
+                            <Icon name={isCorrect ? 'check' : 'refresh'} size={16} />
+                            <p className={isCorrect ? 'is-correct' : 'is-wrong'} dir="auto">
+                              {localizeContent(review, 'explanation', language)}
+                            </p>
+                          </div>
+                        )}
+                      </fieldset>
+                    );
+                  })}
+                </div>
+                <div className="learning-practice-submit">
+                  <span>
+                    {answeredCount === totalQuestions
+                      ? labels.ready
+                      : `${totalQuestions - answeredCount} ${labels.unanswered}`}
+                  </span>
+                  {firstUnanswered && (
+                    <a
+                      className="learning-training-next"
+                      href={`#training-question-${firstUnanswered.id}`}
+                    >
+                      {language === 'ar' ? 'السؤال التالي' : 'Next unanswered'}
+                      <Icon name="arrow" size={16} />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    disabled={
+                      practiceState === 'submitting' ||
+                      totalQuestions === 0 ||
+                      practice.questions.some(
+                        (question) => practiceAnswers[question.id] === undefined,
+                      )
+                    }
+                    onClick={submitPractice}
+                  >
+                    <Icon name="check" size={17} />
+                    {practiceState === 'submitting' ? translate('processing') : labels.submit}
+                  </button>
+                </div>
+              </>
+            );
+          })()}
+        </>
+      )}
+    </section>
+  );
+
+  if (solvePracticeMode) {
+    return (
+      <main className="learning-player learning-training-page">
+        <div className="learning-training-topline">
+          <Link to={`/course-player/${course.id}?lesson=${currentLesson.id}&tab=practice`}>
+            <Icon name="arrow" size={18} className="back-icon" />
+            {language === 'ar' ? 'العودة للدرس' : 'Back to lesson'}
+          </Link>
+          <span dir="auto">{lessonTitle}</span>
+        </div>
+        {practicePanel}
+        {error && (
+          <p className="learning-training-error" role="alert">
+            {error}
+          </p>
+        )}
+      </main>
+    );
+  }
 
   return (
     <article
@@ -975,221 +1375,19 @@ export default function CoursePlayer() {
                     )}
                   </div>
                 )}
-                {activeTab === 'practice' && lessonPractice && (
-                  <section className="learning-practice" aria-label={t('lessonPractice')}>
-                    {practiceState === 'loading' && (
-                      <div className="learning-media-status">{t('loadingPractice')}</div>
-                    )}
-                    {practiceState === 'error' && (
-                      <div className="learning-media-status is-error" role="alert">
-                        <Icon name="check" size={30} />
-                        <strong>{t('practiceLoadFailed')}</strong>
-                        <p>{t('lessonMediaErrorDescription')}</p>
-                      </div>
-                    )}
-                    {practice && (
-                      <>
-                        {(() => {
-                          const answeredCount = practice.questions.filter(
-                            (question) => practiceAnswers[question.id] !== undefined,
-                          ).length;
-                          const totalQuestions = practice.questions.length;
-                          const progressPercent = totalQuestions
-                            ? Math.round((answeredCount / totalQuestions) * 100)
-                            : 0;
-                          const labels =
-                            language === 'ar'
-                              ? {
-                                  progress: 'تقدم التدريب',
-                                  answered: 'تمت الإجابة',
-                                  unanswered: 'بانتظار الإجابة',
-                                  ready: 'جاهز للتصحيح',
-                                  choose: 'اختر إجابة واحدة',
-                                  correct: 'إجابة صحيحة',
-                                  wrong: 'تحتاج مراجعة',
-                                  submit: 'تصحيح التدريب',
-                                }
-                              : {
-                                  progress: 'Practice progress',
-                                  answered: 'Answered',
-                                  unanswered: 'Waiting for answer',
-                                  ready: 'Ready to check',
-                                  choose: 'Choose one answer',
-                                  correct: 'Correct answer',
-                                  wrong: 'Needs review',
-                                  submit: 'Check practice',
-                                };
-
-                          return (
-                            <>
-                              <header>
-                                <div>
-                                  <span>{t('practiceBadge')}</span>
-                                  <h2 dir="auto">{localizeContent(practice, 'title', language)}</h2>
-                                  {localizeContent(practice, 'instructions', language) && (
-                                    <p dir="auto">
-                                      {localizeContent(practice, 'instructions', language)}
-                                    </p>
-                                  )}
-                                </div>
-                                <strong>
-                                  {t('practicePassingScore', { score: practice.passingScore })}
-                                </strong>
-                              </header>
-                              <div
-                                className="learning-practice-progress"
-                                aria-label={labels.progress}
-                              >
-                                <div>
-                                  <strong>
-                                    {answeredCount}/{totalQuestions}
-                                  </strong>
-                                  <span>
-                                    {answeredCount === totalQuestions
-                                      ? labels.ready
-                                      : labels.answered}
-                                  </span>
-                                </div>
-                                <span
-                                  className="learning-practice-progress-track"
-                                  aria-hidden="true"
-                                >
-                                  <span style={{ width: `${progressPercent}%` }} />
-                                </span>
-                              </div>
-                              <div className="learning-practice-questions">
-                                {practice.questions.map((question, questionIndex) => {
-                                  const review = practiceResult?.review?.find(
-                                    (item) => item.questionId === question.id,
-                                  );
-                                  const selectedAnswer = practiceAnswers[question.id];
-                                  const isAnswered = selectedAnswer !== undefined;
-                                  const isCorrect =
-                                    review && review.selected === review.correctOption;
-                                  return (
-                                    <fieldset
-                                      key={question.id}
-                                      className={`${isAnswered ? 'is-answered' : ''} ${review ? (isCorrect ? 'is-correct' : 'is-wrong') : ''}`}
-                                    >
-                                      <legend>
-                                        <span>{questionIndex + 1}</span>
-                                        <div>
-                                          <strong dir="auto">
-                                            {localizeContent(question, 'prompt', language)}
-                                          </strong>
-                                          <small>
-                                            {review
-                                              ? isCorrect
-                                                ? labels.correct
-                                                : labels.wrong
-                                              : isAnswered
-                                                ? labels.answered
-                                                : labels.choose}
-                                          </small>
-                                        </div>
-                                      </legend>
-                                      <div className="learning-practice-options">
-                                        {(localizeContent(question, 'options', language) || []).map(
-                                          (option, optionIndex) => (
-                                            <label
-                                              key={`${question.id}-${optionIndex}`}
-                                              className={
-                                                selectedAnswer === optionIndex ? 'is-selected' : ''
-                                              }
-                                            >
-                                              <input
-                                                type="radio"
-                                                name={`practice-${question.id}`}
-                                                checked={
-                                                  practiceAnswers[question.id] === optionIndex
-                                                }
-                                                onChange={() =>
-                                                  setPracticeAnswers((previous) => ({
-                                                    ...previous,
-                                                    [question.id]: optionIndex,
-                                                  }))
-                                                }
-                                              />
-                                              <span
-                                                className="learning-practice-option-marker"
-                                                aria-hidden="true"
-                                              >
-                                                {String.fromCharCode(65 + optionIndex)}
-                                              </span>
-                                              <span dir="auto">{option}</span>
-                                            </label>
-                                          ),
-                                        )}
-                                      </div>
-                                      {review && (
-                                        <div className="learning-practice-explanation">
-                                          <Icon name={isCorrect ? 'check' : 'refresh'} size={16} />
-                                          <p
-                                            className={isCorrect ? 'is-correct' : 'is-wrong'}
-                                            dir="auto"
-                                          >
-                                            {localizeContent(review, 'explanation', language)}
-                                          </p>
-                                        </div>
-                                      )}
-                                    </fieldset>
-                                  );
-                                })}
-                              </div>
-                              {practiceResult && (
-                                <div
-                                  className={`learning-practice-result ${practiceResult.passed ? 'is-passed' : ''}`}
-                                  role="status"
-                                >
-                                  <strong>{practiceResult.score}%</strong>
-                                  <span>
-                                    {t(
-                                      practiceResult.passed
-                                        ? 'practicePassed'
-                                        : 'practiceNeedsRetry',
-                                    )}
-                                  </span>
-                                </div>
-                              )}
-                              <div className="learning-practice-submit">
-                                <span>
-                                  {answeredCount === totalQuestions
-                                    ? labels.ready
-                                    : `${totalQuestions - answeredCount} ${labels.unanswered}`}
-                                </span>
-                                <button
-                                  type="button"
-                                  className="button button-primary"
-                                  disabled={
-                                    practiceState === 'submitting' ||
-                                    practice.questions.some(
-                                      (question) => practiceAnswers[question.id] === undefined,
-                                    )
-                                  }
-                                  onClick={submitPractice}
-                                >
-                                  <Icon name="check" size={17} />
-                                  {practiceState === 'submitting'
-                                    ? translate('processing')
-                                    : labels.submit}
-                                </button>
-                              </div>
-                            </>
-                          );
-                        })()}
-                      </>
-                    )}
-                  </section>
-                )}
+                {activeTab === 'practice' && lessonPractice && practicePanel}
                 {activeTab === 'assignments' && (
-                  <LessonAssignments assignments={lessonAssignments} lessonTitle={lessonTitle} courseId={course.id} lessonId={currentLesson.databaseId || currentLesson.id} />
+                  <LessonAssignments
+                    assignments={lessonAssignments}
+                    lessonTitle={lessonTitle}
+                    courseId={course.id}
+                    lessonId={currentLesson.databaseId || currentLesson.id}
+                  />
                 )}
                 {activeTab === 'discussion' && (
                   <LessonFeedback courseId={course.id} lessonId={currentLesson.id} />
                 )}
-                {activeTab === 'discussion' && (
-                  <CourseDiscussion courseId={course.id} />
-                )}
+                {activeTab === 'discussion' && <CourseDiscussion courseId={course.id} />}
                 {activeTab === 'discussion' && (
                   <LessonDiscussion
                     courseId={course.id}

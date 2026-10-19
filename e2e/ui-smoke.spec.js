@@ -25,25 +25,23 @@ test('public LMS screens render within the shared design system', async ({ page 
 
 test('hero course action opens the course catalog', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /Explore courses/i }).click();
+  await page.getByRole('link', { name: /Browse Courses/i }).click();
   await expect(page).toHaveURL(/\/courses$/);
   await expect(page.getByRole('heading', { name: /All Courses/i })).toBeVisible();
 });
 
 test('public home communicates the Egyptian secondary academy purpose', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Ahmed Programming Academy').first()).toBeVisible();
+  await expect(page.getByText('TIBYAN').first()).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: /Learn programming.*Succeed with confidence/i }),
+    page.getByRole('heading', { name: /Learn Today.*Build the Future/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Choose your grade', exact: true }).first(),
+    page.getByRole('link', { name: 'Start learning', exact: true }).first(),
   ).toHaveAttribute('href', '/#grades');
-  await expect(
-    page.getByLabel('Understand the idea. Write the code. Test with confidence'),
-  ).toBeVisible();
-  const heroImage = page.locator('.hero-learning-image img');
-  await expect(heroImage).toHaveAttribute('src', '/images/academy-learning-visual.webp');
+  await expect(page.getByText('A learning platform for secondary-school programming and AI.')).toBeVisible();
+  const heroImage = page.locator('.learning-hero-visual img');
+  await expect(heroImage).toHaveAttribute('src', '/images/main-hero-image.png');
   await expect.poll(() => heroImage.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   const learningJourney = page.locator('#journey');
   await expect(learningJourney).toBeVisible();
@@ -56,7 +54,7 @@ test('public home communicates the Egyptian secondary academy purpose', async ({
   await expect(page.locator('#grades')).toBeInViewport();
 });
 
-test('why Ahmed Academy explains its value with catalog-backed evidence', async ({ page }) => {
+test('why TIBYAN explains its value with catalog-backed evidence', async ({ page }) => {
   await page.goto('/');
   const section = page.getByRole('region', {
     name: /Clear teaching\. Real practice\. Visible progress/i,

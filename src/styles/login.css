@@ -163,7 +163,7 @@
 .login-intro-header > p {
   max-width: 38ch;
   margin: 0;
-  color: rgb(226 232 240 / 84%);
+  color: var(--color-text-on-dark-secondary);
   font-size: 0.78rem;
   line-height: 1.75;
 }

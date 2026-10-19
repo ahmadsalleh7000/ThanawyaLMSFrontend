@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { lmsApi } from '../shared/api/lmsApi';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
+import HeaderTechArt from '../shared/ui/HeaderTechArt';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import GradeLottie from '../features/home/components/GradeLottie';
 import '../styles/bundles.css';
@@ -74,17 +75,21 @@ export default function Bundles() {
   return (
     <main className="bundle-catalog-page">
       <header className="bundle-catalog-hero">
-        <div className="bundle-catalog-hero-lottie" aria-hidden="true">
-          <GradeLottie tone="journey" />
-        </div>
+        <HeaderTechArt variant="journey" />
         <div className="container bundle-catalog-hero-inner">
           <div>
             <span className="bundle-catalog-kicker">{text.eyebrow}</span>
-            <h1>{text.title}</h1>
+            <h1>
+              {language === 'ar' ? (
+                <>
+                  <span>تعلّم أكثر عبر</span>{' '}
+                  <span className="bundle-title-accent">مسار مترابط</span>
+                </>
+              ) : text.title}
+            </h1>
             <p>{text.subtitle}</p>
           </div>
           <div className="bundle-catalog-count" aria-label={text.available}>
-            <Icon name="chart" size={20} />
             <span>
               <strong>{items.length.toLocaleString(language)}</strong>
               <small>{text.available}</small>
@@ -114,7 +119,7 @@ export default function Bundles() {
               {items.map((bundle, bundleIndex) => (
                 <article className="bundle-card" key={bundle.id}>
                   <div className="bundle-card-art" aria-hidden="true">
-                    <GradeLottie tone={bundleIndex % 2 === 0 ? 'blue' : 'violet'} />
+                    <Icon name={bundleIndex % 2 === 0 ? 'book' : 'chart'} size={26} />
                     <span>0{bundleIndex + 1}</span>
                   </div>
                   <div className="bundle-card-body">
@@ -128,7 +133,7 @@ export default function Bundles() {
                         {Math.round(bundle.durationMinutes / 60)} {text.hours}
                       </span>
                     </div>
-                    <h3>{language === 'ar' ? bundle.name : bundle.nameEn}</h3>
+                    <h2><bdi>{language === 'ar' ? bundle.name : bundle.nameEn}</bdi></h2>
                     <p>{language === 'ar' ? bundle.description : bundle.descriptionEn}</p>
 
                     <div className="bundle-card-sequence">
@@ -137,7 +142,7 @@ export default function Bundles() {
                         {bundle.courses.slice(0, 3).map((course) => (
                           <li key={course.id}>
                             <span>{course.position}</span>
-                            {language === 'ar' ? course.title : course.titleEn}
+                            <bdi>{language === 'ar' ? course.title : course.titleEn}</bdi>
                           </li>
                         ))}
                       </ol>

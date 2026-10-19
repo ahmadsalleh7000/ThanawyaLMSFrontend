@@ -132,7 +132,7 @@ export default function Profile() {
         <div className="profile-avatar" aria-hidden="true">
           {user.name.charAt(0).toUpperCase()}
         </div>
-        <div>
+        <div className="profile-header-content">
           <span>{t('accountSettings')}</span>
           <h1>{t('myProfile')}</h1>
           <p>{t('editProfile')}</p>

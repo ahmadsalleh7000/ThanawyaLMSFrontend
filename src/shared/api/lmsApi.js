@@ -102,6 +102,7 @@ export const lmsApi = {
       .post(`/teacher/courses/${courseId}/students/${studentId}/guardian-escalation`, { reason })
       .then(({ data }) => data.data ?? data),
   planner: () => apiClient.get('/student/planner').then(({ data }) => data.data),
+  calendar: () => apiClient.get('/student/calendar').then(({ data }) => data.data ?? data),
   setLeaderboardPreference: (enabled) =>
     apiClient.put('/student/planner/leaderboard', { enabled }).then(({ data }) => data.data),
   onboarding: () => apiClient.get('/student/onboarding').then(({ data }) => data),

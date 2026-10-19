@@ -11,6 +11,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { localizeContent } from '../shared/lib/localizeContent';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
+import BrandMark from '../shared/ui/BrandMark';
 import { formatLocalizedDate } from '../shared/lib/formatLocale';
 
 const copy = {
@@ -42,7 +43,7 @@ const copy = {
     verify: 'Verification',
     verifyPending: 'Server verification pending',
     verifyReady: 'Verify credential',
-    academy: 'Ahmed Programming Academy',
+    academy: 'TIBYAN',
     excellence: 'For commitment, practice, and successful course completion.',
   },
   ar: {
@@ -57,7 +58,7 @@ const copy = {
     continue: 'متابعة الدورة',
     takeAssessment: 'ابدأ التقييم',
     certificate: 'شهادة إتمام',
-    certifies: 'تشهد أكاديمية أحمد بأن',
+    certifies: 'تشهد تِبيان بأن',
     completed: 'قد أتم بنجاح دورة',
     instructor: 'المدرب',
     issued: 'تاريخ الإصدار',
@@ -73,7 +74,7 @@ const copy = {
     verify: 'التحقق',
     verifyPending: 'بانتظار التحقق من الخادم',
     verifyReady: 'تحقق من الشهادة',
-    academy: 'أكاديمية أحمد للبرمجة',
+    academy: 'تِبيان',
     excellence: 'تقديراً للالتزام والتدريب وإتمام الدورة بنجاح.',
   },
 };
@@ -239,7 +240,7 @@ export default function Certificate() {
         <div className="certificate-corner certificate-corner-one" />
         <div className="certificate-corner certificate-corner-two" />
         <header>
-          <span className="certificate-brand-mark">A</span>
+          <BrandMark className="certificate-brand-mark" />
           <strong>{text.academy}</strong>
           <small>{text.eyebrow}</small>
         </header>

@@ -1,0 +1,124 @@
+.page-header-tech-art {
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 50%;
+  inset-inline-end: clamp(1.5rem, 6vw, 7rem);
+  width: clamp(220px, 27vw, 390px);
+  height: clamp(130px, 16vw, 220px);
+  color: var(--color-primary);
+  opacity: 0.22;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.page-header-tech-art ~ .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-header-tech-art .grade-lottie {
+  position: absolute;
+  height: auto;
+  color: currentColor;
+}
+
+.page-header-tech-primary {
+  inset: 10% 5% auto auto;
+  width: 82%;
+}
+
+.page-header-tech-secondary {
+  inset: auto auto 3% 2%;
+  width: clamp(58px, 7vw, 92px);
+}
+
+.page-header-tech-tertiary {
+  inset: 0 0 auto auto;
+  width: clamp(52px, 6vw, 82px);
+}
+
+.page-header-tech-art.is-payments {
+  color: #3979ba;
+}
+
+.page-header-tech-art.is-about {
+  opacity: 0.14;
+}
+
+[dir='rtl'] .page-header-tech-art {
+  transform: translateY(-50%) scaleX(-1);
+}
+
+:root[data-theme='dark'] .page-header-tech-art {
+  color: #82b7f1;
+  opacity: 0.2;
+}
+
+@media (max-width: 900px) {
+  .page-header-tech-art {
+    inset-inline-end: 1rem;
+    width: min(300px, 42vw);
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 620px) {
+  .page-header-tech-art {
+    inset-inline-end: -3rem;
+    width: 230px;
+    opacity: 0.08;
+  }
+
+  .page-header-tech-secondary,
+  .page-header-tech-tertiary {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header-tech-art * {
+    animation: none !important;
+  }
+}
+
+.home-page .home-hero-section > .home-hero-edge-art {
+  z-index: 1;
+  inset-block-start: 50%;
+  width: clamp(190px, 20vw, 290px);
+  height: clamp(150px, 18vw, 240px);
+  opacity: 0.16;
+}
+
+.home-page .home-hero-section > .home-hero-edge-start {
+  inset-inline-start: clamp(-5rem, -4vw, -2rem);
+  inset-inline-end: auto;
+}
+
+.home-page .home-hero-section > .home-hero-edge-end {
+  inset-inline-start: auto;
+  inset-inline-end: clamp(-5rem, -4vw, -2rem);
+}
+
+.home-page .home-hero-section > .learning-hero {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .home-page .home-hero-section > .home-hero-edge-art {
+    width: 210px;
+    opacity: 0.1;
+  }
+}
+
+@media (max-width: 620px) {
+  .home-page .home-hero-section > .home-hero-edge-start {
+    display: none;
+  }
+
+  .home-page .home-hero-section > .home-hero-edge-end {
+    inset-inline-end: -4rem;
+    width: 180px;
+    opacity: 0.07;
+  }
+}

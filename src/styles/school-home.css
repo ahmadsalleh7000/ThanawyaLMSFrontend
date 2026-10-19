@@ -6,7 +6,7 @@
   margin: 0.65rem 0 0.9rem;
   font-size: clamp(2rem, 4vw, 3.3rem);
   line-height: 1.1;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
 }
 .school-section-heading p {
   max-width: 680px;
@@ -1016,7 +1016,7 @@ html[dir='rtl'] .practice-cta.button-primary {
 }
 @media (max-width: 700px) {
   .school-section-heading h2 {
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
   .grade-card-grid,
   .practice-signal-list {

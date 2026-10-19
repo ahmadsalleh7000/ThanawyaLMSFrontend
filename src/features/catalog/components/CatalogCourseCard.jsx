@@ -2,12 +2,18 @@ import { Link } from 'react-router-dom';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import Icon from '../../../shared/ui/Icon';
 import { getCourseAvailability } from '../model/courseAvailability';
-import { getCourseImage } from '../model/courseImages';
 import { getCategoryLabel, getLevelLabel } from './CatalogFilters';
+
+const CATEGORY_VISUALS = {
+  Programming: { className: 'programming', icon: 'terminal' },
+  'Programming and Artificial Intelligence': { className: 'ai', icon: 'brain' },
+  'Web Development': { className: 'web', icon: 'layout' },
+  Backend: { className: 'backend', icon: 'database' },
+  AI: { className: 'ai', icon: 'brain' },
+};
 
 export default function CatalogCourseCard({
   course,
-  index,
   enrolled,
   saved,
   onToggleSaved,
@@ -17,17 +23,18 @@ export default function CatalogCourseCard({
 }) {
   const title = localizeContent(course, 'title', language);
   const summary = localizeContent(course, 'summary', language);
-  const instructor = localizeContent(course, 'instructor', language);
-  const previewLesson = course.lessons.find((lesson) => lesson.preview);
   const destination = enrolled ? `/course-player/${course.id}` : `/courses/${course.id}`;
   const availability = getCourseAvailability(course);
-  const subjectIcon = course.trackType === 'curriculum-support' ? 'book' : 'code';
-  const imageUrl = getCourseImage(course);
+  const categoryVisual = CATEGORY_VISUALS[course.category] ?? {
+    className: course.trackType === 'curriculum-support' ? 'academic' : 'programming',
+    icon: course.trackType === 'curriculum-support' ? 'book' : 'code',
+  };
+  const rating = Number(course.rating);
+  const hasRating = Number.isFinite(rating) && rating > 0;
 
   return (
     <article className="catalog-course-card">
-      <div className={`catalog-course-cover catalog-course-cover-${(index % 3) + 1}`}>
-        <img className="catalog-course-image" src={imageUrl} alt="" loading="lazy" />
+      <div className={`catalog-course-cover catalog-course-cover-${categoryVisual.className}`}>
         <div className="catalog-cover-topline">
           <div>
             <span>{t(getCategoryLabel(course.category))}</span>
@@ -40,9 +47,11 @@ export default function CatalogCourseCard({
             )}
           </div>
           <div className="catalog-cover-actions">
-            <span>
-              <Icon name="star" size={14} /> {course.rating}
-            </span>
+            {hasRating && (
+              <span className="catalog-cover-rating">
+                <Icon name="star" size={13} /> {rating.toLocaleString(language)}
+              </span>
+            )}
             <button
               type="button"
               className={`catalog-save-button ${saved ? 'is-saved' : ''}`}
@@ -55,12 +64,10 @@ export default function CatalogCourseCard({
           </div>
         </div>
         <span className="catalog-cover-icon" aria-hidden="true">
-          <Icon name={subjectIcon} size={34} />
+          <Icon name={categoryVisual.icon} size={32} />
         </span>
-        <div className="catalog-code-lines" aria-hidden="true">
-          <i />
-          <i />
-          <i />
+        <div className="catalog-cover-motif" aria-hidden="true">
+          <i /><i /><i />
         </div>
       </div>
 
@@ -74,16 +81,12 @@ export default function CatalogCourseCard({
         </div>
         <h2>
           <Link to={`/courses/${course.id}`} dir="auto" onClick={() => onCourseAction?.('opened')}>
-            {title}
+            <bdi>{title}</bdi>
           </Link>
         </h2>
         <p dir="auto">{summary}</p>
 
         <div className="catalog-course-meta">
-          <span dir="auto">
-            <strong aria-hidden="true">{instructor?.charAt(0)}</strong>
-            {instructor}
-          </span>
           <span>
             <Icon name="clock" size={14} /> {course.duration}
           </span>
@@ -97,15 +100,6 @@ export default function CatalogCourseCard({
 
         <div className="catalog-card-actions">
           <div>
-            {previewLesson && !enrolled && (
-              <Link
-                className="catalog-preview-link"
-                to={`/course-preview/${course.id}`}
-                onClick={() => onCourseAction?.('previewed')}
-              >
-                {t('previewLesson')} <Icon name="play" size={15} />
-              </Link>
-            )}
             <Link
               className="button button-primary catalog-course-cta"
               to={destination}

@@ -564,7 +564,7 @@ html[dir='rtl'] .steps-grid::before {
   color: #1e3a8a;
 }
 .home-cta .button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.45rem 0.75rem;
   border-radius: 10px;
   box-shadow: none;

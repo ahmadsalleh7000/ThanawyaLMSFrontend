@@ -7,12 +7,15 @@ const PublicHome = lazy(() => import('../features/home/components/PublicHome'));
 const PersonalizedHome = lazy(() => import('../features/home/components/PersonalizedHome'));
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user, status: authStatus } = useAuth();
   const { courses, status, error, reload } = useCatalog();
 
-  if (status === 'loading') return <HomeSkeleton />;
-  if (status === 'error') return <HomeCatalogState type="error" message={error} onRetry={reload} />;
-  if (!courses.length) return <HomeCatalogState type="empty" onRetry={reload} />;
+  if (authStatus === 'loading') return <HomeSkeleton />;
+  if (user && status === 'loading') return <HomeSkeleton />;
+  if (user && status === 'error') {
+    return <HomeCatalogState type="error" message={error} onRetry={reload} />;
+  }
+  if (user && !courses.length) return <HomeCatalogState type="empty" onRetry={reload} />;
 
   return (
     <Suspense fallback={<HomeSkeleton />}>

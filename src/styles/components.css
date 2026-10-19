@@ -35,7 +35,7 @@
   box-shadow: var(--chrome-shadow);
 }
 .home-shortcut-track {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.15rem;
   overflow-x: auto;
@@ -43,6 +43,7 @@
 }
 .home-shortcut-link {
   display: inline-flex;
+  min-height: 44px;
   flex: 0 0 auto;
   align-items: center;
   padding: 0.35rem 0.62rem;
@@ -61,7 +62,7 @@
   scroll-margin-top: 124px;
 }
 .header-inner {
-  min-height: 72px;
+  min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -77,6 +78,7 @@
 }
 .brand {
   gap: 0.7rem;
+  min-height: 44px;
 }
 .brand-mark {
   width: 40px;
@@ -101,11 +103,37 @@
   flex-direction: column;
   line-height: 1.15;
 }
+.tibyan-mark.brand-mark,
+.tibyan-mark.certificate-brand-mark {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.tibyan-mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.35);
+}
+.tibyan-mark-dark {
+  display: none;
+}
+[data-theme='dark'] .tibyan-mark-light {
+  display: none;
+}
+[data-theme='dark'] .tibyan-mark-dark {
+  display: block;
+}
 .brand-copy strong {
   font-size: 1rem;
 }
 .brand-copy small {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--chrome-subtle);
 }
 .brand-group {
@@ -140,6 +168,7 @@
 .nav-link {
   position: relative;
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.38rem;
   padding: 0.52rem 0.68rem;
@@ -152,6 +181,11 @@
   cursor: pointer;
   transition: var(--transition);
 }
+:root[lang='en'] .header :is(.nav-link, .nav-login-button, .home-shortcut-link) {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .nav-link .icon {
   flex: 0 0 auto;
   color: var(--chrome-accent);
@@ -178,7 +212,7 @@
   content: '';
 }
 .language-toggle {
-  min-height: 38px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -194,9 +228,9 @@
   transition: var(--transition);
 }
 .theme-toggle {
-  width: 38px;
-  min-width: 38px;
-  min-height: 38px;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
   display: inline-grid;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--chrome-text) 14%, transparent);
@@ -235,8 +269,8 @@
 }
 .icon-link {
   position: relative;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   color: var(--cyan-400);
@@ -254,7 +288,7 @@
   background: var(--cyan-400);
 }
 .nav-login-button {
-  min-height: 40px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -277,8 +311,8 @@
 }
 .mobile-menu-button {
   display: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid color-mix(in srgb, var(--chrome-text) 15%, transparent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--chrome-text) 7%, transparent);
@@ -345,7 +379,7 @@
   justify-content: space-between;
   gap: 1rem;
   color: var(--footer-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 .footer-compact .brand {
   display: inline-flex;
@@ -416,7 +450,7 @@
 }
 .footer-link-group a {
   width: fit-content;
-  min-height: 28px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -482,7 +516,7 @@
   gap: 0.35rem;
   padding: 0;
   border: 0;
-  min-height: 34px;
+  min-height: 44px;
   color: var(--footer-text);
   background: transparent;
   cursor: pointer;
@@ -531,17 +565,23 @@
   font-weight: var(--font-weight-bold);
   font-size: var(--type-body-sm);
   cursor: pointer;
+  line-height: 1.25;
+  text-align: center;
   transition:
     transform var(--transition),
     box-shadow var(--transition),
-    background var(--transition);
+    background-color var(--transition),
+    border-color var(--transition);
 }
 .button:hover:not(:disabled) {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+.button:active:not(:disabled) {
+  transform: translateY(0);
 }
 .button-primary {
   color: var(--chrome-text, white);
@@ -606,7 +646,7 @@
 }
 .course-card:hover,
 .dashboard-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-2px);
   border-color: var(--color-info-light);
   box-shadow: var(--shadow-md);
 }

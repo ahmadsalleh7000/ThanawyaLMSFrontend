@@ -197,6 +197,309 @@
   z-index: 0;
 }
 
+/* Deployed landing refresh: image-led, warmer, and less dashboard-heavy. */
+.home-page .hero {
+  min-height: clamp(620px, 72vh, 760px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.82fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.15rem, 5vw, 5.75rem) clamp(4rem, 6vw, 5.75rem);
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--surface) 88%, transparent), color-mix(in srgb, var(--brand-navy) 78%, transparent) 48%, color-mix(in srgb, var(--brand-navy) 38%, transparent)),
+    url('/images/home-family-study.webp') center / cover no-repeat;
+}
+
+html[dir='rtl'] .home-page .hero {
+  background:
+    linear-gradient(270deg, color-mix(in srgb, var(--surface) 88%, transparent), color-mix(in srgb, var(--brand-navy) 78%, transparent) 48%, color-mix(in srgb, var(--brand-navy) 38%, transparent)),
+    url('/images/home-family-study.webp') center / cover no-repeat;
+}
+
+.home-page .hero::before {
+  opacity: 0.46;
+  mask-image: linear-gradient(to bottom, var(--surface), transparent 82%);
+}
+
+.home-page .hero::after {
+  inset: auto -8% -18% auto;
+  width: clamp(320px, 38vw, 620px);
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--primary) 8%, transparent) 42%, transparent 70%);
+}
+
+.hero-students-atmosphere {
+  width: 100%;
+  opacity: 0.2;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--surface) 78%, transparent), transparent 58%),
+    url('/images/academy-students-hero.webp') right center / cover no-repeat;
+  mix-blend-mode: screen;
+}
+
+html[dir='ltr'] .hero-students-atmosphere {
+  background:
+    linear-gradient(270deg, color-mix(in srgb, var(--surface) 78%, transparent), transparent 58%),
+    url('/images/academy-students-hero.webp') left center / cover no-repeat;
+}
+
+.home-page .hero-content {
+  max-width: 690px;
+}
+
+.home-page .hero .eyebrow {
+  width: fit-content;
+  padding: 0.45rem 0.68rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary-light) 24%, transparent);
+  border-radius: 999px;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--brand-navy) 8%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.home-page .hero h1 {
+  max-width: 720px;
+  margin: 1rem 0 0.8rem;
+  color: #fff;
+  font-size: clamp(2.45rem, 5.4vw, 5.35rem);
+  line-height: 0.96;
+  letter-spacing: 0;
+  text-shadow: 0 18px 50px color-mix(in srgb, var(--brand-navy) 46%, transparent);
+}
+
+.hero-title-accent {
+  background: linear-gradient(90deg, var(--color-primary-light), var(--primary) 48%, var(--color-primary-light));
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.home-page .hero-content > p:not(.hero-reassurance) {
+  max-width: 620px;
+  color: var(--color-primary);
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
+  line-height: 1.75;
+}
+
+.home-page .hero-actions {
+  gap: 0.72rem;
+  margin: 1.45rem 0 0.95rem;
+}
+
+.home-page .hero .button {
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.home-page .hero .button-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary));
+  box-shadow: 0 18px 38px color-mix(in srgb, var(--brand-navy) 34%, transparent);
+}
+
+.hero-catalog-action {
+  border-color: color-mix(in srgb, var(--color-border) 22%, transparent);
+  color: #fff;
+  background: color-mix(in srgb, var(--surface) 10%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.home-page .home-search {
+  max-width: 620px;
+  border-color: color-mix(in srgb, var(--color-border) 16%, transparent);
+  background: color-mix(in srgb, var(--surface) 56%, transparent);
+  box-shadow: 0 18px 45px color-mix(in srgb, var(--brand-navy) 24%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.hero-academy-metrics,
+.hero-trust-bar {
+  gap: 0.58rem;
+}
+
+.hero-academy-metrics div,
+.hero-trust-item {
+  min-height: 40px;
+  border-color: color-mix(in srgb, var(--color-border) 18%, transparent);
+  background: color-mix(in srgb, var(--surface) 9%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--brand-navy) 8%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.hero-visual {
+  display: grid;
+  justify-items: center;
+}
+
+.learning-preview-card {
+  width: min(100%, 500px);
+  padding: 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 22%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow:
+    0 30px 80px color-mix(in srgb, var(--brand-navy) 34%, transparent),
+    inset 0 1px color-mix(in srgb, var(--brand-navy) 78%, transparent);
+  transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+  backdrop-filter: blur(18px);
+}
+
+html[dir='rtl'] .learning-preview-card {
+  transform: perspective(1000px) rotateY(4deg) rotateX(2deg);
+}
+
+.preview-top {
+  color: var(--color-text-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.preview-video {
+  height: clamp(220px, 27vw, 315px);
+  border-radius: 12px;
+}
+
+.hero-learning-image::after {
+  background:
+    linear-gradient(180deg, transparent 42%, color-mix(in srgb, var(--surface) 56%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--primary) 14%, transparent), transparent 48%);
+}
+
+.hero-image-signal {
+  padding: 0.48rem 0.62rem;
+  border-color: color-mix(in srgb, var(--color-border) 24%, transparent);
+  border-radius: 999px;
+  color: #fff;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  font-size: 0.66rem;
+}
+
+.preview-copy {
+  border-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.preview-copy strong {
+  color: var(--color-text-primary);
+}
+
+.preview-lesson-heading small,
+.preview-modules > span {
+  color: var(--color-primary);
+}
+
+.preview-modules > span {
+  background: var(--surface);
+}
+
+.preview-modules .module-active {
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+.hero-floating-badge,
+.hero-orbit-chip {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-border) 24%, transparent);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--brand-navy) 24%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.hero-floating-badge {
+  inset: auto 0.3rem -2.65rem auto;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 82%, transparent);
+  opacity: 1;
+}
+
+.hero-orbit-chip {
+  min-height: 34px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  font: 850 0.68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  direction: ltr;
+}
+
+.hero-orbit-chip-top {
+  inset: 7% 3% auto auto;
+}
+
+.hero-orbit-chip-bottom {
+  inset: auto auto 14% -4%;
+  color: var(--color-primary);
+}
+
+html[dir='rtl'] .hero-orbit-chip-top {
+  inset: 7% auto auto 3%;
+}
+
+html[dir='rtl'] .hero-orbit-chip-bottom {
+  inset: auto -4% 14% auto;
+}
+
+@media (max-width: 960px) {
+  .home-page .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 3.2rem;
+  }
+
+  .home-page .hero-content {
+    max-width: none;
+  }
+
+  .home-page .hero h1,
+  .home-page .hero-content > p:not(.hero-reassurance),
+  .home-page .home-search {
+    max-width: 760px;
+  }
+
+  .learning-preview-card {
+    width: min(100%, 620px);
+    transform: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .home-page .hero {
+    padding: 2.45rem 1rem 4.6rem;
+    background-position: 58% center;
+  }
+
+  .home-page .hero h1 {
+    font-size: clamp(2.25rem, 15vw, 3.55rem);
+    line-height: 1;
+  }
+
+  .home-page .hero-actions,
+  .hero-academy-metrics,
+  .hero-trust-bar {
+    width: 100%;
+  }
+
+  .home-page .hero-actions .button,
+  .hero-academy-metrics div,
+  .hero-trust-item {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .preview-modules {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-orbit-chip,
+  .hero-floating-badge {
+    display: none;
+  }
+}
+
 .button-primary,
 .nav-login-button {
   position: relative;

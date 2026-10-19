@@ -19,7 +19,7 @@ const renderMetadata = (path) =>
 test('sets public route title, description, and indexing policy', async () => {
   localStorage.setItem('language', 'en');
   renderMetadata('/courses');
-  await waitFor(() => expect(document.title).toBe('Courses | Ahmed LMS'));
+  await waitFor(() => expect(document.title).toBe('Courses | TIBYAN'));
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
     'content',
     expect.stringContaining('programming courses'),
@@ -31,7 +31,7 @@ test('sets public route title, description, and indexing policy', async () => {
   );
   expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute(
     'content',
-    'Courses | Ahmed LMS',
+    'Courses | TIBYAN',
   );
   expect(document.querySelector('meta[name="twitter:card"]')).toHaveAttribute(
     'content',
@@ -43,7 +43,7 @@ test('localizes titles and prevents indexing private routes', async () => {
   localStorage.setItem('language', 'ar');
   renderMetadata('/parent-dashboard/12');
   await waitFor(() =>
-    expect(document.title).toBe('لوحة ولي الأمر | أكاديمية أحمد للبرمجة'),
+    expect(document.title).toBe('لوحة ولي الأمر | تِبيان'),
   );
   expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
     'content',

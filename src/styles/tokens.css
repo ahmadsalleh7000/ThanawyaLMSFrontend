@@ -1,9 +1,10 @@
 :root {
+  --site-chrome-background: #07162b;
   /* Egyptian secondary-school identity: ink blue, chalk teal, paper, and achievement gold. */
-  --color-primary: #1f4f8f;
-  --color-primary-hover: #183f73;
-  --color-primary-light: #eaf2fb;
-  --color-primary-dark: #17335f;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #eff6ff;
+  --color-primary-dark: #1e40af;
   --color-secondary: #16746a;
   --color-secondary-light: #e7f3ef;
   --color-accent: #b7791f;
@@ -15,6 +16,8 @@
   --color-text-secondary: #46566b;
   --color-text-muted: #68778b;
   --color-text-disabled: #94a3b8;
+  --color-text-on-dark: #fff;
+  --color-text-on-dark-secondary: #cbd5e1;
   --color-border: #dce3e8;
   --color-border-strong: #b9c5cf;
   --color-success: #15803d;
@@ -23,8 +26,8 @@
   --color-warning-light: #fff7e6;
   --color-error: #b42318;
   --color-error-light: #fff1f0;
-  --color-info: #1d4ed8;
-  --color-info-light: #eaf2ff;
+  --color-info: #2563eb;
+  --color-info-light: #dbeafe;
   --color-focus-ring: rgba(29, 78, 216, 0.24);
 
   /* Semantic surface tokens keep page-level theme overrides consistent. */
@@ -49,10 +52,10 @@
   --line-height-tight: 1.25;
   --line-height-body: 1.65;
   --line-height-arabic: 1.85;
-  --type-display: clamp(2.25rem, 4.5vw, 3.75rem);
-  --type-h1: clamp(1.9rem, 3.5vw, 3rem);
-  --type-h2: clamp(1.45rem, 2.6vw, 2rem);
-  --type-h3: clamp(1.18rem, 2vw, 1.45rem);
+  --type-display: 3rem;
+  --type-h1: 2.25rem;
+  --type-h2: 1.75rem;
+  --type-h3: 1.375rem;
   --type-h4: 1.05rem;
   --type-body-lg: 1.06rem;
   --type-body: 1rem;
@@ -64,10 +67,17 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
+
+  --container-reading: 760px;
+  --container-form: 880px;
+  --container-app: 1200px;
+  --container-wide: 1440px;
 
   --radius-xs: 6px;
   --radius-sm: 8px;
@@ -79,8 +89,8 @@
   --brand-navy: #10243f;
   --brand-blue: var(--color-primary);
   --brand-violet: var(--color-primary-dark);
-  --brand-blue-light: #6d94c8;
-  --brand-violet-light: #8ba7c8;
+  --brand-blue-light: #60a5fa;
+  --brand-violet-light: #93c5fd;
   --brand-blue-soft: var(--color-primary-light);
   --brand-violet-soft: #f1f5fb;
   --primary: var(--color-primary);
@@ -89,9 +99,9 @@
   --navy-900: var(--brand-navy);
   --navy-800: #153052;
   --blue-600: var(--color-primary);
-  --blue-500: #2f67d8;
-  --cyan-400: #6d94c8;
-  --violet-400: #8ba7c8;
+  --blue-500: #3b82f6;
+  --cyan-400: #38bdf8;
+  --violet-400: #818cf8;
   --violet-500: var(--color-primary-dark);
   --green-500: var(--color-success);
   --amber-500: var(--color-accent);
@@ -134,9 +144,16 @@
   --skeleton-highlight: rgba(255, 255, 255, 0.78);
   --skeleton-border: rgba(31, 79, 143, 0.13);
   --skeleton-shadow: 0 18px 48px rgba(15, 23, 42, 0.07);
+  --page-background: #f6f7f8;
+  --border-subtle: color-mix(in srgb, var(--color-border) 46%, transparent);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.035);
+  --home-section-background: #fbfaf5;
+  --notebook-size: 100% 30px, 30px 100%, auto;
+  --home-blueprint-size: auto, auto, var(--notebook-size);
 }
 
 :root[data-theme='dark'] {
+  --site-chrome-background: #23232300;
   color-scheme: dark;
   --color-primary: #3794ff;
   --color-primary-hover: #4aa3ff;
@@ -220,4 +237,10 @@
   --skeleton-highlight: rgba(75, 75, 80, 0.72);
   --skeleton-border: #3c3c3c;
   --skeleton-shadow: 0 18px 54px rgba(0, 0, 0, 0.26);
+  --page-background: #1e1e1e;
+  --border-subtle: color-mix(in srgb, var(--color-border) 52%, transparent);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --home-section-background:
+    radial-gradient(circle at 88% 0, rgba(55, 148, 255, 0.045), transparent 28rem),
+    linear-gradient(180deg, rgba(45, 45, 48, 0.72), rgba(30, 30, 30, 0.78));
 }

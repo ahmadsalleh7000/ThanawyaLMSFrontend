@@ -8,6 +8,8 @@ import Icon from '../shared/ui/Icon';
 import { formatLocalizedDate } from '../shared/lib/formatLocale';
 import '../styles/calendar.css';
 
+const isExternalUrl = (url) => /^https?:\/\//i.test(url);
+
 const copy = {
   en: { eyebrow: 'Stay on schedule', title: 'Learning calendar', subtitle: 'One view for lessons, assignments, assessments, announcements, and live classes.', lesson: 'Lesson', assignment: 'Assignment', assessment: 'Assessment', announcement: 'Announcement', live_session: 'Live class', empty: 'Nothing is scheduled yet.', retry: 'Try again' },
   ar: { eyebrow: 'تابع جدولك', title: 'تقويم التعلم', subtitle: 'عرض واحد للدروس والمهام والتقييمات والإعلانات والحصص المباشرة.', lesson: 'درس', assignment: 'مهمة', assessment: 'تقييم', announcement: 'إعلان', live_session: 'حصة مباشرة', empty: 'لا توجد مواعيد مجدولة بعد.', retry: 'حاول مرة أخرى' },
@@ -24,7 +26,7 @@ export default function Calendar() {
   useEffect(() => { load(); }, [load]);
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') return <ErrorState message={state.error} onRetry={load} />;
-  const grouped = state.events.reduce((groups, event) => {
+  const grouped = state.events.filter((event) => event?.date && !Number.isNaN(new Date(event.date).getTime())).reduce((groups, event) => {
     const key = new Date(event.date).toISOString().slice(0, 10);
     groups[key] = [...(groups[key] || []), event];
     return groups;
@@ -41,7 +43,8 @@ export default function Calendar() {
           <header><strong>{formatLocalizedDate(`${date}T12:00:00`, language, { weekday: 'long', day: 'numeric', month: 'long' })}</strong><span>{events.length}</span></header>
           {events.map((event) => {
             const content = <><Icon name={event.type === 'lesson' ? 'book' : event.type === 'announcement' ? 'bell' : event.type === 'live_session' ? 'play' : 'check'} size={18} /><span><small>{labels[event.type]} · {language === 'ar' ? event.course : event.courseEn}</small><strong>{language === 'ar' ? event.title : event.titleEn}</strong></span><time>{formatLocalizedDate(event.date, language, { hour: 'numeric', minute: '2-digit' })}</time></>;
-            return event.type === 'live_session' ? <a className={`calendar-event is-${event.type}`} href={event.url} target="_blank" rel="noreferrer" key={event.id}>{content}</a> : <Link className={`calendar-event is-${event.type}`} to={event.url} key={event.id}>{content}</Link>;
+            const url = event.url || '/notifications';
+            return event.type === 'live_session' || isExternalUrl(url) ? <a className={`calendar-event is-${event.type}`} href={url} target="_blank" rel="noreferrer" key={event.id}>{content}</a> : <Link className={`calendar-event is-${event.type}`} to={url} key={event.id}>{content}</Link>;
           })}
         </section>)}
       </div> : <section className="calendar-empty"><Icon name="calendar" size={30} /><p>{text.empty}</p></section>}

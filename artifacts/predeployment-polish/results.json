@@ -1,0 +1,482 @@
+[
+  {
+    "route": "/",
+    "language": "en",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "en",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "en",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "en",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "en",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "en",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/",
+    "language": "en",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "en",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "en",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "en",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "en",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "en",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/",
+    "language": "en",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "en",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "en",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "en",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "en",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "en",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/",
+    "language": "en",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "en",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "en",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "en",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "en",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "en",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Inter, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/",
+    "language": "ar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "ar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "ar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "ar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "ar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "ar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/",
+    "language": "ar",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "ar",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "ar",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "ar",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "ar",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "ar",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/",
+    "language": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "ar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/",
+    "language": "ar",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/courses",
+    "language": "ar",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/login",
+    "language": "ar",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/register",
+    "language": "ar",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/about",
+    "language": "ar",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  },
+  {
+    "route": "/subscriptions",
+    "language": "ar",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "font": "Cairo, system-ui, -apple-system, sans-serif",
+    "shortcutVisible": false,
+    "brokenLogos": false
+  }
+]

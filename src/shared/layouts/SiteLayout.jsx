@@ -16,20 +16,30 @@ export default function SiteLayout({ children, footerVariant = 'full' }) {
 
   useEffect(() => {
     setTransitionKey((current) => current + 1);
-    if (previousPath.current !== location.pathname) {
-      previousPath.current = location.pathname;
-      window.requestAnimationFrame(() => document.getElementById('main-content')?.focus());
-    }
-  }, [location.pathname]);
+    const pathChanged = previousPath.current !== location.pathname;
+    previousPath.current = location.pathname;
+    const frame = window.requestAnimationFrame(() => {
+      if (pathChanged) {
+        document.getElementById('main-content')?.focus({ preventScroll: true });
+      }
+      if (!location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!location.hash) return undefined;
     const scrollToTarget = () =>
-      document.querySelector(location.hash)?.scrollIntoView({ behavior: 'auto', block: 'start' });
-    window.requestAnimationFrame(scrollToTarget);
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const frame = window.requestAnimationFrame(scrollToTarget);
     const retries = [100, 300, 700].map((delay) => window.setTimeout(scrollToTarget, delay));
-    return () => retries.forEach((timer) => window.clearTimeout(timer));
-  }, [location.hash]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      retries.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [location.pathname, location.hash]);
 
   return (
     <div className={isAuthPage ? 'app-shell is-auth-layout' : 'app-shell'}>
@@ -41,17 +51,17 @@ export default function SiteLayout({ children, footerVariant = 'full' }) {
       <div id="main-content" tabIndex="-1">
         <div key={transitionKey} className="page-wrapper">
           {children}
-          {isAuthPage && (
-            <div className="auth-legal" aria-label={t('footerTrust')}>
-              <span>© {new Date().getFullYear()} {t('academyBrand')}. {t('allRightsReserved')}</span>
-              <nav>
-                <Link to="/privacy">{t('privacyPolicy')}</Link>
-                <Link to="/terms">{t('termsOfService')}</Link>
-              </nav>
-            </div>
-          )}
         </div>
       </div>
+      {isAuthPage && (
+        <footer className="auth-legal" aria-label={t('footerTrust')}>
+          <span>© {new Date().getFullYear()} {t('academyBrand')}. {t('allRightsReserved')}</span>
+          <nav>
+            <Link to="/privacy">{t('privacyPolicy')}</Link>
+            <Link to="/terms">{t('termsOfService')}</Link>
+          </nav>
+        </footer>
+      )}
       {!isAuthPage && <SiteFooter variant={footerVariant} />}
     </div>
   );

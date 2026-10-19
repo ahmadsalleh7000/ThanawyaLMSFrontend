@@ -73,7 +73,7 @@
 .personal-hero h1 {
   font-size: var(--standard-page-hero-title) !important;
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
 }
 
 :is(

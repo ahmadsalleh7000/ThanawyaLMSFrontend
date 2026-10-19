@@ -4,6 +4,12 @@ Production-oriented React/Vite frontend for the LMS.
 
 ## Commands
 
+Use Node 20, matching CI and the production container:
+
+```bash
+nvm use
+```
+
 ```bash
 npm install
 npm run dev

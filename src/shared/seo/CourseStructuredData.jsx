@@ -3,8 +3,8 @@ import { useEffect } from 'react';
 const SITE_URL = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '');
 const SOCIAL_IMAGE = `${SITE_URL}/images/ahmed-lms-social-preview.webp`;
 const SITE_NAMES = {
-  en: 'Ahmed LMS',
-  ar: 'أكاديمية أحمد للبرمجة',
+  en: 'TIBYAN',
+  ar: 'تِبيان',
 };
 
 function setMeta(selector, attribute, value, content) {

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
-import { EmptyState } from '../../../shared/ui/StatusState';
+import { EmptyState, ErrorState } from '../../../shared/ui/StatusState';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import { getCourseImage } from '../../catalog/model/courseImages';
 import GradeLottie from './GradeLottie';
@@ -39,8 +39,8 @@ function FeaturedCourseCard({ course, rank, t, language }) {
             {course.scope === 'general'
               ? t('generalCourse')
               : course.grade
-              ? t(course.grade === 'grade-1' ? 'firstSecondary' : 'secondSecondary')
-              : course.category}
+                ? t(course.grade === 'grade-1' ? 'firstSecondary' : 'secondSecondary')
+                : course.category}
           </span>
           {hasPreview && (
             <span className="featured-preview-label">
@@ -84,7 +84,7 @@ function FeaturedCourseCard({ course, rank, t, language }) {
   );
 }
 
-export default function FeaturedCoursesSection({ courses }) {
+export default function FeaturedCoursesSection({ courses, status = 'ready', error, onRetry }) {
   const { t, language } = useLanguage();
   const [grade, setGrade] = useState('all');
   const rankedCourses = [...courses].sort(
@@ -146,7 +146,13 @@ export default function FeaturedCoursesSection({ courses }) {
           </div>
         )}
 
-        {visibleCourses.length ? (
+        {status === 'loading' ? (
+          <div className="status-state" role="status" aria-live="polite" aria-busy="true">
+            <p>{t('loading')}</p>
+          </div>
+        ) : status === 'error' ? (
+          <ErrorState message={error || t('homeLoadErrorDescription')} onRetry={onRetry} />
+        ) : visibleCourses.length ? (
           <div className="featured-course-grid" aria-live="polite">
             {visibleCourses.map((course) => (
               <FeaturedCourseCard

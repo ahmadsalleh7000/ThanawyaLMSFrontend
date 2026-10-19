@@ -1480,6 +1480,7 @@
 }
 .registration-intro-header > p {
   margin-block: 0;
+  color: var(--color-text-on-dark-secondary);
   font-size: 0.78rem;
   line-height: 1.75;
 }

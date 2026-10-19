@@ -24,11 +24,15 @@ export default function DashboardCourseGrid({
       {courses.length ? (
         <div className="student-dashboard-course-grid">
           {courses.map((course) => {
-            const progress = getCourseProgress(course.id);
-            const done = completedLessons[course.id]?.length || 0;
+            const progress = course.dashboardProgress ?? getCourseProgress(course.id);
+            const done = course.dashboardCompletedLessons ?? completedLessons[course.id]?.length ?? 0;
             const title = localizeContent(course, 'title', language);
+            const remaining = course.dashboardRemainingLessons ?? Math.max(course.lessons.length - done, 0);
             return (
-              <article className="student-dashboard-course" key={course.id}>
+              <article
+                className={`student-dashboard-course ${progress === 100 ? 'is-complete' : ''}`}
+                key={course.id}
+              >
                 <div className="student-dashboard-course-art" aria-hidden="true">
                   <Icon name="code" size={27} />
                   <span>{course.category}</span>
@@ -40,6 +44,11 @@ export default function DashboardCourseGrid({
                   </span>
                   <h3>{title}</h3>
                   <p>{localizeContent(course, 'summary', language)}</p>
+                  {remaining > 0 && (
+                    <small className="student-dashboard-course-next">
+                      {text.remaining.replace('{count}', remaining)}
+                    </small>
+                  )}
                   <div className="student-dashboard-course-progress">
                     <span>
                       {text.lessonOf

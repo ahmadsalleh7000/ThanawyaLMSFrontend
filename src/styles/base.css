@@ -15,21 +15,14 @@ body {
     background-color 180ms ease,
     color 180ms ease;
 }
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0 0 auto;
-  height: 420px;
-  background:
-    radial-gradient(circle at 15% 0, rgba(29, 78, 216, 0.055), transparent 36%),
-    radial-gradient(circle at 85% 8%, rgba(15, 118, 110, 0.035), transparent 32%);
-  pointer-events: none;
-  z-index: -1;
+html[lang='en'] body {
+  font-family: var(--font-latin);
 }
-:root[data-theme='dark'] body::before {
-  background:
-    radial-gradient(circle at 15% 0, rgba(125, 168, 247, 0.08), transparent 36%),
-    radial-gradient(circle at 85% 8%, rgba(94, 234, 212, 0.055), transparent 32%);
+html[lang='ar'] body {
+  font-family: var(--font-arabic);
+}
+body::before {
+  content: none;
 }
 body.ar {
   direction: rtl;
@@ -58,7 +51,9 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 img {
+  display: block;
   max-width: 100%;
+  height: auto;
 }
 h1,
 h2,
@@ -72,6 +67,11 @@ h2,
 h3 {
   letter-spacing: 0;
   line-height: var(--line-height-tight);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+html[lang='ar'] :is(h1, h2, h3, h4) {
+  line-height: 1.5;
 }
 h1 {
   font-size: var(--type-h1);
@@ -98,8 +98,8 @@ p {
   color: #fff;
 }
 .container {
-  width: auto;
-  margin-inline: var(--page-gutter);
+  width: min(calc(100% - (2 * var(--page-gutter))), var(--container-app));
+  margin-inline: auto;
 }
 .app-shell {
   min-height: 100vh;
@@ -107,23 +107,22 @@ p {
   flex-direction: column;
 }
 .app-shell.is-auth-layout {
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+  min-height: 100dvh;
 }
 .is-auth-layout #main-content {
   min-height: 0;
   flex: 1;
+  display: flex;
+  flex-direction: column;
   background:
     radial-gradient(circle at 12% 18%, rgb(29 78 216 / 7%), transparent 28%),
     radial-gradient(circle at 88% 82%, rgb(15 118 110 / 5%), transparent 25%), #f6f8fc;
 }
 .is-auth-layout .page-wrapper {
-  height: 100%;
   display: flex;
+  flex: 1;
   min-height: 0;
   flex-direction: column;
-  padding-bottom: 42px;
 }
 .is-auth-layout .auth-page,
 .is-auth-layout .registration-page {
@@ -152,7 +151,8 @@ p {
   overflow: visible;
 }
 .auth-legal {
-  position: fixed;
+  position: relative;
+  margin-top: auto;
   z-index: 40;
   right: 0;
   bottom: 0;
@@ -169,7 +169,7 @@ p {
   box-shadow: 0 -8px 24px rgb(15 23 42 / 4%);
   backdrop-filter: blur(10px);
   color: var(--slate-500);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
 }
 @supports not (backdrop-filter: blur(10px)) {
   .auth-legal {
@@ -197,7 +197,7 @@ main {
   flex: 1;
 }
 .page {
-  padding: clamp(2.5rem, 6vw, 5rem) 0;
+  padding-block: clamp(var(--space-8), 5vw, var(--space-16));
 }
 .page-wrapper {
   animation: pageFade 0.35s ease;
@@ -210,5 +210,25 @@ main {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 1rem;
+    --type-display: 2.25rem;
+    --type-h1: 1.875rem;
+    --type-h2: 1.5rem;
+    --type-h3: 1.25rem;
+  }
+
+  .page {
+    padding-block: var(--space-8);
+  }
+}
+
+@media (max-width: 700px) {
+  input, select, textarea {
+    font-size: 1rem;
   }
 }

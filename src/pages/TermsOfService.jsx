@@ -20,7 +20,7 @@ export default function TermsOfService() {
     ? [
         [
           'التعريف',
-          'باستخدامك لأكاديمية أحمد للبرمجة، فإنك توافق على هذه الشروط التي تنظّم استخدام المنصة والدورات والخدمات المرتبطة بها.',
+          'باستخدامك لتِبيان، فإنك توافق على هذه الشروط التي تنظّم استخدام المنصة والدورات والخدمات المرتبطة بها.',
         ],
         [
           'مسؤوليات المستخدم',
@@ -46,7 +46,7 @@ export default function TermsOfService() {
     : [
         [
           'Introduction',
-          'By using Ahmed LMS, you agree to these terms governing access to the platform, courses, and related services.',
+          'By using TIBYAN, you agree to these terms governing access to the platform, courses, and related services.',
         ],
         [
           'User responsibilities',

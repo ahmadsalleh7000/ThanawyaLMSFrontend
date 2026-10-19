@@ -15,7 +15,7 @@ const animations = {
 };
 
 export default function GradeLottie({ tone, className = '' }) {
-  const animation = animations[tone];
+  const animation = animations[tone] ?? animations.section;
 
   return (
     <svg

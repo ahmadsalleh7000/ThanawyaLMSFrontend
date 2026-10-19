@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../features/auth';
 import { useLanguage } from '../../i18n/LanguageContext';
+import GradeLottie from '../../features/home/components/GradeLottie';
 import Icon from '../ui/Icon';
+import BrandMark from '../ui/BrandMark';
 
 const PUBLIC_FOOTER_GROUPS = [
   {
@@ -50,7 +52,7 @@ export default function SiteFooter({ variant = 'full' }) {
       <footer className="footer footer-compact">
         <div className="container footer-compact-inner">
           <Link className="brand" to="/" aria-label={t('goToHome')} onClick={followFooterLink}>
-            <span className="brand-mark">A</span>
+            <BrandMark />
             <strong>{t('academyBrand')}</strong>
           </Link>
           <span>
@@ -71,10 +73,13 @@ export default function SiteFooter({ variant = 'full' }) {
 
   return (
     <footer className="footer">
+      <div className="footer-tech-art" aria-hidden="true">
+        <GradeLottie tone="section" className="footer-tech-art-end" />
+      </div>
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link className="brand" to="/" aria-label={t('goToHome')} onClick={followFooterLink}>
-            <span className="brand-mark">A</span>
+            <BrandMark />
             <strong>{t('academyBrand')}</strong>
           </Link>
           <p>{t('footerDescription')}</p>

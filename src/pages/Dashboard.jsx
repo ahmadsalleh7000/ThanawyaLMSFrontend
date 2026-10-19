@@ -8,6 +8,7 @@ import FamilyLinkingPanel from '../features/engagement/components/FamilyLinkingP
 import DashboardAnnouncements from '../features/engagement/components/DashboardAnnouncements';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizeContent } from '../shared/lib/localizeContent';
+import { formatLocalizedDate, formatLocalizedNumber } from '../shared/lib/formatLocale';
 import Icon from '../shared/ui/Icon';
 import { lmsApi } from '../shared/api/lmsApi';
 import { isDemoMode } from '../shared/api/repository';
@@ -37,6 +38,7 @@ const copy = {
     browse: 'Browse courses',
     overall: 'Overall progress',
     completed: 'lessons complete',
+    remaining: '{count} lessons left',
     overview: 'Learning overview',
     active: 'Active courses',
     average: 'Average progress',
@@ -69,6 +71,13 @@ const copy = {
     earned: 'Earned',
     credentials: 'View certificates',
     assessmentHistory: 'Assessment history',
+    noRecommendations: 'You are enrolled in every available course. Nice problem to have.',
+    todaysPlan: "Today's focus",
+    recommendationsEmptyTitle: 'Keep building your skills',
+    recommendationsEmptyText: 'Continue your current courses while you wait for something new.',
+    catalogEmptyText: 'New courses will appear here when they become available.',
+    unread: 'Unread',
+    notificationsEmptyTitle: 'You’re all caught up',
   },
   ar: {
     eyebrow: 'مساحة تعلمك',
@@ -79,6 +88,7 @@ const copy = {
     browse: 'تصفح الدورات',
     overall: 'التقدم العام',
     completed: 'دروس مكتملة',
+    remaining: '{count} دروس متبقية',
     overview: 'ملخص التعلم',
     active: 'دورات نشطة',
     average: 'متوسط التقدم',
@@ -111,8 +121,25 @@ const copy = {
     earned: 'مكتمل',
     credentials: 'عرض الشهادات',
     assessmentHistory: 'سجل التقييمات',
+    noRecommendations: 'أنت مسجل في كل الدورات المتاحة. إنجاز رائع.',
+    todaysPlan: 'تركيز اليوم',
+    recommendationsEmptyTitle: 'واصل بناء مهاراتك',
+    recommendationsEmptyText: 'تابع دوراتك الحالية إلى أن تتوفر دورات جديدة تناسبك.',
+    catalogEmptyText: 'ستظهر الدورات الجديدة هنا عند توفرها.',
+    unread: 'غير مقروء',
+    notificationsEmptyTitle: 'أنت على اطلاع بكل جديد',
   },
 };
+
+function clampPercent(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return 0;
+  return Math.min(100, Math.max(0, Math.round(number)));
+}
+
+function getIncompleteLesson(course, completedLessonIds = []) {
+  return course?.lessons.find((lesson) => !completedLessonIds.includes(lesson.id)) || course?.lessons[0];
+}
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -122,6 +149,7 @@ export default function Dashboard() {
   const { wishlistIds, notifications } = useEngagement();
   const text = copy[language] || copy.en;
   const [learningSummary, setLearningSummary] = useState(null);
+  const [goals, setGoals] = useState([]);
   useEffect(() => {
     if (isDemoMode || user?.role !== 'student') return;
     let active = true;
@@ -136,28 +164,58 @@ export default function Dashboard() {
     };
   }, [user?.role]);
 
+  useEffect(() => {
+    if (Array.isArray(learningSummary?.goals)) setGoals(learningSummary.goals);
+  }, [learningSummary?.goals]);
+
   const activeCourses = useMemo(
-    () => courses.filter((course) => enrolledIds.includes(course.id)),
-    [courses, enrolledIds],
+    () =>
+      courses
+        .filter((course) => enrolledIds.includes(course.id))
+        .map((course) => {
+          const completed = completedLessons[course.id]?.length || 0;
+          const totalLessons = course.lessons.length;
+          const progress = clampPercent(getCourseProgress(course.id));
+          return {
+            ...course,
+            dashboardProgress: progress,
+            dashboardCompletedLessons: completed,
+            dashboardRemainingLessons: Math.max(totalLessons - completed, 0),
+            dashboardNextLesson: getIncompleteLesson(course, completedLessons[course.id] || []),
+          };
+        })
+        .sort((a, b) => {
+          if (a.dashboardProgress === 100 && b.dashboardProgress !== 100) return 1;
+          if (b.dashboardProgress === 100 && a.dashboardProgress !== 100) return -1;
+          return b.dashboardProgress - a.dashboardProgress;
+        }),
+    [courses, enrolledIds, completedLessons, getCourseProgress],
   );
   const completedCount = activeCourses.reduce(
-    (total, course) => total + (completedLessons[course.id]?.length || 0),
+    (total, course) => total + course.dashboardCompletedLessons,
     0,
   );
   const lessonCount = activeCourses.reduce((total, course) => total + course.lessons.length, 0);
   const averageProgress = activeCourses.length
     ? Math.round(
-        activeCourses.reduce((total, course) => total + getCourseProgress(course.id), 0) /
+        activeCourses.reduce((total, course) => total + course.dashboardProgress, 0) /
           activeCourses.length,
       )
     : 0;
   const nextCourse =
-    activeCourses.find((course) => getCourseProgress(course.id) < 100) || activeCourses[0];
-  const nextLesson =
-    nextCourse?.lessons.find(
-      (lesson) => !(completedLessons[nextCourse.id] || []).includes(lesson.id),
-    ) || nextCourse?.lessons[0];
-  const recommendations = courses.filter((course) => !enrolledIds.includes(course.id)).slice(0, 3);
+    activeCourses.find((course) => course.dashboardProgress < 100) || activeCourses[0];
+  const nextLesson = nextCourse?.dashboardNextLesson;
+  const recommendations = courses
+    .filter((course) => !enrolledIds.includes(course.id) && !wishlistIds.includes(course.id))
+    .slice(0, 3);
+  const fallbackRecommendations = courses
+    .filter((course) => !enrolledIds.includes(course.id))
+    .slice(0, 3);
+  const dashboardRecommendations = recommendations.length ? recommendations : fallbackRecommendations;
+  const recentNotifications = [...notifications]
+    .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
+    .slice(0, 3);
+  const unreadCount = notifications.filter((item) => !item.isRead).length;
   const name = user?.name || '';
   const achievementCopy = {
     first_lesson:
@@ -196,23 +254,35 @@ export default function Dashboard() {
         lessonCount={lessonCount}
       />
       <DashboardAnnouncements />
+      <DashboardMetrics
+        text={text}
+        activeCount={activeCourses.length}
+        averageProgress={averageProgress}
+        completedCount={completedCount}
+        savedCount={wishlistIds.length}
+        learningSummary={{
+          currentStreak: learningSummary?.streak ?? 0,
+          certificateCount: learningSummary?.certificateCount ?? 0,
+        }}
+      />
       <DashboardAnalyticsRow
         streakDays={learningSummary?.streak ?? 0}
         totalMinutes={learningSummary?.totalMinutes ?? 0}
         weeklyMinutes={learningSummary?.weeklyMinutes ?? 0}
         averageProgress={averageProgress}
+        language={language}
       />
       <WeeklyActivityChart weeklyActivity={learningSummary?.weeklyActivity} />
       <WeakTopicRecommendations />
       <GoalTracker
-        goals={learningSummary?.goals || []}
+        goals={goals}
         onAddGoal={(newGoal) => {
-          // In a real app, this would persist to backend
-          console.log('Goal added:', newGoal);
+          setGoals((current) => [newGoal, ...current]);
         }}
         onUpdateGoal={(goalId, newProgress) => {
-          // In a real app, this would persist to backend
-          console.log('Goal updated:', goalId, newProgress);
+          setGoals((current) =>
+            current.map((goal) => (goal.id === goalId ? { ...goal, current: newProgress } : goal)),
+          );
         }}
       />
       <DashboardAchievements
@@ -229,16 +299,15 @@ export default function Dashboard() {
       />
 
       <div className="student-dashboard-lower-grid">
-        <section className="student-dashboard-panel" aria-labelledby="recommendations-title">
+        <section className="student-dashboard-panel dashboard-next-panel" aria-labelledby="recommendations-title">
           <header className="student-dashboard-section-heading">
             <div>
               <span>{text.discover}</span>
               <h2 id="recommendations-title">{text.discoverTitle}</h2>
             </div>
-            <Link to="/courses">{text.viewCatalog}</Link>
           </header>
           <div className="student-dashboard-recommendations">
-            {recommendations.map((course) => (
+            {dashboardRecommendations.length ? dashboardRecommendations.map((course) => (
               <Link key={course.id} to={`/courses/${course.id}`}>
                 <span>
                   <Icon name="code" />
@@ -251,8 +320,25 @@ export default function Dashboard() {
                 </div>
                 <Icon name="arrow" size={16} className="directional-icon" />
               </Link>
-            ))}
+            )) : (
+              <div className="dashboard-next-empty">
+                <span className="dashboard-next-icon"><Icon name="book" size={24} /></span>
+                <div>
+                  <h3>{text.recommendationsEmptyTitle}</h3>
+                  <p>{activeCourses.length ? text.recommendationsEmptyText : text.catalogEmptyText}</p>
+                </div>
+                {nextCourse && nextLesson && nextCourse.dashboardProgress < 100 && (
+                  <Link className="dashboard-next-action" to={`/course-player/${nextCourse.id}?lesson=${nextLesson.id}`}>
+                    <span>{text.continue}<strong>{localizeContent(nextCourse, 'title', language)}</strong></span>
+                    <Icon name="arrow" size={18} className="directional-icon" />
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
+          <Link className="dashboard-panel-footer" to="/courses">
+            {text.viewCatalog}<Icon name="arrow" size={16} className="directional-icon" />
+          </Link>
         </section>
         <aside
           className="student-dashboard-panel student-dashboard-activity"
@@ -263,23 +349,27 @@ export default function Dashboard() {
               <span>{text.activity}</span>
               <h2 id="activity-title">{text.activityTitle}</h2>
             </div>
+            {unreadCount > 0 && <span className="dashboard-unread-count">{formatLocalizedNumber(unreadCount, language)} {text.unread}</span>}
           </header>
           {notifications.length ? (
             <ul>
-              {notifications.slice(0, 3).map((item) => (
-                <li key={item.id}>
-                  <span />
-                  <div>
-                    <strong>{item.message}</strong>
-                    <time>{item.date}</time>
-                  </div>
+              {recentNotifications.map((item) => (
+                <li key={item.id} className={item.isRead ? 'is-read' : 'is-unread'}>
+                  <Link className="dashboard-notice" to="/notifications">
+                    <span className="dashboard-notice-icon"><Icon name="bell" size={18} /></span>
+                    <span className="dashboard-notice-copy">
+                      <strong dir="auto">{localizeContent(item, 'message', language)}</strong>
+                      {item.date && Number.isFinite(Date.parse(item.date)) && <time dateTime={item.date}>{formatLocalizedDate(item.date, language)}</time>}
+                    </span>
+                    {!item.isRead && <span className="dashboard-notice-dot" role="img" aria-label={text.unread} />}
+                  </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="student-dashboard-no-activity">{text.noActivity}</p>
+            <div className="dashboard-updates-empty"><Icon name="check" size={24} /><strong>{text.notificationsEmptyTitle}</strong><p>{text.noActivity}</p></div>
           )}
-          <Link to="/notifications">
+          <Link className="dashboard-panel-footer" to="/notifications">
             {text.allNotifications}
             <Icon name="arrow" size={15} className="directional-icon" />
           </Link>
