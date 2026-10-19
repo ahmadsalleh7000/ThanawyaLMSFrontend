@@ -546,7 +546,7 @@ html[dir='rtl'] .home-page .learning-hero.hero,
   max-width: 1360px;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
-  grid-template-rows: repeat(6, auto);
+  grid-template-rows: repeat(7, auto);
   align-items: center;
   column-gap: clamp(3rem, 4vw, 4.5rem);
   margin-inline: auto;
@@ -1031,6 +1031,7 @@ body.ar .home-page .learning-hero .hero-title-keyword {
 
   .home-page .learning-hero .hero-title-accent {
     font-size: clamp(2.25rem, 4vw, 3rem);
+    white-space: normal;
   }
 
   .home-page .learning-hero-illustration {
@@ -1067,7 +1068,8 @@ body.ar .home-page .learning-hero .hero-title-keyword {
     text-align: center;
   }
 
-  body.ar .home-page .learning-hero .hero-title-lead {
+  .home-page .learning-hero .hero-title-lead,
+  .home-page .learning-hero .typewriter {
     margin-inline: auto;
   }
 

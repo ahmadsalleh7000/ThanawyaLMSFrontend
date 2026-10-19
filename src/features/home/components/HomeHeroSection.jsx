@@ -1,13 +1,136 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
 import HeaderTechArt from '../../../shared/ui/HeaderTechArt';
 
+const heroCodeSymbols = [
+  '</>',
+  '{ }',
+  '01',
+  '=>',
+  '[ ]',
+  '&&',
+  'const',
+  '( )',
+  '#',
+  '++',
+  '/**/',
+  'fn()',
+  '===',
+  'git',
+  'npm',
+  'API',
+  'SQL',
+  'λ',
+  '$_',
+  '/* */',
+  '404',
+  'true',
+  '::',
+  '0x',
+  '<div>',
+  '{};',
+  '!==',
+  'await',
+  'async',
+  'JSON',
+  'HTTP',
+  '200',
+  'CLI',
+  'DOM',
+  'CSS',
+  'JS',
+  'py',
+  'C++',
+  '&&=',
+  '||',
+  '??',
+  '?.',
+  '@',
+  '~/',
+  'root',
+  'sudo',
+  '>>>',
+  '|>',
+  '%',
+  '*',
+  '!=',
+  '<=',
+  '>=',
+  ':=',
+  'NaN',
+  'null',
+  'React',
+  'Vite',
+  'Node',
+  'DB',
+  'JWT',
+  'REST',
+  'GET',
+  'POST',
+  '404',
+  '1010',
+  '0b',
+  '<',
+  '>',
+  '^',
+  '~',
+  '$()',
+  'map()',
+  'for()',
+  'if()',
+  'return',
+  'class',
+  'import',
+  'export',
+  'commit',
+];
+
 export default function HomeHeroSection() {
   const { t, language } = useLanguage();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+  const [typedLength, setTypedLength] = useState(1);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const typingTexts = useMemo(
+    () => [
+      t('schoolTypingUnderstand'),
+      t('schoolTypingPractice'),
+      t('schoolTypingSolve'),
+      t('schoolTypingBuild'),
+      t('schoolTypingPrepare'),
+      t('schoolTypingProgress'),
+    ],
+    [t],
+  );
+  const typingText = typingTexts[phraseIndex] || typingTexts[0];
+
+  useEffect(() => {
+    setPhraseIndex(0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTypedLength(typingTexts[0].length);
+      return;
+    }
+
+    setTypedLength(1);
+    let length = 1;
+    let index = 0;
+    let timer;
+    const typeNext = () => {
+      if (length >= typingTexts[index].length) {
+        index = (index + 1) % typingTexts.length;
+        setPhraseIndex(index);
+        length = 1;
+      } else {
+        length += 1;
+      }
+      setTypedLength(length);
+      timer = window.setTimeout(typeNext, length === typingTexts[index].length ? 2800 : 150);
+    };
+    timer = window.setTimeout(typeNext, 150);
+    return () => window.clearTimeout(timer);
+  }, [typingTexts]);
 
   const submitSearch = (event) => {
     event.preventDefault();
@@ -17,6 +140,11 @@ export default function HomeHeroSection() {
 
   return (
     <section id="home" className="page home-hero-section" aria-labelledby="home-hero-title">
+      <div className="hero-code-transition" aria-hidden="true">
+        {heroCodeSymbols.map((symbol, index) => (
+          <span key={`${symbol}-${index}`}>{symbol}</span>
+        ))}
+      </div>
       <HeaderTechArt variant="journey" className="home-hero-edge-art home-hero-edge-end" compact />
       <div className="hero learning-hero">
         <div className="hero-content learning-hero-content">
@@ -39,6 +167,15 @@ export default function HomeHeroSection() {
           </h1>
           <p className="learning-hero-positioning">{t('heroPlatformDescription')}</p>
           <p className="learning-hero-description">{t('heroExperienceDescription')}</p>
+          <div className="typewriter">
+            <span className="typewriter-static" aria-hidden="true">
+              {'>'}
+            </span>
+            <span className="sr-only">{typingTexts.join('، ')}</span>
+            <span className="typewriter-text" aria-hidden="true">
+              {typingText.slice(0, typedLength)}
+            </span>
+          </div>
 
           <div className="learning-hero-visual" aria-hidden="true">
             <img
