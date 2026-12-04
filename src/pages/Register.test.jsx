@@ -168,6 +168,36 @@ describe('student registration journey', () => {
     expect(await screen.findByLabelText(/Guardian WhatsApp number/)).toBeVisible();
   });
 
+  it('preselects the plan chosen on the home page, even over a saved draft', async () => {
+    lmsApi.registrationOptions.mockResolvedValueOnce({
+      plans: [
+        { id: 1, nameEn: 'Semester subscription', nameAr: 'فصل', price: 750, currency: 'EGP' },
+        { id: 2, nameEn: 'Full-year subscription', nameAr: 'عام', price: 1300, currency: 'EGP' },
+      ],
+      paymentMethods: [{ code: 'instapay', label: 'InstaPay', destination: 'payments@instapay' }],
+      reviewEtaHours: 24,
+    });
+    localStorage.setItem(
+      'ahmed-lms-registration-draft-v1',
+      JSON.stringify({ savedAt: Date.now(), step: 2, form: { subscription_plan_id: '1' } }),
+    );
+    render(
+      <LanguageProvider>
+        <MemoryRouter
+          initialEntries={['/register?plan=2']}
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
+          <Register />
+        </MemoryRouter>
+      </LanguageProvider>,
+    );
+
+    await waitFor(() =>
+      expect(screen.getByRole('radio', { name: /Full-year subscription/ })).toBeChecked(),
+    );
+    expect(screen.getByRole('radio', { name: /Semester subscription/ })).not.toBeChecked();
+  });
+
   it('returns Laravel validation errors to the correct field without erasing form state', async () => {
     register.mockRejectedValue({
       response: {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import RegistrationField from '../features/auth/components/RegistrationField';
 import RegistrationProgress from '../features/auth/components/RegistrationProgress';
 import GradeLottie from '../features/home/components/GradeLottie';
@@ -111,6 +111,8 @@ export default function Register() {
   const { t, language } = useLanguage();
   const { register } = useAuth();
   const draft = useRef(loadRegistrationDraft());
+  const [searchParams] = useSearchParams();
+  const requestedPlan = searchParams.get('plan');
   const [form, setForm] = useState(draft.current.form);
   const [step, setStep] = useState(draft.current.step);
   const [errors, setErrors] = useState({});
@@ -151,14 +153,18 @@ export default function Register() {
       .registrationOptions()
       .then((data) => {
         setPaymentOptions(data);
+        // A plan chosen on the home page (?plan=) wins over a saved draft's choice.
+        const linkedPlan = data.plans?.find((plan) => String(plan.id) === requestedPlan);
         setForm((current) => ({
           ...current,
-          subscription_plan_id: current.subscription_plan_id || String(data.plans?.[0]?.id || ''),
+          subscription_plan_id: linkedPlan
+            ? String(linkedPlan.id)
+            : current.subscription_plan_id || String(data.plans?.[0]?.id || ''),
           payment_channel: current.payment_channel || data.paymentMethods?.[0]?.code || '',
         }));
       })
       .catch(() => setOptionsError(t('paymentOptionsUnavailable')));
-  }, [t]);
+  }, [t, requestedPlan]);
 
   useEffect(() => {
     if (complete) {
