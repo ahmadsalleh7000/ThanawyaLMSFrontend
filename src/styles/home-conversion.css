@@ -132,15 +132,35 @@
 }
 
 /* Pricing: plans as cards with their own action, the year plan marked as the better deal. */
+/* One centred column: the heading, the cards and the steps share the cards' width
+   (the heading used to hug one edge, capped at 310px by an older rule). */
+.home-conversion #subscription .home-section-intro {
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.home-conversion #subscription .home-section-intro h2 {
+  position: relative;
+  max-width: none;
+  /* Older rules make it fit-content with zero side margins, pinning it to one edge. */
+  margin-inline: auto;
+}
+.home-conversion #subscription .home-section-intro h2::after {
+  inset-inline: 0;
+  margin-inline: auto;
+}
 .subscription-instructions .home-section-intro p {
   max-width: 46rem;
-  margin: 0.6rem 0 0;
+  margin: 0.6rem auto 0;
   color: var(--ui-text-muted);
 }
 .home-plan-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 25rem));
-  justify-content: center;
+  /* Equal columns inside the section's 52rem column. A fixed max (25rem) made auto-fit
+     count tracks at full size, so tablets got one narrow centred column. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  max-width: 52rem;
+  margin-inline: auto;
   gap: clamp(1rem, 2vw, 1.5rem);
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -223,14 +243,79 @@
   justify-content: center;
   margin-top: auto;
 }
-.subscription-instructions .subscription-steps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 64rem;
-  margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+/* Older home layers shrink every home button to 0.72rem; these are the section's actions. */
+.home-conversion .home-plan-card .home-plan-action {
+  min-height: 50px;
+  font-size: 0.98rem;
 }
-.subscription-instructions .subscription-steps li {
-  align-items: flex-start;
+/* Subscribe in 3 steps: numbered, titled, joined by a dashed line (a timeline on phones). */
+.home-steps {
+  max-width: 52rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: clamp(1.4rem, 3vw, 2rem) clamp(1.1rem, 3vw, 2.25rem);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, var(--ui-border));
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--ui-surface));
+}
+.home-steps h3 {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+  color: var(--ui-text);
+  font-size: 1.05rem;
+  text-align: center;
+}
+.home-steps-list {
+  --step-badge: 2.75rem;
+  --step-gap: clamp(1rem, 2.5vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--step-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-steps-list li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.home-step-badge {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--step-badge);
+  height: var(--step-badge);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-primary) 14%, transparent);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+/* The dashed line runs from each badge towards the next step (inline-end, so it follows RTL). */
+.home-steps-list li:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: calc(var(--step-badge) / 2);
+  inset-inline-start: calc(50% + var(--step-badge) / 2 + 0.75rem);
+  width: calc(100% + var(--step-gap) - var(--step-badge) - 1.5rem);
+  border-top: 2px dashed color-mix(in srgb, var(--color-primary) 35%, transparent);
+  content: '';
+}
+.home-steps-list strong {
+  display: block;
+  color: var(--ui-text);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.home-steps-list p {
+  max-width: 17rem;
+  margin: 0.3rem auto 0;
   color: var(--ui-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
 
 /* Two featured courses no longer leave an empty third column. */
@@ -259,7 +344,30 @@
 }
 
 @media (max-width: 760px) {
-  .subscription-instructions .subscription-steps {
+  .home-steps h3 {
+    text-align: start;
+  }
+  .home-steps-list {
     grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  .home-steps-list li {
+    grid-template-columns: var(--step-badge) 1fr;
+    justify-items: start;
+    gap: 0.9rem;
+    text-align: start;
+  }
+  .home-steps-list p {
+    max-width: none;
+    margin-inline: 0;
+  }
+  /* Vertical timeline: the line drops from one badge to the next. */
+  .home-steps-list li:not(:last-child)::after {
+    inset-block-start: calc(var(--step-badge) + 0.4rem);
+    inset-inline-start: calc(var(--step-badge) / 2 - 1px);
+    width: 0;
+    height: calc(100% - var(--step-badge) + 1.35rem - 0.8rem);
+    border-top: 0;
+    border-inline-start: 2px dashed color-mix(in srgb, var(--color-primary) 35%, transparent);
   }
 }

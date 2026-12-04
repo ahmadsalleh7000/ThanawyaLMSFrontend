@@ -710,11 +710,10 @@ export default {
   loginAfterApproval: 'Sign in after approval',
   subscriptionEyebrow: 'Subscription and payment',
   subscriptionHomeTitle: 'Subscribe with a secure transfer and clear steps.',
-  subscriptionInstructionOne: 'Choose a semester or full-year plan.',
-  subscriptionInstructionTwo:
-    'Transfer through InstaPay or an available mobile wallet and upload the receipt.',
+  subscriptionInstructionOne: 'A semester or the full school year, for your grade.',
+  subscriptionInstructionTwo: 'By InstaPay or one of the available mobile wallets.',
   subscriptionInstructionThree:
-    'Administration usually reviews registration and payment within {hours} hours.',
+    'We check the payment and activate your account, usually within {hours} hours.',
   registerAndSubmitReceipt: 'Register and submit receipt',
   reviewAccountStep: 'Review account',
   showPasswords: 'Show both passwords',
@@ -1186,4 +1185,8 @@ export default {
   finalCtaTitle: 'Ready to understand programming, step by step?',
   finalCtaText: "Create your account, choose your plan, and start with your grade's first lesson.",
   heroPriceChip: 'From {price} / semester',
+  subscriptionStepsTitle: 'Subscribe in 3 steps',
+  subscriptionStepOneTitle: 'Pick your plan',
+  subscriptionStepTwoTitle: 'Transfer & upload the receipt',
+  subscriptionStepThreeTitle: 'Start learning',
 };

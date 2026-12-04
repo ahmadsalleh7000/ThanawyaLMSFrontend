@@ -29,14 +29,15 @@ function PlanCard({ plan, saving }) {
         </p>
       )}
       <ul className="home-plan-features">
-        {[isYear ? 'planFeatureYearLessons' : 'planFeatureSemesterLessons', 'planFeatureProgress'].map(
-          (feature) => (
-            <li key={feature}>
-              <Icon name="check" size={16} />
-              {t(feature)}
-            </li>
-          ),
-        )}
+        {[
+          isYear ? 'planFeatureYearLessons' : 'planFeatureSemesterLessons',
+          'planFeatureProgress',
+        ].map((feature) => (
+          <li key={feature}>
+            <Icon name="check" size={16} />
+            {t(feature)}
+          </li>
+        ))}
       </ul>
       <Link
         className={`button ${saving ? 'button-primary' : 'button-secondary'} home-plan-action`}
@@ -107,23 +108,33 @@ export default function SubscriptionInstructionsSection({ status, options, onRet
                 />
               ))}
             </div>
-            <ol className="subscription-steps">
-              <li>
-                <span>{formatLocalizedNumber(1, language)}</span>
-                {t('subscriptionInstructionOne')}
-              </li>
-              <li>
-                <span>{formatLocalizedNumber(2, language)}</span>
-                {t('subscriptionInstructionTwo')}
-              </li>
-              <li>
-                <span>{formatLocalizedNumber(3, language)}</span>
-                {t('subscriptionInstructionThree').replace(
-                  '{hours}',
-                  formatLocalizedNumber(options.reviewEtaHours, language),
-                )}
-              </li>
-            </ol>
+            {/* How a manual transfer works: the reassurance that turns a price into a sign-up. */}
+            <section className="home-steps" aria-labelledby="subscription-steps-title">
+              <h3 id="subscription-steps-title">{t('subscriptionStepsTitle')}</h3>
+              <ol className="home-steps-list">
+                {[
+                  ['subscriptionStepOneTitle', t('subscriptionInstructionOne')],
+                  ['subscriptionStepTwoTitle', t('subscriptionInstructionTwo')],
+                  [
+                    'subscriptionStepThreeTitle',
+                    t('subscriptionInstructionThree').replace(
+                      '{hours}',
+                      formatLocalizedNumber(options.reviewEtaHours, language),
+                    ),
+                  ],
+                ].map(([title, detail], index) => (
+                  <li key={title}>
+                    <span className="home-step-badge" aria-hidden="true">
+                      {formatLocalizedNumber(index + 1, language)}
+                    </span>
+                    <div>
+                      <strong>{t(title)}</strong>
+                      <p>{detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
           </>
         )}
       </div>

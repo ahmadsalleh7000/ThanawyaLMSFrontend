@@ -107,11 +107,11 @@ test('language switch applies persistent Arabic RTL layout', async ({ page }) =>
     page.getByRole('heading', { name: /نتعلم اليوم.*لنصنع تقنيات المستقبل/ }),
   ).toBeVisible();
 
-  // In Arabic the section heading lines up on the right ('start' is the right edge in RTL).
-  const pricingAlign = await page
-    .locator('#subscription .home-section-intro')
+  // In Arabic the hero text lines up on the right ('start' is the right edge in RTL).
+  const heroAlign = await page
+    .locator('.home-hero-copy')
     .evaluate((element) => getComputedStyle(element).textAlign);
-  expect(['right', 'start']).toContain(pricingAlign);
+  expect(['right', 'start']).toContain(heroAlign);
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');

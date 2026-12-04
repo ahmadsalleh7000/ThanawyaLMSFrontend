@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LanguageProvider } from '../../../i18n/LanguageContext';
@@ -103,6 +103,13 @@ describe('home catalog states', () => {
     expect(
       screen.getByRole('heading', { name: 'Semester plan' }).closest('article'),
     ).not.toHaveTextContent('Best value');
+
+    // How a transfer works, as three titled steps in order, with the review time filled in.
+    const steps = within(screen.getByRole('region', { name: 'Subscribe in 3 steps' }));
+    expect(
+      steps.getAllByRole('listitem').map((step) => step.querySelector('strong').textContent),
+    ).toEqual(['Pick your plan', 'Transfer & upload the receipt', 'Start learning']);
+    expect(steps.getByText(/usually within 24 hours/)).toBeVisible();
   });
 
   it('claims no saving when the year plan is not cheaper', () => {
