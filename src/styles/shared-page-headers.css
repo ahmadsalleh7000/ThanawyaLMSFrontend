@@ -49,6 +49,11 @@
     letter-spacing: 0;
   }
 
+  /* An older rule forces hero <strong> to the dark body colour; on the dark band it vanishes. */
+  & strong {
+    color: var(--page-header-text) !important;
+  }
+
   & p {
     color: var(--page-header-muted) !important;
   }

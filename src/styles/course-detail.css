@@ -632,6 +632,13 @@ body.en .course-profile-hero h1 {
     min-height: 40px;
     font-size: 0.68rem;
   }
+  /* The fixed bar must stay compact: a body-size hint grew it to a quarter of the screen. */
+  .course-profile-mobile-action .form-hint {
+    margin: 0;
+    color: var(--ui-text-muted);
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
