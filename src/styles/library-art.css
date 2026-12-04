@@ -1,0 +1,288 @@
+/*
+ * Creative layer, stage 5: profile, saved lessons, saved reading, wishlist, certificates list.
+ * Banners come from shared-page-headers.css + doodles.css; this file adds the
+ * notebook-style saved cards and fixes contrast on the dark banners.
+ */
+
+/* ---------- 1. Banner details on the dark band ---------- */
+:root:root:root:root:root .student-page-header-stat {
+  background: rgb(255 255 255 / 9%);
+
+  & strong {
+    color: #fff;
+  }
+
+  & small {
+    color: #dbeafe;
+  }
+}
+
+/* Profile header joins the shared dark banner. */
+:root:root:root:root:root .profile-page .profile-header {
+  margin-bottom: 1.25rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.5rem, 5vw, 4rem);
+  border-bottom: 0;
+
+  & .profile-header-content > span {
+    color: #93c5fd;
+  }
+
+  & .profile-avatar {
+    color: #fff;
+    border: 0;
+    background: rgb(255 255 255 / 10%);
+    outline: 1.5px dashed color-mix(in srgb, var(--color-accent) 80%, transparent);
+    outline-offset: 5px;
+  }
+
+  & .profile-role {
+    color: #fff;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 8%);
+    padding: 0.4rem 0.95rem;
+  }
+}
+
+/* Profile sections: the heading icon gets a small gold sparkle. */
+:root:root:root .profile-page .profile-panel-heading > span {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    inset-inline-end: -6px;
+    width: 12px;
+    height: 12px;
+    background: var(--color-accent);
+    mask: var(--doodle-sparkle) center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 2. Saved pages ---------- */
+:root:root:root .saved-search {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 1.25rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  & .saved-search-field {
+    position: relative;
+    display: block;
+  }
+
+  & .saved-search-field .icon {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 0.9rem;
+    translate: 0 -50%;
+    color: var(--ui-text-muted);
+    pointer-events: none;
+  }
+
+  & input {
+    width: 100%;
+    min-height: 48px;
+    padding-inline-start: 2.6rem;
+  }
+}
+
+:root:root:root .saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root:root:root .saved-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 18px;
+  background: var(--ui-surface);
+
+  /* Ink doodles tucked into the top corner. */
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0.7rem;
+    inset-inline-end: 0.8rem;
+    width: 64px;
+    height: 40px;
+    background: var(--doodle-ink);
+    mask-image: var(--doodle-pencil), var(--doodle-sparkle);
+    mask-repeat: no-repeat;
+    mask-position:
+      100% 0,
+      0 100%;
+    mask-size: 28px, 13px;
+    pointer-events: none;
+  }
+
+  & > small {
+    padding-inline-end: 70px;
+    color: var(--color-primary);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  & h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  & > .button {
+    justify-self: start;
+    margin-top: 0.25rem;
+  }
+}
+
+:root:root:root .saved-card-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--color-accent) 80%, #3b2600);
+  background: var(--color-accent-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Notes look like a page from a ruled notebook with a gold margin line. */
+:root:root:root .saved-note {
+  margin: 0;
+  padding: 0.1rem 0.9rem;
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  color: var(--ui-text);
+  background: repeating-linear-gradient(
+    transparent 0 calc(1.75rem - 1px),
+    color-mix(in srgb, var(--color-primary) 14%, transparent) calc(1.75rem - 1px) 1.75rem
+  );
+  font-size: 0.86rem;
+  line-height: 1.75rem;
+  white-space: pre-wrap;
+}
+
+/* Saved reading rows: a PDF tile, the name, then actions. */
+:root:root:root .saved-reading-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+
+  & > strong {
+    padding-inline-end: 70px;
+    overflow-wrap: anywhere;
+  }
+
+  & > .button {
+    grid-column: 1 / -1;
+  }
+}
+
+:root:root:root .saved-card-file {
+  display: grid;
+  width: 42px;
+  height: 50px;
+  place-items: center;
+  border-radius: 6px 14px 6px 6px;
+  color: #fff;
+  background: linear-gradient(160deg, #dc2626, #991b1b);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+:root:root:root .saved-reader {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 18px;
+  background: var(--ui-surface);
+
+  & > .button {
+    justify-self: start;
+  }
+
+  & iframe {
+    border-radius: 12px;
+  }
+}
+
+/* Empty states on these pages get the same doodles as other empty states. */
+:root:root:root .student-empty {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    z-index: -1;
+    background: var(--doodle-ink);
+    mask-image:
+      var(--doodle-pencil), var(--doodle-sparkle), var(--doodle-squiggle), var(--doodle-star);
+    mask-repeat: no-repeat;
+    mask-position:
+      100% 0,
+      93% 16%,
+      0 100%,
+      4% 8%;
+    mask-size:
+      34px,
+      14px,
+      90px 12px,
+      22px;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 3. Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root .saved-card {
+    animation: doodle-rise 0.5s ease-out both;
+    transition:
+      translate 0.25s var(--ease-spring),
+      box-shadow 0.2s ease;
+
+    &:hover {
+      translate: 0 -3px;
+      box-shadow: 0 14px 30px color-mix(in srgb, var(--color-primary) 10%, transparent);
+    }
+
+    &:nth-child(2) {
+      animation-delay: 60ms;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 120ms;
+    }
+
+    &:nth-child(n + 4) {
+      animation-delay: 180ms;
+    }
+  }
+
+  :root:root:root .saved-card-flag .icon {
+    animation: pop-in 0.4s 0.3s var(--ease-spring) both;
+  }
+
+  :root:root:root .profile-page .profile-panel-heading > span::after {
+    animation: doodle-twinkle 1.8s ease-in-out infinite alternate;
+  }
+}

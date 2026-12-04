@@ -33,7 +33,8 @@
     .onboarding-header,
     .student-page-header,
     .support-detail-header,
-    :where(.container.page > .section-header:first-child)
+    :where(.container.page > .section-header:first-child),
+    .profile-header
   ) {
   overflow: hidden;
 
@@ -329,7 +330,8 @@
       .onboarding-header,
       .student-page-header,
       .support-detail-header,
-      :where(.container.page > .section-header:first-child)
+      :where(.container.page > .section-header:first-child),
+      .profile-header
     ) {
     &::after {
       animation: doodle-drift 11s ease-in-out infinite alternate;

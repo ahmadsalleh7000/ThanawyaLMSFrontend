@@ -6,6 +6,7 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import StudentPageHeader from '../shared/ui/StudentPageHeader';
 import Icon from '../shared/ui/Icon';
 import '../styles/credentials.css';
+import '../styles/student-utility.css';
 import { isDemoMode } from '../shared/api/repository';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import { getSafeHttpUrl } from '../shared/lib/safeUrl';
