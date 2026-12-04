@@ -1,0 +1,487 @@
+/*
+ * Creative layer: hand-drawn doodles and calm motion shared by every page.
+ * Doodles are stroke SVG masks (tokens.css), painted with brand colour tokens.
+ * Everything here is decorative: pointer-events none, no layout impact,
+ * and all movement sits behind prefers-reduced-motion: no-preference.
+ */
+
+/* ---------- 1. Page header bands (every inner page) ---------- */
+:root:root:root:root:root
+  :is(
+    .personal-hero,
+    .student-dashboard-hero,
+    .catalog-hero,
+    .bundle-catalog-hero,
+    .bundle-detail-hero,
+    .subscriptions-hero,
+    .about-hero,
+    .course-profile-hero,
+    .course-preview-hero,
+    .search-results-hero,
+    .faq-hero,
+    .privacy-hero,
+    .terms-hero,
+    .planner-hero,
+    .calendar-hero,
+    .progress-hero,
+    .parent-hero,
+    .parent-detail-hero,
+    .support-hero,
+    .certificate-verify-hero,
+    .contact-header,
+    .reviews-header,
+    .onboarding-header,
+    .student-page-header,
+    .support-detail-header
+  ) {
+  overflow: hidden;
+
+  &::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    inset: -12px !important;
+    width: auto !important;
+    height: auto !important;
+    z-index: -1;
+    background: var(--doodle-on-dark) !important;
+    mask-image:
+      var(--doodle-star), var(--doodle-squiggle), var(--doodle-braces), var(--doodle-sparkle),
+      var(--doodle-pencil), var(--doodle-pi), var(--doodle-loop), var(--doodle-sparkle);
+    mask-repeat: no-repeat;
+    mask-position:
+      3% 22%,
+      9% 92%,
+      47% 12%,
+      63% 84%,
+      86% 16%,
+      97% 70%,
+      34% 96%,
+      74% 46%;
+    mask-size:
+      30px,
+      104px 14px,
+      38px,
+      22px,
+      36px,
+      30px,
+      44px,
+      16px;
+    pointer-events: none;
+
+    /* Small screens: drop the doodles that would sit behind the title. */
+    @media (max-width: 720px) {
+      mask-size:
+        22px,
+        80px 11px,
+        0,
+        18px,
+        0,
+        24px,
+        34px,
+        0;
+    }
+  }
+
+  & h1 {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    /* Room for the squiggle so it never touches the line below. */
+    margin-bottom: 0.6em;
+  }
+
+  /* A gold marker squiggle under the page title. */
+  & h1::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -0.42em;
+    width: min(7.5em, 90%);
+    height: 0.36em;
+    background: var(--color-accent);
+    mask: var(--doodle-squiggle) no-repeat center / 100% 100%;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 2. Home page ---------- */
+/* Older home layers hide hero pseudo-elements with !important, so this wins on purpose. */
+:root:root:root:root:root .home-page .learning-hero.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+:root:root:root:root:root .home-page .learning-hero.hero::before,
+:root:root:root:root:root .home-page .learning-hero.hero::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: -1 !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  aspect-ratio: auto !important;
+  mask-composite: add !important;
+  mask-repeat: no-repeat !important;
+  pointer-events: none;
+}
+
+:root:root:root:root:root .home-page .learning-hero.hero::before {
+  background: var(--doodle-ink) !important;
+  mask-image:
+    var(--doodle-braces), var(--doodle-squiggle), var(--doodle-pi), var(--doodle-loop),
+    var(--doodle-arrow), var(--doodle-code), var(--doodle-sigma) !important;
+  mask-position:
+    2% 6%,
+    18% 98%,
+    49% 12%,
+    98% 97%,
+    50% 80%,
+    38% 4%,
+    54% 40% !important;
+  mask-size:
+    44px,
+    130px 18px,
+    36px,
+    52px,
+    48px,
+    38px,
+    30px !important;
+}
+
+:root:root:root:root:root .home-page .learning-hero.hero::after {
+  background: var(--doodle-gold) !important;
+  mask-image:
+    var(--doodle-star), var(--doodle-sparkle), var(--doodle-sparkle), var(--doodle-pencil) !important;
+  mask-position:
+    45% 30%,
+    53% 55%,
+    99% 4%,
+    40% 92% !important;
+  mask-size: 26px, 18px, 22px, 34px !important;
+}
+
+.home-page > .home-section-divider {
+  position: relative;
+  isolation: isolate;
+}
+
+:root:root .home-page > .home-section-divider::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: -1 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  aspect-ratio: auto !important;
+  mask-composite: add !important;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Small screens: keep hero doodles at the edges, away from the stacked text. */
+@media (max-width: 720px) {
+  :root:root:root:root:root .home-page .learning-hero.hero::before {
+    mask-image: var(--doodle-braces), var(--doodle-loop) !important;
+    mask-position:
+      99% 1%,
+      2% 99% !important;
+    mask-size: 30px, 34px !important;
+  }
+
+  :root:root:root:root:root .home-page .learning-hero.hero::after {
+    mask-image: var(--doodle-star), var(--doodle-sparkle) !important;
+    mask-position:
+      1% 1%,
+      98% 52% !important;
+    mask-size: 20px, 16px !important;
+  }
+}
+
+/* Each home section gets a small doodle cluster, alternating sides. */
+.home-page > .home-section-divider::before {
+  background: var(--doodle-ink);
+  mask-image: var(--doodle-sparkle), var(--doodle-arrow), var(--doodle-star);
+  mask-position:
+    97% 8%,
+    92% 18%,
+    99% 26%;
+  mask-size: 20px, 40px, 18px;
+}
+
+.home-page > .home-section-divider:nth-of-type(even)::before {
+  mask-image: var(--doodle-pencil), var(--doodle-sparkle), var(--doodle-sigma);
+  mask-position:
+    96% 10%,
+    91% 6%,
+    98% 92%;
+  mask-size: 36px, 16px, 30px;
+}
+
+.home-page > .home-section-divider:nth-of-type(3n)::before {
+  background: var(--doodle-teal);
+  mask-image: var(--doodle-bulb), var(--doodle-code), var(--doodle-loop);
+  mask-position:
+    97% 9%,
+    3% 92%,
+    92% 94%;
+  mask-size: 36px, 34px, 40px;
+}
+
+/* Hand-drawn underline under each home section title. */
+.home-section-intro h2 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.home-section-intro h2::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -0.38em;
+  width: min(5.5em, 70%);
+  height: 0.34em;
+  background: var(--color-accent);
+  mask: var(--doodle-squiggle) no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+/* ---------- 4. Empty and status states ---------- */
+.state-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.state-card::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  z-index: -1;
+  background: var(--doodle-ink);
+  mask-image: var(--doodle-pencil), var(--doodle-sparkle), var(--doodle-squiggle);
+  mask-repeat: no-repeat;
+  mask-position:
+    100% 0,
+    92% 14%,
+    0 100%;
+  mask-size:
+    34px,
+    14px,
+    90px 12px;
+  pointer-events: none;
+}
+
+/* ---------- 5. Footer: a hand-drawn wave on its top edge ---------- */
+.footer {
+  position: relative;
+}
+
+.footer::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  inset-inline: 0;
+  height: 12px;
+  background: var(--color-accent);
+  opacity: 0.55;
+  mask: var(--doodle-wave) repeat-x 0 0 / 240px 12px;
+  pointer-events: none;
+}
+
+/* ---------- 6. Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Header doodles drift slowly; the title squiggle draws itself in. */
+  :root:root:root:root:root
+    :is(
+      .personal-hero,
+      .student-dashboard-hero,
+      .catalog-hero,
+      .bundle-catalog-hero,
+      .bundle-detail-hero,
+      .subscriptions-hero,
+      .about-hero,
+      .course-profile-hero,
+      .course-preview-hero,
+      .search-results-hero,
+      .faq-hero,
+      .privacy-hero,
+      .terms-hero,
+      .planner-hero,
+      .calendar-hero,
+      .progress-hero,
+      .parent-hero,
+      .parent-detail-hero,
+      .support-hero,
+      .certificate-verify-hero,
+      .contact-header,
+      .reviews-header,
+      .onboarding-header,
+      .student-page-header,
+      .support-detail-header
+    ) {
+    &::after {
+      animation: doodle-drift 11s ease-in-out infinite alternate;
+    }
+
+    & h1::after {
+      animation: doodle-draw 0.9s 0.25s ease-out both;
+    }
+
+    &:dir(rtl) h1::after {
+      animation-name: doodle-draw-rtl;
+    }
+  }
+
+  :root:root:root:root:root .home-page .learning-hero.hero::before,
+  .home-page > .home-section-divider::before {
+    animation: doodle-drift 13s ease-in-out infinite alternate !important;
+  }
+
+  :root:root:root:root:root .home-page .learning-hero.hero::after {
+    animation: doodle-twinkle 3.6s ease-in-out infinite alternate !important;
+  }
+
+  /* The home motion script marks sections .is-visible on scroll: draw underlines then. */
+  [data-home-motion='enabled'] > section .home-section-intro h2::after {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.8s 0.2s ease-out;
+  }
+
+  [dir='rtl'] [data-home-motion='enabled'] > section .home-section-intro h2::after {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  [data-home-motion='enabled'] > section.is-visible .home-section-intro h2::after {
+    clip-path: inset(0);
+  }
+
+  :root:root :is(.catalog-course-card, .student-course-card, .bundle-card) {
+    transition:
+      transform 0.3s var(--ease-spring),
+      border-color 0.2s ease,
+      box-shadow 0.3s ease;
+  }
+
+  :root:root :is(.catalog-course-card, .student-course-card, .bundle-card):hover {
+    transform: translateY(-6px) rotate(-0.5deg);
+  }
+
+  :root:root :is(.catalog-course-card, .student-course-card, .bundle-card):dir(rtl):hover {
+    transform: translateY(-6px) rotate(0.5deg);
+  }
+
+  /* Primary buttons: the arrow icon nudges forward. */
+  .button svg:last-child {
+    transition: translate 0.25s var(--ease-spring);
+  }
+
+  .button:hover:not(:disabled) svg:last-child:not(:first-child) {
+    translate: 3px 0;
+  }
+
+  [dir='rtl'] .button:hover:not(:disabled) svg:last-child:not(:first-child) {
+    translate: -3px 0;
+  }
+
+  /* Progress bars grow in from the start edge and carry a soft moving sheen. */
+  .progress-fill,
+  [role='progressbar'] > span:only-child {
+    position: relative;
+    overflow: hidden;
+    transform-origin: left center;
+    animation: progress-grow 0.9s 0.15s var(--ease-spring) both;
+  }
+
+  [dir='rtl'] .progress-fill,
+  [dir='rtl'] [role='progressbar'] > span:only-child {
+    transform-origin: right center;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--doodle-on-dark), transparent);
+    animation: progress-sheen 2.6s 1s ease-in-out infinite;
+  }
+
+  .state-card::after {
+    animation: doodle-drift 9s ease-in-out infinite alternate;
+  }
+
+  /* Inner-page cards rise in as they scroll into view (browsers without
+     scroll-driven animations simply show them). */
+  @supports (animation-timeline: view()) {
+    :is(.catalog-course-card, .bundle-card, .student-course-card) {
+      animation: doodle-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes doodle-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 6px -8px;
+  }
+}
+
+@keyframes doodle-twinkle {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes doodle-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes progress-sheen {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+
+@keyframes doodle-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+@keyframes doodle-draw-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
