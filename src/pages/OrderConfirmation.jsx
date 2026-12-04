@@ -4,7 +4,6 @@ import { useCatalog } from '../features/catalog';
 import { useCommerce } from '../features/commerce';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
-import { useLearning } from '../features/learning';
 import Icon from '../shared/ui/Icon';
 import '../styles/commerce-art.css';
 
@@ -13,7 +12,6 @@ export default function OrderConfirmation() {
   const { t } = useLanguage();
   const { getCourseById } = useCatalog();
   const { confirmPayment } = useCommerce();
-  const { recordConfirmedEnrollment } = useLearning();
   const [order, setOrder] = useState(null);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
@@ -28,14 +26,13 @@ export default function OrderConfirmation() {
     confirmPayment(sessionId)
       .then((result) => {
         setOrder(result);
-        recordConfirmedEnrollment(result.courseId || result.course_id);
         setStatus('ready');
       })
       .catch((requestError) => {
         setError(requestError.message);
         setStatus('error');
       });
-  }, [confirmPayment, recordConfirmedEnrollment, sessionId, t]);
+  }, [confirmPayment, sessionId, t]);
 
   if (status === 'loading') return <LoadingState />;
   if (status === 'error')

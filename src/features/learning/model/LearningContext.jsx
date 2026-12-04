@@ -40,33 +40,36 @@ export function LearningProvider({ children }) {
   }, []);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
-  const load = useCallback(async () => {
-    if (!user || user.payment_only) {
-      setEnrolledIds([]);
-      setCompletedLessons({});
-      setLessonWorkspace({});
-      setStatus('ready');
+  const load = useCallback(
+    async ({ quiet = false } = {}) => {
+      if (!user || user.payment_only) {
+        setEnrolledIds([]);
+        setCompletedLessons({});
+        setLessonWorkspace({});
+        setStatus('ready');
+        setError('');
+        return;
+      }
+      if (!quiet) setStatus('loading');
       setError('');
-      return;
-    }
-    setStatus('loading');
-    setError('');
-    try {
-      const data = await repository.learning();
-      setEnrolledIds(data.enrolledIds || []);
-      setCompletedLessons(data.completedLessons || {});
-      const mergedWorkspace = mergeWorkspace(
-        data.lessonWorkspace || {},
-        readOfflineWorkspace(user.id),
-      );
-      setLessonWorkspace(mergedWorkspace);
-      writeOfflineWorkspace(user.id, mergedWorkspace);
-      setStatus('ready');
-    } catch (loadError) {
-      setError(getApiError(loadError));
-      setStatus('error');
-    }
-  }, [user]);
+      try {
+        const data = await repository.learning();
+        setEnrolledIds(data.enrolledIds || []);
+        setCompletedLessons(data.completedLessons || {});
+        const mergedWorkspace = mergeWorkspace(
+          data.lessonWorkspace || {},
+          readOfflineWorkspace(user.id),
+        );
+        setLessonWorkspace(mergedWorkspace);
+        writeOfflineWorkspace(user.id, mergedWorkspace);
+        setStatus('ready');
+      } catch (loadError) {
+        setError(getApiError(loadError));
+        setStatus('error');
+      }
+    },
+    [user],
+  );
   useEffect(() => {
     if (authStatus === 'ready') load();
   }, [authStatus, load]);
@@ -115,9 +118,6 @@ export function LearningProvider({ children }) {
   const enrollCourse = useCallback(async (id) => {
     if (!isDemoMode) await lmsApi.enrollFree(id);
     setEnrolledIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
-  }, []);
-  const recordConfirmedEnrollment = useCallback((id) => {
-    setEnrolledIds((previous) => (previous.includes(id) ? previous : [...previous, id]));
   }, []);
   const markLessonComplete = useCallback(
     async (courseId, lessonId) => {
@@ -206,7 +206,6 @@ export function LearningProvider({ children }) {
       error,
       reload: load,
       enrollCourse,
-      recordConfirmedEnrollment,
       markLessonComplete,
       saveLessonWorkspace,
       getCourseProgress,
@@ -219,7 +218,6 @@ export function LearningProvider({ children }) {
       error,
       load,
       enrollCourse,
-      recordConfirmedEnrollment,
       markLessonComplete,
       saveLessonWorkspace,
       getCourseProgress,

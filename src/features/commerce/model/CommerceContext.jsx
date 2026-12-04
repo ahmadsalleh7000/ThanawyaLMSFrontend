@@ -1,8 +1,17 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { repository, isDemoMode } from '../../../shared/api/repository';
 import { lmsApi } from '../../../shared/api/lmsApi';
 import { getApiError } from '../../../shared/api/client';
 import { useAuth } from '../../auth';
+import { useLearning } from '../../learning';
 import { navigateToSafeUrl } from '../../../shared/lib/safeUrl';
 
 const CommerceContext = createContext(null);
@@ -11,20 +20,38 @@ export function CommerceProvider({ children }) {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const { user, status: authStatus } = useAuth();
+  const { reload: reloadLearning } = useLearning();
+  // Orders seen as not yet paid: when one completes (admin approval, card payment) the
+  // student's course access changed, so the learning data must be fetched again.
+  const unpaidIds = useRef(new Set());
+  const trackOrders = useCallback(
+    (list) => {
+      const completedNow = list.some(
+        (order) => order.status === 'completed' && unpaidIds.current.has(order.id),
+      );
+      unpaidIds.current = new Set(
+        list.filter((order) => order.status !== 'completed').map((order) => order.id),
+      );
+      if (completedNow) reloadLearning({ quiet: true });
+    },
+    [reloadLearning],
+  );
   const loadOrders = useCallback(
     async ({ quiet = false } = {}) => {
       if (!user) return;
       if (!quiet) setStatus('loading');
       setError('');
       try {
-        setOrders(await repository.orders());
+        const list = await repository.orders();
+        setOrders(list);
+        trackOrders(list);
         setStatus('ready');
       } catch (requestError) {
         setError(getApiError(requestError));
         setStatus('error');
       }
     },
-    [user],
+    [user, trackOrders],
   );
   useEffect(() => {
     if (authStatus !== 'ready') return;
@@ -76,16 +103,20 @@ export function CommerceProvider({ children }) {
     }
     return session;
   }, []);
-  const confirmPayment = useCallback(async (sessionId) => {
-    let order;
-    try {
-      order = await lmsApi.confirmPayment(sessionId);
-    } catch (requestError) {
-      throw new Error(getApiError(requestError));
-    }
-    setOrders((p) => [order, ...p.filter((x) => x.id !== order.id)]);
-    return order;
-  }, []);
+  const confirmPayment = useCallback(
+    async (sessionId) => {
+      let order;
+      try {
+        order = await lmsApi.confirmPayment(sessionId);
+      } catch (requestError) {
+        throw new Error(getApiError(requestError));
+      }
+      setOrders((p) => [order, ...p.filter((x) => x.id !== order.id)]);
+      if (order.status === 'completed') reloadLearning({ quiet: true });
+      return order;
+    },
+    [reloadLearning],
+  );
   const checkoutBundle = useCallback(async (bundleId, paymentMethod, studentId) => {
     if (isDemoMode)
       return {
