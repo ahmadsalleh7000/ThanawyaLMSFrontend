@@ -132,7 +132,9 @@ export default function Register() {
   const shouldRestorePromoRef = useRef(Boolean(draft.current.form.promo_code));
   const restoringPromoRef = useRef(false);
   const stepHeadingRef = useRef(null);
-  const validationRun = useRef(0);
+  // Per field: the value last sent for checking, and a counter that discards stale answers.
+  const checkedValues = useRef({});
+  const validationRun = useRef({});
   const selectedPlan = useMemo(
     () =>
       paymentOptions.plans.find((plan) => String(plan.id) === String(form.subscription_plan_id)),
@@ -254,24 +256,32 @@ export default function Register() {
       parent_phone: form.parent_phone,
       transaction_id: form.transaction_id.trim(),
     };
-    const candidates = realtimeValidationFields.filter((key) => {
-      if (!values[key]) return false;
+    // Check only what changed: re-checking every field on each keystroke used up the
+    // server's limit (30 checks a minute). The guardian phone must differ from the student's.
+    const changed = (key) => values[key] !== checkedValues.current[key];
+    const studentPhoneChanged = changed('student_phone');
+    const wellFormed = (key) => {
       if (key === 'email') return /^\S+@\S+\.\S+$/.test(values.email);
       if (key === 'student_phone' || key === 'parent_phone')
         return Boolean(normalizeEgyptianPhone(values[key]));
       if (key === 'transaction_id') return values.transaction_id.length >= 4;
       return false;
+    };
+    const touched = realtimeValidationFields.filter(
+      (key) => changed(key) || (key === 'parent_phone' && studentPhoneChanged),
+    );
+    if (!touched.length) return undefined;
+    const candidates = touched.filter((key) => values[key] && wellFormed(key));
+    const runIds = {};
+    touched.forEach((key) => {
+      runIds[key] = (validationRun.current[key] || 0) + 1;
+      validationRun.current[key] = runIds[key];
     });
-
-    const runId = validationRun.current + 1;
-    validationRun.current = runId;
     setFieldStatus((current) => {
       const next = { ...current };
-      realtimeValidationFields.forEach((key) => {
-        if (!values[key]) delete next[key];
-      });
-      candidates.forEach((key) => {
-        next[key] = 'checking';
+      touched.forEach((key) => {
+        if (candidates.includes(key)) next[key] = 'checking';
+        else delete next[key];
       });
       return next;
     });
@@ -279,6 +289,9 @@ export default function Register() {
 
     const timer = globalThis.setTimeout(() => {
       candidates.forEach((key) => {
+        checkedValues.current[key] = values[key];
+        if (key === 'parent_phone') checkedValues.current.student_phone = values.student_phone;
+        const current = () => validationRun.current[key] === runIds[key];
         lmsApi
           .validateRegistrationField({
             field: key,
@@ -291,15 +304,25 @@ export default function Register() {
               : {}),
           })
           .then(() => {
-            if (validationRun.current !== runId) return;
-            setFieldStatus((current) => ({ ...current, [key]: 'valid' }));
-            setErrors((current) => (current[key] ? { ...current, [key]: '' } : current));
+            if (!current()) return;
+            setFieldStatus((status) => ({ ...status, [key]: 'valid' }));
+            setErrors((errors) => (errors[key] ? { ...errors, [key]: '' } : errors));
           })
           .catch((error) => {
-            if (validationRun.current !== runId) return;
-            setFieldStatus((current) => ({ ...current, [key]: 'invalid' }));
-            setErrors((current) => ({
-              ...current,
+            if (!current()) return;
+            // Only a validation answer (422) means the value is wrong. A rate limit, timeout or
+            // lost connection says nothing about it: drop the mark, the server checks on submit.
+            if (error?.response?.status !== 422) {
+              setFieldStatus((status) => {
+                const next = { ...status };
+                delete next[key];
+                return next;
+              });
+              return;
+            }
+            setFieldStatus((status) => ({ ...status, [key]: 'invalid' }));
+            setErrors((errors) => ({
+              ...errors,
               [key]: realtimeValidationError(key, error),
               form: '',
             }));

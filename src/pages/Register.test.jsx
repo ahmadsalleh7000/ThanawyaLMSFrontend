@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAuth } from '../features/auth';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import Register from './Register';
+import { lmsApi } from '../shared/api/lmsApi';
 
 vi.mock('../features/auth', () => ({ useAuth: vi.fn() }));
 vi.mock('../shared/api/lmsApi', () => ({
@@ -135,6 +136,36 @@ describe('student registration journey', () => {
       await screen.findByRole('heading', { name: 'Registration application received' }),
     ).toBeVisible();
     expect(screen.getByText(/review your registration and payment/)).toBeVisible();
+  });
+
+  it('checks only changed fields and does not block on a rate-limited check', async () => {
+    lmsApi.validateRegistrationField.mockImplementation(({ field }) =>
+      field === 'email'
+        ? Promise.reject({ response: { status: 429, data: { message: 'Too many attempts.' } } })
+        : Promise.resolve({ valid: true }),
+    );
+    renderPage();
+    fireEvent.change(await screen.findByLabelText(/Full Name/), {
+      target: { value: 'Ahmed Student' },
+    });
+    fireEvent.change(screen.getByLabelText(/Email/), { target: { value: 'student@example.test' } });
+    await waitFor(() => expect(lmsApi.validateRegistrationField).toHaveBeenCalledTimes(1));
+    fireEvent.change(screen.getByLabelText(/Student WhatsApp number/), {
+      target: { value: '01012345678' },
+    });
+    await waitFor(() => expect(lmsApi.validateRegistrationField).toHaveBeenCalledTimes(2));
+    // The phone change re-checked only the phone, not the email again.
+    expect(lmsApi.validateRegistrationField.mock.calls.map(([call]) => call.field)).toEqual([
+      'email',
+      'student_phone',
+    ]);
+
+    // A rate limit is not a wrong email: no error, and the student can continue.
+    expect(screen.queryByText('Enter a valid email address.')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: 'First Secondary' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'First semester' }));
+    fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    expect(await screen.findByLabelText(/Guardian WhatsApp number/)).toBeVisible();
   });
 
   it('returns Laravel validation errors to the correct field without erasing form state', async () => {
