@@ -417,6 +417,14 @@
   background: rgba(30, 58, 138, 0.24);
 }
 
+/* The header's sign-up button is the guests' main action: keep it the primary blue in dark mode too. */
+:root[data-theme='dark'] .header .nav-login-button,
+:root[data-theme='dark'] .header .nav-login-button:hover {
+  border-color: transparent;
+  background: var(--color-primary);
+  color: #fff;
+}
+
 :root[data-theme='dark'] .nav-link {
   color: #b8c7da;
 }

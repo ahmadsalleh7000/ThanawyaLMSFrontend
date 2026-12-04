@@ -761,7 +761,6 @@ export default {
   secondaryProgrammingAcademy: 'برمجة لطلاب الثانوية في مصر',
   schoolHeroLead: 'نتعلم اليوم..',
   schoolHeroAccent: 'لنصنع تقنيات المستقبل',
-  schoolHeroDescription: 'شرح واضح، تدريب عملي، وتقدم تقدر تشوفه.',
   heroContextLabel: 'البرمجة والذكاء الاصطناعي • المرحلة الثانوية',
   heroPlatformDescription:
     'منصة تعليمية متخصصة في البرمجة والذكاء الاصطناعي لطلاب المرحلة الثانوية.',
@@ -1131,8 +1130,6 @@ export default {
   guestSignUp: 'إنشاء حساب',
   heroSignUpSubscribe: 'سجّل واشترك الآن',
   heroWatchFreeLesson: 'شاهد درساً مجانياً',
-  heroPriceAnchor: 'الاشتراك يبدأ من {price} للفصل الدراسي',
-  heroPaymentMethods: 'الدفع عبر {methods}',
   homeShortcutPricing: 'الاشتراكات',
   pricingEyebrow: 'الاشتراك والدفع',
   pricingTitle: 'اشتراك واحد. كل دروس فصلك الدراسي.',
@@ -1148,4 +1145,5 @@ export default {
   pricingActivation: 'يُفعَّل الحساب بعد مراجعة الدفع، عادةً خلال {hours} ساعة.',
   finalCtaTitle: 'جاهز تفهم البرمجة خطوة بخطوة؟',
   finalCtaText: 'أنشئ حسابك، اختر اشتراكك، وابدأ بأول درس في صفك.',
+  heroPriceChip: 'من {price} للفصل',
 };

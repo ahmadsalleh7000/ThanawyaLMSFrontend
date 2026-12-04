@@ -8,7 +8,6 @@ const plans = [
   { id: 1, period: 'semester', price: 750, currency: 'EGP' },
   { id: 2, period: 'year', price: 1300, currency: 'EGP' },
 ];
-const paymentMethods = [{ label: 'InstaPay' }, { label: 'Vodafone Cash' }];
 
 function renderHero(language = 'en', props = {}) {
   localStorage.setItem('language', language);
@@ -23,8 +22,8 @@ function renderHero(language = 'en', props = {}) {
 
 afterEach(() => localStorage.removeItem('language'));
 
-it('leads with sign-up, offers a free lesson second, and keeps sign-in quiet', () => {
-  renderHero('en', { plans, paymentMethods, previewHref: '/course-preview/python-1' });
+it('leads with sign-up and offers a free lesson second, with nothing else competing', () => {
+  renderHero('en', { plans, previewHref: '/course-preview/python-1' });
   const signUp = screen.getByRole('link', { name: 'Sign up & subscribe' });
   const preview = screen.getByRole('link', { name: 'Watch a free lesson' });
 
@@ -33,22 +32,25 @@ it('leads with sign-up, offers a free lesson second, and keeps sign-in quiet', (
   expect(
     signUp.compareDocumentPosition(preview) & window.Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
-  expect(screen.getByRole('link', { name: 'Sign in to your account' })).toHaveAttribute(
-    'href',
-    '/login',
-  );
+  // Sign-in lives in the header; the hero has exactly these two actions.
+  expect(screen.getAllByRole('link')).toHaveLength(2);
   expect(screen.queryByRole('search')).not.toBeInTheDocument();
 });
 
-it('shows the lowest plan price and how to pay right under the actions', () => {
-  renderHero('en', { plans, paymentMethods });
-  expect(screen.getByText(/Plans from EGP\s?750 per semester/)).toBeVisible();
-  expect(screen.getByText('Pay by InstaPay, Vodafone Cash')).toBeVisible();
+it('shows the lowest plan price right under the actions, then the benefits', () => {
+  renderHero('en', { plans });
+  const price = screen.getByText(/From EGP\s?750 \/ semester/);
+  const benefits = screen.getByRole('list', { name: 'How learning works here' });
+  expect(price).toBeVisible();
+  expect(
+    price.compareDocumentPosition(benefits) & window.Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+  expect(benefits.querySelectorAll('li')).toHaveLength(3);
 });
 
 it('leaves the price out until plans have loaded', () => {
   renderHero('en');
-  expect(screen.queryByText(/Plans from/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/From EGP/)).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Watch a free lesson' })).toHaveAttribute(
     'href',
     '/courses',
@@ -56,11 +58,11 @@ it('leaves the price out until plans have loaded', () => {
 });
 
 it('is fully Arabic, price included', () => {
-  renderHero('ar', { plans, paymentMethods });
+  renderHero('ar', { plans });
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('لنصنع تقنيات المستقبل');
   expect(screen.getByRole('link', { name: 'سجّل واشترك الآن' })).toHaveAttribute(
     'href',
     '/register',
   );
-  expect(screen.getByText(/الاشتراك يبدأ من .*٧٥٠.* للفصل الدراسي/)).toBeVisible();
+  expect(screen.getByText(/من .*٧٥٠.* للفصل/)).toBeVisible();
 });

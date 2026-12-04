@@ -29,11 +29,7 @@ export default function PublicHome() {
   return (
     <main className="home-page home-refined home-conversion" ref={homeRef}>
       {/* Each child calls useLanguage() internally — no t prop drilling */}
-      <HomeHeroSection
-        plans={plans.data?.plans}
-        paymentMethods={plans.data?.paymentMethods}
-        previewHref={previewHref}
-      />
+      <HomeHeroSection plans={plans.data?.plans} previewHref={previewHref} />
       <SubscriptionInstructionsSection
         status={plans.status}
         options={plans.data}

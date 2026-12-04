@@ -2,10 +2,6 @@ export const homeRefinementCopy = {
   en: {
     benefits: ['Clear lesson explanations', 'Practice as you learn', 'Progress you can follow'],
     benefitsLabel: 'How learning works here',
-    signInHint: 'Already learning with us?',
-    signIn: 'Sign in to your account',
-    searchHint: 'Have a topic in mind? Find your course.',
-    searchAction: 'Search',
     visualTitle: 'Small steps. Big possibilities.',
     visualDescription: 'Understand the idea. Put it into practice.',
     workspace: 'Your learning shortcuts',
@@ -19,10 +15,6 @@ export const homeRefinementCopy = {
   ar: {
     benefits: ['شرح واضح للدروس', 'تدريب مع كل خطوة', 'تقدم يمكنك متابعته'],
     benefitsLabel: 'كيف تتعلم معنا',
-    signInHint: 'بدأت رحلتك معنا بالفعل؟',
-    signIn: 'سجّل الدخول إلى حسابك',
-    searchHint: 'بتدور على موضوع معين؟ ابحث عن دورتك.',
-    searchAction: 'بحث',
     visualTitle: 'خطوات صغيرة. أفكار بلا حدود.',
     visualDescription: 'افهم الفكرة، وجرّبها بنفسك.',
     workspace: 'روابط تعلمك السريعة',

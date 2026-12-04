@@ -65,7 +65,7 @@ test('every main action on the public home leads to sign-up or a free lesson', a
     'href',
     /^\/(course-preview\/[\w-]+|courses)$/,
   );
-  await expect(hero.getByText(/Plans from .*per semester/)).toBeVisible();
+  await expect(hero.getByText(/From .*\/ semester/)).toBeVisible();
 
   const plans = page.locator('#subscription').getByRole('link', { name: 'Subscribe now' });
   await expect(plans.first()).toHaveAttribute('href', /^\/register\?plan=\d+$/);

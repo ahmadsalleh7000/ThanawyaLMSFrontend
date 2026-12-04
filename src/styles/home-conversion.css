@@ -10,30 +10,125 @@
   padding-block: var(--home-section-space);
 }
 
-/* Hero: the lowest price and the payment methods, right under the two actions. */
-.home-hero-price {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin: 0.85rem 0 0;
-  color: var(--ui-text-muted);
-  font-size: 0.9rem;
+/* Hero ------------------------------------------------------------------------------
+   One headline, one sentence, two clear actions, then price and benefits in one quiet row.
+   `.home-conversion #home` outranks the older `#home .learning-hero …` layers without !important. */
+.home-conversion #home .learning-hero.hero {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
 }
-.home-hero-price .icon {
-  flex: none;
-  margin-top: 0.2rem;
+.home-conversion #home .learning-hero h1 {
+  margin: clamp(1rem, 1.6vw, 1.35rem) 0 clamp(0.85rem, 1.4vw, 1.1rem);
+}
+/* Both lines in one voice: same weight, the second larger and in the brand colour. */
+.home-conversion #home .learning-hero .hero-title-lead,
+.home-conversion #home .learning-hero .hero-title-accent {
+  display: block;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.home-conversion #home .learning-hero .hero-title-lead {
+  color: var(--ui-text);
+  font-size: clamp(2rem, 3.1vw, 2.9rem);
+  line-height: 1.2;
+}
+.home-conversion #home .learning-hero .hero-title-accent {
+  margin-top: 0.1rem;
+  font-size: clamp(2.4rem, 4.1vw, 3.7rem);
+  line-height: 1.15;
+}
+.home-conversion #home .home-hero-copy > .learning-hero-positioning {
+  max-width: 40rem;
+  color: var(--ui-text-muted);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+/* Actions: large enough to feel like the point of the page. */
+.home-conversion #home .learning-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.5rem, 2.4vw, 2rem);
+}
+.home-conversion #home .learning-hero-actions .button {
+  min-height: 56px;
+  padding: 0.85rem 1.6rem;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+.home-conversion #home .learning-hero-actions .button-primary {
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.3);
+}
+.home-conversion #home .learning-hero-actions .button-secondary {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+.hero-play-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
   color: var(--color-primary);
 }
-.home-hero-price > span {
-  display: grid;
-  gap: 0.1rem;
+
+/* Price chip under the actions, then the benefits in one quiet row. */
+.home-conversion #home .home-hero-price-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: clamp(1.1rem, 1.8vw, 1.4rem) 0 0;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.4;
 }
-.home-hero-price small {
-  font-size: 0.82rem;
+.home-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ui-text-muted);
+  font-size: 0.92rem;
 }
-.home-hero-price strong {
-  color: var(--ui-text);
-  font-weight: 750;
+.home-hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.home-hero-trust li .icon {
+  flex: none;
+  color: var(--color-success);
+}
+
+@media (max-width: 700px) {
+  .home-conversion #home .learning-hero .hero-title-lead {
+    font-size: clamp(1.75rem, 7.5vw, 2.2rem);
+  }
+  .home-conversion #home .learning-hero .hero-title-accent {
+    font-size: clamp(2.1rem, 9.5vw, 2.7rem);
+  }
+  .home-conversion #home .learning-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .home-conversion #home .learning-hero-actions .button {
+    justify-content: center;
+  }
+  .home-hero-trust {
+    gap: 0.5rem 0.9rem;
+    font-size: 0.86rem;
+  }
 }
 
 /* Pricing: plans as cards with their own action, the year plan marked as the better deal. */

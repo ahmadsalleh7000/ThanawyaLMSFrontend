@@ -785,7 +785,6 @@ export default {
   secondaryProgrammingAcademy: 'Programming for Egyptian secondary students',
   schoolHeroLead: 'Learn Today.',
   schoolHeroAccent: 'Build the Future.',
-  schoolHeroDescription: 'Clear lessons, practical exercises, and progress you can see.',
   heroContextLabel: 'Programming and AI • Secondary school',
   heroPlatformDescription: 'A learning platform for secondary-school programming and AI.',
   heroExperienceDescription:
@@ -1171,8 +1170,6 @@ export default {
   guestSignUp: 'Create account',
   heroSignUpSubscribe: 'Sign up & subscribe',
   heroWatchFreeLesson: 'Watch a free lesson',
-  heroPriceAnchor: 'Plans from {price} per semester',
-  heroPaymentMethods: 'Pay by {methods}',
   homeShortcutPricing: 'Plans',
   pricingEyebrow: 'Plans & payment',
   pricingTitle: 'One subscription. Every lesson of your term.',
@@ -1188,4 +1185,5 @@ export default {
   pricingActivation: 'Accounts are activated after the payment is reviewed, usually within {hours} hours.',
   finalCtaTitle: 'Ready to understand programming, step by step?',
   finalCtaText: "Create your account, choose your plan, and start with your grade's first lesson.",
+  heroPriceChip: 'From {price} / semester',
 };
