@@ -28,6 +28,8 @@ export default function LessonMedia({
   const [mediaRequested, setMediaRequested] = useState(false);
   const videoRef = useRef(null);
   const lastSavedSecond = useRef(resumeSeconds);
+  // Set while a fresh signed link is loading: where to continue and whether it was playing.
+  const linkRefresh = useRef(null);
   const [selectedPlaybackRate, setSelectedPlaybackRate] = useState(Number(playbackRate) || 1);
 
   useEffect(() => {
@@ -64,6 +66,29 @@ export default function LessonMedia({
       active = false;
     };
   }, [lesson.id, lesson.videoUrl, privateVideoId, lowBandwidth]);
+
+  useEffect(() => {
+    if (linkRefresh.current) videoRef.current?.load();
+  }, [videoUrl]);
+
+  // Private videos use a signed link that expires after 10 minutes and is checked on every
+  // chunk the player fetches, so a long lesson or a long pause ends in an error. Fetch a new
+  // link once and continue from the same second; a second failure in a row is a real error.
+  const handleVideoError = async () => {
+    const video = videoRef.current;
+    if (lesson.videoUrl || !privateVideoId || !online || linkRefresh.current) {
+      linkRefresh.current = null;
+      setMediaState('error');
+      return;
+    }
+    linkRefresh.current = { time: video?.currentTime || 0, playing: video ? !video.paused : false };
+    try {
+      setVideoUrl((await lmsApi.mediaAccess(privateVideoId)).url);
+    } catch {
+      linkRefresh.current = null;
+      setMediaState('error');
+    }
+  };
 
   const loadMedia = async () => {
     if (!online) return;
@@ -133,12 +158,19 @@ export default function LessonMedia({
             poster={lesson.posterUrl}
             aria-label={`${t('currentLessonLabel')}: ${title}`}
             onLoadStart={() => setMediaState('loading')}
-            onCanPlay={() => setMediaState('ready')}
-            onError={() => setMediaState('error')}
+            onCanPlay={() => {
+              linkRefresh.current = null;
+              setMediaState('ready');
+            }}
+            onError={handleVideoError}
             onLoadedMetadata={(event) => {
               const video = event.currentTarget;
               video.playbackRate = selectedPlaybackRate;
-              if (resumeSeconds > 0 && resumeSeconds < video.duration - 5)
+              const refresh = linkRefresh.current;
+              if (refresh) {
+                video.currentTime = refresh.time;
+                if (refresh.playing) video.play()?.catch(() => {});
+              } else if (resumeSeconds > 0 && resumeSeconds < video.duration - 5)
                 video.currentTime = resumeSeconds;
             }}
             onTimeUpdate={(event) => {
@@ -151,6 +183,7 @@ export default function LessonMedia({
             onPause={(event) => onProgress?.(Math.floor(event.currentTarget.currentTime))}
           >
             <source
+              onError={handleVideoError}
               src={videoSource.url}
               type={privateVideoMimeType || lesson.videoType || 'video/mp4'}
             />

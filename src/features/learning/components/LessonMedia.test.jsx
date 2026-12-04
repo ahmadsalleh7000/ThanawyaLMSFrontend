@@ -1,7 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NetworkPreferencesProvider } from '../../settings/model/NetworkPreferencesContext';
 import LessonMedia from './LessonMedia';
+import { lmsApi } from '../../../shared/api/lmsApi';
+
+vi.mock('../../../shared/api/lmsApi', () => ({ lmsApi: { mediaAccess: vi.fn() } }));
 import { LanguageProvider } from '../../../i18n/LanguageContext';
 
 const t = (key) => key;
@@ -38,5 +41,44 @@ describe('lesson media', () => {
     );
     fireEvent.error(container.querySelector('video'));
     expect(screen.getByRole('alert')).toHaveTextContent('lessonMediaError');
+  });
+
+  it('fetches a fresh link when the signed video link expires, then continues at the same second', async () => {
+    lmsApi.mediaAccess
+      .mockResolvedValueOnce({ url: 'https://api.test/stream?signature=first' })
+      .mockResolvedValueOnce({ url: 'https://api.test/stream?signature=second' });
+    const load = vi.spyOn(window.HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+    const { container } = render(
+      <NetworkPreferencesProvider>
+        <LessonMedia lesson={{ id: 9, media: [{ id: 5, kind: 'video' }] }} title="Loops" t={t} />
+      </NetworkPreferencesProvider>,
+    );
+    await waitFor(() =>
+      expect(container.querySelector('source')).toHaveAttribute(
+        'src',
+        expect.stringContaining('first'),
+      ),
+    );
+    const video = container.querySelector('video');
+    video.currentTime = 754;
+    fireEvent.error(video);
+
+    await waitFor(() =>
+      expect(container.querySelector('source')).toHaveAttribute(
+        'src',
+        expect.stringContaining('second'),
+      ),
+    );
+    expect(load).toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    video.currentTime = 0;
+    fireEvent.loadedMetadata(video);
+    expect(video.currentTime).toBe(754);
+
+    // A second failure before the new link plays is a real error, not another refresh.
+    fireEvent.error(video);
+    expect(await screen.findByRole('alert')).toHaveTextContent('lessonMediaError');
+    expect(lmsApi.mediaAccess).toHaveBeenCalledTimes(2);
+    load.mockRestore();
   });
 });
