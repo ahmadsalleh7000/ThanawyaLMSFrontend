@@ -170,7 +170,6 @@ Verify: `npx playwright test`, `npx vitest run`, `npm run lint`, `npm run check:
 | Total JS/CSS budgets                                        | All lazy chunks together exceed budgets set in September; growth came from the assessment hub, guided tour, offline and teaching features | Re-baseline deliberately or trim; initial budgets are the user-facing ones  |
 | `accessibility-performance.spec.js` lottie count (10 vs 11) | Pre-existing, fails with all art layers disabled                                                                                          | Confirm intended count with the home owner                                  |
 | Bearer token in localStorage                                | Sanctum personal tokens; frontend-only change would break sessions                                                                        | Backend: move to HTTP-only same-site cookie auth (coordinated change)       |
-| Blade admin on phones                                       | Queue table needs horizontal scroll; counters one per row; table has no caption                                                           | Backend `resources/views/admin/payment-reviews`, `public/css/admin.css`     |
 | Screen-reader device pass                                   | Not available in this environment                                                                                                         | Run NVDA/TalkBack/VoiceOver on login, registration, course player, checkout |
 
 ### Step 3 (2026-12-04): initial CSS budget
@@ -180,3 +179,7 @@ Tried moving the home-only sheets `post-hero.css` and `why-ahmed.css` into the h
 ### Step 4 (2026-12-04): local backend environment
 
 Local `backend/.env` set to `APP_ENV=local` (git-ignored file; backup kept outside the repo during the change) and `php artisan config:clear` run, because the config was cached. Effects: https is no longer forced on the http dev server (admin login verified at `http://localhost:8000/admin` → payment reviews, no CSP errors). Local seeders are allowed again. With no `PAYMENT_PROVIDER` set, payments use the local provider instead of Stripe, which had no keys configured locally anyway.
+
+### Step 5 (2026-12-04): admin payment-review queue on phones (backend)
+
+Backend commit: `resources/views/admin/payment-reviews/index.blade.php` and `public/css/admin.css`. At ≤ 700 px, each transfer is a card with labelled values (`data-label`) and a full-width review button, and the four status counters form a 2×2 grid. The table has a screen-reader caption. Relative times use `dir="auto"`, so "3 weeks ago" no longer reads "weeks ago 3" in RTL. Desktop table unchanged. Verified at 390 and 1440 px (no overflow). Backend `AdminPortalTest` + `ManualPaymentWorkflowTest`: 77 tests pass.
