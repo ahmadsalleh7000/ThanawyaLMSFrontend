@@ -50,7 +50,6 @@ const CourseReviews = lazy(() => import('../../pages/CourseReviews'));
 const Onboarding = lazy(() => import('../../pages/Onboarding'));
 const Bundles = lazy(() => import('../../pages/Bundles'));
 const BundleDetails = lazy(() => import('../../pages/BundleDetails'));
-const BundleCheckout = lazy(() => import('../../pages/BundleCheckout'));
 const Planner = lazy(() => import('../../pages/Planner'));
 const Calendar = lazy(() => import('../../pages/Calendar'));
 const SubscriptionCheckout = lazy(() => import('../../pages/SubscriptionCheckout'));
@@ -186,7 +185,6 @@ export default function AppRouter() {
                     </CatalogBoundary>
                   }
                 />
-                <Route path="bundle-checkout/:id" element={<BundleCheckout />} />
                 <Route path="payment-history" element={<PaymentHistory />} />
                 <Route path="order-confirmation" element={<OrderConfirmation />} />
               </Route>

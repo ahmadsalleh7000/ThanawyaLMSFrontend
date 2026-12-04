@@ -313,15 +313,6 @@ export const lmsApi = {
         ...(studentId ? { student_id: studentId } : {}),
       })
       .then(({ data }) => data),
-  createBundleCheckout: (bundleId, paymentMethod, studentId) =>
-    apiClient
-      .post('/payments/checkout', {
-        product_type: 'bundle',
-        bundle_id: bundleId,
-        payment_method: paymentMethod,
-        ...(studentId ? { student_id: studentId } : {}),
-      })
-      .then(({ data }) => data),
   confirmPayment: (sessionId) =>
     apiClient.post('/payments/confirm', { session_id: sessionId }).then(({ data }) => data),
   submitManualPayment: (formData, onUploadProgress) =>

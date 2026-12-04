@@ -1149,9 +1149,7 @@ export default {
   unavailableTitle: 'هذه الصفحة غير متاحة',
   checkoutUnavailable:
     'هذه الدورة غير متاحة للشراء من حسابك. قد لا تناسب صفك أو اشتراكك، أو لم تعد متاحة.',
-  bundleUnavailable: 'لا يمكن شراء مسار التعلم هذا الآن.',
   planUnavailable: 'هذه الخطة لم تعد متاحة.',
-  browseLearningPaths: 'تصفح مسارات التعلم',
   viewPlans: 'عرض الخطط',
   viewPaymentHistory: 'عرض سجل المدفوعات',
   backToMyCourses: 'العودة إلى دوراتي',

@@ -52,8 +52,7 @@
     .course-preview-main,
     .course-profile-content,
     .learning-lesson-workspace,
-    .bundle-detail-page,
-    .bundle-checkout-page
+    .bundle-detail-page
   ) {
   color: var(--slate-900);
 }
@@ -86,7 +85,6 @@
     .learning-panel,
     .lesson-panel,
     .bundle-detail-card,
-    .bundle-checkout-card,
     .subscription-plan-card,
     .subscriptions-section,
     .subscription-process li,
@@ -174,7 +172,6 @@
     .course-profile-content,
     .learning-lesson-workspace,
     .bundle-detail-page,
-    .bundle-checkout-page,
     .certificate-page,
     .certificate-verify-page,
     .search-results-page
@@ -229,8 +226,6 @@
     .learning-lesson-workspace h3,
     .bundle-detail-page h2,
     .bundle-detail-page h3,
-    .bundle-checkout-page h2,
-    .bundle-checkout-page h3,
     .subscriptions-page h2,
     .subscriptions-page h3
   ) {
@@ -255,7 +250,6 @@
     .course-profile-content p,
     .learning-lesson-workspace p,
     .bundle-detail-page p,
-    .bundle-checkout-page p,
     .subscriptions-page p
   ):where(:not(.status-state > p)) {
   color: var(--slate-600);
@@ -1251,7 +1245,6 @@
     .course-profile-content,
     .learning-lesson-workspace,
     .bundle-detail-page,
-    .bundle-checkout-page,
     .certificate-page,
     .certificate-verify-page,
     .search-results-page
@@ -1446,7 +1439,6 @@
     .learning-panel,
     .lesson-panel,
     .bundle-detail-card,
-    .bundle-checkout-card,
     .subscription-plan-card,
     .subscriptions-section,
     .subscription-process li,

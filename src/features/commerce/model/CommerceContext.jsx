@@ -117,31 +117,6 @@ export function CommerceProvider({ children }) {
     },
     [reloadLearning],
   );
-  const checkoutBundle = useCallback(async (bundleId, paymentMethod, studentId) => {
-    if (isDemoMode)
-      return {
-        session_id: 'demo-bundle-session',
-        order_id: 'demo-bundle-order',
-        amount: 600,
-        currency: 'EGP',
-        payment: {
-          channel: paymentMethod,
-          label: paymentMethod,
-          destination: paymentMethod === 'instapay' ? 'academy@instapay' : '0100 000 0000',
-        },
-        beneficiary: studentId ? { id: studentId, name: 'Demo student' } : null,
-      };
-    try {
-      const session = await lmsApi.createBundleCheckout(bundleId, paymentMethod, studentId);
-      if (session.redirect_url) {
-        navigateToSafeUrl(session.redirect_url);
-        return null;
-      }
-      return session;
-    } catch (requestError) {
-      throw new Error(getApiError(requestError));
-    }
-  }, []);
   const submitManualPayment = useCallback(async (formData, onProgress) => {
     try {
       if (isDemoMode) return { id: 'demo-submission', status: 'submitted' };
@@ -189,7 +164,6 @@ export function CommerceProvider({ children }) {
       error,
       reload: loadOrders,
       checkout,
-      checkoutBundle,
       confirmPayment,
       submitManualPayment,
       downloadInvoice,
@@ -200,7 +174,6 @@ export function CommerceProvider({ children }) {
       error,
       loadOrders,
       checkout,
-      checkoutBundle,
       confirmPayment,
       submitManualPayment,
       downloadInvoice,

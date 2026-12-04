@@ -848,45 +848,6 @@
   inset-inline-end: 0;
   bottom: 5px;
 }
-.bundle-checkout-summary {
-  padding: 1rem;
-  border-radius: 14px;
-  background: var(--ui-surface-muted);
-}
-.bundle-checkout-summary h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.85rem;
-}
-.bundle-checkout-summary > span {
-  color: var(--ui-text-muted);
-  font-size: 0.65rem;
-}
-.bundle-checkout-summary ol {
-  display: grid;
-  gap: 0.3rem;
-  padding-inline-start: 1.2rem;
-  color: var(--ui-text-muted);
-  font-size: 0.7rem;
-}
-.bundle-checkout-summary > div {
-  display: grid;
-  gap: 0.4rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--ui-border);
-}
-.bundle-checkout-summary > div span {
-  display: flex;
-  justify-content: space-between;
-  color: var(--ui-text-muted);
-  font-size: 0.68rem;
-}
-.bundle-checkout-summary > div span:last-child {
-  color: var(--ui-text);
-  font-size: 0.8rem;
-}
-.bundle-checkout-summary > div span:nth-child(2) strong {
-  color: var(--color-success);
-}
 @media (max-width: 850px) {
   .bundle-benefits {
     grid-template-columns: 1fr;

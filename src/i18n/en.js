@@ -1189,9 +1189,7 @@ export default {
   unavailableTitle: "This page isn't available",
   checkoutUnavailable:
     "This course isn't open for purchase on your account. It may not match your grade or subscription, or it is no longer offered.",
-  bundleUnavailable: "This learning path can't be purchased right now.",
   planUnavailable: 'This plan is no longer available.',
-  browseLearningPaths: 'Browse learning paths',
   viewPlans: 'View plans',
   viewPaymentHistory: 'View payment history',
   backToMyCourses: 'Back to my courses',
