@@ -54,6 +54,21 @@ const response = (data = [], overrides = {}) => ({
 describe('lesson discussion', () => {
   beforeEach(() => vi.clearAllMocks());
 
+  it('does not repeat a comment that moved to the next page', async () => {
+    const third = comment({ id: 3, content: 'Third question' });
+    const second = comment({ id: 2, content: 'Second question' });
+    const first = comment({ id: 1, content: 'First question' });
+    lmsApi.lessonComments
+      .mockResolvedValueOnce(response([third, second], { lastPage: 2 }))
+      // A new comment was posted meanwhile, so page 2 starts with the one already shown.
+      .mockResolvedValueOnce(response([second, first], { currentPage: 2, lastPage: 2 }));
+    render(<LessonDiscussion courseId="course-1" lessonId="lesson-1" lessonTitle="Variables" />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Load more' }));
+
+    expect(await screen.findByText('First question')).toBeInTheDocument();
+    expect(screen.getAllByText('Second question')).toHaveLength(1);
+  });
+
   it('shows a scoped loading state and a useful empty state', async () => {
     let resolveComments;
     lmsApi.lessonComments.mockReturnValue(

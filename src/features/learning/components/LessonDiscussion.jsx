@@ -148,7 +148,15 @@ export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '',
         const result = focusedCommentId
           ? await lmsApi.lessonComments(courseId, lessonId, page, { comment_id: focusedCommentId })
           : await lmsApi.lessonComments(courseId, lessonId, page);
-        setComments((current) => (page === 1 ? result.data : [...current, ...result.data]));
+        // A comment posted since page 1 pushes older ones down: skip any already shown.
+        setComments((current) =>
+          page === 1
+            ? result.data
+            : [
+                ...current,
+                ...result.data.filter((item) => !current.some((shown) => shown.id === item.id)),
+              ],
+        );
         setMeta(result.meta);
         if (focusedCommentId) setExpandedReplies((current) => ({ ...current, [focusedCommentId]: true }));
         setStatus('ready');
