@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "vercel-composition-patterns": {
+      "source": "fcakyon/claude-codex-settings",
+      "sourceType": "github",
+      "skillPath": "plugins/react-skills/skills/composition-patterns/SKILL.md",
+      "computedHash": "78991ac213c1bda5548699965a692d0787276f28b0416112dff7b8abffb981e0"
+    },
+    "vercel-react-best-practices": {
+      "source": "fcakyon/claude-codex-settings",
+      "sourceType": "github",
+      "skillPath": "plugins/react-skills/skills/react-best-practices/SKILL.md",
+      "computedHash": "f1de58b80fe9bef6c046e7f2f670e0dfc52b40a6818a1411e01afa15e85a9b24"
+    },
+    "vercel-react-view-transitions": {
+      "source": "fcakyon/claude-codex-settings",
+      "sourceType": "github",
+      "skillPath": "plugins/react-skills/skills/react-view-transitions/SKILL.md",
+      "computedHash": "50bb4a260e57ebe9b78479bb4e63d8d7a4e36e8d0cdaf17b9004ed4f17d979a5"
+    }
+  }
+}
