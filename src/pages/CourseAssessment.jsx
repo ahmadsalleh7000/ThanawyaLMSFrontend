@@ -252,6 +252,7 @@ export default function CourseAssessment({ practiceContext }) {
     let active = true;
     writeStudentDraft(recoveryKey, { draftId, answers, index, pending: true });
     setDraftStatus('saving');
+    // Wait for a typing pause: a save per keystroke would hit the server's 120-per-minute limit.
     const timer = window.setTimeout(() => {
       const request = saveQueueRef.current
         .catch(() => {})
@@ -278,7 +279,7 @@ export default function CourseAssessment({ practiceContext }) {
           setDraftStatus('error');
           setError(getApiError(requestError));
         });
-    }, 100);
+    }, 800);
     return () => {
       active = false;
       window.clearTimeout(timer);

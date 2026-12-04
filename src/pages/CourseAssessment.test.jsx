@@ -98,18 +98,36 @@ describe('lesson assessment workspace', () => {
     );
   });
 
+  it('saves a typed answer once after a pause, not once per keystroke', async () => {
+    const user = userEvent.setup({ delay: 300 });
+    renderQuiz();
+    await user.click(await screen.findByRole('button', { name: 'Resume quiz' }));
+    await waitFor(() => expect(lmsApi.saveLessonPracticeDraft).toHaveBeenCalled(), {
+      timeout: 2000,
+    });
+    lmsApi.saveLessonPracticeDraft.mockClear();
+    await user.type(screen.getByRole('textbox'), 'Pyth');
+    await waitFor(() => expect(lmsApi.saveLessonPracticeDraft).toHaveBeenCalled(), {
+      timeout: 2000,
+    });
+    expect(lmsApi.saveLessonPracticeDraft).toHaveBeenCalledTimes(1);
+    expect(lmsApi.saveLessonPracticeDraft.mock.calls[0][3].answers[2]).toBe('Pyth');
+  });
+
   it('resumes server answers and position, autosaves text, and submits the same attempt', async () => {
     const user = userEvent.setup();
     renderQuiz();
     await user.click(await screen.findByRole('button', { name: 'Resume quiz' }));
     expect(screen.getByText('Question 2 of 2')).toBeVisible();
     await user.type(screen.getByRole('textbox'), 'Python');
-    await waitFor(() =>
-      expect(lmsApi.saveLessonPracticeDraft).toHaveBeenCalledWith('course', 'intro', 77, {
-        answers: { 1: [0, 2], 2: 'Python' },
-        current_index: 1,
-        draft_id: 42,
-      }),
+    await waitFor(
+      () =>
+        expect(lmsApi.saveLessonPracticeDraft).toHaveBeenCalledWith('course', 'intro', 77, {
+          answers: { 1: [0, 2], 2: 'Python' },
+          current_index: 1,
+          draft_id: 42,
+        }),
+      { timeout: 2000 },
     );
     await user.click(screen.getByRole('button', { name: 'Previous' }));
     expect(screen.getByRole('checkbox', { name: /A/ })).toBeChecked();
