@@ -88,8 +88,6 @@ export const lmsApi = {
   teacherCourse: (courseId) =>
     apiClient.get(`/teacher/courses/${courseId}`).then(({ data }) => data.data ?? data),
   teacherQuestions: () => apiClient.get('/teacher/questions').then(({ data }) => data.data ?? data),
-  teacherQuestionPage: (params = {}) =>
-    apiClient.get('/teacher/questions', { params }).then(({ data }) => data),
   teacherReplyToQuestion: (courseId, lessonSlug, commentId, content) =>
     apiClient
       .post(`/teacher/courses/${courseId}/lessons/${lessonSlug}/comments/${commentId}/reply`, {
@@ -118,10 +116,6 @@ export const lmsApi = {
     apiClient
       .put(`/teacher/courses/${courseId}/assignments/${assignmentId}`, details)
       .then(({ data }) => data.data),
-  teacherAssignmentSubmissions: (courseId, params = {}) =>
-    apiClient
-      .get(`/teacher/courses/${courseId}/assignments/submissions`, { params })
-      .then(({ data }) => data.data ?? data),
   teacherAssignmentSubmissionPage: (courseId, params = {}) =>
     apiClient
       .get(`/teacher/courses/${courseId}/assignments/submissions`, { params })
