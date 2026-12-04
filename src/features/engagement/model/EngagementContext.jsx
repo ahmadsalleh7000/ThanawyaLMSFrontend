@@ -5,6 +5,9 @@ import { useAuth } from '../../auth';
 import { getApiError } from '../../../shared/api/client';
 
 const EngagementContext = createContext(null);
+// One request gives both the list and the unread count.
+const fetchNotifications = async () =>
+  isDemoMode ? { data: await repository.notifications(), meta: null } : lmsApi.notificationPage();
 export function EngagementProvider({ children }) {
   const { user, status: authStatus } = useAuth();
   const [notificationMeta, setNotificationMeta] = useState(null);
@@ -28,16 +31,16 @@ export function EngagementProvider({ children }) {
       setError('');
       const results = await Promise.allSettled([
         repository.wishlist(),
-        repository.notifications(),
+        fetchNotifications(),
         user.role === 'parent' ? repository.students() : Promise.resolve([]),
-        isDemoMode ? Promise.resolve(null) : lmsApi.notificationPage(),
       ]);
-      const [wishlist, notices, students, noticePage] = results;
-      if (noticePage.status === 'fulfilled') setNotificationMeta(noticePage.value?.meta || null);
+      const [wishlist, notices, students] = results;
       if (wishlist.status === 'fulfilled') setWishlistIds(wishlist.value);
       else if (!quiet) setWishlistIds([]);
-      if (notices.status === 'fulfilled') setNotifications(notices.value);
-      else if (!quiet) setNotifications([]);
+      if (notices.status === 'fulfilled') {
+        setNotifications(notices.value?.data ?? []);
+        setNotificationMeta(notices.value?.meta || null);
+      } else if (!quiet) setNotifications([]);
       if (students.status === 'fulfilled') setLinkedStudents(students.value);
       else if (!quiet) setLinkedStudents([]);
       const failure = results.find((result) => result.status === 'rejected');
@@ -61,18 +64,27 @@ export function EngagementProvider({ children }) {
   }, [authStatus, load]);
   useEffect(() => {
     if (!user || user.payment_only) return undefined;
+    let active = true;
+    // Only the bell needs to stay fresh; wishlist and linked students load at sign-in.
+    // Coming back to the tab fires visibilitychange (not 'focus' too, which doubled the calls).
     const refresh = () => {
-      if (document.visibilityState === 'visible') load({ quiet: true });
+      if (document.visibilityState !== 'visible') return;
+      fetchNotifications()
+        .then((page) => {
+          if (!active) return;
+          setNotifications(page?.data ?? []);
+          setNotificationMeta(page?.meta || null);
+        })
+        .catch(() => {});
     };
     const timer = window.setInterval(refresh, 30000);
-    window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     return () => {
+      active = false;
       window.clearInterval(timer);
-      window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, [user, load]);
+  }, [user]);
   const toggleWishlist = useCallback(
     async (id) => {
       if (!user) throw new Error('Authentication required');
