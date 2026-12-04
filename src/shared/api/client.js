@@ -56,6 +56,8 @@ apiClient.interceptors.request.use(async (config) => {
   if (usesCookieAuth && !['get', 'head', 'options'].includes(method) && !hasCsrfCookie()) {
     await ensureCsrfCookie();
   }
+  // A 5-10 MB receipt or homework file needs far more than 15 s on a slow mobile upload.
+  if (config.data instanceof globalThis.FormData) config.timeout = 120000;
   const token = usesCookieAuth ? null : localStorage.getItem(TOKEN_KEY);
   if (token) config.headers.Authorization = `Bearer ${token}`;
   const language = localStorage.getItem('language') || document.documentElement.lang;

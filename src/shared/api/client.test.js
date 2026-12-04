@@ -51,3 +51,15 @@ test('normalizes local API media URLs to the configured backend origin', () => {
 
   apiClient.defaults.baseURL = originalBaseUrl;
 });
+
+test('gives file uploads two minutes instead of the 15 second default', async () => {
+  const seen = [];
+  const adapter = (config) => {
+    seen.push(config.timeout);
+    return Promise.resolve({ data: {}, status: 200, statusText: 'OK', headers: {}, config });
+  };
+  await apiClient.post('/payments/manual/submit', new globalThis.FormData(), { adapter });
+  await apiClient.post('/contact-messages', { message: 'hi' }, { adapter });
+
+  expect(seen).toEqual([120000, 15000]);
+});
