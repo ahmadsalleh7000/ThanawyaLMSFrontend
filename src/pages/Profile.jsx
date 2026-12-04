@@ -12,6 +12,7 @@ import {
   PersonalDetailsForm,
   PrivacyPanel,
 } from '../features/auth/components/ProfileForms';
+import { downloadBlob } from '../shared/lib/downloadBlob';
 import '../styles/library-art.css';
 
 export default function Profile() {
@@ -112,12 +113,7 @@ export default function Profile() {
     setPrivacy((state) => ({ ...state, busy: true, message: '', error: '' }));
     try {
       const blob = await lmsApi.exportAccountData();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'ahmed-lms-data.json';
-      link.click();
-      window.URL.revokeObjectURL(url);
+      downloadBlob(blob, 'ahmed-lms-data.json');
       setPrivacy((state) => ({ ...state, busy: false, message: t('dataExportReady') }));
     } catch (error) {
       setPrivacy((state) => ({ ...state, busy: false, error: getApiError(error) }));

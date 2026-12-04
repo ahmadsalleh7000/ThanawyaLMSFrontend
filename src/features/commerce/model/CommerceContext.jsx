@@ -13,6 +13,7 @@ import { getApiError } from '../../../shared/api/client';
 import { useAuth } from '../../auth';
 import { useLearning } from '../../learning';
 import { navigateToSafeUrl } from '../../../shared/lib/safeUrl';
+import { downloadBlob } from '../../../shared/lib/downloadBlob';
 
 const CommerceContext = createContext(null);
 export function CommerceProvider({ children }) {
@@ -146,13 +147,10 @@ export function CommerceProvider({ children }) {
   }, []);
   const downloadInvoice = useCallback(async (order) => {
     try {
-      const file = await lmsApi.downloadInvoice(order.id);
-      const url = window.URL.createObjectURL(file);
-      const anchor = window.document.createElement('a');
-      anchor.href = url;
-      anchor.download = `${order.invoiceNumber || 'invoice'}.html`;
-      anchor.click();
-      window.URL.revokeObjectURL(url);
+      downloadBlob(
+        await lmsApi.downloadInvoice(order.id),
+        `${order.invoiceNumber || 'invoice'}.html`,
+      );
     } catch (requestError) {
       throw new Error(getApiError(requestError));
     }

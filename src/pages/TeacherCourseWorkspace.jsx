@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getApiError } from '../shared/api/client';
 import { lmsApi } from '../shared/api/lmsApi';
+import { downloadBlob } from '../shared/lib/downloadBlob';
 import Icon from '../shared/ui/Icon';
 import TeacherAssignments from '../features/teaching/components/TeacherAssignments';
 import { LoadingState } from '../shared/ui/StatusState';
@@ -143,12 +144,7 @@ export default function TeacherCourseWorkspace() {
     setExportingGradebook(true);
     try {
       const response = await lmsApi.teacherCourseGradebookExport(id);
-      const url = globalThis.URL.createObjectURL(response.data);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${id}-gradebook.csv`;
-      link.click();
-      globalThis.URL.revokeObjectURL(url);
+      downloadBlob(response.data, `${id}-gradebook.csv`);
     } catch (error) {
       setEscalationMessage(getApiError(error) || text.errorTitle);
     } finally {
