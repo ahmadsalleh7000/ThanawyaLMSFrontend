@@ -171,9 +171,12 @@ Verify: `npx playwright test`, `npx vitest run`, `npm run lint`, `npm run check:
 | `accessibility-performance.spec.js` lottie count (10 vs 11) | Pre-existing, fails with all art layers disabled                                                                                          | Confirm intended count with the home owner                                  |
 | Bearer token in localStorage                                | Sanctum personal tokens; frontend-only change would break sessions                                                                        | Backend: move to HTTP-only same-site cookie auth (coordinated change)       |
 | Blade admin on phones                                       | Queue table needs horizontal scroll; counters one per row; table has no caption                                                           | Backend `resources/views/admin/payment-reviews`, `public/css/admin.css`     |
-| Local backend `.env` has `APP_ENV=production`               | Forces https URLs on the http dev server, so `/admin` login is blocked by CSP locally                                                     | Set `APP_ENV=local` in the local `.env` (not changed here)                  |
 | Screen-reader device pass                                   | Not available in this environment                                                                                                         | Run NVDA/TalkBack/VoiceOver on login, registration, course player, checkout |
 
 ### Step 3 (2026-12-04): initial CSS budget
 
 Tried moving the home-only sheets `post-hero.css` and `why-ahmed.css` into the home chunk. Unlayered, the home page got 16–39 px shorter, because the sheets now load after global rules that used to override them. In a cascade layer it got 42–58 px taller, because they then also lose to earlier sheets they used to beat. Either way, initial CSS only fell to 56.9 KB. The move was reverted. With the owner's approval, the initial-CSS budget is now 60 KB (`scripts/check-performance-budgets.mjs`, rationale in a comment). Measured: initial CSS 58.8 KB, initial JS 136.2 KB — both within budget. `e2e/home-visual.spec.js` was flaky once (1 of 6 failed, then 6/6 on rerun).
+
+### Step 4 (2026-12-04): local backend environment
+
+Local `backend/.env` set to `APP_ENV=local` (git-ignored file; backup kept outside the repo during the change) and `php artisan config:clear` run, because the config was cached. Effects: https is no longer forced on the http dev server (admin login verified at `http://localhost:8000/admin` → payment reviews, no CSP errors). Local seeders are allowed again. With no `PAYMENT_PROVIDER` set, payments use the local provider instead of Stripe, which had no keys configured locally anyway.
