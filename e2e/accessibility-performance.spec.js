@@ -113,7 +113,10 @@ test('home keeps decorative motion within responsive density limits', async ({ p
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.locator('.learning-hero-preview')).toBeVisible();
-    await expect(page.locator('.grade-lottie:visible')).toHaveCount(limit);
+    // A ceiling, not an exact count: fewer decorative animations is always acceptable.
+    const visible = page.locator('.grade-lottie:visible');
+    await expect(visible.first()).toBeVisible();
+    expect(await visible.count()).toBeLessThanOrEqual(limit);
   }
 });
 

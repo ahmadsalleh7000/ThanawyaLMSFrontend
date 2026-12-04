@@ -46,7 +46,15 @@ async function prepareStableCapture(page) {
     Promise.all(
       [...document.images]
         .filter((image) => !image.complete || !image.naturalWidth)
-        .map((image) => image.decode().catch(() => undefined)),
+        .map((image) => {
+          // Below-the-fold lazy images never start loading on their own, so decode() would
+          // wait forever; the full-page capture needs them, so load them now, with a cap.
+          image.loading = 'eager';
+          return Promise.race([
+            image.decode().catch(() => undefined),
+            new Promise((resolve) => setTimeout(resolve, 5000)),
+          ]);
+        }),
     ),
   );
   await page.addStyleTag({

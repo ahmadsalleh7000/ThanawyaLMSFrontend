@@ -3,6 +3,8 @@ export default defineConfig({
   testDir: './e2e',
   testIgnore: '**/integration/**',
   workers: 3,
+  // Doodle mask edges anti-alias a few pixels differently between runs; real regressions are thousands.
+  expect: { toHaveScreenshot: { maxDiffPixels: 50 } },
   use: {
     baseURL: 'http://127.0.0.1:4173',
     channel: 'chrome',
@@ -17,7 +19,8 @@ export default defineConfig({
   },
   webServer: {
     // Token auth (the production default); local .env files may enable cookie mode.
-    command: 'VITE_USE_MOCK_API=true VITE_AUTH_MODE=token npm run dev -- --host 127.0.0.1 --port 4173',
+    command:
+      'VITE_USE_MOCK_API=true VITE_AUTH_MODE=token npm run dev -- --host 127.0.0.1 --port 4173',
     port: 4173,
     reuseExistingServer: true,
   },

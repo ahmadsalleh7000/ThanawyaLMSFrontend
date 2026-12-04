@@ -44,11 +44,13 @@ const heroBytes = (await stat('public/images/main-hero-image.webp')).size;
 // Initial bundles are the user-facing navigation budgets and intentionally remain much tighter.
 // The September 2026 deployment baseline removes the heavy react-select and react-datepicker paths
 // while preserving the visual-stable global stylesheet order. Limits keep narrow regression headroom.
-assertBudget('All lazy and initial JavaScript', javascriptBytes, 930);
-assertBudget('All compressed JavaScript', javascriptGzipBytes, 305);
+// December 2026 re-baseline (owner approved): the assessment hub, guided tour, offline resources,
+// teaching area and redesign grew the all-chunks totals; limits are today's size + ~3%.
+assertBudget('All lazy and initial JavaScript', javascriptBytes, 1080);
+assertBudget('All compressed JavaScript', javascriptGzipBytes, 358);
 assertBudget('Initial JavaScript', entryJavascriptGzipBytes, 150);
-assertBudget('All lazy and initial CSS', cssBytes, 760);
-assertBudget('All compressed CSS', cssGzipBytes, 140.1);
+assertBudget('All lazy and initial CSS', cssBytes, 920);
+assertBudget('All compressed CSS', cssGzipBytes, 171);
 // December 2026: the hand-drawn doodle layer is global by design and the remaining global sheets
 // are order-sensitive (moving home sheets out shifted the page). 64.2 KB → 58.8 KB after splitting
 // page art CSS per route; 60 KB keeps that gain protected.

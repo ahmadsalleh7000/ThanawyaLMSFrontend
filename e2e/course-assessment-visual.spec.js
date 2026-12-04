@@ -44,6 +44,8 @@ for (const scenario of [
     await expect(page.locator('.assessment-workspace')).toBeVisible();
     const seededOption = page.locator('.assessment-question label').filter({ hasText: 'echo()' });
     await seededOption.click();
+    // Park the pointer so the chosen option is captured without a half-applied hover style.
+    await page.mouse.move(0, 0);
     await expect(seededOption.locator('input')).toBeChecked();
     await page.evaluate(async () => {
       window.scrollTo(0, 0);
