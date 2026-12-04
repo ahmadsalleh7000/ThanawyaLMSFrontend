@@ -1,6 +1,7 @@
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import ExamAttemptNotice from './ExamAttemptNotice';
 import Icon from '../../../shared/ui/Icon';
+import '../../../styles/learning-art.css';
 
 export default function AssessmentIntro({
   assessment,

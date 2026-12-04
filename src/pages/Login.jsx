@@ -7,6 +7,7 @@ import AppAlert from '../shared/ui/AppAlert';
 import Icon from '../shared/ui/Icon';
 import GradeLottie from '../features/home/components/GradeLottie';
 import '../styles/login.css';
+import '../styles/credential-art.css';
 export default function Login() {
   const { t } = useLanguage(),
     { login, isDemoMode } = useAuth(),

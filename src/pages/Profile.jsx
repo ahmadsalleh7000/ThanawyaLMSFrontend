@@ -12,6 +12,7 @@ import {
   PersonalDetailsForm,
   PrivacyPanel,
 } from '../features/auth/components/ProfileForms';
+import '../styles/library-art.css';
 
 export default function Profile() {
   const { user, updateProfile, changePassword } = useAuth();

@@ -1,4 +1,5 @@
 import '../../../styles/exam-controls.css';
+import '../../../styles/learning-art.css';
 
 export default function ExamAttemptNotice({ policy, language }) {
   if (!policy) return null;

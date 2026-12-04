@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getApiError } from '../shared/api/client';
 import { lmsApi } from '../shared/api/lmsApi';
+import '../styles/pages-art.css';
 
 export default function ResetPassword() {
   const { t } = useLanguage();

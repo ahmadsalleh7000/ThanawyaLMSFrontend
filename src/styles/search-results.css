@@ -66,7 +66,7 @@
 }
 
 .search-results-form > .icon {
-  color: #68778b;
+  color: #5f6e82;
 }
 
 .search-results-form input {
@@ -124,7 +124,7 @@
 }
 .search-results-summary p {
   margin: 0.2rem 0 0;
-  color: #68778b;
+  color: #5f6e82;
   font-size: 0.82rem;
 }
 
@@ -167,7 +167,7 @@
 }
 .search-results-empty p {
   margin: 0 0 1.25rem;
-  color: #68778b;
+  color: #5f6e82;
 }
 
 @media (max-width: 600px) {

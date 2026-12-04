@@ -21,7 +21,7 @@
   background: #fffbeb;
 }
 .parent-attention-status.is-not_started {
-  color: #68778b;
+  color: #5f6e82;
   background: #f1f5f9;
 }
 .parent-student-card .parent-progress-score {
@@ -39,8 +39,8 @@
   gap: 0.25rem;
   padding: 0.3rem 0.45rem;
   border-radius: 0.6rem;
-  color: #46566b;
-  background: #f8fafc;
+  color: var(--color-text-secondary);
+  background: var(--ui-surface-muted);
   font-size: 0.57rem;
   font-weight: 750;
 }
@@ -91,7 +91,7 @@
   gap: 0.55rem;
   padding: 0.8rem;
   border-radius: 1rem;
-  background: linear-gradient(180deg, #f8fafc, #fff);
+  background: var(--ui-surface-muted);
 }
 .parent-weekly-chart > div {
   height: 100%;
@@ -108,7 +108,7 @@
   display: flex;
   align-items: end;
   border-radius: 0.6rem 0.6rem 0.3rem 0.3rem;
-  background: #eaf2ff;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 .parent-weekly-chart i {
   width: 100%;
@@ -121,12 +121,17 @@
   position: absolute;
   inset: auto 50% 0.25rem auto;
   transform: translateX(50%);
-  color: #fff;
-  font-size: 0.55rem;
+  /* A pill keeps the count readable whether the bar is empty or full. */
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  font-size: 0.7rem;
+  line-height: 1.4;
 }
 .parent-weekly-chart small {
-  color: var(--slate-500);
-  font-size: 0.55rem;
+  color: var(--ui-text-muted);
+  font-size: 0.7rem;
 }
 @media (max-width: 800px) {
   .parent-detail-hero:has(.parent-insight) {
@@ -158,7 +163,7 @@
   margin: 0.75rem 0;
   padding: 0.65rem;
   border-radius: 11px;
-  background: #f8fafc;
+  background: var(--ui-surface-muted);
 }
 .parent-schedule-summary strong {
   width: 100%;

@@ -7,6 +7,7 @@ import Icon from '../shared/ui/Icon';
 import TeacherAssignments from '../features/teaching/components/TeacherAssignments';
 import { LoadingState } from '../shared/ui/StatusState';
 import '../styles/teacher-dashboard.css';
+import '../styles/pages-art.css';
 
 const copy = {
   en: {

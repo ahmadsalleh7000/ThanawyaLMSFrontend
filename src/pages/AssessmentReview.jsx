@@ -5,6 +5,7 @@ import { lmsApi } from '../shared/api/lmsApi';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import { formatLocalizedDate } from '../shared/lib/formatLocale';
+import '../styles/learning-art.css';
 
 export default function AssessmentReview() {
   const { type, examId, attemptId } = useParams();

@@ -4,6 +4,7 @@ import { useAuth } from '../features/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getApiError } from '../shared/api/client';
 import { lmsApi } from '../shared/api/lmsApi';
+import '../styles/pages-art.css';
 
 export default function GuardianInvitation() {
   const { token = '' } = useParams();

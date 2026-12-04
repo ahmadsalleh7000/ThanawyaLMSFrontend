@@ -79,7 +79,7 @@
   padding: 1.2rem;
   border: 1px solid rgb(148 163 184/25%);
   border-radius: 1.2rem;
-  background: rgb(255 255 255/94%);
+  background: color-mix(in srgb, var(--ui-surface) 94%, transparent);
   box-shadow: 0 12px 34px rgb(15 23 42/6%);
 }
 .parent-student-card > header {
@@ -157,7 +157,7 @@
 }
 
 .parent-subscription-summary strong {
-  color: var(--text-primary);
+  color: var(--ui-text);
   font-size: 0.78rem;
 }
 
@@ -219,7 +219,7 @@
   padding: 1rem;
   border: 1px solid rgb(148 163 184/25%);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--ui-surface);
 }
 .parent-metric-grid .icon {
   color: var(--primary);
@@ -438,7 +438,7 @@
   padding: 1rem;
   border: 1px solid rgb(148 163 184/25%);
   border-radius: 1rem;
-  background: rgb(255 255 255/94%);
+  background: color-mix(in srgb, var(--ui-surface) 94%, transparent);
   box-shadow: 0 8px 20px rgb(15 23 42/4%);
 }
 .family-overview-card small {
@@ -458,14 +458,14 @@
 }
 .family-overview-card.is-positive {
   border-color: rgba(16, 185, 129, 0.18);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(255, 255, 255, 0.94));
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), color-mix(in srgb, var(--ui-surface) 94%, transparent));
 }
 .family-overview-card.is-positive strong {
   color: #047857;
 }
 .family-overview-card.is-warning {
   border-color: rgba(245, 158, 11, 0.2);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(255, 255, 255, 0.94));
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), color-mix(in srgb, var(--ui-surface) 94%, transparent));
 }
 .family-overview-card.is-warning strong {
   color: #b45309;
@@ -491,9 +491,11 @@
   .parent-metric-grid {
     grid-template-columns: 1fr;
   }
+  /* Wrap instead of a sideways scroller that keyboard users cannot reach. */
   .parent-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-    overflow-x: auto;
   }
   .parent-student-card > footer {
     align-items: flex-start;

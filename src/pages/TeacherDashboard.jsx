@@ -6,6 +6,7 @@ import { lmsApi } from '../shared/api/lmsApi';
 import Icon from '../shared/ui/Icon';
 import { LoadingState } from '../shared/ui/StatusState';
 import '../styles/teacher-dashboard.css';
+import '../styles/pages-art.css';
 
 const copy = {
   en: {

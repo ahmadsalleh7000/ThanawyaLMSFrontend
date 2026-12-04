@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import AppAlert from '../shared/ui/AppAlert';
 import Icon from '../shared/ui/Icon';
 import '../styles/login.css';
+import '../styles/credential-art.css';
 
 export default function ForcedPassword() {
   const { user, setForcedPassword } = useAuth();

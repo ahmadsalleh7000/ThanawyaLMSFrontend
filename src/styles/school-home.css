@@ -681,7 +681,7 @@ html[dir='rtl'] .grade-outcome {
   justify-content: space-between;
   padding: 0.45rem 0.7rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: #68778b;
+  color: #5f6e82;
   background: rgba(255, 255, 255, 0.035);
   font-size: 0.58rem;
 }
@@ -722,7 +722,7 @@ html[dir='rtl'] .grade-outcome {
 }
 
 .practice-code-sample small {
-  color: #68778b;
+  color: #5f6e82;
   font: inherit;
 }
 .practice-answer {

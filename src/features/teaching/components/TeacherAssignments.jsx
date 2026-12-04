@@ -4,6 +4,7 @@ import { lmsApi } from '../../../shared/api/lmsApi';
 import { getApiError } from '../../../shared/api/client';
 import { downloadBlob } from '../../../shared/lib/downloadBlob';
 import '../../../styles/lesson-assignments.css';
+import '../../../styles/pages-art.css';
 
 const copy = {
   en: {

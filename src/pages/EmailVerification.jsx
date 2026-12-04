@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import '../styles/pages-art.css';
 
 export default function EmailVerification() {
   const { t } = useLanguage();

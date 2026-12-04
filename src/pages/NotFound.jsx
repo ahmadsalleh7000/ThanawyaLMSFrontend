@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import Icon from '../shared/ui/Icon';
+import '../styles/pages-art.css';
 
 export default function NotFound() {
   const { t } = useLanguage();

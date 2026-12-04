@@ -10,6 +10,7 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
 import '../styles/parent-experience.css';
 import '../styles/parent-insights.css';
+import '../styles/pages-art.css';
 
 export default function StudentDetail() {
   const { studentId } = useParams();

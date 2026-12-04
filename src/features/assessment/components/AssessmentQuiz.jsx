@@ -1,5 +1,6 @@
 import { hasAnswer } from '../model/useExamPolicy';
 import Icon from '../../../shared/ui/Icon';
+import '../../../styles/learning-art.css';
 
 export default function AssessmentQuiz({
   assessment,

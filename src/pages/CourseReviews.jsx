@@ -11,6 +11,7 @@ import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import AppSelect from '../shared/ui/AppSelect';
 import { formatLocalizedDate, formatLocalizedNumber } from '../shared/lib/formatLocale';
 import '../styles/contact-reviews.css';
+import '../styles/pages-art.css';
 
 export default function CourseReviews() {
   const { id } = useParams();

@@ -11,6 +11,7 @@ import Icon from '../shared/ui/Icon';
 import AppAlert from '../shared/ui/AppAlert';
 import { lmsApi } from '../shared/api/lmsApi';
 import '../styles/registration.css';
+import '../styles/credential-art.css';
 
 const initialForm = {
   name: '',

@@ -5,6 +5,7 @@ import { getApiError } from '../shared/api/client';
 import { lmsApi } from '../shared/api/lmsApi';
 import Icon from '../shared/ui/Icon';
 import '../styles/contact-reviews.css';
+import '../styles/pages-art.css';
 
 export default function Contact() {
   const { t, language } = useLanguage();

@@ -5,6 +5,8 @@
   --color-primary-hover: #1d4ed8;
   --color-primary-light: #eff6ff;
   --color-primary-dark: #1e40af;
+  /* Blue for text on tinted surfaces (selected chips, links on soft panels). */
+  --color-primary-text: var(--color-primary);
   --color-secondary: #16746a;
   --color-secondary-light: #e7f3ef;
   --color-accent: #b7791f;
@@ -14,7 +16,7 @@
   --color-surface-subtle: #f3f5f4;
   --color-text-primary: #132238;
   --color-text-secondary: #46566b;
-  --color-text-muted: #68778b;
+  --color-text-muted: #5f6e82;
   --color-text-disabled: #94a3b8;
   --color-text-on-dark: #fff;
   --color-text-on-dark-secondary: #cbd5e1;
@@ -178,6 +180,7 @@
   --color-primary-hover: #4aa3ff;
   --color-primary-light: rgba(55, 148, 255, 0.16);
   --color-primary-dark: #007acc;
+  --color-primary-text: #6cb6ff;
   --color-secondary: #4ec9b0;
   --color-secondary-light: rgba(78, 201, 176, 0.13);
   --color-accent: #f2c96d;
