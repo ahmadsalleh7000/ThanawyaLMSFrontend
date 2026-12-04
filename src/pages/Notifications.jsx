@@ -10,6 +10,7 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import StudentPageHeader from '../shared/ui/StudentPageHeader';
 import Icon from '../shared/ui/Icon';
 import { formatLocalizedDate, formatLocalizedNumber } from '../shared/lib/formatLocale';
+import { getSafeHttpUrl } from '../shared/lib/safeUrl';
 import '../styles/student-utility.css';
 
 const PAGE_SIZE = 10;
@@ -139,10 +140,11 @@ export default function Notifications() {
             const title = language === 'ar' ? notice.titleAr || notice.title : notice.title;
             const message = language === 'ar' ? notice.messageAr || notice.message : notice.message;
             const date = new Date(notice.date);
-            const actionUrl =
-              typeof notice.actionUrl === 'string' && notice.actionUrl.startsWith('/')
-                ? notice.actionUrl
-                : null;
+            // In-app paths stay in the app; a safe external link (a live-class meeting) opens
+            // in a new tab. Anything else is dropped.
+            const raw = typeof notice.actionUrl === 'string' ? notice.actionUrl : '';
+            const inApp = /^\/(?!\/)/.test(raw);
+            const actionUrl = inApp ? raw : getSafeHttpUrl(raw);
             return (
               <li key={notice.id} className={notice.isRead ? 'is-read' : 'is-unread'}>
                 <span className="student-notification-icon">
@@ -159,12 +161,18 @@ export default function Notifications() {
                   </header>
                   <p>{message}</p>
                   <footer>
-                    {actionUrl && (
-                      <Link to={actionUrl}>
-                        {t('openNotification')}
-                        <Icon name="arrow" size={14} className="directional-icon" />
-                      </Link>
-                    )}
+                    {actionUrl &&
+                      (inApp ? (
+                        <Link to={actionUrl}>
+                          {t('openNotification')}
+                          <Icon name="arrow" size={14} className="directional-icon" />
+                        </Link>
+                      ) : (
+                        <a href={actionUrl} target="_blank" rel="noreferrer">
+                          {t('openNotification')}
+                          <Icon name="arrow" size={14} className="directional-icon" />
+                        </a>
+                      ))}
                     {!notice.isRead && (
                       <button
                         type="button"
