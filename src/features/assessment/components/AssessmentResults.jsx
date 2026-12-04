@@ -27,6 +27,14 @@ export default function AssessmentResults({
             {text.correct}
           </p>
         </div>
+        {/* Decorative: the score is already announced in the paragraph above. */}
+        <div
+          className="assessment-score-ring"
+          style={{ '--score': result.percent }}
+          aria-hidden="true"
+        >
+          <strong>{result.percent}%</strong>
+        </div>
       </header>
       <div className="assessment-result-actions">
         <button type="button" className="button button-secondary" onClick={onRetry}>

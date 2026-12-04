@@ -1,0 +1,549 @@
+/*
+ * Stage 2 creative layer: course player and exams.
+ * Builds on the doodle tokens in tokens.css and keyframes in doodles.css.
+ * :root:root raises specificity above the lazily loaded page stylesheets
+ * (course-player.css, assessment.css) without touching them.
+ */
+
+/* ================= Course player ================= */
+
+/* A lesson without video: a compact notebook page instead of a 760px dark stage. */
+:root:root .learning-media-status.is-overview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(220px, 26vw, 300px);
+  gap: 0.7rem;
+  padding: 2.5rem 1.5rem 2.25rem;
+  color: var(--ui-text);
+  border-top: 1px solid var(--ui-border);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 2.4rem,
+      var(--doodle-gold) 2.4rem calc(2.4rem + 1px),
+      transparent calc(2.4rem + 1px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      color-mix(in srgb, var(--color-primary) 10%, transparent) 31px 32px
+    ),
+    var(--ui-surface-raised);
+
+  & .icon {
+    width: 64px;
+    height: 64px;
+    padding: 17px;
+    color: var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-primary-light);
+  }
+
+  & strong {
+    color: var(--ui-text);
+    font-size: 1.05rem;
+  }
+
+  & p {
+    color: var(--ui-text-muted);
+    font-size: 0.8rem;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: var(--doodle-ink);
+    mask-image: var(--doodle-pencil), var(--doodle-braces), var(--doodle-loop), var(--doodle-code);
+    mask-position:
+      92% 18%,
+      10% 80%,
+      82% 86%,
+      20% 16%;
+    mask-size: 46px, 40px, 54px, 36px;
+  }
+
+  &::after {
+    background: var(--doodle-gold);
+    mask-image: var(--doodle-bulb), var(--doodle-sparkle), var(--doodle-star);
+    mask-position:
+      72% 30%,
+      30% 60%,
+      96% 70%;
+    mask-size: 34px, 18px, 22px;
+  }
+}
+
+:root:root .learning-media-status.is-overview:dir(rtl) {
+  background:
+    linear-gradient(
+      270deg,
+      transparent 0 2.4rem,
+      var(--doodle-gold) 2.4rem calc(2.4rem + 1px),
+      transparent calc(2.4rem + 1px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      color-mix(in srgb, var(--color-primary) 10%, transparent) 31px 32px
+    ),
+    var(--ui-surface-raised);
+}
+
+/* Small screens: doodles only in the corners, clear of the centred text. */
+@media (max-width: 720px) {
+  :root:root .learning-media-status.is-overview::before {
+    mask-image: var(--doodle-pencil), var(--doodle-braces);
+    mask-position:
+      96% 6%,
+      4% 96%;
+    mask-size: 30px, 28px;
+  }
+
+  :root:root .learning-media-status.is-overview::after {
+    mask-image: var(--doodle-sparkle);
+    mask-position: 4% 6%;
+    mask-size: 16px;
+  }
+}
+
+/* Lesson title: gold marker underline (on the wrapper: the h1 clips overflow); the kicker gets a sparkle. */
+:root:root .learning-media-card > header > div:first-child {
+  position: relative;
+  padding-bottom: 0.45rem;
+}
+
+:root:root .learning-media-card > header > div:first-child::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -0.1rem;
+  width: min(9rem, 60%);
+  height: 0.5rem;
+  background: var(--color-accent);
+  mask: var(--doodle-squiggle) no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+:root:root .learning-media-card > header > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+:root:root .learning-media-card > header > div:first-child > span::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--color-accent);
+  mask: var(--doodle-sparkle) no-repeat center / contain;
+}
+
+/* Curriculum: the current lesson carries a pencil; the empty rail ends with a doodle. */
+:root:root .learning-curriculum li.is-active > button {
+  position: relative;
+}
+
+:root:root .learning-curriculum li.is-active > button::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 10px;
+  width: 20px;
+  height: 20px;
+  background: var(--color-accent);
+  mask: var(--doodle-pencil) no-repeat center / contain;
+  pointer-events: none;
+}
+
+:root:root .learning-curriculum li.is-completed .learning-lesson-state {
+  color: var(--color-success);
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+  background: var(--color-success-light);
+}
+
+:root:root .learning-curriculum::after {
+  content: '';
+  display: block;
+  height: 120px;
+  margin: 1rem;
+  background: var(--doodle-ink);
+  mask-image: var(--doodle-loop), var(--doodle-star), var(--doodle-squiggle), var(--doodle-sparkle);
+  mask-repeat: no-repeat;
+  mask-position:
+    20% 30%,
+    70% 20%,
+    50% 90%,
+    86% 60%;
+  mask-size:
+    46px,
+    24px,
+    120px 16px,
+    16px;
+  pointer-events: none;
+}
+
+/* Lesson actions stay reachable: the footer sticks to the bottom while reading. */
+:root:root .learning-lesson-panel {
+  overflow: clip;
+}
+
+:root:root .learning-lesson-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: color-mix(in srgb, var(--ui-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/* Celebration dialog and course-complete banner get doodle bursts. */
+:root:root .learning-celebration > div,
+:root:root .learning-course-complete {
+  position: relative;
+  isolation: isolate;
+}
+
+:root:root .learning-celebration > div::before,
+:root:root .learning-course-complete::after {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  background: var(--color-accent);
+  mask-image:
+    var(--doodle-star), var(--doodle-sparkle), var(--doodle-star), var(--doodle-sparkle),
+    var(--doodle-squiggle);
+  mask-repeat: no-repeat;
+  mask-position:
+    6% 8%,
+    94% 12%,
+    90% 88%,
+    10% 84%,
+    50% 2%;
+  mask-size:
+    30px,
+    22px,
+    24px,
+    18px,
+    90px 12px;
+  pointer-events: none;
+}
+
+/* ================= Exams ================= */
+
+/* Intro hero: chalkboard doodles and a title underline. */
+:root:root .assessment-intro,
+:root:root .assessment-results > header,
+:root:root .student-assessment-hub-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:root:root .assessment-intro::after,
+:root:root .assessment-results > header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--doodle-on-dark);
+  mask-image:
+    var(--doodle-sigma), var(--doodle-pi), var(--doodle-braces), var(--doodle-bulb),
+    var(--doodle-squiggle), var(--doodle-star), var(--doodle-loop);
+  mask-repeat: no-repeat;
+  mask-position:
+    4% 10%,
+    46% 92%,
+    60% 8%,
+    96% 90%,
+    22% 96%,
+    92% 8%,
+    52% 46%;
+  mask-size:
+    34px,
+    32px,
+    40px,
+    40px,
+    110px 14px,
+    26px,
+    46px;
+  pointer-events: none;
+}
+
+:root:root .assessment-results > header::after {
+  /* Keep the inline-end clear for the score ring. */
+  mask-position:
+    3% 12%,
+    46% 92%,
+    60% 10%,
+    74% 70%,
+    22% 96%,
+    80% 14%,
+    52% 46%;
+}
+
+:root:root .assessment-intro h1,
+:root:root .student-assessment-hub-header h1 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+:root:root .assessment-intro h1::after,
+:root:root .student-assessment-hub-header h1::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -0.25em;
+  width: min(5em, 80%);
+  height: 0.3em;
+  background: var(--color-accent);
+  mask: var(--doodle-squiggle) no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+/* "Attempts used" read like an input box; make it a soft note instead. */
+:root:root .exam-attempt-notice {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.45rem 1rem;
+  border: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+/* Hub header: light card with ink doodles at its end. */
+:root:root .student-assessment-hub-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--doodle-ink);
+  mask-image: var(--doodle-pencil), var(--doodle-star), var(--doodle-sigma), var(--doodle-sparkle);
+  mask-repeat: no-repeat;
+  mask-position:
+    96% 24%,
+    88% 78%,
+    80% 18%,
+    74% 70%;
+  mask-size: 40px, 22px, 30px, 16px;
+  pointer-events: none;
+}
+
+/* Question card: a bulb and arrow fill the empty side; letters get a hand-drawn ring. */
+:root:root .assessment-question {
+  position: relative;
+  isolation: isolate;
+}
+
+:root:root .assessment-question::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--doodle-ink);
+  mask-image: var(--doodle-bulb), var(--doodle-sparkle), var(--doodle-loop);
+  mask-repeat: no-repeat;
+  mask-position:
+    100% 6%,
+    92% 2%,
+    100% 98%;
+  mask-size: 44px, 16px, 40px;
+  pointer-events: none;
+}
+
+:root:root .assessment-question label {
+  position: relative;
+}
+
+:root:root .assessment-question label > span {
+  position: relative;
+}
+
+:root:root .assessment-question label.is-selected > span {
+  color: var(--color-text-on-dark);
+  background: var(--color-primary);
+}
+
+:root:root .assessment-question label.is-selected > span::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  background: var(--color-accent);
+  mask: var(--doodle-loop) no-repeat center / contain;
+  pointer-events: none;
+}
+
+/* Result: a score ring beside the title. */
+@property --ring {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+:root:root .assessment-score-ring {
+  --ring: var(--score);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--color-primary-dark) 76%, transparent 77%),
+    conic-gradient(var(--color-accent) calc(var(--ring) * 1%), var(--doodle-on-dark) 0);
+
+  & strong {
+    color: var(--color-text-on-dark);
+    font-size: 1.15rem;
+  }
+}
+
+:root:root .assessment-results > header.is-passed::after {
+  background: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+/* ================= Motion ================= */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root .learning-media-status.is-overview::before {
+    animation: doodle-drift 10s ease-in-out infinite alternate;
+  }
+
+  :root:root .learning-media-status.is-overview::after,
+  :root:root .assessment-results > header.is-passed::after {
+    animation: doodle-twinkle 3.2s ease-in-out infinite alternate;
+  }
+
+  :root:root .learning-media-card > header > div:first-child::after,
+  :root:root .assessment-intro h1::after,
+  :root:root .student-assessment-hub-header h1::after {
+    animation: doodle-draw 0.9s 0.25s ease-out both;
+  }
+
+  :root:root .learning-media-card > header > div:first-child:dir(rtl)::after,
+  :root:root .assessment-intro h1:dir(rtl)::after,
+  :root:root .student-assessment-hub-header h1:dir(rtl)::after {
+    animation-name: doodle-draw-rtl;
+  }
+
+  :root:root .learning-curriculum li.is-active > button::after {
+    animation: pencil-write 1.6s ease-in-out infinite alternate;
+  }
+
+  :root:root .learning-curriculum li.is-completed .learning-lesson-state {
+    animation: pop-in 0.45s var(--ease-spring) both;
+  }
+
+  :root:root .assessment-intro::after,
+  :root:root .student-assessment-hub-header::after,
+  :root:root .assessment-question::after {
+    animation: doodle-drift 12s ease-in-out infinite alternate;
+  }
+
+  :root:root .assessment-question {
+    animation: question-in 0.4s ease-out both;
+  }
+
+  :root:root .assessment-question label {
+    transition:
+      transform 0.2s var(--ease-spring),
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  :root:root .assessment-question label:hover {
+    transform: translateX(4px);
+  }
+
+  :root:root .assessment-question label:dir(rtl):hover {
+    transform: translateX(-4px);
+  }
+
+  :root:root .assessment-question label.is-selected > span {
+    animation: pop-in 0.4s var(--ease-spring);
+  }
+
+  :root:root .assessment-question label.is-selected > span::after {
+    animation: doodle-draw 0.5s ease-out both;
+  }
+
+  :root:root .assessment-workspace > header time.is-urgent {
+    animation: urgent-pulse 1s ease-in-out infinite alternate;
+  }
+
+  :root:root .assessment-score-ring {
+    animation: ring-fill 1.3s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :root:root .assessment-review > * {
+    animation: question-in 0.45s ease-out both;
+  }
+
+  :root:root .assessment-review > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  :root:root .assessment-review > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  :root:root .assessment-review > :nth-child(n + 4) {
+    animation-delay: 0.24s;
+  }
+
+  :root:root .learning-celebration > div::before,
+  :root:root .learning-course-complete::after {
+    animation: burst-in 0.7s var(--ease-spring) both;
+  }
+}
+
+@keyframes pencil-write {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    scale: 0.6;
+  }
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes urgent-pulse {
+  to {
+    scale: 1.06;
+  }
+}
+
+@keyframes ring-fill {
+  from {
+    --ring: 0;
+  }
+}
+
+@keyframes burst-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    rotate: -6deg;
+  }
+}
