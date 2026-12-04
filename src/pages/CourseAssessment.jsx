@@ -113,6 +113,13 @@ const copy = {
   },
 };
 
+// The server sends the seconds left; turn them into a deadline on this phone's clock, so a
+// phone set to the wrong time cannot end (and auto-submit) an exam early.
+const onPhoneClock = (draft) =>
+  draft && Number.isFinite(draft.secondsLeft)
+    ? { ...draft, expiresAt: new Date(Date.now() + draft.secondsLeft * 1000).toISOString() }
+    : draft;
+
 export default function CourseAssessment({ practiceContext }) {
   const { id: routeId } = useParams();
   const id = practiceContext?.courseId || routeId;
@@ -164,26 +171,30 @@ export default function CourseAssessment({ practiceContext }) {
   const saveQueueRef = useRef(Promise.resolve());
   const autoSubmittedRef = useRef(false);
   const assessment = demo ? demoAssessment : remoteAssessment;
-  const api = useMemo(
-    () =>
-      practiceMode
-        ? {
-            load: () => lmsApi.lessonPractice(id, lessonId, trainingId),
-            start: () => lmsApi.startLessonPractice(id, lessonId, trainingId),
-            save: (details) => lmsApi.saveLessonPracticeDraft(id, lessonId, trainingId, details),
-            submit: (values, draftId) =>
-              lmsApi
-                .submitLessonPractice(id, lessonId, trainingId, values, draftId)
-                .then((data) => data.result),
-          }
-        : {
-            load: () => lmsApi.assessment(id),
-            start: () => lmsApi.startAssessment(id),
-            save: (details) => lmsApi.saveAssessmentDraft(id, details),
-            submit: (values, draftId) => lmsApi.submitAssessment(id, values, draftId),
-          },
-    [id, lessonId, trainingId, practiceMode],
-  );
+  const api = useMemo(() => {
+    const server = practiceMode
+      ? {
+          load: () => lmsApi.lessonPractice(id, lessonId, trainingId),
+          start: () => lmsApi.startLessonPractice(id, lessonId, trainingId),
+          save: (details) => lmsApi.saveLessonPracticeDraft(id, lessonId, trainingId, details),
+          submit: (values, draftId) =>
+            lmsApi
+              .submitLessonPractice(id, lessonId, trainingId, values, draftId)
+              .then((data) => data.result),
+        }
+      : {
+          load: () => lmsApi.assessment(id),
+          start: () => lmsApi.startAssessment(id),
+          save: (details) => lmsApi.saveAssessmentDraft(id, details),
+          submit: (values, draftId) => lmsApi.submitAssessment(id, values, draftId),
+        };
+    return {
+      ...server,
+      load: () => server.load().then((data) => ({ ...data, draft: onPhoneClock(data.draft) })),
+      start: () => server.start().then(onPhoneClock),
+      save: (details) => server.save(details).then(onPhoneClock),
+    };
+  }, [id, lessonId, trainingId, practiceMode]);
   const configuredPolicy = serverResult?.policy || assessment?.policy;
   const policy = useExamPolicy(
     draft && !serverResult && configuredPolicy

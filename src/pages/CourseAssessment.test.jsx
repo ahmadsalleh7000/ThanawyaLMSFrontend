@@ -164,6 +164,20 @@ describe('lesson assessment workspace', () => {
     expect(lmsApi.saveLessonPracticeDraft).not.toHaveBeenCalled();
   });
 
+  it('counts down from the server time left even when the phone clock is an hour ahead', async () => {
+    const quiz = fixture();
+    // By the phone's clock the deadline passed; the server says ten minutes remain.
+    quiz.draft.expiresAt = new Date(Date.now() - 3600000).toISOString();
+    quiz.draft.secondsLeft = 600;
+    lmsApi.lessonPractice.mockResolvedValue(quiz);
+    lmsApi.startLessonPractice.mockResolvedValue(quiz.draft);
+    renderQuiz();
+    await userEvent.click(await screen.findByRole('button', { name: 'Resume quiz' }));
+    expect(await screen.findByText('Question 2 of 2')).toBeVisible();
+    expect(lmsApi.submitLessonPractice).not.toHaveBeenCalled();
+    expect(screen.getByText(/(10:00|9:5\d)/)).toBeVisible();
+  });
+
   it('reports failed autosave without claiming the draft is saved', async () => {
     lmsApi.saveLessonPracticeDraft.mockRejectedValue(new Error('Network unavailable'));
     renderQuiz();
