@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../../features/auth';
 import { useCatalog } from '../../features/catalog';
 import { useLearning } from '../../features/learning';
-import { LoadingState } from '../../shared/ui/StatusState';
+import { ErrorState, LoadingState } from '../../shared/ui/StatusState';
 
 export function ProtectedRoute({ roles }) {
   const { user, status } = useAuth();
@@ -33,8 +33,10 @@ export function ProtectedRoute({ roles }) {
 export function EnrollmentRoute() {
   const { id } = useParams();
   const { getCourseById, status } = useCatalog();
-  const { enrolledIds, status: learningStatus } = useLearning();
+  const { enrolledIds, status: learningStatus, error, reload } = useLearning();
   if (status === 'loading' || learningStatus === 'loading') return <LoadingState />;
+  // An empty list after a failed load is not "not enrolled": never send a paying student to checkout.
+  if (learningStatus === 'error') return <ErrorState message={error} onRetry={() => reload()} />;
   const course = getCourseById(id);
   if (!course) return <Navigate to="/courses" replace />;
   if (!enrolledIds.includes(course.id))
