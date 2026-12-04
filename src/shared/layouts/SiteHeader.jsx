@@ -73,6 +73,7 @@ export default function SiteHeader() {
   const links = buildNavigation(t);
   const homeSectionLinks = buildHomeSectionNavigation(t);
   const showHomeSections = location.pathname === '/' && !user;
+  const isLearner = user && user.role !== 'teacher';
   const themeToggleLabel = getThemeToggleCopy(language, themePreference, theme);
 
   useEffect(() => {
@@ -167,14 +168,23 @@ export default function SiteHeader() {
               dir={language === 'ar' ? 'ltr' : 'rtl'}
             >
               <Icon name="globe" size={16} />
-              <span>{language === 'en' ? 'العربية' : 'EN'}</span>
+              <span lang={language === 'en' ? 'ar' : 'en'}>
+                {language === 'en' ? 'العربية' : 'EN'}
+              </span>
             </button>
             {user ? (
               <div className="nav-account">
-                <NavLink to="/notifications" className="icon-link" aria-label={t('notifications')}>
-                  {unreadCount > 0 && <span className="notification-dot" aria-hidden="true" />}
-                  <Icon name="bell" size={18} />
-                </NavLink>
+                {/* Teachers have no notifications or learner pages; those routes would bounce them. */}
+                {isLearner && (
+                  <NavLink
+                    to="/notifications"
+                    className="icon-link"
+                    aria-label={t('notifications')}
+                  >
+                    {unreadCount > 0 && <span className="notification-dot" aria-hidden="true" />}
+                    <Icon name="bell" size={18} />
+                  </NavLink>
+                )}
                 <details ref={accountMenuRef} className="nav-user-menu">
                   <summary>
                     <span className="nav-user-avatar" aria-hidden="true">
@@ -191,14 +201,16 @@ export default function SiteHeader() {
                     </span>
                   </summary>
                   <div className="nav-user-popover" onClick={handleAccountSelection}>
-                    <NavLink to="/dashboard">
+                    <NavLink to={isLearner ? '/dashboard' : '/teacher-dashboard'}>
                       <Icon name="dashboard" size={16} />
                       <span>{t('dashboard')}</span>
                     </NavLink>
-                    <NavLink to="/my-courses">
-                      <Icon name="book" size={16} />
-                      <span>{t('myCourses')}</span>
-                    </NavLink>
+                    {isLearner && (
+                      <NavLink to="/my-courses">
+                        <Icon name="book" size={16} />
+                        <span>{t('myCourses')}</span>
+                      </NavLink>
+                    )}
                     {user.role === 'student' && (
                       <>
                         <NavLink to="/planner">
@@ -213,6 +225,14 @@ export default function SiteHeader() {
                           <Icon name="check" size={16} />
                           <span>{t('assessmentHub')}</span>
                         </NavLink>
+                        <NavLink to="/saved-lessons">
+                          <Icon name="bookmark" size={16} />
+                          <span>
+                            {language === 'ar'
+                              ? 'دروسي المحفوظة وملاحظاتي'
+                              : 'Saved lessons & notes'}
+                          </span>
+                        </NavLink>
                       </>
                     )}
                     {user.role === 'parent' && (
@@ -221,24 +241,22 @@ export default function SiteHeader() {
                         <span>{t('parentDashboard')}</span>
                       </NavLink>
                     )}
-                    <NavLink to="/saved-lessons">
-                      <Icon name="bookmark" size={16} />
-                      <span>
-                        {language === 'ar' ? 'دروسي المحفوظة وملاحظاتي' : 'Saved lessons & notes'}
-                      </span>
-                    </NavLink>
                     <NavLink to="/saved-reading">
                       <Icon name="book" size={16} />
                       <span>{language === 'ar' ? 'مواد القراءة المحفوظة' : 'Saved reading'}</span>
                     </NavLink>
-                    <NavLink to="/profile">
-                      <Icon name="user" size={16} />
-                      <span>{t('profile')}</span>
-                    </NavLink>
-                    <NavLink to="/support">
-                      <Icon name="help" size={16} />
-                      <span>{t('support')}</span>
-                    </NavLink>
+                    {isLearner && (
+                      <>
+                        <NavLink to="/profile">
+                          <Icon name="user" size={16} />
+                          <span>{t('profile')}</span>
+                        </NavLink>
+                        <NavLink to="/support">
+                          <Icon name="help" size={16} />
+                          <span>{t('support')}</span>
+                        </NavLink>
+                      </>
+                    )}
                     <button onClick={logout} className="logout-link" type="button">
                       <Icon name="logout" size={16} />
                       <span>{t('logout')}</span>

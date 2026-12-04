@@ -1208,7 +1208,9 @@
   position: static;
   width: auto;
   color: currentColor;
-  font: 750 0.74rem/1 var(--font-family);
+  font-weight: 750;
+  font-size: 0.74rem;
+  line-height: 1;
   opacity: 0.65;
 }
 

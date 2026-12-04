@@ -1751,7 +1751,7 @@
   text-transform: none;
 }
 .registration-header-step small {
-  color: var(--slate-400);
+  color: var(--ui-text-muted);
   font-size: inherit;
   font-weight: 750;
   letter-spacing: 0;
@@ -2002,10 +2002,10 @@
   cursor: not-allowed;
 }
 .registration-field.has-error > label {
-  color: var(--error, #dc2626);
+  color: var(--color-error);
 }
 .registration-field.has-error > label::before {
-  background: var(--error, #dc2626);
+  background: var(--color-error);
 }
 .registration-field.has-error
   :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea) {
