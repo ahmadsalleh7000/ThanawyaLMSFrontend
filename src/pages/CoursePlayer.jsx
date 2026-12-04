@@ -472,8 +472,13 @@ export default function CoursePlayer() {
   useEffect(() => {
     if (solvePracticeMode) return;
     let active = true;
+    let lastRefresh = Date.now();
+    // Coming back to the tab (practice may have been solved in another one). Not on 'focus':
+    // it also fires after every click inside an embedded video, and reloading the whole course
+    // is the heaviest request in the app, so at most once every 30 seconds.
     const refreshTrainingStatus = () => {
-      if (document.visibilityState !== 'visible') return;
+      if (document.visibilityState !== 'visible' || Date.now() - lastRefresh < 30000) return;
+      lastRefresh = Date.now();
       lmsApi
         .course(id)
         .then((data) => {
@@ -484,11 +489,9 @@ export default function CoursePlayer() {
         })
         .catch(() => {});
     };
-    window.addEventListener('focus', refreshTrainingStatus);
     document.addEventListener('visibilitychange', refreshTrainingStatus);
     return () => {
       active = false;
-      window.removeEventListener('focus', refreshTrainingStatus);
       document.removeEventListener('visibilitychange', refreshTrainingStatus);
     };
   }, [id, solvePracticeMode]);

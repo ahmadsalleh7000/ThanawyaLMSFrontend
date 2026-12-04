@@ -133,3 +133,32 @@ test('Arabic mobile quiz finalizes an expired attempt without requiring missing 
     .evaluate((el) => ({ width: el.clientWidth, scroll: el.scrollWidth }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width + 1);
 });
+
+test('coming back to the lesson tab reloads the course at most once in 30 seconds', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await setup(page);
+  let courseLoads = 0;
+  page.on('request', (request) => {
+    if (new globalThis.URL(request.url()).pathname === '/api/courses/python-1') courseLoads += 1;
+  });
+  await page.goto('/course-player/python-1?lesson=lesson-1');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const afterOpen = courseLoads;
+  const comeBack = () =>
+    page.evaluate(() => {
+      window.dispatchEvent(new window.Event('focus'));
+      document.dispatchEvent(new window.Event('visibilitychange'));
+    });
+
+  // Clicking back from an embedded video or switching tabs right away: no reload.
+  await comeBack();
+  await comeBack();
+  await page.waitForTimeout(300);
+  expect(courseLoads).toBe(afterOpen);
+
+  await page.clock.fastForward('00:31');
+  await comeBack();
+  await expect.poll(() => courseLoads).toBe(afterOpen + 1);
+});
