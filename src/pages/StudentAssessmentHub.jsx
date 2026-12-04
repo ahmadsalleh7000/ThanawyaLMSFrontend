@@ -56,7 +56,7 @@ export default function StudentAssessmentHub() {
           ['/my-assessments/assignments', 'assignments', 'book'],
           ['/my-assessments/results', 'results', 'chart'],
         ].map(([to, key, icon]) => (
-          <NavLink key={key} to={to} end aria-label={text[key]}>
+          <NavLink key={key} to={to} end>
             <span className="student-assessment-tab-icon">
               <Icon name={icon} size={19} />
             </span>

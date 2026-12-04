@@ -40,6 +40,14 @@ describe('Calendar', () => {
         titleEn: 'Notice',
       },
       {
+        id: 'unsafe-link',
+        type: 'announcement',
+        date: '2026-10-06T11:00:00.000Z',
+        title: 'رابط',
+        titleEn: 'Script link',
+        url: 'javascript:alert(1)',
+      },
+      {
         id: 'bad-date',
         type: 'lesson',
         date: null,
@@ -67,6 +75,15 @@ describe('Calendar', () => {
     expect(screen.getByRole('link', { name: /Notice/ })).toHaveAttribute(
       'href',
       '/notifications',
+    );
+    // A script URL from the API never becomes a link target.
+    expect(screen.getByRole('link', { name: /Script link/ })).toHaveAttribute(
+      'href',
+      '/notifications',
+    );
+    expect(screen.getByRole('link', { name: /Introduction/ })).toHaveAttribute(
+      'href',
+      '/course-player/1',
     );
     expect(screen.queryByText('Hidden')).not.toBeInTheDocument();
   });

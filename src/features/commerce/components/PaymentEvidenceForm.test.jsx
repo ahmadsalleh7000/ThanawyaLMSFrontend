@@ -48,3 +48,27 @@ test('announces upload progress', () => {
   );
   expect(screen.getByRole('status')).toHaveTextContent('64%');
 });
+
+test('rejects a receipt the server would refuse before uploading it', async () => {
+  const onSubmit = vi.fn();
+  render(
+    <PaymentEvidenceForm
+      language="en"
+      busy={false}
+      submitLabel="Submit for review"
+      onSubmit={onSubmit}
+    />,
+  );
+  await userEvent.type(screen.getByLabelText(/Transaction ID/), 'IPN-2026-100');
+  await userEvent.type(screen.getByLabelText(/Sender phone or account/), '01012345678');
+  fireEvent.change(screen.getByLabelText('Transfer time'), {
+    target: { value: '2026-08-11T12:00' },
+  });
+  // The accept attribute is only a hint; a renamed or dragged file can still arrive.
+  fireEvent.change(screen.getByLabelText(/Receipt image/), {
+    target: { files: [new window.File(['x'], 'receipt.gif', { type: 'image/gif' })] },
+  });
+  await userEvent.click(screen.getByRole('button', { name: 'Submit for review' }));
+  expect(screen.getByRole('alert')).toHaveTextContent('Choose an image (PNG, JPG or WebP) or a PDF.');
+  expect(onSubmit).not.toHaveBeenCalled();
+});

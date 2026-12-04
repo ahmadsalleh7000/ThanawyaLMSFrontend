@@ -423,7 +423,7 @@
   font-size: 0.86rem;
 }
 .student-notification-list time {
-  color: var(--slate-400);
+  color: var(--ui-text-muted);
   font-size: 0.65rem;
 }
 .student-notification-list p {

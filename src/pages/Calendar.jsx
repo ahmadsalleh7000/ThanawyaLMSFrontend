@@ -7,6 +7,8 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
 import { formatLocalizedDate, calendarDay } from '../shared/lib/formatLocale';
 import '../styles/calendar.css';
+import '../styles/pages-art.css';
+import { getSafeHttpUrl } from '../shared/lib/safeUrl';
 
 const isExternalUrl = (url) => /^https?:\/\//i.test(url);
 
@@ -127,7 +129,10 @@ export default function Calendar() {
                     </time>
                   </>
                 );
-                const url = event.url || '/notifications';
+                // Event links come from the API: in-app paths stay in the app; anything else
+                // must be http(s), otherwise fall back to notifications.
+                const raw = event.url || '/notifications';
+                const url = /^\/(?!\/)/.test(raw) ? raw : getSafeHttpUrl(raw) || '/notifications';
                 return event.type === 'live_session' || isExternalUrl(url) ? (
                   <a
                     className={`calendar-event is-${event.type}`}

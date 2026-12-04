@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import Icon from '../../../shared/ui/Icon';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
+// Mirrors the server rule (ManualPaymentController); the server stays the authority.
+const RECEIPT_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 const TRANSACTION_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}._\-/]{3,149}$/u;
 
 export default function PaymentEvidenceForm({
@@ -38,6 +40,14 @@ export default function PaymentEvidenceForm({
         isArabic
           ? 'اكتب رقم عملية صحيحاً من 4 أحرف على الأقل بدون مسافات.'
           : 'Enter a valid transaction ID of at least 4 characters without spaces.',
+      );
+      return;
+    }
+    if (file && !RECEIPT_TYPES.includes(file.type)) {
+      setValidation(
+        isArabic
+          ? 'اختر صورة (PNG أو JPG أو WebP) أو ملف PDF.'
+          : 'Choose an image (PNG, JPG or WebP) or a PDF.',
       );
       return;
     }
@@ -83,7 +93,7 @@ export default function PaymentEvidenceForm({
             type="file"
             name="receipt"
             required
-            accept="image/jpeg,image/png,image/webp,application/pdf"
+            accept={RECEIPT_TYPES.join(',')}
             onChange={(event) => setFile(event.target.files?.[0] || null)}
           />
           <span className="receipt-upload-box">
@@ -91,7 +101,11 @@ export default function PaymentEvidenceForm({
             <span>
               <strong>{file?.name || (isArabic ? 'اختر الإيصال' : 'Choose receipt')}</strong>
               <small>
-                {file ? `${Math.ceil(file.size / 1024)} KB` : 'PNG, JPG, WebP or PDF · 5 MB'}
+                {file
+                  ? `${Math.ceil(file.size / 1024)} KB`
+                  : isArabic
+                    ? 'PNG أو JPG أو WebP أو PDF · حتى 5 ميجابايت'
+                    : 'PNG, JPG, WebP or PDF · up to 5 MB'}
               </small>
             </span>
           </span>

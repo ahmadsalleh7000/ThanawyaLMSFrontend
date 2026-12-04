@@ -3081,7 +3081,7 @@ html[dir='rtl'] .home-page .featured-course-outcome {
     .student-notification-list footer a,
     .student-notification-list footer button
   ) {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 :root[data-theme='dark']

@@ -357,7 +357,7 @@ body.en .course-profile-hero h1 {
   background: var(--ui-surface-muted);
 }
 .course-lesson-number {
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
   font-size: 0.6rem;
   font-weight: 900;
 }
