@@ -7,7 +7,8 @@
   .planner-hero, .calendar-hero, .progress-hero, .parent-hero,
   .parent-detail-hero, .support-hero, .certificate-verify-hero,
   .contact-header, .reviews-header, .onboarding-header,
-  .student-page-header, .support-detail-header
+  .student-page-header, .support-detail-header,
+  :where(.container.page > .section-header:first-child)
 ) {
   --page-header-text: #fff;
   --page-header-muted: #dbeafe;
@@ -59,7 +60,8 @@
   .planner-hero, .calendar-hero, .progress-hero, .parent-hero,
   .parent-detail-hero, .support-hero, .certificate-verify-hero,
   .contact-header, .reviews-header, .onboarding-header,
-  .student-page-header, .support-detail-header
+  .student-page-header, .support-detail-header,
+  :where(.container.page > .section-header:first-child)
 ) {
   background: #252526 !important;
 

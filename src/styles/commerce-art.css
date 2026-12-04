@@ -1,0 +1,275 @@
+/*
+ * Creative layer, stage 4: checkout, payment history, order confirmation, onboarding.
+ * The dark doodle banner itself comes from shared-page-headers.css + doodles.css;
+ * this file lays the pages out and adds the receipt-style cards.
+ */
+
+/* ---------- 1. Banner for pages that open with .section-header ---------- */
+:root:root:root .container.page > .section-header:first-child {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.35rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  /* Wide inline padding keeps the title clear of the corner doodles. */
+  padding: clamp(1.5rem, 3.5vw, 2.6rem) clamp(1.5rem, 5vw, 4.5rem);
+
+  & h1 {
+    margin-top: 0;
+  }
+
+  & p {
+    margin: 0;
+  }
+
+  /* Links and quiet buttons sit on the dark band. */
+  & .checkout-back,
+  & .payment-refresh {
+    color: #fff !important;
+    border-color: rgb(255 255 255 / 22%) !important;
+    background: rgb(255 255 255 / 8%) !important;
+  }
+
+  & .payment-refresh {
+    margin-top: 0.6rem;
+  }
+
+  & .checkout-back {
+    display: inline-flex;
+    margin-bottom: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+/* ---------- 2. Checkout cards: a receipt with a perforated top edge ---------- */
+:root:root:root .checkout-form {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 1rem;
+
+  & > * {
+    margin-block: 0;
+  }
+
+  /* Perforation dots along the top edge. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: radial-gradient(circle at 6px 0, var(--ui-page) 4px, transparent 4.5px) 0 0 / 14px
+      6px repeat-x;
+    pointer-events: none;
+  }
+
+  /* Ink doodles in the free top corner. */
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    width: 120px;
+    height: 70px;
+    background: var(--doodle-ink);
+    mask-image: var(--doodle-braces), var(--doodle-sparkle), var(--doodle-star);
+    mask-repeat: no-repeat;
+    mask-position:
+      100% 0,
+      40% 70%,
+      0 10%;
+    mask-size: 38px, 16px, 24px;
+    pointer-events: none;
+  }
+
+  & h2 {
+    max-width: calc(100% - 130px);
+  }
+
+  & fieldset {
+    margin: 0;
+  }
+}
+
+/* The total gets a gold hand-drawn underline. */
+:root:root:root .checkout-form .order-summary-row {
+  align-items: baseline;
+
+  & strong {
+    position: relative;
+    font-size: 1.15rem;
+  }
+
+  & strong::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.35rem;
+    height: 0.4rem;
+    background: var(--doodle-gold);
+    mask: var(--doodle-squiggle) center / 100% 100% no-repeat;
+  }
+}
+
+/* Payment method tiles: lift on hover, the chosen one gets a gold sparkle. */
+:root:root:root .checkout-form .manual-channel-grid label {
+  position: relative;
+
+  &.selected::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    inset-inline-end: 0.6rem;
+    width: 16px;
+    height: 16px;
+    background: var(--color-accent);
+    mask: var(--doodle-sparkle) center / contain no-repeat;
+  }
+}
+
+/* Subscription checkout: native fields styled like the rest of the site. */
+:root:root:root .checkout-field {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 700;
+
+  & select {
+    min-height: 48px;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--page-radius-tight, 12px);
+    color: var(--ui-text);
+    background: var(--ui-surface);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  & select:focus-visible {
+    border-color: var(--blue-500);
+    outline: 3px solid color-mix(in srgb, var(--blue-500) 18%, transparent);
+  }
+}
+
+:root:root:root .checkout-note {
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--slate-300, #cbd5e1);
+  border-radius: var(--page-radius-tight, 12px);
+  color: var(--ui-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+:root:root:root .checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+
+  & a {
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
+
+:root:root:root .checkout-coverage {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+/* ---------- 3. Order confirmation: success badge with a doodle burst ---------- */
+:root:root:root .order-confirmation-card {
+  /* The green badge replaces the generic status icon. */
+  &::before {
+    content: none !important;
+  }
+
+  & h1 {
+    margin-top: 1rem;
+  }
+}
+
+:root:root:root .order-confirmation-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-inline: auto;
+  color: #fff;
+  border-radius: 50%;
+  background: var(--color-success, #16a34a);
+  outline: 1.5px dashed color-mix(in srgb, var(--color-success, #16a34a) 60%, transparent);
+  outline-offset: 6px;
+
+  position: relative;
+
+  /* Gold sparkles bursting around the badge. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -30px -58px 12px;
+    background: var(--doodle-gold);
+    mask-image:
+      var(--doodle-sparkle), var(--doodle-star), var(--doodle-sparkle), var(--doodle-star);
+    mask-repeat: no-repeat;
+    mask-position:
+      0 20%,
+      100% 10%,
+      96% 88%,
+      4% 92%;
+    mask-size: 18px, 20px, 14px, 14px;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 4. Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root .checkout-form {
+    animation: doodle-rise 0.6s ease-out both;
+  }
+
+  :root:root:root .checkout-form .manual-channel-grid label {
+    transition:
+      translate 0.25s var(--ease-spring),
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      translate: 0 -2px;
+    }
+
+    &.selected .channel-icon {
+      animation: pop-in 0.4s var(--ease-spring) both;
+    }
+
+    &.selected::after {
+      animation: doodle-twinkle 1.6s ease-in-out infinite alternate;
+    }
+  }
+
+  :root:root:root .checkout-form .order-summary-row strong::after {
+    animation: doodle-draw 0.9s 0.4s ease-out both;
+  }
+
+  :root:root:root:dir(rtl) .checkout-form .order-summary-row strong::after {
+    animation-name: doodle-draw-rtl;
+  }
+
+  :root:root:root .order-confirmation-badge {
+    animation: burst-in 0.6s 0.2s var(--ease-spring) both;
+  }
+
+  :root:root:root .order-confirmation-badge::after {
+    animation:
+      burst-in 0.8s 0.45s var(--ease-spring) both,
+      doodle-twinkle 1.8s 1.3s ease-in-out infinite alternate;
+  }
+}

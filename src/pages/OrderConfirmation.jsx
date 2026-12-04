@@ -5,6 +5,7 @@ import { useCommerce } from '../features/commerce';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import { useLearning } from '../features/learning';
+import Icon from '../shared/ui/Icon';
 
 export default function OrderConfirmation() {
   const [params] = useSearchParams();
@@ -40,7 +41,10 @@ export default function OrderConfirmation() {
   const course = getCourseById(order.courseId || order.course_id);
   return (
     <section className="container page">
-      <div className="course-detail-card status-state">
+      <div className="course-detail-card status-state order-confirmation-card">
+        <span className="order-confirmation-badge" aria-hidden="true">
+          <Icon name="check" size={30} />
+        </span>
         <h1>{t('orderConfirmation')}</h1>
         <p>{t('paymentConfirmed')}</p>
         <p>

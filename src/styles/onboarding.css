@@ -184,6 +184,8 @@
 }
 .onboarding-options label,
 .placement-questions label {
+  /* Anchors the visually hidden radio; without it the radios spill past the page edge. */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.6rem;
