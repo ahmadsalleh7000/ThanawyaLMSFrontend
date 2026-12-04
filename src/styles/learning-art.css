@@ -209,6 +209,13 @@
 :root:root .learning-course-complete {
   position: relative;
   isolation: isolate;
+  /* The card is near full width on phones: its doodles (and their burst-in) must stay inside it. */
+  overflow: clip;
+}
+
+/* Beats the shared celebration rule below, which reaches 18px outside. */
+:root:root:root .learning-course-complete::after {
+  inset: 0;
 }
 
 :root:root .learning-celebration > div::before,

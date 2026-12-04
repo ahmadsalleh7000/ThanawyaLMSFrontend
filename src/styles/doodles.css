@@ -405,7 +405,8 @@
     position: relative;
     overflow: hidden;
     transform-origin: left center;
-    animation: progress-grow 0.9s 0.15s var(--ease-spring) both;
+    /* Ease out without overshoot: a springy bar briefly grew past its track (and the page edge). */
+    animation: progress-grow 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   [dir='rtl'] .progress-fill,
