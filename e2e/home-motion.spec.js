@@ -91,8 +91,9 @@ test('enhances course cards inserted by grade filters and preserves navigation',
   await expect(card).toHaveAttribute('data-home-hover', '');
   await expect(card).toHaveAttribute('data-home-reveal', '');
   const home = await page.locator('.home-page').elementHandle();
+  // The hero's second action opens a free lesson (or the catalog when none is available).
   await page.locator('#home .hero-catalog-action').click();
-  await expect(page).toHaveURL(/\/courses$/);
+  await expect(page).toHaveURL(/\/(course-preview\/[\w-]+|courses)$/);
   await expect(page.locator('.home-page')).toHaveCount(0);
   expect(
     await home.evaluate(
@@ -147,8 +148,9 @@ test('keeps navigation and content usable without the Web Animations API', async
   await page.goto('/');
   await expect(page.locator('.home-page')).toHaveAttribute('data-home-motion', 'static');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  // The hero's second action opens a free lesson (or the catalog when none is available).
   await page.locator('#home .hero-catalog-action').click();
-  await expect(page).toHaveURL(/\/courses$/);
+  await expect(page).toHaveURL(/\/(course-preview\/[\w-]+|courses)$/);
 });
 
 test('pauses active effects while the page is hidden and resumes them on return', async ({

@@ -64,7 +64,7 @@ export function AudienceSection() {
   );
 }
 
-export function HomeCallToAction() {
+export function HomeCallToAction({ previewHref = '/courses' }) {
   const { t } = useLanguage();
   return (
     <section id="start" className="home-section home-cta-section home-section-divider" data-reveal>
@@ -73,23 +73,18 @@ export function HomeCallToAction() {
           <GradeLottie tone="section" className="home-cta-lottie home-cta-lottie-start" />
           <GradeLottie tone="community" className="home-cta-lottie home-cta-lottie-end" />
           <div className="home-cta-content">
-            {/* Student testimonial — addresses remaining hesitation instead of repeating hero */}
-            <blockquote className="home-cta-testimonial">
-              <p>{t('studentTestimonial')}</p>
-              <footer>— {t('studentTestimonialAuthor')}</footer>
-            </blockquote>
             <div className="home-cta-copy">
               <span className="section-kicker">{t('yourNextChapter')}</span>
-              <h2>{t('readyToBuildFuture')}</h2>
+              <h2>{t('finalCtaTitle')}</h2>
+              <p>{t('finalCtaText')}</p>
             </div>
           </div>
           <div className="hero-actions">
-            <Link to="/#grades" className="button button-primary">
-              {t('chooseYourGrade')} <Icon name="arrow" size={17} className="directional-icon" />
+            <Link to="/register" className="button button-primary">
+              {t('heroSignUpSubscribe')} <Icon name="arrow" size={17} className="directional-icon" />
             </Link>
-            {/* Changed secondary action from "create account" to "browse free preview" */}
-            <Link to="/courses" className="button button-secondary">
-              <Icon name="play" size={17} /> {t('ctaSecondaryBrowse')}
+            <Link to={previewHref} className="button button-secondary">
+              <Icon name="play" size={17} /> {t('heroWatchFreeLesson')}
             </Link>
           </div>
         </div>

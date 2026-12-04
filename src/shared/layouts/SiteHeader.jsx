@@ -22,10 +22,10 @@ function buildNavigation(t) {
 function buildHomeSectionNavigation(t) {
   return [
     { id: 'home', label: t('homeShortcutOverview') },
+    { id: 'subscription', label: t('homeShortcutPricing') },
     { id: 'grades', label: t('homeShortcutGrades') },
     { id: 'courses', label: t('homeShortcutCourses') },
     { id: 'why-us', label: t('homeShortcutWhy') },
-    { id: 'journey', label: t('homeShortcutJourney') },
     { id: 'audience', label: t('homeShortcutAudience') },
     { id: 'start', label: t('homeShortcutStart') },
   ];
@@ -114,6 +114,11 @@ export default function SiteHeader() {
           {showHomeSections && <GradeLottie tone="violet" className="header-tech-lottie" />}
         </div>
 
+        {!user && (
+          <Link to="/register" className="nav-login-button header-mobile-signup">
+            {t('guestSignUp')}
+          </Link>
+        )}
         <button
           className="mobile-menu-button"
           type="button"
@@ -265,14 +270,24 @@ export default function SiteHeader() {
                 </details>
               </div>
             ) : (
-              <NavLink
-                to="/login"
-                className={({ isActive }) =>
-                  isActive ? 'nav-login-button active' : 'nav-login-button'
-                }
-              >
-                {t('login')} <Icon name="arrow" size={16} />
-              </NavLink>
+              <>
+                {/* Guests: sign-up is the main action, signing in the quiet one. */}
+                <NavLink
+                  to="/login"
+                  className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                >
+                  <Icon name="login" size={15} />
+                  <span>{t('login')}</span>
+                </NavLink>
+                <NavLink
+                  to="/register"
+                  className={({ isActive }) =>
+                    isActive ? 'nav-login-button active' : 'nav-login-button'
+                  }
+                >
+                  {t('guestSignUp')} <Icon name="arrow" size={16} />
+                </NavLink>
+              </>
             )}
           </div>
         </nav>

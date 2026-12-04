@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
 import GradeLottie from './GradeLottie';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
 const pillars = [
   ['whyPracticeTitle', 'whyPracticeDescription', 'code', 'whyPracticeOutcome'],
@@ -10,95 +10,16 @@ const pillars = [
   ['whyProofTitle', 'whyProofDescription', 'award', 'whyProofOutcome'],
 ];
 
-/** Animates a numeric value from 0 to `target` when `active` becomes true. */
-function useCountUp(target, active, duration = 1200) {
-  const [value, setValue] = useState(0);
-  const rafRef = useRef(null);
-
-  useEffect(() => {
-    if (!active || typeof target !== 'number') return;
-
-    // Respect prefers-reduced-motion — skip animation, jump to final value
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setValue(target);
-      return;
-    }
-
-    const start = performance.now();
-    const animate = (now) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // Ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(target * eased));
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(animate);
-      }
-    };
-    rafRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [target, active, duration]);
-
-  return value;
-}
-
-function AnimatedStat({ rawValue, label, icon, active, language }) {
-  const numericValue = typeof rawValue === 'number' ? rawValue : parseFloat(rawValue);
-  const isDecimal = !Number.isInteger(numericValue);
-  const countedValue = useCountUp(isDecimal ? Math.round(numericValue * 10) : numericValue, active);
-  const displayValue =
-    rawValue === '—'
-      ? '—'
-      : isDecimal
-        ? (countedValue / 10).toFixed(1)
-        : countedValue.toLocaleString(language);
-
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>
-        <span className="why-stat-icon" aria-hidden="true">
-          <Icon name={icon} size={14} />
-        </span>
-        {displayValue}
-      </dd>
-    </div>
-  );
-}
-
-export default function WhyAhmedSection({ courses, evidence, showEvidence = true }) {
+export default function WhyAhmedSection({ evidence, showEvidence = true, previewHref = '/courses' }) {
   const { t, language } = useLanguage();
-  const sectionRef = useRef(null);
-  const [hasEntered, setHasEntered] = useState(false);
-
-  // Trigger count-up when the trust bar enters the viewport
-  useEffect(() => {
-    const element = sectionRef.current;
-    if (!element || !('IntersectionObserver' in window)) {
-      setHasEntered(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  const previewCourse = courses.find((course) => course.lessons.some((lesson) => lesson.preview));
-  const previewHref = previewCourse ? `/course-preview/${previewCourse.id}` : '/courses';
+  // Real numbers from the first paint (a count-up started at 0, which is what the pre-rendered
+  // page and fast scrollers saw), and only the ones that have something to show.
   const statistics = [
     { value: evidence.courseEnrollments, label: t('whyCatalogLearners'), icon: 'users' },
-    { value: evidence.averageRating ?? '—', label: t('whyCourseRating'), icon: 'star' },
+    { value: evidence.averageRating, label: t('whyCourseRating'), icon: 'star', decimals: 1 },
     { value: evidence.instructorCount, label: t('whyInstructors'), icon: 'award' },
     { value: evidence.previewCount, label: t('whyFreePreviews'), icon: 'play' },
-  ];
+  ].filter(({ value }) => Number(value) > 0);
 
   return (
     <section
@@ -135,8 +56,8 @@ export default function WhyAhmedSection({ courses, evidence, showEvidence = true
         </div>
 
         {/* Trust bar with count-up animation on viewport entry */}
-        {showEvidence && (
-          <div className="why-trust-bar" aria-label={t('whyEvidenceLabel')} ref={sectionRef}>
+        {showEvidence && statistics.length > 0 && (
+          <div className="why-trust-bar" aria-label={t('whyEvidenceLabel')}>
             <div className="why-trust-intro">
               <Icon name="users" size={20} />
               <span>
@@ -151,15 +72,19 @@ export default function WhyAhmedSection({ courses, evidence, showEvidence = true
               </span>
             </div>
             <dl>
-              {statistics.map(({ value, label, icon }) => (
-                <AnimatedStat
-                  key={label}
-                  rawValue={value}
-                  label={label}
-                  icon={icon}
-                  active={hasEntered}
-                  language={language}
-                />
+              {statistics.map(({ value, label, icon, decimals = 0 }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>
+                    <span className="why-stat-icon" aria-hidden="true">
+                      <Icon name={icon} size={14} />
+                    </span>
+                    {formatLocalizedNumber(Number(value), language, {
+                      minimumFractionDigits: decimals,
+                      maximumFractionDigits: decimals,
+                    })}
+                  </dd>
+                </div>
               ))}
             </dl>
             <div className="why-actions">

@@ -314,6 +314,21 @@
 [dir='rtl'] .nav-login-button .icon {
   transform: rotate(180deg);
 }
+/* Guests on small screens: sign-up stays visible next to the menu button. */
+.header-mobile-signup {
+  display: none;
+}
+@media (max-width: 1120px) {
+  /* More specific than the menu's full-width .nav-login-button rule in pages.css. */
+  .header-inner > .header-mobile-signup {
+    display: inline-flex;
+    flex: none;
+    width: auto;
+    min-height: 40px;
+    margin-inline-start: auto;
+    padding-inline: 0.8rem;
+  }
+}
 .mobile-menu-button {
   display: none;
   width: 44px;

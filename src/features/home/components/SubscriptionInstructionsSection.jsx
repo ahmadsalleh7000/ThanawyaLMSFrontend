@@ -1,32 +1,57 @@
-import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
-import { lmsApi } from '../../../shared/api/lmsApi';
 import Icon from '../../../shared/ui/Icon';
-import GradeLottie from './GradeLottie';
+import { formatCoursePrice } from '../../../shared/lib/formatCurrency';
 import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
-export default function SubscriptionInstructionsSection() {
+/** The year plan's saving against two semester plans, when both exist and it is cheaper. */
+export function yearPlanSaving(plans) {
+  const semester = plans.find((plan) => plan.period === 'semester');
+  const year = plans.find((plan) => plan.period === 'year');
+  const saving = semester && year ? semester.price * 2 - year.price : 0;
+  return saving > 0 ? { planId: year.id, amount: saving } : null;
+}
+
+function PlanCard({ plan, saving }) {
   const { language, t } = useLanguage();
-  const [options, setOptions] = useState(null);
-  const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
+  const isYear = plan.period === 'year';
+  return (
+    <article className={`home-plan-card${saving ? ' is-recommended' : ''}`}>
+      {saving && <span className="home-plan-badge">{t('planBestValue')}</span>}
+      <h3>{language === 'ar' ? plan.nameAr : plan.nameEn}</h3>
+      <p className="home-plan-price">
+        <strong>{formatCoursePrice(plan.price, language)}</strong>
+        <span>{t(isYear ? 'planPerYear' : 'planPerSemester')}</span>
+      </p>
+      {saving && (
+        <p className="home-plan-saving">
+          {t('planSaving').replace('{amount}', formatCoursePrice(saving.amount, language))}
+        </p>
+      )}
+      <ul className="home-plan-features">
+        {[isYear ? 'planFeatureYearLessons' : 'planFeatureSemesterLessons', 'planFeatureProgress'].map(
+          (feature) => (
+            <li key={feature}>
+              <Icon name="check" size={16} />
+              {t(feature)}
+            </li>
+          ),
+        )}
+      </ul>
+      <Link
+        className={`button ${saving ? 'button-primary' : 'button-secondary'} home-plan-action`}
+        to={`/register?plan=${plan.id}`}
+      >
+        {t('planSubscribe')} <Icon name="arrow" size={17} className="directional-icon" />
+      </Link>
+    </article>
+  );
+}
 
-  const loadOptions = useCallback(() => {
-    setStatus('loading');
-    return lmsApi
-      .registrationOptions()
-      .then((data) => {
-        setOptions(data);
-        setStatus('ready');
-      })
-      .catch(() => setStatus('error'));
-  }, []);
+/** Plans with prices, each one a direct way into sign-up, plus the three payment steps. */
+export default function SubscriptionInstructionsSection({ status, options, onRetry }) {
+  const { language, t } = useLanguage();
 
-  useEffect(() => {
-    loadOptions();
-  }, [loadOptions]);
-
-  // Loading skeleton — prevents layout shift and shows progress instead of silent null
   if (status === 'loading') {
     return (
       <section
@@ -44,43 +69,8 @@ export default function SubscriptionInstructionsSection() {
     );
   }
 
-  const optionsUnavailable =
-    status === 'error' || !options?.plans?.length || !options?.paymentMethods?.length;
-
-  if (optionsUnavailable) {
-    return (
-      <section
-        id="subscription"
-        className="home-section subscription-instructions home-section-divider"
-        aria-labelledby="subscription-title"
-      >
-        <div
-          className="semantic-lottie-background subscription-lottie-background"
-          aria-hidden="true"
-        >
-          <GradeLottie tone="trust" className="subscription-lottie subscription-lottie-start" />
-          <GradeLottie tone="journey" className="subscription-lottie subscription-lottie-end" />
-        </div>
-        <div className="container">
-          <header className="home-section-intro">
-            <span className="eyebrow">{t('subscriptionEyebrow')}</span>
-            <h2 id="subscription-title">{t('subscriptionHomeTitle')}</h2>
-          </header>
-          <div className="subscription-fallback" role="alert">
-            <p>{t('homeLoadErrorDescription')}</p>
-            <div className="subscription-fallback-actions">
-              <button type="button" className="button button-primary" onClick={loadOptions}>
-                {t('retry')}
-              </button>
-              <Link className="button button-secondary" to="/subscriptions">
-                {t('subscriptions')}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const plans = options?.plans || [];
+  const saving = yearPlanSaving(plans);
 
   return (
     <section
@@ -88,52 +78,54 @@ export default function SubscriptionInstructionsSection() {
       className="home-section subscription-instructions home-section-divider"
       aria-labelledby="subscription-title"
     >
-      <div className="semantic-lottie-background subscription-lottie-background" aria-hidden="true">
-        <GradeLottie tone="trust" className="subscription-lottie subscription-lottie-start" />
-        <GradeLottie tone="journey" className="subscription-lottie subscription-lottie-end" />
-      </div>
       <div className="container">
         <header className="home-section-intro">
-          <span className="eyebrow">{t('subscriptionEyebrow')}</span>
-          <h2 id="subscription-title">{t('subscriptionHomeTitle')}</h2>
+          <span className="eyebrow">{t('pricingEyebrow')}</span>
+          <h2 id="subscription-title">{t('pricingTitle')}</h2>
+          <p>{t('pricingSubtitle')}</p>
         </header>
-        <div className="subscription-instructions-grid">
-          <div className="subscription-plan-list">
-            {options.plans.map((plan) => (
-              <article key={plan.id}>
-                <Icon name="book" size={19} />
-                <div>
-                  <strong>{language === 'ar' ? plan.nameAr : plan.nameEn}</strong>
-                  <span>
-                    {plan.price.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-EG')}{' '}
-                    {language === 'ar' ? 'ج.م' : plan.currency}
-                  </span>
-                </div>
-              </article>
-            ))}
+        {status === 'error' || !plans.length ? (
+          <div className="subscription-fallback" role="alert">
+            <p>{t('homeLoadErrorDescription')}</p>
+            <div className="subscription-fallback-actions">
+              <button type="button" className="button button-primary" onClick={onRetry}>
+                {t('retry')}
+              </button>
+              <Link className="button button-secondary" to="/subscriptions">
+                {t('subscriptions')}
+              </Link>
+            </div>
           </div>
-          <ol className="subscription-steps">
-            <li>
-              <span>{formatLocalizedNumber(1, language)}</span>
-              {t('subscriptionInstructionOne')}
-            </li>
-            <li>
-              <span>{formatLocalizedNumber(2, language)}</span>
-              {t('subscriptionInstructionTwo')}
-            </li>
-            <li>
-              <span>{formatLocalizedNumber(3, language)}</span>
-              {t('subscriptionInstructionThree').replace(
-                '{hours}',
-                formatLocalizedNumber(options.reviewEtaHours, language),
-              )}
-            </li>
-          </ol>
-          <Link className="button button-primary" to="/register">
-            {t('registerAndSubmitReceipt')}{' '}
-            <Icon name="arrow" size={17} className="directional-icon" />
-          </Link>
-        </div>
+        ) : (
+          <>
+            <div className="home-plan-grid">
+              {plans.map((plan) => (
+                <PlanCard
+                  key={plan.id}
+                  plan={plan}
+                  saving={saving?.planId === plan.id ? saving : null}
+                />
+              ))}
+            </div>
+            <ol className="subscription-steps">
+              <li>
+                <span>{formatLocalizedNumber(1, language)}</span>
+                {t('subscriptionInstructionOne')}
+              </li>
+              <li>
+                <span>{formatLocalizedNumber(2, language)}</span>
+                {t('subscriptionInstructionTwo')}
+              </li>
+              <li>
+                <span>{formatLocalizedNumber(3, language)}</span>
+                {t('subscriptionInstructionThree').replace(
+                  '{hours}',
+                  formatLocalizedNumber(options.reviewEtaHours, language),
+                )}
+              </li>
+            </ol>
+          </>
+        )}
       </div>
     </section>
   );

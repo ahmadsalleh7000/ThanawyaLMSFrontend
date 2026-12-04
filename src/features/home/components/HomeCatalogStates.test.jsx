@@ -5,7 +5,7 @@ import { LanguageProvider } from '../../../i18n/LanguageContext';
 import { lmsApi } from '../../../shared/api/lmsApi';
 import { HomeCatalogState, HomeSkeleton } from './HomeCatalogStates';
 import FeaturedCoursesSection from './FeaturedCoursesSection';
-import SubscriptionInstructionsSection from './SubscriptionInstructionsSection';
+import SubscriptionInstructionsSection, { yearPlanSaving } from './SubscriptionInstructionsSection';
 
 vi.mock('../../../shared/api/lmsApi', () => ({
   lmsApi: { registrationOptions: vi.fn() },
@@ -66,21 +66,52 @@ describe('home catalog states', () => {
     expect(retry).toHaveBeenCalledOnce();
   });
 
-  it('keeps subscription guidance available when registration options fail', async () => {
-    lmsApi.registrationOptions.mockRejectedValue(new Error('Network unavailable'));
-    renderState(<SubscriptionInstructionsSection />);
+  it('keeps subscription guidance available when registration options fail', () => {
+    const retry = vi.fn();
+    renderState(<SubscriptionInstructionsSection status="error" onRetry={retry} />);
 
-    const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Check your connection, then try again.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Check your connection, then try again.');
     expect(
-      screen.getByRole('heading', { name: 'Subscribe with a secure transfer and clear steps.' }),
+      screen.getByRole('heading', { name: 'One subscription. Every lesson of your term.' }),
     ).toBeVisible();
     expect(screen.getByRole('link', { name: 'Subscriptions' })).toHaveAttribute(
       'href',
       '/subscriptions',
     );
-
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
-    await waitFor(() => expect(lmsApi.registrationOptions).toHaveBeenCalledTimes(2));
+    expect(retry).toHaveBeenCalledOnce();
+  });
+
+  it('lets every plan start sign-up and marks the year plan as the better deal', () => {
+    const options = {
+      reviewEtaHours: 24,
+      plans: [
+        { id: 1, period: 'semester', price: 750, currency: 'EGP', nameEn: 'Semester plan' },
+        { id: 2, period: 'year', price: 1300, currency: 'EGP', nameEn: 'Year plan' },
+      ],
+    };
+    renderState(<SubscriptionInstructionsSection status="ready" options={options} />);
+
+    const links = screen.getAllByRole('link', { name: 'Subscribe now' });
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/register?plan=1',
+      '/register?plan=2',
+    ]);
+    const year = screen.getByRole('heading', { name: 'Year plan' }).closest('article');
+    expect(year).toHaveTextContent('Best value');
+    expect(year).toHaveTextContent(/Save EGP\s?200 compared with two semesters/);
+    expect(
+      screen.getByRole('heading', { name: 'Semester plan' }).closest('article'),
+    ).not.toHaveTextContent('Best value');
+  });
+
+  it('claims no saving when the year plan is not cheaper', () => {
+    expect(
+      yearPlanSaving([
+        { id: 1, period: 'semester', price: 600 },
+        { id: 2, period: 'year', price: 1300 },
+      ]),
+    ).toBeNull();
+    expect(yearPlanSaving([{ id: 2, period: 'year', price: 1300 }])).toBeNull();
   });
 });

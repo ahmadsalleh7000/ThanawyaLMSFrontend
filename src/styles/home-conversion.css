@@ -1,0 +1,170 @@
+/* Signed-out home, built for sign-ups: tighter rhythm, visible prices, one clear main action. */
+
+/* Sections sat ~200px apart; keep the doodle rhythm but stop the page feeling empty.
+   Older layers set this spacing with !important through --home-section-space. */
+.home-page.home-conversion {
+  --home-section-space: clamp(2.75rem, 5vw, 4.25rem);
+}
+.home-page.home-conversion > section.home-section,
+.home-page.home-conversion > section.featured-courses-section {
+  padding-block: var(--home-section-space);
+}
+
+/* Hero: the lowest price and the payment methods, right under the two actions. */
+.home-hero-price {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
+  color: var(--ui-text-muted);
+  font-size: 0.9rem;
+}
+.home-hero-price .icon {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--color-primary);
+}
+.home-hero-price > span {
+  display: grid;
+  gap: 0.1rem;
+}
+.home-hero-price small {
+  font-size: 0.82rem;
+}
+.home-hero-price strong {
+  color: var(--ui-text);
+  font-weight: 750;
+}
+
+/* Pricing: plans as cards with their own action, the year plan marked as the better deal. */
+.subscription-instructions .home-section-intro p {
+  max-width: 46rem;
+  margin: 0.6rem 0 0;
+  color: var(--ui-text-muted);
+}
+.home-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 25rem));
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.home-plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  border: 1px solid var(--ui-border);
+  border-radius: 1.25rem;
+  background: var(--ui-surface);
+  box-shadow: 0 14px 34px rgba(15, 30, 70, 0.07);
+}
+.home-plan-card.is-recommended {
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 18px 44px rgba(37, 99, 235, 0.16);
+}
+.home-plan-badge {
+  position: absolute;
+  inset-block-start: -0.8rem;
+  inset-inline-start: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.home-plan-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.home-plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+}
+.home-plan-price strong {
+  color: var(--ui-text);
+  font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+  font-weight: 850;
+  line-height: 1.1;
+}
+.home-plan-price span {
+  color: var(--ui-text-muted);
+  font-size: 0.9rem;
+}
+.home-plan-saving {
+  align-self: flex-start;
+  margin: -0.35rem 0 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  color: var(--color-success);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+.home-plan-features {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+.home-plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.home-plan-features .icon {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--color-success);
+}
+.home-plan-action {
+  justify-content: center;
+  margin-top: auto;
+}
+.subscription-instructions .subscription-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 64rem;
+  margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+}
+.subscription-instructions .subscription-steps li {
+  align-items: flex-start;
+  color: var(--ui-text-muted);
+}
+
+/* Two featured courses no longer leave an empty third column. */
+.home-conversion .featured-course-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 25.5rem));
+  justify-content: center;
+}
+
+/* Closing call to action: heading and one line, no unattributed quote. The card is light now,
+   but its text and second button were still styled for the old dark card (white on white). */
+.home-conversion .home-cta-copy h2 {
+  color: var(--ui-text);
+}
+.home-conversion .home-cta .button {
+  font-size: 0.95rem;
+}
+.home-conversion .home-cta .button-secondary {
+  border-color: var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--color-primary);
+}
+.home-cta-copy p {
+  max-width: 38rem;
+  margin: 0.6rem 0 0;
+  color: var(--ui-text-muted);
+}
+
+@media (max-width: 760px) {
+  .subscription-instructions .subscription-steps {
+    grid-template-columns: 1fr;
+  }
+}

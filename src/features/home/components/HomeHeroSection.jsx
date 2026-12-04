@@ -1,9 +1,8 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
+import { formatCoursePrice } from '../../../shared/lib/formatCurrency';
 import { homeRefinementCopy } from '../i18n/homeRefinementCopy';
-import HeroTypewriter from './HeroTypewriter';
 import '../../../styles/home-hero.css';
 
 const heroCodeSymbols = [
@@ -89,16 +88,11 @@ const heroCodeSymbols = [
   'commit',
 ];
 
-export default function HomeHeroSection() {
+/** The main action is sign-up; a free lesson is the second; the lowest price sits right under both. */
+export default function HomeHeroSection({ plans = [], paymentMethods = [], previewHref = '/courses' }) {
   const { t, language } = useLanguage();
   const text = homeRefinementCopy[language] || homeRefinementCopy.en;
-  const navigate = useNavigate();
-  const [query, setQuery] = useState('');
-  const submitSearch = (event) => {
-    event.preventDefault();
-    const term = query.trim();
-    if (term) navigate(`/search?q=${encodeURIComponent(term.slice(0, 120))}`);
-  };
+  const lowestPrice = plans.length ? Math.min(...plans.map((plan) => plan.price)) : null;
 
   return (
     <section id="home" className="page home-hero-section" aria-labelledby="home-hero-title">
@@ -129,16 +123,39 @@ export default function HomeHeroSection() {
             </h1>
             <p className="learning-hero-positioning">{t('heroPlatformDescription')}</p>
             <p className="learning-hero-description">{t('schoolHeroDescription')}</p>
-            <HeroTypewriter />
 
             <div className="hero-actions learning-hero-actions">
-              <Link to="/#grades" className="button button-primary">
-                <Icon name="book" size={19} /> {t('startLearning')}
+              <Link to="/register" className="button button-primary">
+                {t('heroSignUpSubscribe')}{' '}
+                <Icon name="arrow" size={19} className="directional-icon" />
               </Link>
-              <Link to="/courses" className="button button-secondary hero-catalog-action">
-                {t('browseCourses')}
+              <Link to={previewHref} className="button button-secondary hero-catalog-action">
+                <Icon name="play" size={18} /> {t('heroWatchFreeLesson')}
               </Link>
             </div>
+            {lowestPrice !== null && (
+              <p className="home-hero-price">
+                <Icon name="wallet" size={16} />
+                <span>
+                  <strong>
+                    {t('heroPriceAnchor').replace(
+                      '{price}',
+                      formatCoursePrice(lowestPrice, language),
+                    )}
+                  </strong>
+                  {paymentMethods.length > 0 && (
+                    <small>
+                      {t('heroPaymentMethods').replace(
+                        '{methods}',
+                        paymentMethods
+                          .map((method) => method.label)
+                          .join(language === 'ar' ? '، ' : ', '),
+                      )}
+                    </small>
+                  )}
+                </span>
+              </p>
+            )}
             <ul className="home-hero-assurances" aria-label={text.benefitsLabel}>
               {text.benefits.map((benefit) => (
                 <li key={benefit}>
@@ -177,27 +194,6 @@ export default function HomeHeroSection() {
           </figure>
         </div>
 
-        <div className="home-hero-discovery">
-          <label className="home-hero-search-label" htmlFor="home-course-search">
-            {text.searchHint}
-          </label>
-          <form className="learning-hero-search" role="search" onSubmit={submitSearch}>
-            <Icon name="search" size={20} />
-            <input
-              id="home-course-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t('searchCourseSkill')}
-              enterKeyHint="search"
-              maxLength={120}
-              required
-            />
-            <button className="button button-secondary" type="submit">
-              {text.searchAction}
-            </button>
-          </form>
-        </div>
       </div>
     </section>
   );

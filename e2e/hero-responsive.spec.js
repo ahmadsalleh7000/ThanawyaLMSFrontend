@@ -44,7 +44,6 @@ for (const language of ['en', 'ar']) {
           const heading = document.querySelector('#home-hero-title');
           const lead = heading.querySelector('.hero-title-lead');
           const accent = heading.querySelector('.hero-title-accent');
-          const search = document.querySelector('.learning-hero-search');
           const actions = document.querySelector('.learning-hero-actions');
           const copy = document.querySelector('.home-hero-copy');
           const caption = document.querySelector('.home-hero-caption');
@@ -61,12 +60,10 @@ for (const language of ['en', 'ar']) {
             hero: rect(hero),
             content: rect(content),
             visual: rect(visual),
-            search: rect(search),
             actions: rect(actions),
             copy: rect(copy),
             columns: getComputedStyle(content).gridTemplateColumns.split(' ').map(parseFloat),
             caption: rect(caption),
-            inputFontSize: parseFloat(getComputedStyle(search.querySelector('input')).fontSize),
             illustration: rect(illustration),
             imageLoaded: illustration.complete && illustration.naturalWidth === 960,
             direction: document.documentElement.dir,
@@ -88,8 +85,6 @@ for (const language of ['en', 'ar']) {
         expect(layout.illustration.height).toBeLessThanOrEqual(width <= 600 ? 441 : 650);
         expect(layout.direction).toBe(language === 'ar' ? 'rtl' : 'ltr');
         expect(layout.theme).toBe(theme);
-        expect(layout.inputFontSize).toBeGreaterThanOrEqual(16);
-        expect(layout.search.y).toBeGreaterThan(layout.content.bottom);
         expect(layout.caption.bottom).toBeLessThanOrEqual(layout.visual.bottom);
         expect(layout.caption.left).toBeGreaterThanOrEqual(layout.visual.left);
         expect(layout.caption.right).toBeLessThanOrEqual(layout.visual.right);
@@ -103,8 +98,8 @@ for (const language of ['en', 'ar']) {
               : layout.copy.right <= layout.visual.left,
           ).toBe(true);
         } else {
+          // Sign-up and the free lesson are visible without scrolling on phones.
           expect(layout.actions.bottom).toBeLessThanOrEqual(height);
-          expect(layout.actions.bottom).toBeLessThan(layout.search.y);
           expect(layout.copy.bottom).toBeLessThan(layout.visual.y);
         }
       }
