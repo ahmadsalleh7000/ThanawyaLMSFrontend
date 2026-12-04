@@ -162,7 +162,9 @@ export default function SiteHeader() {
                     </span>
                     <span className="nav-user-copy">
                       <strong>{user.name}</strong>
-                      <small>{t(user.role === 'parent' ? 'parent' : 'student')}</small>
+                      <small>
+                        {t({ parent: 'parent', teacher: 'instructor' }[user.role] || 'student')}
+                      </small>
                     </span>
                     <span className="nav-user-chevron" aria-hidden="true">
                       ⌄

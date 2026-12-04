@@ -1,0 +1,410 @@
+/*
+ * Creative layer, stage 6: remaining pages — 404, contact/reviews banner,
+ * reset password, email verification, calendar empty state.
+ */
+
+/* ---------- 1. Contact and reviews: the banner spans the page ---------- */
+:root:root:root:root:root :is(.contact-page > .contact-header, .reviews-page > .reviews-header) {
+  justify-self: stretch;
+  max-width: none;
+  justify-items: center;
+  align-content: center;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem) clamp(1.5rem, 5vw, 4.5rem);
+
+  & h1 {
+    margin-inline: auto;
+  }
+
+  & > span {
+    color: #93c5fd;
+  }
+}
+
+/* ---------- 2. Reset password and email verification cards ---------- */
+:root:root:root .auth-page > .auth-card:not(.login-card) {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    width: 96px;
+    height: 64px;
+    background: var(--doodle-ink);
+    mask-image: var(--doodle-loop), var(--doodle-sparkle), var(--doodle-star);
+    mask-repeat: no-repeat;
+    mask-position:
+      100% 0,
+      30% 80%,
+      0 0;
+    mask-size: 40px, 14px, 20px;
+    pointer-events: none;
+  }
+
+  & h1 {
+    position: relative;
+    width: fit-content;
+    margin-bottom: 0.7em;
+  }
+
+  & h1::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -0.4em;
+    width: 70%;
+    height: 0.35em;
+    background: var(--doodle-gold);
+    mask: var(--doodle-squiggle) center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 3. Calendar empty state ---------- */
+:root:root:root .calendar-empty {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    z-index: -1;
+    background: var(--doodle-ink);
+    mask-image:
+      var(--doodle-pencil), var(--doodle-sparkle), var(--doodle-squiggle), var(--doodle-star);
+    mask-repeat: no-repeat;
+    mask-position:
+      100% 0,
+      93% 16%,
+      0 100%,
+      4% 8%;
+    mask-size:
+      34px,
+      14px,
+      90px 12px,
+      22px;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 4. 404: a hand-drawn "404" with a lost-pencil scene ---------- */
+:root:root:root .not-found-page {
+  display: grid;
+  min-height: calc(100dvh - 260px);
+  place-items: center;
+}
+
+:root:root:root .not-found-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(100%, 640px);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  border: 1px dashed color-mix(in srgb, var(--color-primary) 25%, transparent);
+  border-radius: 24px;
+  background: var(--ui-surface);
+  text-align: center;
+
+  /* Scattered doodles around the card. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    z-index: -1;
+    background: var(--doodle-ink);
+    mask-image:
+      var(--doodle-pencil), var(--doodle-braces), var(--doodle-star), var(--doodle-arrow),
+      var(--doodle-sparkle), var(--doodle-squiggle);
+    mask-repeat: no-repeat;
+    mask-position:
+      96% 6%,
+      4% 10%,
+      12% 92%,
+      90% 88%,
+      78% 28%,
+      50% 100%;
+    mask-size:
+      38px,
+      36px,
+      22px,
+      44px,
+      14px,
+      110px 14px;
+    pointer-events: none;
+  }
+
+  & h1 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  }
+}
+
+:root:root:root .not-found-art {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  color: var(--color-primary);
+  font-size: clamp(4.5rem, 14vw, 7.5rem);
+  font-weight: 900;
+  line-height: 1;
+  direction: ltr;
+
+  /* The zero is a gold hand-drawn loop with a sparkle. */
+  & .not-found-zero {
+    position: relative;
+    display: inline-block;
+    width: 0.78em;
+    height: 0.9em;
+    color: transparent;
+    background: var(--color-accent);
+    mask: var(--doodle-loop) center / contain no-repeat;
+  }
+}
+
+:root:root:root .not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ---------- 5. Parent area ---------- */
+/* Banner stats were dark text on the dark banner. */
+:root:root:root:root:root .parent-hero-stats > span {
+  background: rgb(255 255 255 / 8%);
+
+  /* !important: an older hero rule forces strong text dark. */
+  & strong {
+    color: #fff !important;
+  }
+
+  & small {
+    color: #bfdbfe;
+  }
+
+  &.is-attention strong {
+    color: #fcd34d !important;
+  }
+}
+
+/* The insight note is a white card inside the banner: keep its text dark.
+   A fixed colour, because the banner redefines the text-colour variables. */
+:root:root:root:root:root .parent-detail-hero .parent-insight p {
+  color: #334155 !important;
+}
+
+/* Notifications summary was unstyled text under the student cards. */
+:root:root:root .parent-notifications-summary {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 18px;
+  background: var(--ui-surface);
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0.9rem;
+    inset-inline-end: 1rem;
+    width: 28px;
+    height: 28px;
+    background: var(--doodle-ink);
+    mask: var(--doodle-bulb) center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  & h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  & p {
+    margin: 0;
+    color: var(--ui-text-muted);
+    font-size: 0.86rem;
+  }
+
+  & ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+  }
+}
+
+/* ---------- 6. Teacher area ---------- */
+:root:root:root:root:root .teacher-dashboard-header {
+  align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem) clamp(1.5rem, 5vw, 4.5rem);
+  border-bottom: 0;
+
+  & .eyebrow {
+    color: #bfdbfe;
+    border-color: rgb(255 255 255 / 20%);
+    background: rgb(255 255 255 / 8%);
+  }
+
+  /* The big decorative book icon competes with the doodles; tone it down. */
+  & > svg {
+    color: rgb(255 255 255 / 35%);
+  }
+
+  & .teacher-course-status {
+    padding: 0.35rem 0.85rem;
+    color: #fff;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 8%);
+  }
+}
+
+:root:root:root .teacher-course-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    width: 90px;
+    height: 56px;
+    background: var(--doodle-ink);
+    mask-image: var(--doodle-code), var(--doodle-sparkle), var(--doodle-pencil);
+    mask-repeat: no-repeat;
+    mask-position:
+      100% 0,
+      40% 90%,
+      0 20%;
+    mask-size: 34px, 13px, 26px;
+    pointer-events: none;
+  }
+
+  & .teacher-course-status {
+    display: inline-flex;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    color: var(--color-success);
+    background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  }
+}
+
+:root:root:root .teacher-workspace-section {
+  border-radius: 18px;
+
+  /* Section counts become small pills. */
+  & .teacher-workspace-section-heading > span {
+    min-width: 2rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  & .teacher-workspace-section-heading h2 {
+    position: relative;
+    width: fit-content;
+  }
+
+  & .teacher-workspace-section-heading h2::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -0.35rem;
+    width: 60%;
+    height: 0.4rem;
+    background: var(--doodle-gold);
+    mask: var(--doodle-squiggle) center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* Lesson rows: the book icon sits in a soft tile. */
+:root:root:root .teacher-lesson-row > svg {
+  box-sizing: content-box;
+  padding: 0.5rem;
+  border-radius: 10px;
+  background: var(--color-primary-light);
+}
+
+/* ---------- 7. Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:root .not-found-art .not-found-zero {
+    animation: not-found-spin 6s ease-in-out infinite;
+  }
+
+  :root:root:root .not-found-art > span:not(.not-found-zero) {
+    animation: doodle-rise 0.6s var(--ease-spring) both;
+  }
+
+  :root:root:root .not-found-art > span:last-child {
+    animation-delay: 0.12s;
+  }
+
+  :root:root:root .teacher-course-card {
+    transition:
+      translate 0.25s var(--ease-spring),
+      box-shadow 0.2s ease;
+
+    &:hover {
+      translate: 0 -3px;
+      box-shadow: 0 14px 30px color-mix(in srgb, var(--color-primary) 10%, transparent);
+    }
+  }
+
+  :root:root:root .teacher-workspace-section {
+    animation: doodle-rise 0.5s ease-out both;
+  }
+
+  :root:root:root .not-found-card::before {
+    animation: doodle-drift 9s ease-in-out infinite alternate;
+  }
+
+  :root:root:root .auth-page > .auth-card:not(.login-card) h1::after {
+    animation: doodle-draw 0.9s 0.3s ease-out both;
+  }
+
+  :root:root:root:dir(rtl) .auth-page > .auth-card:not(.login-card) h1::after {
+    animation-name: doodle-draw-rtl;
+  }
+}
+
+@keyframes not-found-spin {
+  0%,
+  70%,
+  100% {
+    rotate: 0deg;
+  }
+
+  80% {
+    rotate: -12deg;
+  }
+
+  90% {
+    rotate: 8deg;
+  }
+}

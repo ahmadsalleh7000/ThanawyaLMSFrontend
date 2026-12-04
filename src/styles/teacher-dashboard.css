@@ -1,4 +1,9 @@
 .teacher-dashboard {
+  /* These names were never defined in tokens.css; map them to the real tokens. */
+  --accent: var(--color-primary);
+  --accent-soft: var(--color-primary-light);
+  --border-color: var(--ui-border);
+  --text-muted: var(--ui-text-muted);
   padding-block: 2.5rem 4rem;
 }
 

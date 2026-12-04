@@ -9,7 +9,8 @@
   .contact-header, .reviews-header, .onboarding-header,
   .student-page-header, .support-detail-header,
   :where(.container.page > .section-header:first-child),
-  .profile-header
+  .profile-header,
+  .teacher-dashboard-header
 ) {
   --page-header-text: #fff;
   --page-header-muted: #dbeafe;
@@ -63,7 +64,8 @@
   .contact-header, .reviews-header, .onboarding-header,
   .student-page-header, .support-detail-header,
   :where(.container.page > .section-header:first-child),
-  .profile-header
+  .profile-header,
+  .teacher-dashboard-header
 ) {
   background: #252526 !important;
 

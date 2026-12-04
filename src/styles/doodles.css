@@ -34,7 +34,8 @@
     .student-page-header,
     .support-detail-header,
     :where(.container.page > .section-header:first-child),
-    .profile-header
+    .profile-header,
+    .teacher-dashboard-header
   ) {
   overflow: hidden;
 
@@ -331,7 +332,8 @@
       .student-page-header,
       .support-detail-header,
       :where(.container.page > .section-header:first-child),
-      .profile-header
+      .profile-header,
+      .teacher-dashboard-header
     ) {
     &::after {
       animation: doodle-drift 11s ease-in-out infinite alternate;
