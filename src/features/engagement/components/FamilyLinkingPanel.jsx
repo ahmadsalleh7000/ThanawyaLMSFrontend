@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import { getApiError } from '../../../shared/api/client';
 import { lmsApi } from '../../../shared/api/lmsApi';
@@ -45,6 +45,20 @@ export default function FamilyLinkingPanel({ role, onLinked }) {
   useEffect(() => {
     load();
   }, [load]);
+  // The child approves on their own phone. Until they answer, check every 15 seconds, then
+  // refresh the parent's dashboard (linked children only load at sign-in).
+  const waitingForStudent =
+    role === 'parent' && items.some((item) => item.kind === 'link' && item.status === 'pending');
+  const wasWaiting = useRef(false);
+  useEffect(() => {
+    if (wasWaiting.current && !waitingForStudent) onLinked?.();
+    wasWaiting.current = waitingForStudent;
+    if (!waitingForStudent) return undefined;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') load();
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [waitingForStudent, load, onLinked]);
   const act = async (action) => {
     setState({ busy: true, message: '', error: '' });
     try {

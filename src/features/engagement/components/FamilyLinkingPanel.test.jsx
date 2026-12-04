@@ -98,4 +98,34 @@ describe('family linking panel', () => {
     await waitFor(() => expect(lmsApi.decideGuardianInvitation).toHaveBeenCalledWith(17, 'accept'));
     expect(await screen.findByText('The family link status was updated.')).toBeVisible();
   });
+
+  it('refreshes the parent dashboard once the child approves a pending link', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const link = {
+      id: 5,
+      status: 'pending',
+      student: { id: 9, name: 'Mona', email: 'mona@example.test' },
+    };
+    lmsApi.parentLinkRequests
+      .mockResolvedValueOnce([link])
+      .mockResolvedValueOnce([link])
+      .mockResolvedValue([{ ...link, status: 'accepted' }]);
+    const onLinked = vi.fn();
+    render(
+      <LanguageProvider>
+        <FamilyLinkingPanel role="parent" onLinked={onLinked} />
+      </LanguageProvider>,
+    );
+    await waitFor(() => expect(lmsApi.parentLinkRequests).toHaveBeenCalledTimes(1));
+
+    await vi.advanceTimersByTimeAsync(15000);
+    expect(onLinked).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(15000);
+    await waitFor(() => expect(onLinked).toHaveBeenCalledTimes(1));
+
+    // Nothing pending any more: no further checks.
+    await vi.advanceTimersByTimeAsync(60000);
+    expect(lmsApi.parentLinkRequests).toHaveBeenCalledTimes(3);
+    vi.useRealTimers();
+  });
 });
