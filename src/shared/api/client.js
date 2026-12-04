@@ -1,6 +1,12 @@
 import axios from 'axios';
 
 const TOKEN_KEY = 'lms_access_token';
+const SESSION_HINT_KEY = 'lms_signed_in';
+
+// Cookie mode (VITE_AUTH_MODE=cookie, backend SANCTUM_SPA_COOKIES=true): Laravel keeps the
+// session in an HTTP-only cookie and checks a CSRF token, so no token is readable by scripts.
+// Requires the site and the API to be the same site (e.g. www.example.com + api.example.com).
+export const usesCookieAuth = import.meta.env.VITE_AUTH_MODE === 'cookie';
 
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
@@ -8,7 +14,18 @@ export const apiClient = axios.create({
   // prevent the browser from adding the boundary required for receipt uploads.
   headers: { Accept: 'application/json' },
   timeout: 15000,
+  withCredentials: usesCookieAuth,
+  withXSRFToken: usesCookieAuth,
 });
+
+const apiOrigin = () =>
+  new globalThis.URL(apiClient.defaults.baseURL, window.location.origin).origin;
+const hasCsrfCookie = () => document.cookie.split('; ').some((c) => c.startsWith('XSRF-TOKEN='));
+
+/** Sanctum sets the XSRF-TOKEN cookie that axios echoes back as the X-XSRF-TOKEN header. */
+export function ensureCsrfCookie() {
+  return apiClient.get('/sanctum/csrf-cookie', { baseURL: apiOrigin() });
+}
 
 export function resolveApiUrl(value) {
   if (!value) return null;
@@ -34,8 +51,12 @@ export function resolveApiUrl(value) {
   }
 }
 
-apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem(TOKEN_KEY);
+apiClient.interceptors.request.use(async (config) => {
+  const method = (config.method || 'get').toLowerCase();
+  if (usesCookieAuth && !['get', 'head', 'options'].includes(method) && !hasCsrfCookie()) {
+    await ensureCsrfCookie();
+  }
+  const token = usesCookieAuth ? null : localStorage.getItem(TOKEN_KEY);
   if (token) config.headers.Authorization = `Bearer ${token}`;
   const language = localStorage.getItem('language') || document.documentElement.lang;
   if (language) config.headers['Accept-Language'] = language;
@@ -44,18 +65,35 @@ apiClient.interceptors.request.use((config) => {
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response?.status === 401 && localStorage.getItem(TOKEN_KEY)) {
-      localStorage.removeItem(TOKEN_KEY);
+  async (error) => {
+    const { config, response } = error;
+    // An expired CSRF token: fetch a fresh one and retry once.
+    if (usesCookieAuth && response?.status === 419 && config && !config.csrfRetried) {
+      await ensureCsrfCookie();
+      return apiClient({ ...config, csrfRetried: true });
+    }
+    if (response?.status === 401 && hasStoredSession()) {
+      clearSession();
       window.dispatchEvent(new window.CustomEvent('lms:session-expired'));
     }
     return Promise.reject(error);
   },
 );
 
-export function storeAccessToken(token) {
-  if (token) localStorage.setItem(TOKEN_KEY, token);
-  else localStorage.removeItem(TOKEN_KEY);
+/** Remembers a sign-in: the token in token mode, only a non-secret hint in cookie mode. */
+export function storeSession(token) {
+  if (usesCookieAuth) localStorage.setItem(SESSION_HINT_KEY, '1');
+  else if (token) localStorage.setItem(TOKEN_KEY, token);
+}
+
+export function clearSession() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(SESSION_HINT_KEY);
+}
+
+/** Whether to ask the API who is signed in (avoids a /me call for anonymous visitors). */
+export function hasStoredSession() {
+  return Boolean(localStorage.getItem(usesCookieAuth ? SESSION_HINT_KEY : TOKEN_KEY));
 }
 
 export function getApiError(error) {

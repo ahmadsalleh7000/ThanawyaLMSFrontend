@@ -15,6 +15,8 @@ const backendEnvironment = [
   'MAIL_MAILER=array',
   'PAYMENT_PROVIDER=manual_transfer',
   'INSTAPAY_DESTINATION=phase1@instapay',
+  // Pinned to token auth (the production default) regardless of local .env files.
+  'SANCTUM_SPA_COOKIES=false',
 ].join(' ');
 
 export default defineConfig({
@@ -28,6 +30,13 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4174',
     channel: 'chrome',
     trace: 'retain-on-failure',
+    // The app defaults to Arabic; these journeys are written against English copy.
+    storageState: {
+      cookies: [],
+      origins: [
+        { origin: 'http://127.0.0.1:4174', localStorage: [{ name: 'language', value: 'en' }] },
+      ],
+    },
   },
   webServer: [
     {
@@ -39,7 +48,7 @@ export default defineConfig({
     },
     {
       command:
-        'VITE_API_URL=http://127.0.0.1:8002/api VITE_USE_MOCK_API=false npm run dev -- --host 127.0.0.1 --port 4174',
+        'VITE_API_URL=http://127.0.0.1:8002/api VITE_USE_MOCK_API=false VITE_AUTH_MODE=token npm run dev -- --host 127.0.0.1 --port 4174',
       url: 'http://127.0.0.1:4174',
       reuseExistingServer: false,
       timeout: 120_000,

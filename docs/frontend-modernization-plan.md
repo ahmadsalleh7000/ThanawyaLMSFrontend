@@ -169,7 +169,7 @@ Verify: `npx playwright test`, `npx vitest run`, `npm run lint`, `npm run check:
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | Total JS/CSS budgets                                        | All lazy chunks together exceed budgets set in September; growth came from the assessment hub, guided tour, offline and teaching features | Re-baseline deliberately or trim; initial budgets are the user-facing ones  |
 | `accessibility-performance.spec.js` lottie count (10 vs 11) | Pre-existing, fails with all art layers disabled                                                                                          | Confirm intended count with the home owner                                  |
-| Bearer token in localStorage                                | Sanctum personal tokens; frontend-only change would break sessions                                                                        | Backend: move to HTTP-only same-site cookie auth (coordinated change)       |
+| Cookie auth in production                                   | Built and verified locally; production still on tokens until the API shares the site's domain                                             | Follow the switch-over checklist in step 6                                  |
 | Screen-reader device pass                                   | Not available in this environment                                                                                                         | Run NVDA/TalkBack/VoiceOver on login, registration, course player, checkout |
 
 ### Step 3 (2026-12-04): initial CSS budget
@@ -183,3 +183,43 @@ Local `backend/.env` set to `APP_ENV=local` (git-ignored file; backup kept outsi
 ### Step 5 (2026-12-04): admin payment-review queue on phones (backend)
 
 Backend commit: `resources/views/admin/payment-reviews/index.blade.php` and `public/css/admin.css`. At ≤ 700 px, each transfer is a card with labelled values (`data-label`) and a full-width review button, and the four status counters form a 2×2 grid. The table has a screen-reader caption. Relative times use `dir="auto"`, so "3 weeks ago" no longer reads "weeks ago 3" in RTL. Desktop table unchanged. Verified at 390 and 1440 px (no overflow). Backend `AdminPortalTest` + `ManualPaymentWorkflowTest`: 77 tests pass.
+
+### Step 6 (2026-12-04): cookie sign-in behind a switch
+
+**Design.** Two modes, chosen by configuration:
+
+- Token mode is the default, unchanged, and used by the mobile app.
+- Cookie mode is on when the backend has `SANCTUM_SPA_COOKIES=true` and the frontend is built with `VITE_AUTH_MODE=cookie`.
+  - Sanctum's `statefulApi()` gives requests from listed origins a Laravel session (HTTP-only cookie) and CSRF checks.
+  - Login and guardian activation return `token: null`, so the browser never holds a readable token.
+
+Backend: `App\Services\ApiSessionService` handles sign-in, sign-out, "sign out other devices" (password change) and "sign out everywhere" (deactivation, password reset), for tokens _and_ database sessions. Previously only tokens were revoked. With the switch off, `sanctum.stateful` is empty, so nothing changes for existing clients.
+
+Frontend (`shared/api/client.js`): in cookie mode axios sends credentials and the XSRF header, fetches `/sanctum/csrf-cookie` before the first write, and retries once on 419. It keeps only a non-secret "signed in" hint, so anonymous visitors don't call `/me`. `AuthContext` uses `storeSession` / `clearSession` / `hasStoredSession`.
+
+**Verified.**
+
+- Backend `SpaCookieAuthTest`: session login, `/me`, logout, token clients unchanged, off by default, sign out everywhere.
+- Full backend suite: 467 / 468. The remaining failure is the existing `ObservabilityTest`, caused by the stale local route cache (it fails on the original code too).
+- Frontend `client.cookieAuth.test.js`.
+- Real browser journey on the local servers in cookie mode:
+  - No `/me` call for anonymous visitors.
+  - Login through the form; no token in storage; `tibyan-session` cookie is HttpOnly + SameSite=Lax.
+  - Dashboard loads and survives a reload; logout gives 401 on `/me`.
+- Real-Laravel integration suite pinned to token mode: 13 / 13. It surfaced two redesign bugs, now fixed: course-complete doodles overflowing on phones, and an overshooting progress animation.
+- Mock E2E pinned to token mode.
+
+Local environment now runs cookie mode: backend `.env` has `SANCTUM_SPA_COOKIES=true`; frontend `.env.local` has `VITE_AUTH_MODE=cookie` and `VITE_API_URL=http://localhost:8000/api`. The API URL uses `localhost` rather than `127.0.0.1`, because those are different sites to the browser.
+
+**Production switch-over checklist** (only when the API moves to a subdomain of the site, e.g. `api.tibyan.com` + `www.tibyan.com`):
+
+1. Backend `.env`:
+   - `SANCTUM_SPA_COOKIES=true`
+   - `SANCTUM_STATEFUL_DOMAINS=www.tibyan.com`
+   - `SESSION_DOMAIN=.tibyan.com` (so the site can read `XSRF-TOKEN`)
+   - `SESSION_SECURE_COOKIE=true`, `SESSION_SAME_SITE=lax`, `SESSION_DRIVER=database`
+   - `FRONTEND_URL=https://www.tibyan.com` (CORS with credentials)
+2. Run `php artisan config:cache`.
+3. Rebuild the frontend with `VITE_AUTH_MODE=cookie` and `VITE_API_URL=https://api.tibyan.com/api`.
+4. Users with an old token in localStorage are simply asked to sign in again (the token is ignored in cookie mode). Their old tokens stay valid for mobile-style use until `SANCTUM_EXPIRATION`. Optionally prune them with `php artisan sanctum:prune-expired`.
+5. Smoke test: login, reload, a write such as a support message, logout, and the admin portal.

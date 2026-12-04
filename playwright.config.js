@@ -16,7 +16,8 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: 'VITE_USE_MOCK_API=true npm run dev -- --host 127.0.0.1 --port 4173',
+    // Token auth (the production default); local .env files may enable cookie mode.
+    command: 'VITE_USE_MOCK_API=true VITE_AUTH_MODE=token npm run dev -- --host 127.0.0.1 --port 4173',
     port: 4173,
     reuseExistingServer: true,
   },

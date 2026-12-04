@@ -1,6 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { lmsApi } from '../../../shared/api/lmsApi';
-import { getApiError, storeAccessToken } from '../../../shared/api/client';
+import {
+  clearSession,
+  getApiError,
+  hasStoredSession,
+  storeSession,
+} from '../../../shared/api/client';
 import { isDemoMode } from '../../../shared/api/repository';
 
 const AuthContext = createContext(null);
@@ -16,9 +21,9 @@ export function AuthProvider({ children }) {
         if (isDemoMode) {
           const saved = localStorage.getItem(DEMO_USER_KEY);
           setUser(saved ? JSON.parse(saved) : null);
-        } else if (localStorage.getItem('lms_access_token')) setUser(await lmsApi.me());
+        } else if (hasStoredSession()) setUser(await lmsApi.me());
       } catch (error) {
-        if (error.response?.status === 401) storeAccessToken(null);
+        if (error.response?.status === 401) clearSession();
       } finally {
         setStatus('ready');
       }
@@ -39,7 +44,7 @@ export function AuthProvider({ children }) {
           token: 'demo-token',
         };
       } else result = await lmsApi.login({ email, password });
-      storeAccessToken(result.token);
+      storeSession(result.token);
       setUser(result.user);
       if (isDemoMode) localStorage.setItem(DEMO_USER_KEY, JSON.stringify(result.user));
       return result.user;
@@ -60,7 +65,7 @@ export function AuthProvider({ children }) {
   const activateGuardian = useCallback(async (token, details) => {
     try {
       const result = await lmsApi.activateGuardianInvitation(token, details);
-      storeAccessToken(result.token);
+      storeSession(result.token);
       setUser(result.user);
       return result.user;
     } catch (e) {
@@ -73,7 +78,7 @@ export function AuthProvider({ children }) {
     try {
       if (!isDemoMode) await lmsApi.logout();
     } finally {
-      storeAccessToken(null);
+      clearSession();
       localStorage.removeItem(DEMO_USER_KEY);
       setUser(null);
     }
