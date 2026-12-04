@@ -2,6 +2,8 @@ import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { lmsApi } from '../shared/api/lmsApi';
+import { useCommerce } from '../features/commerce';
+import { useLearning } from '../features/learning';
 import { getApiError } from '../shared/api/client';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
@@ -13,6 +15,9 @@ import '../styles/commerce-art.css';
 export default function SubscriptionCheckout() {
   const { planId } = useParams();
   const { language, t } = useLanguage();
+  // Track the renewal like any order: payment history, the approval check, and course access.
+  const { reload: reloadOrders } = useCommerce();
+  const { reload: reloadLearning } = useLearning();
   const ar = language === 'ar';
   const loader = useCallback(() => lmsApi.registrationOptions(), []);
   const { status, data, error, reload } = useAsyncResource(loader);
@@ -45,7 +50,11 @@ export default function SubscriptionCheckout() {
         payment_method: channel,
       });
       setSession(result);
-      if (result.status === 'completed') setSubmitted(true);
+      if (result.status === 'completed') {
+        setSubmitted(true);
+        reloadLearning({ quiet: true });
+        reloadOrders({ quiet: true });
+      }
     } catch (failure) {
       setActionError(getApiError(failure));
     } finally {
@@ -63,6 +72,7 @@ export default function SubscriptionCheckout() {
         if (event.total) setProgress(Math.round((event.loaded / event.total) * 100));
       });
       setSubmitted(true);
+      reloadOrders({ quiet: true });
     } catch (failure) {
       setActionError(getApiError(failure));
     } finally {
