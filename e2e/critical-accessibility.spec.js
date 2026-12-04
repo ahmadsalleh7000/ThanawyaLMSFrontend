@@ -126,6 +126,10 @@ test('critical route keyboard focus remains visible', async ({ page }) => {
   const checkFocus = async (route) => {
     await page.goto(route);
     await expect(page.locator('#main-content')).toBeVisible();
+    await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+    // Registration deliberately lands focus on the current step heading. Wait
+    // for that landing before testing the next keyboard-focusable control.
+    if (route === '/register') await expect(page.locator('#registration-form-title')).toBeFocused();
     await page.keyboard.press('Tab');
     const focused = page.locator(':focus');
     await expect(focused, `${route} receives keyboard focus`).toHaveCount(1);

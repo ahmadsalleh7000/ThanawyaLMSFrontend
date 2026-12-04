@@ -3,17 +3,8 @@ import Icon from '../../../shared/ui/Icon';
 import { lmsApi } from '../../../shared/api/lmsApi';
 import { useNetworkPreferences } from '../../settings/model/NetworkPreferencesContext';
 import AppSelect from '../../../shared/ui/AppSelect';
+import useCaptionTrack from '../../../shared/hooks/useCaptionTrack';
 import { resolveLessonVideoSource } from '../../../shared/lib/videoUrls';
-
-const captionsToVtt = (captions) => {
-  const cues = (Array.isArray(captions) ? captions : []).filter(
-    (cue) => cue?.start && cue?.end && cue?.text,
-  );
-  if (!cues.length) return '';
-  return `WEBVTT\n\n${cues
-    .map((cue, index) => `${index + 1}\n${cue.start} --> ${cue.end}\n${cue.text}`)
-    .join('\n\n')}\n`;
-};
 
 export default function LessonMedia({
   lesson,
@@ -29,27 +20,15 @@ export default function LessonMedia({
   const privateVideoId = privateVideo?.id;
   const privateVideoMimeType = privateVideo?.mimeType;
   const [videoUrl, setVideoUrl] = useState(lesson.videoUrl || '');
-  const [captionsUrl, setCaptionsUrl] = useState(lesson.captionsUrl || '');
+  const captions = useCaptionTrack(lesson);
   const videoSource = resolveLessonVideoSource(videoUrl);
   const [mediaState, setMediaState] = useState(
     lesson.videoUrl || privateVideo ? 'loading' : 'ready',
   );
-  const [exampleRan, setExampleRan] = useState(false);
   const [mediaRequested, setMediaRequested] = useState(false);
   const videoRef = useRef(null);
   const lastSavedSecond = useRef(resumeSeconds);
   const [selectedPlaybackRate, setSelectedPlaybackRate] = useState(Number(playbackRate) || 1);
-
-  useEffect(() => {
-    const vtt = captionsToVtt(lesson.captions);
-    if (!vtt) {
-      setCaptionsUrl(lesson.captionsUrl || '');
-      return undefined;
-    }
-    const url = globalThis.URL.createObjectURL(new globalThis.Blob([vtt], { type: 'text/vtt' }));
-    setCaptionsUrl(url);
-    return () => globalThis.URL.revokeObjectURL(url);
-  }, [lesson.id, lesson.captions, lesson.captionsUrl]);
 
   useEffect(() => {
     const rate = Number(playbackRate) || 1;
@@ -72,7 +51,10 @@ export default function LessonMedia({
       lmsApi
         .mediaAccess(privateVideoId)
         .then((media) => {
-          if (active) setVideoUrl(media.url);
+          if (active) {
+            setVideoUrl(media.url);
+            setMediaState('loading');
+          }
         })
         .catch(() => {
           if (active) setMediaState('error');
@@ -88,13 +70,18 @@ export default function LessonMedia({
     setMediaRequested(true);
     setMediaState('loading');
     try {
-      setVideoUrl(lesson.videoUrl || (await lmsApi.mediaAccess(privateVideoId)).url);
+      const source = lesson.videoUrl || (await lmsApi.mediaAccess(privateVideoId)).url;
+      setVideoUrl(source);
+      setMediaState('ready');
+      if (videoRef.current) {
+        videoRef.current.load();
+      }
     } catch {
       setMediaState('error');
     }
   };
 
-  if (videoUrl || privateVideo) {
+  if (lesson.videoUrl || videoUrl || privateVideo) {
     if (lowBandwidth && !mediaRequested) {
       return (
         <div className="learning-media-status is-data-saver" role="status">
@@ -124,6 +111,9 @@ export default function LessonMedia({
             <Icon name="play" size={30} />
             <strong>{t('lessonMediaError')}</strong>
             <p>{t('lessonMediaErrorDescription')}</p>
+            <button type="button" className="button button-secondary" onClick={loadMedia}>
+              {t('loadVideo')}
+            </button>
           </div>
         ) : videoSource.type === 'embed' ? (
           <iframe
@@ -160,9 +150,17 @@ export default function LessonMedia({
             }}
             onPause={(event) => onProgress?.(Math.floor(event.currentTarget.currentTime))}
           >
-            <source src={videoSource.url} type={privateVideoMimeType || lesson.videoType || 'video/mp4'} />
-            {captionsUrl && (
-              <track kind="captions" src={captionsUrl} srcLang="en" label="English" />
+            <source
+              src={videoSource.url}
+              type={privateVideoMimeType || lesson.videoType || 'video/mp4'}
+            />
+            {captions.url && (
+              <track
+                kind="captions"
+                src={captions.url}
+                srcLang={captions.language}
+                label={captions.label}
+              />
             )}
           </video>
         )}
@@ -180,7 +178,10 @@ export default function LessonMedia({
                 if (videoRef.current) videoRef.current.playbackRate = rate;
                 onRateChange?.(rate);
               }}
-              options={[0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => ({ value: rate, label: `${rate}×` }))}
+              options={[0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => ({
+                value: rate,
+                label: `${rate}×`,
+              }))}
             />
             {resumeSeconds > 5 && (
               <span>
@@ -196,46 +197,10 @@ export default function LessonMedia({
   }
 
   return (
-    <div className={`learning-code-lab ${exampleRan ? 'is-complete' : ''}`}>
-      <div className="learning-code-toolbar" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <code>lesson.py</code>
-      </div>
-      <div className="learning-code-content">
-        <span className="learning-code-label">{t('interactiveLesson')}</span>
-        <pre aria-label={`${t('interactiveLesson')}: ${title}`}>
-          <code>
-            <span>
-              topic = <b>&quot;{title}&quot;</b>
-            </span>
-            {'\n'}
-            <span>
-              practice = <b>True</b>
-            </span>
-            {'\n'}
-            <span>
-              print(
-              <b>
-                f&quot;Learn {'{'}topic{'}'}&quot;
-              </b>
-              )
-            </span>
-          </code>
-        </pre>
-      </div>
-      <div className="learning-code-console" aria-live="polite">
-        <code>&gt; {t(exampleRan ? 'lessonConsoleResult' : 'lessonConsoleReady')}</code>
-        <button
-          type="button"
-          aria-pressed={exampleRan}
-          onClick={() => setExampleRan((value) => !value)}
-        >
-          <Icon name={exampleRan ? 'check' : 'play'} size={17} />
-          {t(exampleRan ? 'exampleComplete' : 'runLessonExample')}
-        </button>
-      </div>
+    <div className="learning-media-status is-overview">
+      <Icon name="book" size={28} />
+      <strong>{t('lessonOverview')}</strong>
+      <p>{t('lessonOverviewDescription')}</p>
     </div>
   );
 }

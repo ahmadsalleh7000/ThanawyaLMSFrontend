@@ -1,0 +1,105 @@
+.student-assignments-page .student-assignment-filters {
+  grid-template-columns: minmax(240px, 1.6fr) repeat(2, minmax(140px, 1fr));
+}
+.student-assignment-list {
+  display: grid;
+  gap: 1rem;
+}
+.student-assignment-card {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  background: var(--ui-surface);
+  overflow-wrap: anywhere;
+}
+.student-assignment-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+.student-assignment-card h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1.15rem;
+}
+.student-assignment-card small,
+.student-assignment-meta dt,
+.student-assignment-file,
+.student-assignment-card-actions p {
+  color: var(--ui-text-muted);
+}
+.student-assignment-status {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--color-info);
+  background: var(--color-info-light);
+}
+.student-assignment-status.is-overdue,
+.student-assignment-status.is-returned,
+.student-assignment-status.is-late {
+  color: var(--color-warning);
+  background: var(--color-warning-light);
+}
+.student-assignment-status.is-graded {
+  color: var(--color-success);
+  background: var(--color-success-light);
+}
+.student-assignment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 0;
+}
+.student-assignment-meta dt {
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+.student-assignment-meta dd {
+  margin: 0;
+  font-weight: 650;
+}
+.student-assignment-score {
+  color: var(--color-primary);
+}
+.student-assignment-feedback {
+  padding: 0.8rem 1rem;
+  background: var(--ui-surface-muted);
+  border-radius: var(--radius-sm);
+  border-inline-start: 3px solid var(--color-primary);
+}
+.student-assignment-feedback summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.student-assignment-feedback p {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+.student-assignment-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.student-assignment-card-actions p,
+.student-assignment-file {
+  margin: 0;
+  font-size: 0.85rem;
+}
+@media (max-width: 700px) {
+  .student-assignments-page .student-assignment-filters {
+    grid-template-columns: 1fr;
+  }
+  .student-assignment-card-heading {
+    flex-direction: column;
+  }
+  .student-assignment-card-actions .button {
+    width: 100%;
+  }
+}

@@ -2,6 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import useDialogFocus from '../shared/hooks/useDialogFocus';
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../features/catalog';
+import { useAuth } from '../features/auth';
+import {
+  draftKey,
+  readStudentDraft,
+  writeStudentDraft,
+  removeStudentDraft,
+} from '../shared/lib/studentDrafts';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getAssessment, scoreAssessment } from '../features/assessment/data/demoAssessments';
 import { saveAssessmentResult } from '../features/assessment/model/assessmentResult';
@@ -10,6 +17,7 @@ import { lmsApi } from '../shared/api/lmsApi';
 import { getApiError } from '../shared/api/client';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
+import useExamPolicy, { hasAnswer } from '../features/assessment/model/useExamPolicy';
 import AssessmentIntro from '../features/assessment/components/AssessmentIntro';
 import AssessmentQuiz from '../features/assessment/components/AssessmentQuiz';
 import AssessmentResults from '../features/assessment/components/AssessmentResults';
@@ -25,6 +33,7 @@ const copy = {
     start: 'Start assessment',
     resume: 'Resume assessment',
     back: 'Back to progress',
+    allAssessments: 'My exams & quizzes',
     question: 'Question {current} of {total}',
     answered: '{count} answered',
     previous: 'Previous',
@@ -54,6 +63,8 @@ const copy = {
     timeLeft: 'Time remaining',
     attempts: 'Recent attempts',
     attemptDate: 'Submitted',
+    reviewHidden: 'Answer review is disabled for this assessment.',
+    answerAll: 'Answer every question before submitting.',
     unavailable: 'No assessment is available for this course yet.',
   },
   ar: {
@@ -66,6 +77,7 @@ const copy = {
     start: 'ابدأ التقييم',
     resume: 'استكمل التقييم',
     back: 'العودة إلى التقدم',
+    allAssessments: 'اختباراتي وامتحاناتي',
     question: 'السؤال {current} من {total}',
     answered: 'تمت إجابة {count}',
     previous: 'السابق',
@@ -95,55 +107,113 @@ const copy = {
     timeLeft: 'الوقت المتبقي',
     attempts: 'المحاولات الأخيرة',
     attemptDate: 'تاريخ التسليم',
+    reviewHidden: 'مراجعة الإجابات غير متاحة لهذا الاختبار.',
+    answerAll: 'أجب عن كل الأسئلة قبل التسليم.',
     unavailable: 'لا يتوفر تقييم لهذه الدورة حتى الآن.',
   },
 };
 
-export default function CourseAssessment() {
-  const { id } = useParams();
+export default function CourseAssessment({ practiceContext }) {
+  const { id: routeId } = useParams();
+  const id = practiceContext?.courseId || routeId;
+  const lessonId = practiceContext?.lessonId;
+  const trainingId = practiceContext?.trainingId;
+  const practiceMode = Boolean(trainingId);
+  const demo = isDemoMode && !practiceMode;
   const { language } = useLanguage();
+  const { user } = useAuth();
   const { getCourseById } = useCatalog();
   const course = getCourseById(id);
   const demoAssessment = getAssessment(id);
-  const t = copy[language] || copy.en;
-  const storageKey = `lms_assessment_draft_${id}`;
+  const baseText = copy[language] || copy.en;
+  const t = practiceMode
+    ? {
+        ...baseText,
+        eyebrow: language === 'ar' ? 'تدريب الدرس' : 'Lesson quiz',
+        start: language === 'ar' ? 'ابدأ التدريب' : 'Start quiz',
+        resume: language === 'ar' ? 'استكمل التدريب' : 'Resume quiz',
+        back: language === 'ar' ? 'العودة للدرس' : 'Back to lesson',
+        intro: '',
+      }
+    : baseText;
+  const returnUrl = practiceMode
+    ? `/course-player/${id}?lesson=${encodeURIComponent(lessonId)}&tab=practice`
+    : `/student-progress/${id}`;
+  const storageKey = `lms_assessment_draft_${id}${practiceMode ? `_practice_${trainingId}` : ''}`;
+  const recoveryKey = draftKey(user?.id, 'assessment', `${id}:${trainingId || 'exam'}`);
+  const [retryRevision, setRetryRevision] = useState(0);
   const [phase, setPhase] = useState('intro');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [confirming, setConfirming] = useState(false);
   const [remoteAssessment, setRemoteAssessment] = useState(null);
-  const [loadStatus, setLoadStatus] = useState(isDemoMode ? 'ready' : 'loading');
+  const [loadStatus, setLoadStatus] = useState(demo ? 'ready' : 'loading');
   const [error, setError] = useState('');
   const [serverResult, setServerResult] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [starting, setStarting] = useState(false);
   const confirmationRef = useDialogFocus(confirming, () => {
     if (!submitting) setConfirming(false);
   });
   const [draft, setDraft] = useState(null);
   const [draftStatus, setDraftStatus] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(null);
+  const expired = secondsLeft === 0;
+  const draftId = draft?.id;
   const submitRef = useRef(null);
+  const saveQueueRef = useRef(Promise.resolve());
   const autoSubmittedRef = useRef(false);
-  const assessment = isDemoMode ? demoAssessment : remoteAssessment;
+  const assessment = demo ? demoAssessment : remoteAssessment;
+  const api = useMemo(
+    () =>
+      practiceMode
+        ? {
+            load: () => lmsApi.lessonPractice(id, lessonId, trainingId),
+            start: () => lmsApi.startLessonPractice(id, lessonId, trainingId),
+            save: (details) => lmsApi.saveLessonPracticeDraft(id, lessonId, trainingId, details),
+            submit: (values, draftId) =>
+              lmsApi
+                .submitLessonPractice(id, lessonId, trainingId, values, draftId)
+                .then((data) => data.result),
+          }
+        : {
+            load: () => lmsApi.assessment(id),
+            start: () => lmsApi.startAssessment(id),
+            save: (details) => lmsApi.saveAssessmentDraft(id, details),
+            submit: (values, draftId) => lmsApi.submitAssessment(id, values, draftId),
+          },
+    [id, lessonId, trainingId, practiceMode],
+  );
+  const configuredPolicy = serverResult?.policy || assessment?.policy;
+  const policy = useExamPolicy(
+    draft && !serverResult && configuredPolicy
+      ? { ...configuredPolicy, canAttempt: true, blockedReason: null, retryAvailableAt: null }
+      : configuredPolicy,
+  );
 
   useEffect(() => {
-    if (isDemoMode) return;
+    if (demo) return;
     let active = true;
     setLoadStatus('loading');
-    lmsApi
-      .assessment(id)
+    api
+      .load()
       .then((data) => {
         if (active) {
           setRemoteAssessment(data);
           setDraft(data.draft);
           if (data.draft) {
-            setAnswers(data.draft.answers || {});
-            setIndex(data.draft.currentIndex || 0);
+            const local = readStudentDraft(recoveryKey);
+            const recover = local?.draftId === data.draft.id && local.pending;
+            setAnswers(recover ? local.answers : data.draft.answers || {});
+            setIndex(recover ? local.index : data.draft.currentIndex || 0);
+            setDraftStatus(recover ? 'error' : 'saved');
             setSecondsLeft(
-              Math.max(
-                0,
-                Math.floor((new Date(data.draft.expiresAt).getTime() - Date.now()) / 1000),
-              ),
+              data.draft.expiresAt
+                ? Math.max(
+                    0,
+                    Math.floor((new Date(data.draft.expiresAt).getTime() - Date.now()) / 1000),
+                  )
+                : null,
             );
           }
           setLoadStatus('ready');
@@ -158,9 +228,10 @@ export default function CourseAssessment() {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [api, demo, recoveryKey]);
 
   useEffect(() => {
+    if (!demo) return;
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (saved) {
@@ -169,31 +240,63 @@ export default function CourseAssessment() {
       }
     } catch {
       localStorage.removeItem(storageKey);
+      removeStudentDraft(recoveryKey);
     }
-  }, [storageKey]);
+  }, [storageKey, demo, recoveryKey]);
   useEffect(() => {
-    if (phase !== 'quiz') return undefined;
-    if (isDemoMode) {
+    if (phase !== 'quiz' || submitting || expired || starting) return undefined;
+    if (demo) {
       localStorage.setItem(storageKey, JSON.stringify({ answers, index }));
       return undefined;
     }
+    let active = true;
+    writeStudentDraft(recoveryKey, { draftId, answers, index, pending: true });
     setDraftStatus('saving');
-    const timer = window.setTimeout(
-      () =>
-        lmsApi
-          .saveAssessmentDraft(id, { answers, current_index: index })
-          .then((savedDraft) => {
-            setDraft(savedDraft);
-            setDraftStatus('saved');
-          })
-          .catch((requestError) => {
-            setDraftStatus('error');
-            setError(getApiError(requestError));
-          }),
-      500,
-    );
-    return () => window.clearTimeout(timer);
-  }, [answers, index, phase, storageKey, id]);
+    const timer = window.setTimeout(() => {
+      const request = saveQueueRef.current
+        .catch(() => {})
+        .then(() => {
+          if (!active) return null;
+          return api.save({ answers, current_index: index, draft_id: draftId });
+        });
+      saveQueueRef.current = request;
+      request
+        .then((savedDraft) => {
+          if (!active || !savedDraft) return;
+          setDraft(savedDraft);
+          writeStudentDraft(recoveryKey, {
+            draftId: savedDraft.id,
+            answers,
+            index,
+            pending: false,
+          });
+          setDraftStatus('saved');
+          setError('');
+        })
+        .catch((requestError) => {
+          if (!active) return;
+          setDraftStatus('error');
+          setError(getApiError(requestError));
+        });
+    }, 100);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [
+    answers,
+    index,
+    phase,
+    storageKey,
+    api,
+    demo,
+    submitting,
+    expired,
+    starting,
+    draftId,
+    recoveryKey,
+    retryRevision,
+  ]);
   useEffect(() => {
     if (phase !== 'quiz' || !draft?.expiresAt) return undefined;
     const update = () =>
@@ -210,10 +313,31 @@ export default function CourseAssessment() {
       submitRef.current?.();
     }
   }, [secondsLeft, phase, submitting]);
+  useEffect(() => {
+    const retry = () => setRetryRevision((value) => value + 1);
+    window.addEventListener('online', retry);
+    const timer = window.setInterval(() => {
+      if (phase === 'quiz' && draftStatus === 'error') retry();
+    }, 5000);
+    return () => {
+      window.removeEventListener('online', retry);
+      window.clearInterval(timer);
+    };
+  }, [phase, draftStatus]);
+  useEffect(() => {
+    if (phase !== 'quiz') return undefined;
+    const warn = (event) => {
+      if (draftStatus !== 'saved') {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [phase, draftStatus]);
   const localResult = useMemo(
-    () =>
-      assessment && phase === 'results' && isDemoMode ? scoreAssessment(assessment, answers) : null,
-    [assessment, answers, phase],
+    () => (assessment && phase === 'results' && demo ? scoreAssessment(assessment, answers) : null),
+    [assessment, answers, phase, demo],
   );
   const result = serverResult || localResult;
 
@@ -221,42 +345,67 @@ export default function CourseAssessment() {
   if (loadStatus === 'error') return <ErrorState message={error} />;
   if (!course)
     return <EmptyState message={language === 'ar' ? 'الدورة غير موجودة.' : 'Course not found.'} />;
-  if (!assessment) return <EmptyState message={t.unavailable} />;
+  if (!assessment?.questions?.length) return <EmptyState message={t.unavailable} />;
   const question = assessment.questions[index];
-  const answeredCount = Object.keys(answers).length;
+  const answeredCount = assessment.questions.filter((item) => hasAnswer(answers[item.id])).length;
   const optionText = (item, optionIndex) =>
     language === 'ar' && item.optionsAr ? item.optionsAr[optionIndex] : item.options[optionIndex];
   const begin = async () => {
+    if (starting || policy?.canAttempt === false) return;
+    setStarting(true);
     setError('');
-    if (!isDemoMode) {
+    if (!demo) {
       try {
-        const savedDraft = await lmsApi.startAssessment(id);
+        const savedDraft = await api.start();
+        // Start freezes the delivered questions. Refresh them before rendering in
+        // case the teacher changed the quiz between the introduction and start.
+        setRemoteAssessment(await api.load());
         setDraft(savedDraft);
-        setAnswers(savedDraft.answers || {});
-        setIndex(savedDraft.currentIndex || 0);
+        const local = readStudentDraft(recoveryKey);
+        const recover = local?.draftId === savedDraft.id && local.pending;
+        setAnswers(recover ? local.answers : savedDraft.answers || {});
+        setIndex(recover ? local.index : savedDraft.currentIndex || 0);
         setSecondsLeft(
-          Math.max(0, Math.floor((new Date(savedDraft.expiresAt).getTime() - Date.now()) / 1000)),
+          savedDraft.expiresAt
+            ? Math.max(
+                0,
+                Math.floor((new Date(savedDraft.expiresAt).getTime() - Date.now()) / 1000),
+              )
+            : null,
         );
       } catch (requestError) {
         setError(getApiError(requestError));
+        setStarting(false);
         return;
       }
     }
     autoSubmittedRef.current = false;
+    setStarting(false);
     setPhase('quiz');
   };
   const submit = async () => {
+    if (submitting) return;
+    if (
+      assessment.requireAllAnswers &&
+      answeredCount < assessment.questions.length &&
+      secondsLeft !== 0
+    ) {
+      setError(t.answerAll);
+      setConfirming(false);
+      return;
+    }
     setSubmitting(true);
     setError('');
     try {
-      if (isDemoMode) saveAssessmentResult(id, scoreAssessment(assessment, answers));
+      if (demo) saveAssessmentResult(id, scoreAssessment(assessment, answers));
       else {
-        const response = await lmsApi.submitAssessment(id, answers);
+        await saveQueueRef.current.catch(() => {});
+        const response = await api.submit(answers, draft?.id);
+        if (response.answers) setAnswers(response.answers);
+        setRemoteAssessment((current) => ({ ...current, policy: response.policy }));
         const weakTopics = assessment.questions
           .filter((item) =>
-            response.review?.some(
-              (review) => review.questionId === item.id && !review.correct,
-            ),
+            response.review?.some((review) => review.questionId === item.id && !review.correct),
           )
           .map((item) => item.topic);
         setServerResult({
@@ -269,6 +418,7 @@ export default function CourseAssessment() {
       setDraft(null);
       setPhase('results');
       localStorage.removeItem(storageKey);
+      removeStudentDraft(recoveryKey);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (requestError) {
       setError(getApiError(requestError));
@@ -289,7 +439,7 @@ export default function CourseAssessment() {
 
   return (
     <main className="assessment-page container page" aria-labelledby="assessment-title">
-      <Link className="assessment-back" to={`/student-progress/${id}`}>
+      <Link className="assessment-back" to={returnUrl}>
         <Icon name="arrow" size={16} className="back-directional-icon" />
         {t.back}
       </Link>
@@ -298,8 +448,19 @@ export default function CourseAssessment() {
           assessment={assessment}
           course={course}
           language={language}
-          text={t}
+          text={
+            practiceMode && assessment
+              ? {
+                  ...t,
+                  title: (language === 'ar' ? assessment.title : assessment.titleEn) || t.title,
+                  intro:
+                    (language === 'ar' ? assessment.instructions : assessment.instructionsEn) || '',
+                }
+              : t
+          }
           draft={draft}
+          policy={policy}
+          starting={starting}
           onBegin={begin}
         />
       )}
@@ -315,15 +476,44 @@ export default function CourseAssessment() {
           language={language}
           text={t}
           optionText={optionText}
-          onIndexChange={setIndex}
-          onAnswer={(questionId, optionIndex, multiple) =>
-            setAnswers((previous) => {
-              if (!multiple) return { ...previous, [questionId]: optionIndex };
+          onIndexChange={async (nextIndex) => {
+            if (starting) return;
+            if (!demo && assessment.allowQuestionNavigation === false) {
+              setStarting(true);
+              try {
+                await saveQueueRef.current.catch(() => {});
+                const navigationSave = api.save({
+                  answers,
+                  current_index: nextIndex,
+                  draft_id: draft?.id,
+                });
+                saveQueueRef.current = navigationSave;
+                const saved = await navigationSave;
+                setDraft(saved);
+              } catch (requestError) {
+                setError(getApiError(requestError));
+                setStarting(false);
+                return;
+              }
+              setStarting(false);
+            }
+            writeStudentDraft(recoveryKey, { draftId, answers, index: nextIndex, pending: true });
+            setIndex(nextIndex);
+          }}
+          moving={starting || submitting}
+          onAnswer={(questionId, optionIndex, multiple) => {
+            const previous = answers;
+            let value = optionIndex;
+            if (multiple) {
               const selected = new Set(previous[questionId] || []);
               selected.has(optionIndex) ? selected.delete(optionIndex) : selected.add(optionIndex);
-              return { ...previous, [questionId]: [...selected].sort((a, b) => a - b) };
-            })
-          }
+              value = [...selected].sort((a, b) => a - b);
+            }
+            const next = { ...previous, [questionId]: value };
+            writeStudentDraft(recoveryKey, { draftId, answers: next, index, pending: true });
+            setDraftStatus('saving');
+            setAnswers(next);
+          }}
           onConfirm={() => setConfirming(true)}
         />
       )}
@@ -333,13 +523,30 @@ export default function CourseAssessment() {
           assessment={assessment}
           answers={answers}
           serverResult={serverResult}
-          demo={isDemoMode}
+          demo={demo}
           language={language}
           text={t}
           courseId={id}
+          returnUrl={practiceMode ? returnUrl : undefined}
           optionText={optionText}
           onRetry={retry}
+          policy={policy}
         />
+      )}
+      {phase === 'quiz' && !demo && (
+        <p role="status">
+          {language === 'ar'
+            ? 'تُحتسب الإجابات المحفوظة على الخادم قبل انتهاء الوقت فقط. إذا تعذرت المزامنة، احتفظ بهذه الصفحة مفتوحة حتى يعود الاتصال.'
+            : 'Only answers saved to the server before the deadline count. If syncing fails, keep this page open until your connection returns.'}
+        </p>
+      )}
+      {draftStatus === 'error' && phase === 'quiz' && (
+        <button
+          className="button button-secondary"
+          onClick={() => setRetryRevision((value) => value + 1)}
+        >
+          {language === 'ar' ? 'إعادة مزامنة الإجابات' : 'Retry answer sync'}
+        </button>
       )}
       {error && (
         <p className="field-error" role="alert">
@@ -347,7 +554,12 @@ export default function CourseAssessment() {
         </p>
       )}
       {confirming && (
-        <div className="assessment-dialog-backdrop" onMouseDown={() => { if (!submitting) setConfirming(false); }}>
+        <div
+          className="assessment-dialog-backdrop"
+          onMouseDown={() => {
+            if (!submitting) setConfirming(false);
+          }}
+        >
           <div
             ref={confirmationRef}
             tabIndex={-1}

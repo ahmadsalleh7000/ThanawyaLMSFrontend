@@ -133,6 +133,15 @@
   font-size: 0.8rem;
   line-height: 1.75;
 }
+.onboarding-dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 0.75rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
 .onboarding-welcome-actions {
   display: flex;
   flex-wrap: nowrap;

@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
-import HeaderTechArt from '../../../shared/ui/HeaderTechArt';
+import { homeRefinementCopy } from '../i18n/homeRefinementCopy';
+import HeroTypewriter from './HeroTypewriter';
+import '../../../styles/home-hero.css';
 
 const heroCodeSymbols = [
   '</>',
@@ -89,49 +91,9 @@ const heroCodeSymbols = [
 
 export default function HomeHeroSection() {
   const { t, language } = useLanguage();
+  const text = homeRefinementCopy[language] || homeRefinementCopy.en;
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
-  const [typedLength, setTypedLength] = useState(1);
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const typingTexts = useMemo(
-    () => [
-      t('schoolTypingUnderstand'),
-      t('schoolTypingPractice'),
-      t('schoolTypingSolve'),
-      t('schoolTypingBuild'),
-      t('schoolTypingPrepare'),
-      t('schoolTypingProgress'),
-    ],
-    [t],
-  );
-  const typingText = typingTexts[phraseIndex] || typingTexts[0];
-
-  useEffect(() => {
-    setPhraseIndex(0);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTypedLength(typingTexts[0].length);
-      return;
-    }
-
-    setTypedLength(1);
-    let length = 1;
-    let index = 0;
-    let timer;
-    const typeNext = () => {
-      if (length >= typingTexts[index].length) {
-        index = (index + 1) % typingTexts.length;
-        setPhraseIndex(index);
-        length = 1;
-      } else {
-        length += 1;
-      }
-      setTypedLength(length);
-      timer = window.setTimeout(typeNext, length === typingTexts[index].length ? 2800 : 150);
-    };
-    timer = window.setTimeout(typeNext, 150);
-    return () => window.clearTimeout(timer);
-  }, [typingTexts]);
-
   const submitSearch = (event) => {
     event.preventDefault();
     const term = query.trim();
@@ -145,77 +107,96 @@ export default function HomeHeroSection() {
           <span key={`${symbol}-${index}`}>{symbol}</span>
         ))}
       </div>
-      <HeaderTechArt variant="journey" className="home-hero-edge-art home-hero-edge-end" compact />
       <div className="hero learning-hero">
         <div className="hero-content learning-hero-content">
-          <span className="learning-hero-eyebrow">
-            <Icon name="book" size={16} />
-            {t('heroContextLabel')}
-          </span>
-          <h1 id="home-hero-title">
-            <span className="hero-title-lead">{t('schoolHeroLead')}</span>
-            <span className="hero-title-accent">
-              {language === 'ar' ? (
-                <>
-                  <span className="hero-title-phrase">لنصنع تقنيات</span>{' '}
-                  <span className="hero-title-keyword">المستقبل</span>
-                </>
-              ) : (
-                t('schoolHeroAccent')
-              )}
+          <div className="home-hero-copy">
+            <span className="learning-hero-eyebrow">
+              <Icon name="book" size={16} />
+              {t('heroContextLabel')}
             </span>
-          </h1>
-          <p className="learning-hero-positioning">{t('heroPlatformDescription')}</p>
-          <p className="learning-hero-description">{t('heroExperienceDescription')}</p>
-          <div className="typewriter">
-            <span className="typewriter-static" aria-hidden="true">
-              {'>'}
-            </span>
-            <span className="sr-only">{typingTexts.join('، ')}</span>
-            <span className="typewriter-text" aria-hidden="true">
-              {typingText.slice(0, typedLength)}
-            </span>
+            <h1 id="home-hero-title">
+              <span className="hero-title-lead">{t('schoolHeroLead')}</span>
+              <span className="hero-title-accent">
+                {language === 'ar' ? (
+                  <>
+                    <span className="hero-title-phrase">لنصنع تقنيات</span>{' '}
+                    <span className="hero-title-keyword">المستقبل</span>
+                  </>
+                ) : (
+                  t('schoolHeroAccent')
+                )}
+              </span>
+            </h1>
+            <p className="learning-hero-positioning">{t('heroPlatformDescription')}</p>
+            <p className="learning-hero-description">{t('schoolHeroDescription')}</p>
+            <HeroTypewriter />
+
+            <div className="hero-actions learning-hero-actions">
+              <Link to="/#grades" className="button button-primary">
+                <Icon name="book" size={19} /> {t('startLearning')}
+              </Link>
+              <Link to="/courses" className="button button-secondary hero-catalog-action">
+                {t('browseCourses')}
+              </Link>
+            </div>
+            <ul className="home-hero-assurances" aria-label={text.benefitsLabel}>
+              {text.benefits.map((benefit) => (
+                <li key={benefit}>
+                  <Icon name="check" size={16} />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="home-hero-signin">
+              {text.signInHint} <Link to="/login">{text.signIn}</Link>
+            </p>
           </div>
 
-          <div className="learning-hero-visual" aria-hidden="true">
-            <img
-              className="learning-hero-illustration learning-hero-preview"
-              src="/images/main-hero-image.webp"
-              alt=""
-              width="960"
-              height="1200"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </div>
+          <figure className="learning-hero-visual">
+            <div className="home-hero-artwork">
+              <img
+                className="learning-hero-illustration learning-hero-preview"
+                src="/images/main-hero-image.webp"
+                alt=""
+                width="960"
+                height="1200"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption className="home-hero-caption">
+              <span className="home-hero-caption-icon">
+                <Icon name="code" size={24} />
+              </span>
+              <span>
+                <strong>{text.visualTitle}</strong>
+                <span>{text.visualDescription}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
 
+        <div className="home-hero-discovery">
+          <label className="home-hero-search-label" htmlFor="home-course-search">
+            {text.searchHint}
+          </label>
           <form className="learning-hero-search" role="search" onSubmit={submitSearch}>
             <Icon name="search" size={20} />
-            <label className="sr-only" htmlFor="home-course-search">
-              {t('searchCourses')}
-            </label>
             <input
               id="home-course-search"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('searchCourseSkill')}
+              enterKeyHint="search"
               maxLength={120}
               required
             />
-            <button className="button button-primary" type="submit">
-              {t('search')}
+            <button className="button button-secondary" type="submit">
+              {text.searchAction}
             </button>
           </form>
-
-          <div className="hero-actions learning-hero-actions">
-            <Link to="/#grades" className="button button-primary">
-              {t('startLearning')} <Icon name="arrow" className="directional-icon" />
-            </Link>
-            <Link to="/courses" className="button button-secondary hero-catalog-action">
-              {t('browseCourses')}
-            </Link>
-          </div>
         </div>
       </div>
     </section>

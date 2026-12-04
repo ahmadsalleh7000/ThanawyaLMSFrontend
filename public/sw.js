@@ -15,7 +15,10 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => ![SHELL_CACHE, STATIC_CACHE].includes(key))
+            .filter(
+              (key) =>
+                ![SHELL_CACHE, STATIC_CACHE, 'ahmed-lms-permitted-resources-v1'].includes(key),
+            )
             .map((key) => caches.delete(key)),
         ),
       ),
@@ -35,7 +38,11 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin || isPrivateRequest(url)) return;
 
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(async () => (await caches.match('/')) || (await caches.match('/offline.html'))));
+    event.respondWith(
+      fetch(event.request).catch(
+        async () => (await caches.match('/')) || (await caches.match('/offline.html')),
+      ),
+    );
     return;
   }
 
@@ -44,10 +51,14 @@ self.addEventListener('fetch', (event) => {
       caches.open(STATIC_CACHE).then(async (cache) => {
         const cached = await cache.match(event.request);
         const network = fetch(event.request).then((response) => {
-          if (response.ok) cache.put(event.request, response.clone());
+          if (response.ok) event.waitUntil(cache.put(event.request, response.clone()));
           return response;
         });
-        return cached || network;
+        if (cached) {
+          event.waitUntil(network.catch(() => {}));
+          return cached;
+        }
+        return network;
       }),
     );
   }

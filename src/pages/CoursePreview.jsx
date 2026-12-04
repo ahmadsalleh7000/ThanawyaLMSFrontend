@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CourseEnrollmentAction from '../features/catalog/components/CourseEnrollmentAction';
 import PreviewMedia from '../features/catalog/components/PreviewMedia';
+import { lmsApi } from '../shared/api/lmsApi';
+import { isDemoMode } from '../shared/api/repository';
+import useAsyncResource from '../shared/hooks/useAsyncResource';
+import { LoadingState, ErrorState } from '../shared/ui/StatusState';
 import { useCatalog } from '../features/catalog';
 import { useAuth } from '../features/auth';
 import { useLearning } from '../features/learning';
@@ -23,12 +27,24 @@ export default function CoursePreview() {
   const { enrolledIds, enrollCourse } = useLearning();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const course = getCourseById(id);
+  const loader = useCallback(
+    () => (isDemoMode ? Promise.resolve(getCourseById(id)) : lmsApi.course(id)),
+    [id, getCourseById],
+  );
+  const {
+    data: detail,
+    status: detailStatus,
+    error: detailError,
+    reload: reloadDetail,
+  } = useAsyncResource(loader);
+  const course = detail || getCourseById(id);
 
   useEffect(() => {
     if (course) trackUiEvent('course_preview_viewed', { courseId: course.id });
   }, [course]);
 
+  if (detailStatus === 'loading') return <LoadingState />;
+  if (detailStatus === 'error') return <ErrorState message={detailError} onRetry={reloadDetail} />;
   if (!course) {
     return (
       <section className="container page course-preview-missing" role="status">

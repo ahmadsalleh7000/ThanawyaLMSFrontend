@@ -8,6 +8,7 @@ const backendEnvironment = [
   'FRONTEND_URL=http://127.0.0.1:4174',
   'DB_CONNECTION=sqlite',
   'DB_DATABASE=database/e2e.sqlite',
+  'DB_URL=',
   'CACHE_STORE=array',
   'SESSION_DRIVER=file',
   'QUEUE_CONNECTION=sync',
@@ -30,7 +31,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `${backendEnvironment} php -r "file_exists('database/e2e.sqlite') || touch('database/e2e.sqlite');" && ${backendEnvironment} php artisan migrate:fresh --seed && ${backendEnvironment} php artisan serve --host=127.0.0.1 --port=8002`,
+      command: `${backendEnvironment} php -r "file_exists('database/e2e.sqlite') || touch('database/e2e.sqlite');" && ${backendEnvironment} php artisan migrate:fresh --seed && ${backendEnvironment} php artisan db:seed --class=AdminTestingSeeder && ${backendEnvironment} php artisan serve --host=127.0.0.1 --port=8002`,
       cwd: '../backend',
       url: 'http://127.0.0.1:8002/up',
       reuseExistingServer: false,
@@ -38,7 +39,7 @@ export default defineConfig({
     },
     {
       command:
-        'VITE_API_URL=http://127.0.0.1:8002/api VITE_USE_MOCK_API=false npm run build && npm run preview -- --host 127.0.0.1 --port 4174',
+        'VITE_API_URL=http://127.0.0.1:8002/api VITE_USE_MOCK_API=false npm run dev -- --host 127.0.0.1 --port 4174',
       url: 'http://127.0.0.1:4174',
       reuseExistingServer: false,
       timeout: 120_000,

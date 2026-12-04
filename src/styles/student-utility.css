@@ -13,6 +13,13 @@
   background: linear-gradient(135deg, rgb(255 255 255/96%), rgb(239 246 255/90%));
   box-shadow: 0 16px 44px rgb(30 64 175/7%);
 }
+.student-page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
 .student-page-header-icon {
   display: grid;
   width: 3.3rem;
@@ -469,6 +476,7 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
   .student-page-header-stat,
+  .student-page-header-actions,
   .student-page-header > .button {
     grid-column: 1/-1;
     justify-self: start;

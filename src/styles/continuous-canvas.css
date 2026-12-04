@@ -715,8 +715,6 @@ body.ar .home-page .learning-hero .hero-title-keyword {
   max-height: 650px;
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 30px 55px rgba(0, 0, 0, 0.28))
-    drop-shadow(0 0 35px rgba(41, 130, 255, 0.055));
 }
 
 .home-page .learning-hero-visual picture {
@@ -935,11 +933,6 @@ body.ar .home-page .learning-hero .hero-title-keyword {
     rgba(42, 119, 218, 0.045) 40%,
     transparent 70%
   );
-}
-
-:root[data-theme='light'] .home-page .learning-hero-illustration {
-  filter: drop-shadow(0 28px 48px rgba(25, 55, 92, 0.18))
-    drop-shadow(0 0 28px rgba(41, 130, 255, 0.045));
 }
 
 :root[data-theme='light'] .home-page .learning-hero-search {
@@ -1836,5 +1829,17 @@ html[data-theme='dark'] .home-page :is(.home-cta, .practice-proof-card, .why-tru
 @media (prefers-reduced-motion: reduce) {
   .header .header-tech-lottie * {
     animation: none !important;
+  }
+}
+
+/* Keep the homepage within its responsive motion budget. */
+.home-page .home-cta .home-cta-lottie-end {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .home-page .home-hero-edge-art,
+  .home-page .subscription-lottie-end {
+    display: none !important;
   }
 }

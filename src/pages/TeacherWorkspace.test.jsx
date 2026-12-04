@@ -17,6 +17,7 @@ vi.mock('../shared/api/lmsApi', () => ({
     teacherCourseGradebook: vi.fn(),
     teacherCourseGradebookExport: vi.fn(),
     teacherReviewAssessmentAttempt: vi.fn(),
+    teacherAssignments: vi.fn(),
     teacherAssignmentSubmissions: vi.fn(),
     teacherGradeAssignmentSubmission: vi.fn(),
     teacherReplyToQuestion: vi.fn(),
@@ -52,6 +53,7 @@ describe('Teacher workspace', () => {
     lmsApi.teacherCourseAnalytics.mockResolvedValue({ questions: [] });
     lmsApi.teacherCourseGradebook.mockResolvedValue({ rows: [] });
     lmsApi.teacherAssignmentSubmissions.mockResolvedValue([]);
+    lmsApi.teacherAssignments.mockResolvedValue({ data: [], current_page: 1, last_page: 1 });
   });
 
   it('shows assigned courses and links to the scoped workspace', async () => {

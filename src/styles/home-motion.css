@@ -1,0 +1,23 @@
+/* Motion owns these effects on the public homepage; retain the existing CSS fallback elsewhere. */
+.home-page[data-home-motion='enabled'] :is([data-home-reveal], .learning-hero-content > *) {
+  animation: none !important;
+}
+
+.home-page[data-home-motion='enabled'] [data-reveal] {
+  transition: none;
+}
+
+.home-page[data-home-motion='enabled'] [data-home-hover] {
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+.home-page[data-home-motion='enabled'] [data-home-hover]:is(:hover, :focus-within) {
+  transform: none !important;
+}
+
+/* Pause existing SVG decorations outside the viewport, including async subscription content. */
+.home-page[data-home-motion]
+  > section:not(.is-in-viewport)
+  :is(.grade-lottie *, .journey-mini-progress i) {
+  animation-play-state: paused !important;
+}

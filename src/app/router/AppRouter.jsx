@@ -8,7 +8,10 @@ import { CatalogBoundary } from '../../features/catalog';
 import { LoadingState } from '../../shared/ui/StatusState';
 import RouteMetadata from './RouteMetadata';
 import OnboardingGate from '../guards/OnboardingGate';
+import StudentAssessmentHub, { LegacyAssessmentRedirect } from '../../pages/StudentAssessmentHub';
 
+const SavedLessons = lazy(() => import('../../pages/SavedLessons'));
+const SavedReading = lazy(() => import('../../pages/SavedReading'));
 const Courses = lazy(() => import('../../pages/Courses'));
 const Dashboard = lazy(() => import('../../pages/Dashboard'));
 const StudentProgress = lazy(() => import('../../pages/StudentProgress'));
@@ -50,8 +53,12 @@ const BundleDetails = lazy(() => import('../../pages/BundleDetails'));
 const BundleCheckout = lazy(() => import('../../pages/BundleCheckout'));
 const Planner = lazy(() => import('../../pages/Planner'));
 const Calendar = lazy(() => import('../../pages/Calendar'));
+const SubscriptionCheckout = lazy(() => import('../../pages/SubscriptionCheckout'));
 const Subscriptions = lazy(() => import('../../pages/Subscriptions'));
 const ForcedPassword = lazy(() => import('../../pages/ForcedPassword'));
+const StudentAssessments = lazy(() => import('../../pages/StudentAssessments'));
+const StudentAssignments = lazy(() => import('../../pages/StudentAssignments'));
+const AssessmentReview = lazy(() => import('../../pages/AssessmentReview'));
 const AssessmentHistory = lazy(() => import('../../pages/AssessmentHistory'));
 const TeacherDashboard = lazy(() => import('../../pages/TeacherDashboard'));
 const TeacherCourseWorkspace = lazy(() => import('../../pages/TeacherCourseWorkspace'));
@@ -59,6 +66,15 @@ const TeacherCourseWorkspace = lazy(() => import('../../pages/TeacherCourseWorks
 function LegacyBundleRedirect() {
   const { id } = useParams();
   return <Navigate to={`/learning-paths/${id}`} replace />;
+}
+
+function LegacyCourseAssessmentRedirect() {
+  const { id } = useParams();
+  return <Navigate to={`/my-assessments/results?course_id=${encodeURIComponent(id)}`} replace />;
+}
+function LegacyParentStudentRedirect() {
+  const { studentId } = useParams();
+  return <Navigate to={`/parent-dashboard/${encodeURIComponent(studentId)}`} replace />;
 }
 
 export default function AppRouter() {
@@ -71,7 +87,14 @@ export default function AppRouter() {
             <Route index element={<Home />} />
             <Route element={<CatalogBoundary />}>
               <Route path="courses" element={<Courses />} />
-              <Route path="courses/:id" element={<CourseDetail />} />
+              <Route
+                path="courses/:id"
+                element={
+                  <CatalogBoundary>
+                    <CourseDetail />
+                  </CatalogBoundary>
+                }
+              />
               <Route path="course-preview/:id" element={<CoursePreview />} />
               <Route path="course-reviews/:id" element={<CourseReviews />} />
               <Route path="learning-paths" element={<Bundles />} />
@@ -87,6 +110,7 @@ export default function AppRouter() {
             <Route path="reset-password" element={<ResetPassword />} />
             <Route path="email-verification" element={<EmailVerification />} />
             <Route path="certificates/verify/:publicId?" element={<CertificateVerification />} />
+            <Route path="saved-reading" element={<SavedReading />} />
             <Route path="faq" element={<FAQ />} />
             <Route path="contact" element={<Contact />} />
             <Route path="about" element={<About />} />
@@ -95,32 +119,80 @@ export default function AppRouter() {
             <Route path="privacy" element={<PrivacyPolicy />} />
           </Route>
           <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
-            <Route element={<CatalogBoundary />}>
-              <Route element={<StudentLayout />}>
-                <Route element={<OnboardingGate />}>
-                  <Route path="dashboard" element={<Dashboard />} />
+            <Route element={<StudentLayout />}>
+              <Route element={<OnboardingGate />}>
+                <Route
+                  path="dashboard"
+                  element={
+                    <CatalogBoundary>
+                      <Dashboard />
+                    </CatalogBoundary>
+                  }
+                />
+              </Route>
+              <Route path="courses/:id/assessment" element={<LegacyCourseAssessmentRedirect />} />
+              <Route path="my-learning" element={<Navigate to="/my-courses" replace />} />
+              <Route
+                path="my-courses"
+                element={
+                  <CatalogBoundary>
+                    <MyCourses />
+                  </CatalogBoundary>
+                }
+              />
+              <Route path="profile" element={<Profile />} />
+              <Route path="create-password" element={<ForcedPassword />} />
+              <Route path="notifications" element={<Notifications />} />
+              <Route
+                path="wishlist"
+                element={
+                  <CatalogBoundary>
+                    <Wishlist />
+                  </CatalogBoundary>
+                }
+              />
+              <Route path="support/:ticketId?" element={<Support />} />
+              <Route element={<ProtectedRoute roles={['student']} />}>
+                <Route path="onboarding" element={<Onboarding />} />
+                <Route path="planner" element={<Planner />} />
+                <Route path="calendar" element={<Calendar />} />
+                <Route
+                  path="assessment-review/:type/:examId/:attemptId"
+                  element={<AssessmentReview />}
+                />
+                <Route path="saved-lessons" element={<SavedLessons />} />
+                <Route path="credentials" element={<Credentials />} />
+                <Route path="subscription-checkout/:planId" element={<SubscriptionCheckout />} />
+                <Route path="my-assessments" element={<StudentAssessmentHub />}>
+                  <Route index element={<StudentAssessments embedded />} />
+                  <Route path="assignments" element={<StudentAssignments embedded />} />
+                  <Route path="results" element={<AssessmentHistory embedded />} />
                 </Route>
-                <Route path="my-courses" element={<MyCourses />} />
-                <Route path="profile" element={<Profile />} />
-                <Route path="create-password" element={<ForcedPassword />} />
-                <Route path="notifications" element={<Notifications />} />
-                <Route path="wishlist" element={<Wishlist />} />
-                <Route path="support/:ticketId?" element={<Support />} />
-                <Route element={<ProtectedRoute roles={['student']} />}>
-                  <Route path="onboarding" element={<Onboarding />} />
-                  <Route path="planner" element={<Planner />} />
-                  <Route path="calendar" element={<Calendar />} />
-                  <Route path="credentials" element={<Credentials />} />
-                  <Route path="assessment-history" element={<AssessmentHistory />} />
-                </Route>
-                <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
-                  <Route path="checkout/:id" element={<Checkout />} />
-                  <Route path="bundle-checkout/:id" element={<BundleCheckout />} />
-                  <Route path="payment-history" element={<PaymentHistory />} />
-                  <Route path="order-confirmation" element={<OrderConfirmation />} />
-                </Route>
+                <Route
+                  path="my-assignments"
+                  element={<LegacyAssessmentRedirect section="assignments" />}
+                />
+                <Route
+                  path="assessment-history"
+                  element={<LegacyAssessmentRedirect section="results" />}
+                />
+              </Route>
+              <Route element={<ProtectedRoute roles={['student', 'parent']} />}>
+                <Route
+                  path="checkout/:id"
+                  element={
+                    <CatalogBoundary>
+                      <Checkout />
+                    </CatalogBoundary>
+                  }
+                />
+                <Route path="bundle-checkout/:id" element={<BundleCheckout />} />
+                <Route path="payment-history" element={<PaymentHistory />} />
+                <Route path="order-confirmation" element={<OrderConfirmation />} />
+              </Route>
+              <Route path="certificate/:id" element={<Certificate />} />
+              <Route element={<CatalogBoundary />}>
                 <Route element={<EnrollmentRoute />}>
-                  <Route path="certificate/:id" element={<Certificate />} />
                   <Route path="course-player/:id" element={<CoursePlayer />} />
                   <Route path="student-progress/:id" element={<StudentProgress />} />
                   <Route path="course-assessment/:id" element={<CourseAssessment />} />
@@ -138,6 +210,10 @@ export default function AppRouter() {
             <Route element={<CatalogBoundary />}>
               <Route element={<ParentLayout />}>
                 <Route path="parent-dashboard" element={<ParentDashboard />} />
+                <Route
+                  path="parent/students/:studentId"
+                  element={<LegacyParentStudentRedirect />}
+                />
                 <Route path="parent-dashboard/:studentId" element={<StudentDetail />} />
               </Route>
             </Route>

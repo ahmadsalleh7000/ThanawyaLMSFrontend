@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
 /**
  * GoalTracker
@@ -14,6 +15,7 @@ import Icon from '../../../shared/ui/Icon';
  */
 export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
   const { language } = useLanguage();
+  const [busy, setBusy] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ title: '', target: 5, category: 'courses' });
 
@@ -24,7 +26,7 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
           goalsHint: 'ضع أهدافاً لنفسك وحافظ على دافعيتك',
           noGoals: 'لم تضع أهدافاً بعد',
           noGoalsHint: 'ابدأ بهدف بسيط لتحفيز نفسك!',
-          addGoal: '+ إضافة هدف',
+          addGoal: 'إضافة هدف',
           courseGoal: 'أكمل {n} كورس',
           lessonGoal: 'أكمل {n} درس',
           hoursGoal: 'تعلم {n} ساعة',
@@ -49,11 +51,11 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
           ],
         }
       : {
-          goals: 'Your Learning Goals',
+          goals: 'Learning goals',
           goalsHint: 'Set goals to stay motivated and track progress',
-          noGoals: "You haven't set any goals yet",
-          noGoalsHint: 'Start with a simple goal to keep yourself engaged!',
-          addGoal: '+ Add Goal',
+          noGoals: 'No goals yet',
+          noGoalsHint: 'Choose a small goal to build your learning routine.',
+          addGoal: 'Add goal',
           courseGoal: 'Complete {n} courses',
           lessonGoal: 'Complete {n} lessons',
           hoursGoal: 'Learn {n} hours',
@@ -72,7 +74,7 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
           cancel: 'Cancel',
           motivation: [
             'Great! Keep up the momentum!',
-            'Good progress! You\'re almost there.',
+            "Good progress! You're almost there.",
             "You're on the right track!",
             'Almost done! Push for the finish line.',
           ],
@@ -85,7 +87,10 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
       hours: labels.hoursGoal,
       days: labels.dayGoal,
     };
-    return (labelMap[goal.category] || goal.title).replace('{n}', goal.target);
+    return (labelMap[goal.category] || goal.title).replace(
+      '{n}',
+      formatLocalizedNumber(goal.target, language),
+    );
   };
 
   const getDaysRemaining = (deadline) => {
@@ -101,24 +106,33 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
     return labels.motivation[index] || labels.motivation[0];
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (onAddGoal) {
-      onAddGoal({
-        ...formData,
-        id: `goal-${Date.now()}`,
-        current: 0,
-        deadline: formData.deadline || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      });
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (onAddGoal) {
+        const saved = await onAddGoal({
+          ...formData,
+          id: `goal-${Date.now()}`,
+          current: 0,
+          deadline:
+            formData.deadline ||
+            new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        });
+        if (saved === false) return;
+      }
+      setFormData({ title: '', target: 5, category: 'courses' });
+      setShowForm(false);
+    } finally {
+      setBusy(false);
     }
-    setFormData({ title: '', target: 5, category: 'courses' });
-    setShowForm(false);
   };
 
   const safeGoals = Array.isArray(goals) ? goals : [];
 
   return (
-    <section className="goal-tracker">
+    <section className="goal-tracker" data-tour="goals">
       <div className="goal-tracker-header">
         <div>
           <small>{labels.goalsHint}</small>
@@ -141,8 +155,9 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
             <legend>{language === 'ar' ? 'أنشئ هدفاً جديداً' : 'Create a new goal'}</legend>
 
             <div className="form-group">
-              <label>{labels.formCategory}</label>
+              <label htmlFor="learning-goal-category">{labels.formCategory}</label>
               <select
+                id="learning-goal-category"
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 required
@@ -155,9 +170,10 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
             </div>
 
             <div className="form-group">
-              <label>{labels.formTarget}</label>
+              <label htmlFor="learning-goal-target">{labels.formTarget}</label>
               <input
                 type="number"
+                id="learning-goal-target"
                 min="1"
                 max="100"
                 value={formData.target}
@@ -167,15 +183,16 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
             </div>
 
             <div className="form-group">
-              <label>{labels.formDeadline}</label>
+              <label htmlFor="learning-goal-deadline">{labels.formDeadline}</label>
               <input
                 type="date"
+                id="learning-goal-deadline"
                 onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
               />
             </div>
 
             <div className="form-actions">
-              <button type="submit" className="button button-primary">
+              <button type="submit" className="button button-primary" disabled={busy}>
                 {labels.save}
               </button>
               <button
@@ -206,7 +223,8 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
                   <div className="goal-text">
                     <h4 className="goal-title">{getGoalLabel(goal)}</h4>
                     <p className="goal-progress">
-                      {goal.current} / {goal.target}
+                      {formatLocalizedNumber(goal.current, language)} /{' '}
+                      {formatLocalizedNumber(goal.target, language)}
                     </p>
                   </div>
 
@@ -218,7 +236,9 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
                       />
                     </div>
                     <span className="goal-percentage">
-                      {Math.round(progress)}%
+                      {formatLocalizedNumber(Math.round(progress) / 100, language, {
+                        style: 'percent',
+                      })}
                     </span>
                   </div>
 
@@ -229,12 +249,13 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
                       <>
                         {daysLeft !== null && daysLeft > 0 && (
                           <span className="goal-deadline">
-                            {labels.daysLeft.replace('{days}', daysLeft)}
+                            {labels.daysLeft.replace(
+                              '{days}',
+                              formatLocalizedNumber(daysLeft, language),
+                            )}
                           </span>
                         )}
-                        <span className="goal-motivation">
-                          {getMotivation(progress)}
-                        </span>
+                        <span className="goal-motivation">{getMotivation(progress)}</span>
                       </>
                     )}
                   </div>
@@ -243,9 +264,16 @@ export default function GoalTracker({ goals = [], onAddGoal, onUpdateGoal }) {
                 {!isCompleted && onUpdateGoal && (
                   <button
                     className="goal-increment"
-                    onClick={() =>
-                      onUpdateGoal(goal.id, Math.min(goal.current + 1, goal.target))
-                    }
+                    disabled={busy}
+                    onClick={async () => {
+                      if (busy) return;
+                      setBusy(true);
+                      try {
+                        await onUpdateGoal(goal.id, Math.min(goal.current + 1, goal.target));
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
                     title={language === 'ar' ? 'أضف تقدماً' : 'Add progress'}
                   >
                     <Icon name="plus" size={16} />

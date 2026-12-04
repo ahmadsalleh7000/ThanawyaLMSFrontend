@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import Icon from '../../../shared/ui/Icon';
+import { localizeContent } from '../../../shared/lib/localizeContent';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
-function ProgressRing({ value, label }) {
+function ProgressRing({ value, label, language }) {
   return (
     <div
       className="student-dashboard-ring"
@@ -12,7 +14,7 @@ function ProgressRing({ value, label }) {
       aria-valuenow={value}
       style={{ '--dashboard-progress': `${value * 3.6}deg` }}
     >
-      <strong>{value}%</strong>
+      <strong>{formatLocalizedNumber(value / 100, language, { style: 'percent' })}</strong>
     </div>
   );
 }
@@ -46,7 +48,9 @@ export function DashboardHero({
   averageProgress,
   completedCount,
   lessonCount,
+  language = 'en',
 }) {
+  const canResume = nextCourse && nextLesson && nextCourse.dashboardProgress < 100;
   return (
     <section className="student-dashboard-hero">
       <div className="student-dashboard-hero-copy">
@@ -55,15 +59,32 @@ export function DashboardHero({
           {text.eyebrow}
         </span>
         <h1 id="student-dashboard-title">{text.greeting.replace('{name}', name)}</h1>
-        <p>{nextCourse ? text.heroActive : text.heroEmpty}</p>
+        <p>
+          {nextCourse?.dashboardProgress === 100
+            ? text.heroComplete
+            : nextCourse
+              ? text.heroActive
+              : text.heroEmpty}
+        </p>
+        {canResume && (
+          <div className="dashboard-resume-context">
+            <span>{text.nextLesson}</span>
+            <strong>{localizeContent(nextCourse, 'title', language)}</strong>
+            <small>{localizeContent(nextLesson, 'title', language)}</small>
+          </div>
+        )}
         <div className="student-dashboard-hero-actions">
           <Link
             className="button button-primary"
             to={
-              nextCourse ? `/course-player/${nextCourse.id}?lesson=${nextLesson?.id}` : '/courses'
+              canResume
+                ? `/course-player/${nextCourse.id}?lesson=${nextLesson.id}`
+                : nextCourse
+                  ? `/courses/${nextCourse.id}`
+                  : '/courses'
             }
           >
-            {nextCourse ? text.continue : text.browse}
+            {canResume ? text.continue : nextCourse ? text.reviewCourse : text.browse}
             <Icon name="arrow" size={17} className="directional-icon" />
           </Link>
           {nextCourse && (
@@ -74,22 +95,15 @@ export function DashboardHero({
         </div>
       </div>
       <div className="student-dashboard-hero-progress">
-        <ProgressRing value={averageProgress} label={text.overall} />
+        <ProgressRing value={averageProgress} label={text.overall} language={language} />
         <div>
           <span>{text.overall}</span>
           <strong>
-            {completedCount}/{lessonCount}
+            {formatLocalizedNumber(completedCount, language)} /{' '}
+            {formatLocalizedNumber(lessonCount, language)}
           </strong>
           <small>{text.completed}</small>
         </div>
-      </div>
-      <div className="student-dashboard-code student-dashboard-study-note" aria-hidden="true">
-        <span>Study plan</span>
-        <b>Learn</b>
-        <i />
-        <b>Practice</b>
-        <i />
-        <b>Progress</b>
       </div>
     </section>
   );
@@ -100,22 +114,30 @@ export function DashboardMetrics({
   activeCount,
   averageProgress,
   completedCount,
-  savedCount,
   learningSummary,
+  language = 'en',
 }) {
   return (
-    <section aria-label={text.overview} className="student-dashboard-metrics">
-      <Metric icon="book" value={activeCount} label={text.active} />
-      <Metric icon="chart" value={`${averageProgress}%`} label={text.average} />
-      <Metric icon="check" value={completedCount} label={text.lessons} />
-      <Metric icon="bookmark" value={savedCount} label={text.saved} to="/wishlist" />
-      {learningSummary && (
-        <Metric icon="clock" value={learningSummary.currentStreak} label={text.streak} />
-      )}
+    <section aria-label={text.overview} className="student-dashboard-metrics" data-tour="progress">
+      <Metric
+        icon="book"
+        value={formatLocalizedNumber(activeCount, language)}
+        label={text.active}
+      />
+      <Metric
+        icon="chart"
+        value={formatLocalizedNumber(averageProgress / 100, language, { style: 'percent' })}
+        label={text.average}
+      />
+      <Metric
+        icon="check"
+        value={formatLocalizedNumber(completedCount, language)}
+        label={text.lessons}
+      />
       {learningSummary && (
         <Metric
           icon="award"
-          value={learningSummary.certificateCount}
+          value={formatLocalizedNumber(learningSummary.certificateCount, language)}
           label={text.certificates}
           to="/credentials"
         />

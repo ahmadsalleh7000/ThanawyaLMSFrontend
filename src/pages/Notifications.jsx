@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import { lmsApi } from '../shared/api/lmsApi';
+import { isDemoMode } from '../shared/api/repository';
 import { useEngagement } from '../features/engagement';
 import { useAuth } from '../features/auth';
 import NotificationPreferences from '../features/engagement/components/NotificationPreferences';
@@ -20,7 +22,26 @@ export default function Notifications() {
     [feedback, setFeedback] = useState(''),
     [filter, setFilter] = useState('all'),
     [page, setPage] = useState(1);
-  const unreadCount = notifications.filter((item) => !item.isRead).length;
+  const [remote, setRemote] = useState(null);
+  const [remoteError, setRemoteError] = useState('');
+  useEffect(() => {
+    if (isDemoMode) return;
+    let active = true;
+    setRemoteError('');
+    lmsApi
+      .notificationPage({ page, filter })
+      .then((data) => {
+        if (active) setRemote(data);
+      })
+      .catch(() => {
+        if (active) setRemoteError(t('notificationUpdateFailed'));
+      });
+    return () => {
+      active = false;
+    };
+  }, [page, filter, notifications, t]);
+  const unreadCount =
+    remote?.meta?.unreadCount ?? notifications.filter((item) => !item.isRead).length;
   const filtered = useMemo(
     () =>
       notifications.filter(
@@ -28,8 +49,8 @@ export default function Notifications() {
       ),
     [filter, notifications],
   );
-  const lastPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const lastPage = remote?.meta?.lastPage ?? Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const visible = remote?.data ?? filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const run = async (action, id = 'all') => {
     setBusyId(id);
     setFeedback('');
@@ -67,6 +88,11 @@ export default function Notifications() {
         action={action}
       />
       <NotificationPreferences language={language} role={user?.role} />
+      {remoteError && (
+        <p role="alert" className="field-error">
+          {remoteError}
+        </p>
+      )}
       {feedback && (
         <p className="student-utility-feedback" role="status">
           {feedback}
@@ -91,12 +117,16 @@ export default function Notifications() {
             {label}
             <span>
               {formatLocalizedNumber(
-                (value === 'all'
-                  ? notifications
-                  : value === 'unread'
-                    ? notifications.filter((n) => !n.isRead)
-                    : notifications.filter((n) => n.isRead)
-                ).length,
+                remote?.meta
+                  ? value === 'all'
+                    ? remote.meta.total
+                    : value === 'unread'
+                      ? remote.meta.unreadCount
+                      : remote.meta.readCount
+                  : value === 'all'
+                    ? notifications.length
+                    : notifications.filter((n) => (value === 'unread' ? !n.isRead : n.isRead))
+                        .length,
                 language,
               )}
             </span>

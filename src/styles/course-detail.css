@@ -8,20 +8,55 @@
   --course-detail-hero-highlight: #60a5fa;
   --course-detail-hero-base: linear-gradient(128deg, #07162b, #0b1f3a 58%, #172554);
   --course-detail-hero-background:
-    linear-gradient(color-mix(in srgb, var(--course-detail-hero-text) 2.5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--course-detail-hero-text) 2.5%, transparent) 1px, transparent 1px),
-    radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--color-primary) 28%, transparent), transparent 28%),
+    linear-gradient(
+      color-mix(in srgb, var(--course-detail-hero-text) 2.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--course-detail-hero-text) 2.5%, transparent) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 82% 10%,
+      color-mix(in srgb, var(--color-primary) 28%, transparent),
+      transparent 28%
+    ),
     var(--course-detail-hero-base);
   --course-detail-page-background:
-    radial-gradient(circle at 8% 28%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 30rem),
-    radial-gradient(circle at 92% 60%, color-mix(in srgb, var(--color-primary) 7%, transparent), transparent 34rem),
+    radial-gradient(
+      circle at 8% 28%,
+      color-mix(in srgb, var(--color-primary) 8%, transparent),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 92% 60%,
+      color-mix(in srgb, var(--color-primary) 7%, transparent),
+      transparent 34rem
+    ),
     var(--ui-page);
   --course-detail-hero-grid-border: color-mix(in srgb, var(--ui-border-strong) 16%, transparent);
-  --course-detail-hero-chip-border: color-mix(in srgb, var(--course-detail-hero-accent) 25%, transparent);
+  --course-detail-hero-chip-border: color-mix(
+    in srgb,
+    var(--course-detail-hero-accent) 25%,
+    transparent
+  );
   --course-detail-hero-chip-bg: color-mix(in srgb, var(--color-primary) 10%, transparent);
-  --course-detail-hero-visual-bg: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 12%, transparent), color-mix(in srgb, var(--color-primary) 12%, transparent));
-  --course-detail-hero-visual-overlay: linear-gradient(145deg, color-mix(in srgb, var(--ui-text) 42%, transparent), color-mix(in srgb, var(--color-primary) 45%, transparent));
-  --course-detail-hero-visual-surface: color-mix(in srgb, var(--course-detail-hero-text) 7%, transparent);
+  --course-detail-hero-visual-bg: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-primary) 12%, transparent),
+    color-mix(in srgb, var(--color-primary) 12%, transparent)
+  );
+  --course-detail-hero-visual-overlay: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ui-text) 42%, transparent),
+    color-mix(in srgb, var(--color-primary) 45%, transparent)
+  );
+  --course-detail-hero-visual-surface: color-mix(
+    in srgb,
+    var(--course-detail-hero-text) 7%,
+    transparent
+  );
   --course-detail-panel-shadow: 0 10px 32px color-mix(in srgb, var(--ui-text) 5.5%, transparent);
   --course-detail-mobile-surface: color-mix(in srgb, var(--ui-surface) 96%, transparent);
   --course-detail-mobile-shadow: 0 16px 46px color-mix(in srgb, var(--ui-text) 20%, transparent);
@@ -615,17 +650,40 @@ body.en .course-profile-hero h1 {
   --course-detail-accent: var(--color-primary);
   --course-detail-flat-shadow: 0 10px 28px color-mix(in srgb, var(--ui-text) 5.5%, transparent);
   --course-detail-enrollment-shadow: 0 10px 28px color-mix(in srgb, var(--ui-text) 6%, transparent);
-  --course-detail-visual-flat: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 9%, transparent), color-mix(in srgb, var(--ui-surface) 2%, transparent));
+  --course-detail-visual-flat: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-primary) 9%, transparent),
+    color-mix(in srgb, var(--ui-surface) 2%, transparent)
+  );
   --course-detail-dark-hero-background:
-    linear-gradient(color-mix(in srgb, var(--course-detail-hero-text) 2.2%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--course-detail-hero-text) 2.2%, transparent) 1px, transparent 1px),
-    radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--color-primary) 11%, transparent), transparent 30%),
+    linear-gradient(
+      color-mix(in srgb, var(--course-detail-hero-text) 2.2%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--course-detail-hero-text) 2.2%, transparent) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 82% 10%,
+      color-mix(in srgb, var(--color-primary) 11%, transparent),
+      transparent 30%
+    ),
     linear-gradient(128deg, var(--navy-950), var(--ui-page) 58%, var(--ui-surface));
   --course-detail-dark-section-background:
-    linear-gradient(145deg, color-mix(in srgb, var(--course-detail-hero-text) 1.8%, transparent), transparent),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--course-detail-hero-text) 1.8%, transparent),
+      transparent
+    ),
     var(--course-detail-surface);
   --course-detail-dark-section-shadow: 0 14px 30px color-mix(in srgb, black 22%, transparent);
-  --course-detail-dark-visual-background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 8%, transparent), color-mix(in srgb, var(--ui-surface) 1.5%, transparent));
+  --course-detail-dark-visual-background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-primary) 8%, transparent),
+    color-mix(in srgb, var(--ui-surface) 1.5%, transparent)
+  );
   --course-detail-success-dark: color-mix(in srgb, var(--color-success) 8%, transparent);
 }
 
@@ -719,7 +777,11 @@ body.en .course-profile-hero h1 {
 
 :root[data-theme='dark'] .course-profile-hero {
   background: var(--course-detail-dark-hero-background);
-  background-size: 34px 34px, 34px 34px, auto, auto;
+  background-size:
+    34px 34px,
+    34px 34px,
+    auto,
+    auto;
 }
 
 :root[data-theme='dark'] .course-profile-hero-copy > p,
@@ -797,4 +859,16 @@ body.en .course-profile-hero h1 {
 :root[data-theme='dark'] .course-profile-success {
   color: var(--color-success);
   background: var(--course-detail-success-dark);
+}
+
+.course-curriculum-list > .course-curriculum-unit {
+  display: block;
+}
+.course-curriculum-unit h3 {
+  margin: 0 0 0.6rem;
+}
+.course-curriculum-unit-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }

@@ -1,7 +1,17 @@
 import { localizeContent } from '../../../shared/lib/localizeContent';
+import ExamAttemptNotice from './ExamAttemptNotice';
 import Icon from '../../../shared/ui/Icon';
 
-export default function AssessmentIntro({ assessment, course, language, text, draft, onBegin }) {
+export default function AssessmentIntro({
+  assessment,
+  course,
+  language,
+  text,
+  draft,
+  policy,
+  starting,
+  onBegin,
+}) {
   return (
     <>
       <section className="assessment-intro">
@@ -14,7 +24,13 @@ export default function AssessmentIntro({ assessment, course, language, text, dr
           <p>
             {localizeContent(course, 'title', language)} · {text.intro}
           </p>
-          <button type="button" className="button button-primary" onClick={onBegin}>
+          <ExamAttemptNotice policy={policy} language={language} />
+          <button
+            disabled={starting || policy?.canAttempt === false}
+            type="button"
+            className="button button-primary"
+            onClick={onBegin}
+          >
             {draft ? text.resume : text.start}
             <Icon name="arrow" size={17} className="directional-icon" />
           </button>
@@ -27,7 +43,7 @@ export default function AssessmentIntro({ assessment, course, language, text, dr
           </article>
           <article>
             <Icon name="clock" />
-            <strong>{assessment.duration}</strong>
+            <strong>{assessment.duration ?? (language === 'ar' ? 'دون مؤقت' : 'Untimed')}</strong>
             <span>{text.minutes}</span>
           </article>
           <article>

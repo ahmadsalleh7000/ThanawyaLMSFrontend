@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useAuth } from '../features/auth';
 import { useCatalog } from '../features/catalog';
 import StudentCourseCard from '../features/learning/components/StudentCourseCard';
 import { useLearning } from '../features/learning';
@@ -9,6 +10,7 @@ import Icon from '../shared/ui/Icon';
 import '../styles/student-utility.css';
 
 export default function MyCourses() {
+  const { user } = useAuth();
   const { t, language } = useLanguage();
   const { courses } = useCatalog();
   const { enrolledIds, getCourseProgress, status, error, reload } = useLearning();
@@ -75,6 +77,14 @@ export default function MyCourses() {
         eyebrow={t('learningWorkspace')}
         title={t('myCoursesList')}
         description={t('myCoursesDesc')}
+        action={
+          user?.role === 'student' ? (
+            <Link className="button button-secondary" to="/my-assessments">
+              <Icon name="check" size={16} />
+              {t('assessmentHub')}
+            </Link>
+          ) : null
+        }
         stat={{ value: `${average}%`, label: t('averageProgress') }}
       />
       {enrolledCourses.length ? (

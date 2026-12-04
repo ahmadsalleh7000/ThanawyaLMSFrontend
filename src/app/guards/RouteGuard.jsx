@@ -12,6 +12,12 @@ export function ProtectedRoute({ roles }) {
   if (user.must_change_password && location.pathname !== '/create-password') {
     return <Navigate to="/create-password" replace />;
   }
+  if (
+    user.payment_only &&
+    !/^\/(payment-history|support(?:\/|$)|subscriptions|create-password)/.test(location.pathname)
+  ) {
+    return <Navigate to="/payment-history" replace />;
+  }
   if (roles && !roles.includes(user.role)) {
     const destination =
       user.role === 'parent'

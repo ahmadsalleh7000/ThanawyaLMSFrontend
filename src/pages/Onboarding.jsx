@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getApiError } from '../shared/api/client';
 import { lmsApi } from '../shared/api/lmsApi';
@@ -62,7 +62,8 @@ const copy = {
     intermediate: 'Intermediate',
     advanced: 'Advanced',
     skip: 'Skip for now',
-    skipping: 'Opening home…',
+    skipping: 'Opening dashboard…',
+    explore: 'Explore my dashboard',
   },
   ar: {
     eyebrow: 'إعداد رحلة تعلمك',
@@ -113,7 +114,8 @@ const copy = {
     intermediate: 'متوسط',
     advanced: 'متقدم',
     skip: 'التخطي الآن',
-    skipping: 'جارٍ فتح الرئيسية…',
+    skipping: 'جارٍ فتح لوحة التعلم…',
+    explore: 'استكشف لوحة تعلمك',
   },
 };
 
@@ -207,7 +209,7 @@ export default function Onboarding() {
     setError('');
     try {
       if (!isDemoMode) await lmsApi.skipOnboarding();
-      navigate('/', { replace: true });
+      navigate('/dashboard', { replace: true });
     } catch (requestError) {
       setError(getApiError(requestError));
       setStatus('ready');
@@ -255,6 +257,11 @@ export default function Onboarding() {
             </div>
             <h2>{text.title}</h2>
             <p>{text.intro}</p>
+            <Link className="onboarding-dashboard-link" to="/dashboard">
+              <Icon name="dashboard" size={18} />
+              {text.explore}
+              <Icon name="arrow" size={17} className="directional-icon" />
+            </Link>
             <div className="onboarding-welcome-actions">
               <button className="button button-primary" onClick={() => setStep(1)} disabled={status === 'busy'}>
                 {text.start}

@@ -17,8 +17,8 @@ export function AuthProvider({ children }) {
           const saved = localStorage.getItem(DEMO_USER_KEY);
           setUser(saved ? JSON.parse(saved) : null);
         } else if (localStorage.getItem('lms_access_token')) setUser(await lmsApi.me());
-      } catch {
-        storeAccessToken(null);
+      } catch (error) {
+        if (error.response?.status === 401) storeAccessToken(null);
       } finally {
         setStatus('ready');
       }
@@ -115,7 +115,18 @@ export function AuthProvider({ children }) {
       setForcedPassword,
       isDemoMode,
     }),
-    [user, status, error, login, register, activateGuardian, logout, updateProfile, changePassword, setForcedPassword],
+    [
+      user,
+      status,
+      error,
+      login,
+      register,
+      activateGuardian,
+      logout,
+      updateProfile,
+      changePassword,
+      setForcedPassword,
+    ],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

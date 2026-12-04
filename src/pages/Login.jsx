@@ -39,18 +39,20 @@ export default function Login() {
               ? '/teacher-dashboard'
               : '/dashboard';
       const requestedDestination = searchParams.get('redirect');
+      const from = location.state?.from;
+      const returnTo =
+        typeof from === 'string'
+          ? from
+          : from?.pathname
+            ? `${from.pathname}${from.search || ''}${from.hash || ''}`
+            : requestedDestination;
       const safeDestination =
-        requestedDestination?.startsWith('/') && !requestedDestination.startsWith('//')
-          ? requestedDestination
+        returnTo?.startsWith('/') && !returnTo.startsWith('//') && !returnTo.includes('\\')
+          ? returnTo
           : null;
-      navigate(
-        user.payment_only
-          ? '/payment-history'
-          : location.state?.from?.pathname || safeDestination || defaultDestination,
-        {
-          replace: true,
-        },
-      );
+      navigate(user.payment_only ? '/payment-history' : safeDestination || defaultDestination, {
+        replace: true,
+      });
     } catch (err) {
       setErrors({ form: err.message });
     } finally {

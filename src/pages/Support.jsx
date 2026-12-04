@@ -78,6 +78,8 @@ export default function Support() {
   const [tickets, setTickets] = useState([]);
   const [ticket, setTicket] = useState(null);
   const [messages, setMessages] = useState([]);
+  const [page, setPage] = useState(1);
+  const [meta, setMeta] = useState({ lastPage: 1 });
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -92,32 +94,34 @@ export default function Support() {
         setTicket(result.data);
         setMessages(result.messages || []);
       } else {
-        const result = await lmsApi.supportTickets();
+        const result = await lmsApi.supportTickets({ page });
         setTickets(result.data || []);
+        setMeta(result.meta || { lastPage: 1 });
       }
       setStatus('ready');
     } catch (requestError) {
       setError(getApiError(requestError));
       setStatus('error');
     }
-  }, [ticketId]);
+  }, [ticketId, page]);
   useEffect(() => {
     load();
   }, [load]);
 
   const submit = async (event) => {
     event.preventDefault();
+    const formElement = event.currentTarget;
     setBusy(true);
     setError('');
     try {
-      const form = new window.FormData(event.currentTarget);
+      const form = new window.FormData(formElement);
       const result = ticketId
         ? await lmsApi.replySupportTicket(ticketId, form)
         : await lmsApi.createSupportTicket(form);
       if (ticketId) {
         setMessages((current) => [...current, result.message]);
         setTicket(result.data);
-        event.currentTarget.reset();
+        formElement.reset();
       } else navigate(`/support/${result.data.id}`);
     } catch (requestError) {
       setError(getApiError(requestError));
@@ -252,7 +256,10 @@ export default function Support() {
                 id="support-category"
                 name="category"
                 defaultValue={searchParams.get('category') || 'technical'}
-                options={['technical', 'payment', 'course', 'account', 'other'].map((value) => ({ value, label: text[value] }))}
+                options={['technical', 'payment', 'course', 'account', 'other'].map((value) => ({
+                  value,
+                  label: text[value],
+                }))}
               />
             </label>
             <label>
@@ -285,6 +292,30 @@ export default function Support() {
             {busy ? '…' : text.send}
           </button>
         </form>
+      )}
+      {meta.lastPage > 1 && (
+        <nav
+          className="pagination"
+          aria-label={language === 'ar' ? 'صفحات طلبات الدعم' : 'Support request pages'}
+        >
+          <button
+            className="button button-secondary"
+            disabled={page <= 1}
+            onClick={() => setPage(page - 1)}
+          >
+            {language === 'ar' ? 'السابق' : 'Previous'}
+          </button>
+          <span>
+            {page} / {meta.lastPage}
+          </span>
+          <button
+            className="button button-secondary"
+            disabled={page >= meta.lastPage}
+            onClick={() => setPage(page + 1)}
+          >
+            {language === 'ar' ? 'التالي' : 'Next'}
+          </button>
+        </nav>
       )}
       {tickets.length ? (
         <section className="support-ticket-list">

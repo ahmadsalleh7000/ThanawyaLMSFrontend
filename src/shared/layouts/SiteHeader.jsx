@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEngagement } from '../../features/engagement';
 import { useAuth } from '../../features/auth';
 import { useTheme } from '../../features/theme/ThemeContext';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -55,14 +56,18 @@ function getThemeToggleCopy(language, themePreference, theme) {
           ? 'الداكن'
           : 'dark mode';
 
-  return isArabic ? `الوضع الحالي: ${current}. التبديل إلى ${next}` : `Current theme: ${current}. Switch to ${next}`;
+  return isArabic
+    ? `الوضع الحالي: ${current}. التبديل إلى ${next}`
+    : `Current theme: ${current}. Switch to ${next}`;
 }
 
 export default function SiteHeader() {
   const { t, language, toggleLanguage } = useLanguage();
   const { theme, themePreference, toggleTheme } = useTheme();
-  const { user, logout, notifications } = useAuth();
+  const { user, logout } = useAuth();
+  const { unreadCount = 0 } = useEngagement() || {};
   const location = useLocation();
+  const accountMenuRef = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const links = buildNavigation(t);
@@ -70,7 +75,16 @@ export default function SiteHeader() {
   const showHomeSections = location.pathname === '/' && !user;
   const themeToggleLabel = getThemeToggleCopy(language, themePreference, theme);
 
-  useEffect(() => setMobileOpen(false), [location.pathname, location.search, location.hash]);
+  useEffect(() => {
+    setMobileOpen(false);
+    if (accountMenuRef.current) accountMenuRef.current.open = false;
+  }, [location.pathname, location.search, location.hash]);
+
+  const handleAccountSelection = (event) => {
+    if (!event.target.closest('a, button')) return;
+    if (accountMenuRef.current) accountMenuRef.current.open = false;
+    setMobileOpen(false);
+  };
 
   useEffect(() => {
     const updateHeader = () => setIsScrolled(window.scrollY > 12);
@@ -96,9 +110,7 @@ export default function SiteHeader() {
               <strong>{t('academyBrand')}</strong>
             </span>
           </Link>
-          {showHomeSections && (
-            <GradeLottie tone="violet" className="header-tech-lottie" />
-          )}
+          {showHomeSections && <GradeLottie tone="violet" className="header-tech-lottie" />}
         </div>
 
         <button
@@ -143,19 +155,27 @@ export default function SiteHeader() {
               aria-label={themeToggleLabel}
               title={themeToggleLabel}
             >
-              <Icon name={themePreference === 'system' ? 'refresh' : theme === 'dark' ? 'sun' : 'moon'} size={16} />
+              <Icon
+                name={themePreference === 'system' ? 'refresh' : theme === 'dark' ? 'sun' : 'moon'}
+                size={16}
+              />
             </button>
-            <button onClick={toggleLanguage} className="language-toggle" type="button" dir={language === 'ar' ? 'ltr' : 'rtl'}>
+            <button
+              onClick={toggleLanguage}
+              className="language-toggle"
+              type="button"
+              dir={language === 'ar' ? 'ltr' : 'rtl'}
+            >
               <Icon name="globe" size={16} />
               <span>{language === 'en' ? 'العربية' : 'EN'}</span>
             </button>
             {user ? (
               <div className="nav-account">
                 <NavLink to="/notifications" className="icon-link" aria-label={t('notifications')}>
-                  <span className="notification-dot" aria-hidden="true" />
+                  {unreadCount > 0 && <span className="notification-dot" aria-hidden="true" />}
                   <Icon name="bell" size={18} />
                 </NavLink>
-                <details className="nav-user-menu">
+                <details ref={accountMenuRef} className="nav-user-menu">
                   <summary>
                     <span className="nav-user-avatar" aria-hidden="true">
                       {user.name?.trim().charAt(0).toUpperCase() || 'A'}
@@ -170,7 +190,7 @@ export default function SiteHeader() {
                       ⌄
                     </span>
                   </summary>
-                  <div className="nav-user-popover">
+                  <div className="nav-user-popover" onClick={handleAccountSelection}>
                     <NavLink to="/dashboard">
                       <Icon name="dashboard" size={16} />
                       <span>{t('dashboard')}</span>
@@ -189,9 +209,9 @@ export default function SiteHeader() {
                           <Icon name="calendar" size={16} />
                           <span>{t('learningCalendar')}</span>
                         </NavLink>
-                        <NavLink to="/assessment-history">
-                          <Icon name="chart" size={16} />
-                          <span>{t('assessmentHistory')}</span>
+                        <NavLink to="/my-assessments">
+                          <Icon name="check" size={16} />
+                          <span>{t('assessmentHub')}</span>
                         </NavLink>
                       </>
                     )}
@@ -201,6 +221,16 @@ export default function SiteHeader() {
                         <span>{t('parentDashboard')}</span>
                       </NavLink>
                     )}
+                    <NavLink to="/saved-lessons">
+                      <Icon name="bookmark" size={16} />
+                      <span>
+                        {language === 'ar' ? 'دروسي المحفوظة وملاحظاتي' : 'Saved lessons & notes'}
+                      </span>
+                    </NavLink>
+                    <NavLink to="/saved-reading">
+                      <Icon name="book" size={16} />
+                      <span>{language === 'ar' ? 'مواد القراءة المحفوظة' : 'Saved reading'}</span>
+                    </NavLink>
                     <NavLink to="/profile">
                       <Icon name="user" size={16} />
                       <span>{t('profile')}</span>

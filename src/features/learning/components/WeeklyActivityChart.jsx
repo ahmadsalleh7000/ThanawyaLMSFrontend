@@ -1,4 +1,6 @@
 import { useLanguage } from '../../../i18n/LanguageContext';
+import Icon from '../../../shared/ui/Icon';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
 /**
  * WeeklyActivityChart
@@ -11,11 +13,12 @@ import { useLanguage } from '../../../i18n/LanguageContext';
  */
 export default function WeeklyActivityChart({ weeklyActivity = [], title, subtitle }) {
   const { language } = useLanguage();
+  const activity = Array.isArray(weeklyActivity) ? weeklyActivity : [];
 
   const labels =
     language === 'ar'
       ? {
-          weekly: 'نشاط آخر 7 أيام',
+          weekly: 'نشاط آخر ٧ أيام',
           weeklyHint: 'عدد الدروس المكتملة كل يوم',
           today: 'اليوم',
         }
@@ -29,16 +32,26 @@ export default function WeeklyActivityChart({ weeklyActivity = [], title, subtit
   const displaySubtitle = subtitle || labels.weeklyHint;
 
   // Calculate max value for proportional scaling
-  const maxActivity = Math.max(1, ...weeklyActivity.map((item) => item.completedLessons));
+  const maxActivity = Math.max(1, ...activity.map((item) => item.completedLessons));
 
-  if (!weeklyActivity || weeklyActivity.length === 0) {
+  if (activity.length === 0) {
     return (
       <section className="weekly-activity-chart">
         <div className="section-heading">
           <small>{displaySubtitle}</small>
           <h3>{displayTitle}</h3>
         </div>
-        <p className="no-data">{language === 'ar' ? 'لا توجد بيانات' : 'No activity data'}</p>
+        <div className="dashboard-activity-empty">
+          <Icon name="chart" size={24} />
+          <strong>
+            {language === 'ar' ? 'كل درس تصنع به فرقاً' : 'A little progress goes a long way'}
+          </strong>
+          <p>
+            {language === 'ar'
+              ? 'أكمل درسك القادم، وسيظهر نشاطك هنا لتتابع تقدمك خلال الأسبوع.'
+              : 'Complete your next lesson and your weekly activity will appear here.'}
+          </p>
+        </div>
       </section>
     );
   }
@@ -50,14 +63,16 @@ export default function WeeklyActivityChart({ weeklyActivity = [], title, subtit
         <h3>{displayTitle}</h3>
       </div>
       <div className="weekly-chart">
-        {weeklyActivity.map((item, index) => (
+        {activity.map((item, index) => (
           <div key={item.date} className="day-column">
             <span className="bar-container">
               <i
                 className="bar"
-                style={{ height: `${Math.max(8, (item.completedLessons / maxActivity) * 100)}%` }}
+                style={{
+                  height: `${item.completedLessons > 0 ? Math.max(8, (item.completedLessons / maxActivity) * 100) : 0}%`,
+                }}
               />
-              <b className="count">{item.completedLessons}</b>
+              <b className="count">{formatLocalizedNumber(item.completedLessons, language)}</b>
             </span>
             <small className="day-label">
               {index === 6

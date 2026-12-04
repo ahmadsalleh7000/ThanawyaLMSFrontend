@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { getApiError } from '../shared/api/client';
 import { lmsApi } from '../shared/api/lmsApi';
 import Icon from '../shared/ui/Icon';
+import TeacherAssignments from '../features/teaching/components/TeacherAssignments';
 import { LoadingState } from '../shared/ui/StatusState';
 import '../styles/teacher-dashboard.css';
 
@@ -108,7 +109,7 @@ export default function TeacherCourseWorkspace() {
   const { id } = useParams();
   const { language } = useLanguage();
   const text = copy[language] || copy.en;
-  const [state, setState] = useState({ status: 'loading', course: null, questions: [], outcomes: null, analytics: null, gradebook: null, submissions: [], error: '' });
+  const [state, setState] = useState({ status: 'loading', course: null, questions: [], outcomes: null, analytics: null, gradebook: null, error: '' });
   const [replyDrafts, setReplyDrafts] = useState({});
   const [replyingId, setReplyingId] = useState(null);
   const [replyError, setReplyError] = useState('');
@@ -118,12 +119,10 @@ export default function TeacherCourseWorkspace() {
   const [exportingGradebook, setExportingGradebook] = useState(false);
   const [reviewDrafts, setReviewDrafts] = useState({});
   const [reviewingAttemptId, setReviewingAttemptId] = useState(null);
-  const [submissionDrafts, setSubmissionDrafts] = useState({});
-  const [gradingSubmissionId, setGradingSubmissionId] = useState(null);
   const loadCourse = useCallback(() => {
     setState((current) => ({ ...current, status: 'loading', error: '' }));
-    Promise.all([lmsApi.teacherCourse(id), lmsApi.teacherQuestions(), lmsApi.teacherCourseOutcomes(id), lmsApi.teacherCourseAnalytics(id), lmsApi.teacherCourseGradebook(id), lmsApi.teacherAssignmentSubmissions(id)])
-      .then(([course, questions, outcomes, analytics, gradebook, submissions]) =>
+    Promise.all([lmsApi.teacherCourse(id), lmsApi.teacherQuestions(), lmsApi.teacherCourseOutcomes(id), lmsApi.teacherCourseAnalytics(id), lmsApi.teacherCourseGradebook(id)])
+      .then(([course, questions, outcomes, analytics, gradebook]) =>
         setState({
           status: 'ready',
           course,
@@ -131,12 +130,11 @@ export default function TeacherCourseWorkspace() {
           outcomes,
           analytics,
           gradebook,
-          submissions,
           error: '',
         }),
       )
       .catch((error) =>
-        setState({ status: 'error', course: null, questions: [], outcomes: null, analytics: null, gradebook: null, submissions: [], error: getApiError(error) || text.errorTitle }),
+        setState({ status: 'error', course: null, questions: [], outcomes: null, analytics: null, gradebook: null, error: getApiError(error) || text.errorTitle }),
       );
   }, [id, text.errorTitle]);
 
@@ -179,20 +177,6 @@ export default function TeacherCourseWorkspace() {
       setEscalationMessage(getApiError(error) || text.errorTitle);
     } finally {
       setReviewingAttemptId(null);
-    }
-  };
-
-  const gradeSubmission = async (submission) => {
-    const draft = submissionDrafts[submission.id] || {};
-    if (draft.score === '' || draft.score === undefined) return;
-    setGradingSubmissionId(submission.id);
-    try {
-      const updated = await lmsApi.teacherGradeAssignmentSubmission(id, submission.id, { score: Number(draft.score), feedback: draft.feedback || null });
-      setState((current) => ({ ...current, submissions: current.submissions.map((item) => item.id === submission.id ? updated : item) }));
-    } catch (error) {
-      setEscalationMessage(getApiError(error) || text.errorTitle);
-    } finally {
-      setGradingSubmissionId(null);
     }
   };
 
@@ -312,13 +296,11 @@ export default function TeacherCourseWorkspace() {
           </div>
         </section>
       )}
-      <section className="teacher-workspace-section">
-        <div className="teacher-workspace-section-heading"><h2>{text.submissions}</h2><span>{state.submissions.length}</span></div>
-        {state.submissions.length === 0 ? <p className="teacher-dashboard-muted">{text.noSubmissions}</p> : <div className="teacher-submission-list">{state.submissions.map((submission) => {
-          const draft = submissionDrafts[submission.id] || { score: submission.score ?? '', feedback: submission.feedback || '' };
-          return <article className="teacher-submission-row" key={submission.id}><div><strong>{submission.student.name}</strong><span>{submission.assignment.title}</span><p>{submission.body || submission.fileName || '-'}</p></div><input type="number" min="0" max="100" value={draft.score} onChange={(event) => setSubmissionDrafts((current) => ({ ...current, [submission.id]: { ...draft, score: event.target.value } }))} aria-label={`${text.grade}: ${submission.student.name}`} /><input type="text" value={draft.feedback} onChange={(event) => setSubmissionDrafts((current) => ({ ...current, [submission.id]: { ...draft, feedback: event.target.value } }))} aria-label={`${text.feedback}: ${submission.student.name}`} maxLength={5000} /><button type="button" className="button button-secondary" onClick={() => gradeSubmission(submission)} disabled={gradingSubmissionId === submission.id}>{gradingSubmissionId === submission.id ? text.grading : text.saveGrade}</button></article>;
-        })}</div>}
-      </section>
+      <TeacherAssignments key={id} course={state.course} onReviewed={() => {
+        lmsApi.teacherCourseGradebook(id)
+          .then((gradebook) => setState((current) => ({ ...current, gradebook })))
+          .catch((error) => setEscalationMessage(getApiError(error)));
+      }} />
       <section className="teacher-workspace-section">
         <div className="teacher-workspace-section-heading">
           <h2>{text.outcomes}</h2>

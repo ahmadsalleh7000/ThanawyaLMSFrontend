@@ -39,7 +39,9 @@ export function CatalogProvider({ children }) {
       error,
       reload: load,
       evidence,
-      featuredCourses: courses.filter((course) => course.rating >= 4.7),
+      featuredCourses: courses.filter((course) => course.rating >= 4.7).length
+        ? courses.filter((course) => course.rating >= 4.7)
+        : courses.slice(0, 6),
       getCourseById: (id) => courses.find((course) => String(course.id) === String(id)),
     }),
     [courses, error, evidence, load, status],
@@ -47,14 +49,14 @@ export function CatalogProvider({ children }) {
   return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;
 }
 
-export function CatalogBoundary() {
+export function CatalogBoundary({ children }) {
   const { status, error, reload } = useCatalog();
   const location = useLocation();
   if (status === 'loading') {
     return location.pathname === '/courses' ? <CatalogSkeleton /> : <LoadingState />;
   }
   if (status === 'error') return <ErrorState message={error} onRetry={reload} />;
-  return <Outlet />;
+  return children || <Outlet />;
 }
 
 export const useCatalog = () => {

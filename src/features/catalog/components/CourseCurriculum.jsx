@@ -1,4 +1,5 @@
 import { localizeContent } from '../../../shared/lib/localizeContent';
+import { lessonGroups } from '../../learning/model/lessonGroups';
 import Icon from '../../../shared/ui/Icon';
 
 export default function CourseCurriculum({ course, language, t }) {
@@ -19,19 +20,38 @@ export default function CourseCurriculum({ course, language, t }) {
         </small>
       </header>
       <ol className="course-curriculum-list">
-        {course.lessons.map((lesson, index) => (
-          <li key={lesson.id}>
-            <span className="course-lesson-number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="course-lesson-copy">
-              <strong dir="auto">{localizeContent(lesson, 'title', language)}</strong>
-              <small>{lesson.preview ? t('freePreviewAvailable') : t('courseLesson')}</small>
-            </span>
-            <span className="course-lesson-duration">
-              <Icon name={lesson.preview ? 'play' : 'clock'} size={14} />
-              {lesson.duration}
-            </span>
+        {lessonGroups(course.lessons).map((group) => (
+          <li key={group.id} className="course-curriculum-unit">
+            {group.id !== 'ungrouped' && (
+              <h3 dir="auto">
+                {language === 'ar' ? group.title || group.titleEn : group.titleEn || group.title}
+              </h3>
+            )}
+            <ol className="course-curriculum-unit-lessons">
+              {group.lessons.map((lesson) => (
+                <li key={lesson.id}>
+                  <span className="course-lesson-number" aria-hidden="true">
+                    {String(lesson.number).padStart(2, '0')}
+                  </span>
+                  <span className="course-lesson-copy">
+                    <strong dir="auto">{localizeContent(lesson, 'title', language)}</strong>
+                    <small>
+                      {lesson.locked
+                        ? language === 'ar'
+                          ? 'مغلق — راجع موعد الإتاحة أو المتطلبات'
+                          : 'Locked — check availability or prerequisites'
+                        : lesson.preview
+                          ? t('freePreviewAvailable')
+                          : t('courseLesson')}
+                    </small>
+                  </span>
+                  <span className="course-lesson-duration">
+                    <Icon name={lesson.preview ? 'play' : 'clock'} size={14} />
+                    {lesson.duration}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </li>
         ))}
       </ol>

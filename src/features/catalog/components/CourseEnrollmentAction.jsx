@@ -22,13 +22,16 @@ export default function CourseEnrollmentAction({ course, enrolled, user, busy, o
 
   if (!user) {
     return (
-      <Link
-        to="/login"
-        state={{ from: `/courses/${course.id}` }}
-        className="button button-primary course-profile-cta"
-      >
-        {t('signInToEnroll')} <Icon name="arrow" size={17} className="directional-icon" />
-      </Link>
+      <>
+        <Link
+          to="/login"
+          state={{ from: `/courses/${course.id}` }}
+          className="button button-primary course-profile-cta"
+        >
+          {t('signInToEnroll')} <Icon name="arrow" size={17} className="directional-icon" />
+        </Link>
+        {course.isFree && <p className="form-hint">{t('freeEnrollmentAccountHint')}</p>}
+      </>
     );
   }
 

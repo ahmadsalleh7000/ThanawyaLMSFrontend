@@ -89,7 +89,17 @@ export default function Certificate() {
   const [remoteCertificate, setRemoteCertificate] = useState(null);
   const [remoteStatus, setRemoteStatus] = useState(isDemoMode ? 'ready' : 'loading');
   const [remoteError, setRemoteError] = useState('');
-  const course = getCourseById(id);
+  const course =
+    getCourseById(id) ||
+    (remoteCertificate
+      ? {
+          id,
+          title: remoteCertificate.course,
+          titleEn: remoteCertificate.courseEn,
+          instructor: remoteCertificate.instructor,
+          instructorEn: remoteCertificate.instructorEn,
+        }
+      : null);
   const text = copy[language] || copy.en;
   useEffect(() => {
     if (isDemoMode) return;

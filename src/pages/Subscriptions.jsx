@@ -80,6 +80,7 @@ const copy = {
     pending_review: 'Payment under review',
     rejected: 'Payment evidence needs attention',
     expired: 'Subscription expired',
+    upcoming: 'Upcoming subscription',
     noAction: 'No action is required right now.',
     grade: 'Grade',
     academicYear: 'Academic year',
@@ -158,6 +159,7 @@ const copy = {
     pending_review: 'إثبات الدفع قيد المراجعة',
     rejected: 'إثبات الدفع يحتاج إلى مراجعة',
     expired: 'انتهى الاشتراك',
+    upcoming: 'اشتراك لفترة قادمة',
     noAction: 'لا يوجد إجراء مطلوب الآن.',
     grade: 'الصف',
     academicYear: 'العام الدراسي',
@@ -193,7 +195,7 @@ export default function Subscriptions() {
   const plans = options.plans || [];
   const methods = options.paymentMethods || [];
   const state = management?.state || 'none';
-  const current = management?.current;
+  const current = management?.current || management?.upcoming;
   const stateLabel = text[state] || state;
   const copyPaymentDestination = async (method) => {
     await window.navigator.clipboard?.writeText(method.destination);
@@ -324,6 +326,22 @@ export default function Subscriptions() {
                   {text.resubmitPayment}
                 </Link>
               )}
+              {management?.pendingOrder?.status === 'pending' && !user.payment_only && (
+                <Link
+                  className="button button-primary"
+                  to={`/subscription-checkout/${management.pendingOrder.plan.id}`}
+                >
+                  {language === 'ar' ? 'متابعة الدفع' : 'Continue payment'}
+                </Link>
+              )}
+              {management?.availableActions.canRenew && plans[0] && (
+                <Link
+                  className="button button-primary"
+                  to={`/subscription-checkout/${current?.plan.id || plans[0].id}`}
+                >
+                  {language === 'ar' ? 'اختيار فترة التجديد' : 'Choose renewal period'}
+                </Link>
+              )}
               <Link className="button button-secondary" to="/support?new=1&category=payment">
                 {text.contactSupport}
               </Link>
@@ -353,11 +371,25 @@ export default function Subscriptions() {
                     features={features}
                     recommended={featured}
                     recommendedLabel={text.recommended}
-                    actionLabel={user ? text.contactSupport : text.select}
+                    actionLabel={
+                      user?.role === 'student' && !user.payment_only
+                        ? language === 'ar'
+                          ? 'اختيار فترة التجديد'
+                          : 'Choose renewal period'
+                        : user
+                          ? text.contactSupport
+                          : text.select
+                    }
                     currentLabel={text.currentPlan}
                     current={current?.plan.id === plan.id}
-                    unavailable={Boolean(current && current.plan.id !== plan.id)}
-                    actionTo={user ? '/support?new=1&category=payment' : '/register'}
+                    unavailable={Boolean(user?.payment_only)}
+                    actionTo={
+                      user?.role === 'student' && !user.payment_only
+                        ? `/subscription-checkout/${plan.id}`
+                        : user
+                          ? '/support?new=1&category=payment'
+                          : '/register'
+                    }
                   />
                 );
               })}

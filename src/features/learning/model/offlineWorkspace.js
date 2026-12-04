@@ -9,10 +9,20 @@ const safeParse = (value) => {
 };
 
 export const readOfflineWorkspace = (userId) =>
-  userId ? safeParse(localStorage.getItem(`${PREFIX}${userId}`)) : {};
+  (() => {
+    try {
+      return userId ? safeParse(localStorage.getItem(`${PREFIX}${userId}`)) : {};
+    } catch {
+      return {};
+    }
+  })();
 
 export const writeOfflineWorkspace = (userId, workspace) => {
-  if (userId) localStorage.setItem(`${PREFIX}${userId}`, JSON.stringify(workspace));
+  try {
+    if (userId) localStorage.setItem(`${PREFIX}${userId}`, JSON.stringify(workspace));
+  } catch {
+    /* Saving to the server remains available. */
+  }
 };
 
 export const mergeWorkspace = (remote, local) => {
@@ -31,6 +41,8 @@ export const mergeWorkspace = (remote, local) => {
 };
 
 export const toApiWorkspaceDetails = (item) => ({
+  ...(item.videoConfirmed ? { video_confirmed: true } : {}),
+  ...(item.lastOpenedAt ? { visited: true } : {}),
   note: item.note ?? '',
   is_bookmarked: Boolean(item.isBookmarked ?? item.is_bookmarked),
   playback_seconds: Number(item.playbackSeconds ?? item.playback_seconds ?? 0),

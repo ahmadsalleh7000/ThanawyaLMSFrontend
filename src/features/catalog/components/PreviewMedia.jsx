@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import Icon from '../../../shared/ui/Icon';
 import { lmsApi } from '../../../shared/api/lmsApi';
+import useCaptionTrack from '../../../shared/hooks/useCaptionTrack';
 import { resolveLessonVideoSource } from '../../../shared/lib/videoUrls';
 
 export default function PreviewMedia({ lesson, title, t }) {
+  const captions = useCaptionTrack(lesson);
+  const [retryRevision, setRetryRevision] = useState(0);
   const privateVideo = lesson.media?.find((item) => item.kind === 'video');
   const privateVideoId = privateVideo?.id;
   const [videoUrl, setVideoUrl] = useState(lesson.videoUrl || '');
@@ -15,6 +18,8 @@ export default function PreviewMedia({ lesson, title, t }) {
 
   useEffect(() => {
     let active = true;
+    setMediaState(lesson.videoUrl || privateVideoId ? 'loading' : 'ready');
+    setVideoUrl(lesson.videoUrl || '');
     if (!lesson.videoUrl && privateVideoId)
       lmsApi
         .mediaAccess(privateVideoId, true)
@@ -27,7 +32,7 @@ export default function PreviewMedia({ lesson, title, t }) {
     return () => {
       active = false;
     };
-  }, [lesson.id, lesson.videoUrl, privateVideoId]);
+  }, [lesson.id, lesson.videoUrl, privateVideoId, retryRevision]);
 
   if (videoUrl || privateVideo) {
     return (
@@ -42,6 +47,13 @@ export default function PreviewMedia({ lesson, title, t }) {
             <Icon name="play" size={28} />
             <strong>{t('previewPlaybackError')}</strong>
             <p>{t('previewPlaybackErrorDescription')}</p>
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => setRetryRevision((value) => value + 1)}
+            >
+              {t('retry')}
+            </button>
           </div>
         ) : videoSource.type === 'embed' ? (
           <iframe
@@ -55,6 +67,7 @@ export default function PreviewMedia({ lesson, title, t }) {
           />
         ) : (
           <video
+            key={retryRevision}
             controls
             preload="metadata"
             poster={lesson.posterUrl}
@@ -67,8 +80,13 @@ export default function PreviewMedia({ lesson, title, t }) {
               src={videoSource.url}
               type={privateVideo?.mimeType || lesson.videoType || 'video/mp4'}
             />
-            {lesson.captionsUrl && (
-              <track kind="captions" src={lesson.captionsUrl} srcLang="en" label="English" />
+            {captions.url && (
+              <track
+                kind="captions"
+                src={captions.url}
+                srcLang={captions.language}
+                label={captions.label}
+              />
             )}
             {t('videoNotSupported')}
           </video>

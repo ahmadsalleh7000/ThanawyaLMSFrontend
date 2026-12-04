@@ -1,0 +1,182 @@
+.student-assessment-hub {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 1180px;
+  color: var(--ui-text);
+}
+.student-assessment-hub-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--color-primary) 5%, var(--ui-surface)),
+    var(--ui-surface)
+  );
+}
+.student-assessment-hub-emblem {
+  display: grid;
+  place-items: center;
+  flex: 0 0 50px;
+  height: 50px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 15%, var(--ui-border));
+  border-radius: 16px;
+  color: var(--color-primary);
+  background: var(--ui-surface);
+}
+.student-assessment-hub-eyebrow {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.student-assessment-hub-header h1 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.student-assessment-hub-header p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--ui-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.student-assessment-hub-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+.student-assessment-hub-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  min-height: 70px;
+  padding: 0.85rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--ui-text-muted);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.student-assessment-tab-icon {
+  display: grid;
+  flex: 0 0 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ui-surface-muted);
+}
+.student-assessment-tab-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.student-assessment-tab-copy strong {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.student-assessment-tab-copy small {
+  font-size: 0.75rem;
+  color: var(--ui-text-muted);
+}
+.student-assessment-hub-tabs a:hover {
+  background: var(--ui-surface);
+}
+.student-assessment-hub-tabs a[aria-current='page'] {
+  color: var(--color-primary);
+  background: var(--ui-surface);
+  border-color: color-mix(in srgb, var(--color-primary) 28%, var(--ui-border));
+  box-shadow: 0 2px 4px rgb(15 23 42 / 3%);
+}
+.student-assessment-hub-tabs a[aria-current='page'] .student-assessment-tab-icon {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+.student-assessment-hub-tabs a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.student-assessment-hub > .student-assessments-page {
+  max-width: none;
+  min-width: 0;
+}
+.student-assessment-hub .student-assessments-header h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+}
+.student-result-kind {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.student-result-note {
+  color: var(--ui-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.student-result-list .student-assignment-score {
+  font-size: 1.3rem;
+}
+@media (max-width: 640px) {
+  .student-assessment-hub {
+    gap: 1.2rem;
+  }
+  .student-assessment-hub-header {
+    align-items: start;
+    gap: 0.8rem;
+    padding: 1.15rem;
+  }
+  .student-assessment-hub-emblem {
+    flex-basis: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+  .student-assessment-hub-emblem svg {
+    width: 21px;
+    height: 21px;
+  }
+  .student-assessment-hub-header h1 {
+    font-size: 1.35rem;
+  }
+  .student-assessment-hub-header p {
+    font-size: 0.82rem;
+  }
+  .student-assessment-hub-tabs {
+    gap: 0.35rem;
+  }
+  .student-assessment-hub-tabs a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0.3rem;
+    text-align: center;
+  }
+  .student-assessment-tab-icon {
+    flex-basis: auto;
+    width: 30px;
+    height: 30px;
+  }
+  .student-assessment-tab-copy strong {
+    font-size: 0.78rem;
+  }
+  .student-assessment-tab-copy small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-assessment-hub-tabs a {
+    transition: none;
+  }
+}

@@ -1,13 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import useDialogFocus from '../shared/hooks/useDialogFocus';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { resumeLesson } from '../features/learning/model/resumeLesson';
+import { useAuth } from '../features/auth';
+import {
+  draftKey,
+  readStudentDraft,
+  writeStudentDraft,
+  removeStudentDraft,
+} from '../shared/lib/studentDrafts';
+import { resolveLessonVideoSource } from '../shared/lib/videoUrls';
 import { useCatalog } from '../features/catalog';
+import CourseAssessment from './CourseAssessment';
+import ExamAttemptNotice from '../features/assessment/components/ExamAttemptNotice';
+import useExamPolicy from '../features/assessment/model/useExamPolicy';
 import LessonMedia from '../features/learning/components/LessonMedia';
 import { playerCopy } from '../features/learning/i18n/playerCopy';
 import { useLearning } from '../features/learning';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizeContent } from '../shared/lib/localizeContent';
 import Icon from '../shared/ui/Icon';
+import { isDemoMode } from '../shared/api/repository';
 import { lmsApi } from '../shared/api/lmsApi';
 import {
   canSaveResourceOffline,
@@ -15,10 +28,8 @@ import {
 } from '../features/learning/model/offlineResources';
 import { getSafeHttpUrl, navigateToSafeUrl } from '../shared/lib/safeUrl';
 import CourseCurriculumSidebar from '../features/learning/components/CourseCurriculumSidebar';
-import LearningWorkspaceSummary from '../features/learning/components/LearningWorkspaceSummary';
 import LessonAssignments from '../features/learning/components/LessonAssignments';
 import LessonFeedback from '../features/learning/components/LessonFeedback';
-import CourseDiscussion from '../features/learning/components/CourseDiscussion';
 import LessonDiscussion from '../features/learning/components/LessonDiscussion';
 import '../styles/course-player.css';
 import '../styles/lesson-assignments.css';
@@ -48,22 +59,6 @@ const sectionLabels = {
   summary: 'sectionSummary',
   challenge: 'sectionChallenge',
   answer_key: 'sectionAnswerKey',
-};
-
-const lessonDurationMinutes = (lesson) => {
-  const numericDuration = Number(lesson?.durationMinutes);
-  if (Number.isFinite(numericDuration)) return numericDuration;
-
-  const duration = String(lesson?.duration || '');
-  const hours = duration.match(/(\d+(?:\.\d+)?)\s*h/i);
-  const minutes = duration.match(/(\d+)\s*m/i);
-
-  if (hours || minutes) {
-    return Math.round(Number(hours?.[1] || 0) * 60) + Number(minutes?.[1] || 0);
-  }
-
-  const fallback = Number.parseInt(duration, 10);
-  return Number.isFinite(fallback) ? fallback : 0;
 };
 
 function LessonSectionBlock({ section, t }) {
@@ -272,6 +267,7 @@ function LessonSectionBlock({ section, t }) {
 
 export default function CoursePlayer() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const { t: translate, language } = useLanguage();
   const t = useCallback(
@@ -294,6 +290,8 @@ export default function CoursePlayer() {
   } = useLearning();
   const catalogCourse = getCourseById(id);
   const [courseDetail, setCourseDetail] = useState(null);
+  const [detailStatus, setDetailStatus] = useState('loading');
+  const [detailRetry, setDetailRetry] = useState(0);
   const course = courseDetail || catalogCourse;
   const [activeTab, setActiveTab] = useState('overview');
   const [curriculumOpen, setCurriculumOpen] = useState(true);
@@ -321,10 +319,7 @@ export default function CoursePlayer() {
   const [pdfReaderUrl, setPdfReaderUrl] = useState('');
   const [pdfReaderState, setPdfReaderState] = useState('idle');
   const [pdfExpanded, setPdfExpanded] = useState(false);
-  const [practice, setPractice] = useState(null);
-  const [practiceAnswers, setPracticeAnswers] = useState({});
-  const [practiceResult, setPracticeResult] = useState(null);
-  const [practiceState, setPracticeState] = useState('idle');
+  const [pdfRetry, setPdfRetry] = useState(0);
   const curriculumRef = useRef(null);
   const toggleRef = useRef(null);
   const openedContentRef = useRef('');
@@ -333,30 +328,52 @@ export default function CoursePlayer() {
   useEffect(() => {
     let active = true;
     setCourseDetail(null);
+    setDetailStatus('loading');
 
     lmsApi
       .course(id)
       .then((data) => {
-        if (active) setCourseDetail(data);
+        if (active) {
+          setCourseDetail(data);
+          setDetailStatus('ready');
+        }
       })
       .catch(() => {
-        if (active) setCourseDetail(null);
+        if (active) {
+          if (isDemoMode && catalogCourse) {
+            setCourseDetail(catalogCourse);
+            setDetailStatus('ready');
+          } else setDetailStatus('error');
+        }
       });
 
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, detailRetry, catalogCourse]);
 
   const requestedLesson = searchParams.get('lesson');
   const currentIndex = useMemo(() => {
     if (!course?.lessons?.length) return -1;
     const index = course.lessons.findIndex((lesson) => lesson.id === requestedLesson);
-    return index >= 0 ? index : 0;
-  }, [course, requestedLesson]);
+    return index >= 0
+      ? index
+      : requestedLesson
+        ? 0
+        : Math.max(
+            0,
+            course.lessons.findIndex(
+              (lesson) =>
+                lesson.id === resumeLesson(course, completedLessons[id], lessonWorkspace)?.id,
+            ),
+          );
+  }, [course, requestedLesson, completedLessons, id, lessonWorkspace]);
   const currentLesson = currentIndex >= 0 ? course.lessons[currentIndex] : null;
+  const currentLessonId = currentLesson?.id;
+  const currentLessonLocked = currentLesson?.locked;
   const workspaceKey = currentLesson ? `${course?.id}.${currentLesson.id}` : '';
   const currentWorkspace = lessonWorkspace[workspaceKey] || {};
+  const noteDraftKey = draftKey(user?.id, 'note', workspaceKey);
   const persistWorkspace = useCallback(
     async (details, successMessage = '') => {
       setError('');
@@ -374,9 +391,12 @@ export default function CoursePlayer() {
   useEffect(() => {
     if (!course?.lessons?.length) return;
     if (!course.lessons.some((lesson) => lesson.id === requestedLesson)) {
-      setSearchParams({ lesson: course.lessons[0].id }, { replace: true });
+      const target = requestedLesson
+        ? course.lessons[0]
+        : resumeLesson(course, completedLessons[id], lessonWorkspace);
+      setSearchParams({ lesson: target.id }, { replace: true });
     }
-  }, [course, requestedLesson, setSearchParams]);
+  }, [course, requestedLesson, setSearchParams, completedLessons, id, lessonWorkspace]);
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 900px)');
@@ -402,7 +422,10 @@ export default function CoursePlayer() {
         return;
       }
       if (event.key !== 'Tab') return;
-      const focusable = curriculumRef.current?.querySelectorAll('button:not([disabled]), a[href]');
+      const focusable = [
+        ...(curriculumRef.current?.querySelectorAll('button:not([disabled]), a[href], summary') ||
+          []),
+      ].filter((element) => element.offsetParent !== null);
       if (!focusable?.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -431,8 +454,14 @@ export default function CoursePlayer() {
   const pdfFrameUrl = pdfReaderUrl
     ? `${pdfReaderUrl}${pdfReaderUrl.includes('#') ? '' : '#view=FitH'}`
     : '';
-  const lessonPractice = currentLesson?.trainings?.find((training) => training.questionsCount > 0);
+  const requestedPracticeId = searchParams.get('solvePractice') || searchParams.get('practice');
+  const lessonPractice =
+    currentLesson?.trainings?.find(
+      (training) => String(training.id) === requestedPracticeId && training.questionsCount > 0,
+    ) || currentLesson?.trainings?.find((training) => training.questionsCount > 0);
   const lessonPracticeId = lessonPractice?.id;
+  const lessonAssignmentsCount = currentLesson?.assignments?.length || 0;
+  const practicePolicy = useExamPolicy(lessonPractice?.policy);
   const practiceAttempt = lessonPractice?.bestAttempt || null;
   const requestedTab = searchParams.get('tab');
   const requestedSolvePractice = searchParams.get('solvePractice');
@@ -446,7 +475,10 @@ export default function CoursePlayer() {
       lmsApi
         .course(id)
         .then((data) => {
-          if (active) setCourseDetail(data);
+          if (active) {
+            setCourseDetail(data);
+            setDetailStatus('ready');
+          }
         })
         .catch(() => {});
     };
@@ -468,32 +500,38 @@ export default function CoursePlayer() {
     setActiveTab(
       requestedTab === 'practice' && lessonPracticeId
         ? 'practice'
-        : hasPdfContent
-          ? 'content'
-          : 'overview',
+        : requestedTab === 'assignments' && lessonAssignmentsCount
+          ? 'assignments'
+          : requestedTab === 'notes'
+            ? 'notes'
+            : requestedTab === 'discussion'
+              ? 'discussion'
+              : hasPdfContent
+                ? 'content'
+                : 'overview',
     );
     setFeedback('');
     setError('');
     setTranscriptQuery('');
-    setNote(currentWorkspace.note || '');
     setNoteStatus('');
     setPdfReaderUrl(contentPdf.mediaId ? '' : contentPdfUrl || '');
     setPdfReaderState(hasPdfContent && contentPdf.mediaId ? 'loading' : 'ready');
     setPdfExpanded(false);
-    setPractice(null);
-    setPracticeAnswers({});
-    setPracticeResult(null);
-    setPracticeState('idle');
     openedContentRef.current = '';
   }, [
     currentLesson?.id,
-    currentWorkspace.note,
+    noteDraftKey,
     hasPdfContent,
     contentPdf.mediaId,
     contentPdfUrl,
     lessonPracticeId,
+    lessonAssignmentsCount,
     requestedTab,
   ]);
+
+  useEffect(() => {
+    setNote(readStudentDraft(noteDraftKey)?.text ?? currentWorkspace.note ?? '');
+  }, [noteDraftKey, currentWorkspace.note]);
 
   useEffect(() => {
     if (!hasPdfContent || !contentPdf.mediaId) return undefined;
@@ -515,7 +553,7 @@ export default function CoursePlayer() {
     return () => {
       active = false;
     };
-  }, [hasPdfContent, contentPdf.mediaId]);
+  }, [hasPdfContent, contentPdf.mediaId, pdfRetry]);
 
   useEffect(() => {
     if (!pdfExpanded) return undefined;
@@ -535,38 +573,6 @@ export default function CoursePlayer() {
   }, [pdfExpanded]);
 
   useEffect(() => {
-    if (
-      !hasPdfContent ||
-      activeTab !== 'content' ||
-      !currentLesson ||
-      openedContentRef.current === currentLesson.id
-    )
-      return;
-    openedContentRef.current = currentLesson.id;
-    persistWorkspace({ content_opened: true }).catch(() => {});
-  }, [activeTab, currentLesson, hasPdfContent, persistWorkspace]);
-
-  useEffect(() => {
-    if (
-      !lessonPractice ||
-      !solvePracticeMode ||
-      activeTab !== 'practice' ||
-      practice?.id === lessonPractice.id
-    )
-      return;
-    setPracticeState('loading');
-    lmsApi
-      .lessonPractice(course.id, currentLesson.id, lessonPractice.id)
-      .then((data) => {
-        setPractice(data);
-        setPracticeState('ready');
-      })
-      .catch(() => {
-        setPracticeState('error');
-      });
-  }, [activeTab, course?.id, currentLesson?.id, lessonPractice, practice?.id, solvePracticeMode]);
-
-  useEffect(() => {
     const navigateLessons = (event) => {
       if (!event.altKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
       const target =
@@ -584,6 +590,61 @@ export default function CoursePlayer() {
     document.addEventListener('keydown', navigateLessons);
     return () => document.removeEventListener('keydown', navigateLessons);
   }, [course, currentIndex, setSearchParams]);
+
+  useEffect(() => {
+    if (!currentLessonId || currentLessonLocked || detailStatus !== 'ready') return undefined;
+    saveLessonWorkspace(id, currentLessonId, { visited: true }).catch(() => {});
+    return undefined;
+  }, [id, currentLessonId, currentLessonLocked, detailStatus, saveLessonWorkspace]);
+  useEffect(() => {
+    if (!currentLessonId || currentLessonLocked || note === (currentWorkspace.note || ''))
+      return undefined;
+    const timer = window.setTimeout(() => {
+      saveLessonWorkspace(id, currentLessonId, { note })
+        .then((saved) => {
+          if (!saved.pendingSync && readStudentDraft(noteDraftKey)?.text === note)
+            removeStudentDraft(noteDraftKey);
+          setNoteStatus(saved.pendingSync ? t('noteSavedOffline') : t('noteSaved'));
+        })
+        .catch(() => setNoteStatus(t('noteSavedOffline')));
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [
+    note,
+    id,
+    currentLessonId,
+    currentLessonLocked,
+    currentWorkspace.note,
+    noteDraftKey,
+    saveLessonWorkspace,
+    t,
+  ]);
+
+  if (detailStatus !== 'ready') {
+    return (
+      <section className="container page" role={detailStatus === 'error' ? 'alert' : 'status'}>
+        <h1>{language === 'ar' ? 'محتوى الدورة' : 'Course content'}</h1>
+        <p>
+          {detailStatus === 'error'
+            ? language === 'ar'
+              ? 'تعذر تحميل محتوى الدورة. حاول مجددًا.'
+              : 'Course content could not be loaded. Please try again.'
+            : language === 'ar'
+              ? 'جارٍ تحميل الدروس…'
+              : 'Loading lessons…'}
+        </p>
+        {detailStatus === 'error' && (
+          <button
+            className="button button-primary"
+            onClick={() => setDetailRetry((value) => value + 1)}
+          >
+            {language === 'ar' ? 'إعادة المحاولة' : 'Retry'}
+          </button>
+        )}
+        <Link to="/support">{language === 'ar' ? 'الدعم' : 'Support'}</Link>
+      </section>
+    );
+  }
 
   if (!course) {
     return (
@@ -637,23 +698,19 @@ export default function CoursePlayer() {
     ...(Array.isArray(currentLesson.resources) ? currentLesson.resources : []),
     ...(currentLesson.media || [])
       .filter((item) => item.kind === 'resource')
-      .map((item) => ({ ...item, private: true })),
+      .map((item) => ({ ...item, private: !item.offlineAllowed })),
   ];
   const previousLesson = course.lessons[currentIndex - 1];
   const nextLesson = course.lessons[currentIndex + 1];
-  const remainingMinutes = course.lessons
-    .slice(currentIndex)
-    .filter((lesson) => !completedIds.includes(lesson.id))
-    .reduce((total, lesson) => total + lessonDurationMinutes(lesson), 0);
   const contentOpened = Boolean(currentWorkspace.contentOpened || learningState.contentOpened);
-  const practicePassed = Boolean(
-    currentWorkspace.practicePassed || learningState.practicePassed || practiceResult?.passed,
-  );
+  const practicePassed = Boolean(currentWorkspace.practicePassed || learningState.practicePassed);
   const playbackSeconds = Math.max(
     Number(currentWorkspace.playbackSeconds || 0),
     Number(learningState.playbackSeconds || 0),
   );
   const minimumVideoSeconds = Number(completionRules.minimum_video_seconds || 0);
+  const embeddedVideo = resolveLessonVideoSource(currentLesson?.videoUrl || '').type === 'embed';
+  const videoConfirmed = Boolean(currentWorkspace.videoConfirmed || learningState.videoConfirmed);
   const completionChecks = [
     {
       key: 'content',
@@ -670,35 +727,11 @@ export default function CoursePlayer() {
     {
       key: 'video',
       required: minimumVideoSeconds > 0,
-      done: playbackSeconds >= minimumVideoSeconds,
+      done: embeddedVideo ? videoConfirmed : playbackSeconds >= minimumVideoSeconds,
       label: t('completionWatchVideo', { seconds: minimumVideoSeconds }),
     },
   ].filter((item) => item.required);
   const completionBlocked = completionChecks.some((item) => !item.done);
-  const studySteps = [
-    {
-      key: 'content',
-      label: t('studyStepContent'),
-      done: !hasPdfContent || contentOpened,
-      muted: !hasPdfContent,
-      action: hasPdfContent ? () => setActiveTab('content') : null,
-    },
-    {
-      key: 'practice',
-      label: lessonPractice ? t('studyStepPractice') : t('studyNoPractice'),
-      done: !lessonPractice || practicePassed,
-      muted: !lessonPractice,
-      action: lessonPractice ? () => setActiveTab('practice') : null,
-    },
-    {
-      key: 'complete',
-      label: t('studyStepComplete'),
-      done: currentCompleted || !completionBlocked,
-      muted: false,
-      action: null,
-    },
-  ];
-
   const lessonAssignments = Array.isArray(currentLesson.assignments)
     ? currentLesson.assignments
     : Array.isArray(currentLesson.tasks)
@@ -726,29 +759,33 @@ export default function CoursePlayer() {
     }
   };
 
-  const submitPractice = async () => {
-    if (!lessonPractice || practiceState === 'submitting') return;
-    setPracticeState('submitting');
-    setError('');
-    try {
-      const data = await lmsApi.submitLessonPractice(
-        course.id,
-        currentLesson.id,
-        lessonPractice.id,
-        practiceAnswers,
-      );
-      setPractice(data);
-      setPracticeResult(data.result);
-      setFeedback(data.result?.passed ? t('practicePassed') : t('practiceNeedsRetry'));
-      setPracticeState('ready');
-    } catch (practiceError) {
-      setError(practiceError.message || t('practiceSubmitFailed'));
-      setPracticeState('ready');
-    }
-  };
-
   const practicePanel = (
     <section className="learning-practice" aria-label={t('lessonPractice')}>
+      {currentLesson.trainings?.filter((training) => training.questionsCount > 0).length > 1 && (
+        <label className="learning-practice-picker">
+          {language === 'ar' ? 'تدريبات هذا الدرس' : 'This lesson’s quizzes'}
+          <select
+            value={lessonPractice.id}
+            onChange={(event) =>
+              setSearchParams({
+                lesson: currentLesson.id,
+                tab: 'practice',
+                practice: event.target.value,
+              })
+            }
+          >
+            {currentLesson.trainings
+              .filter((training) => training.questionsCount > 0)
+              .map((training) => (
+                <option value={training.id} key={training.id}>
+                  {localizeContent(training, 'title', language)}
+                  {training.isRequired ? (language === 'ar' ? ' — مطلوب' : ' — Required') : ''}
+                  {training.bestAttempt?.passed ? ' ✓' : ''}
+                </option>
+              ))}
+          </select>
+        </label>
+      )}
       {!solvePracticeMode && (
         <div
           className={`learning-practice-status ${practiceAttempt ? (practiceAttempt.passed ? 'is-solved is-passed' : 'is-needs-retry') : 'is-empty'}`}
@@ -778,8 +815,8 @@ export default function CoursePlayer() {
                 <p>
                   {practiceAttempt.passed
                     ? language === 'ar'
-                      ? 'أتممت التدريب بنجاح. يمكنك متابعة الدرس أو إعادة التدريب لتحسين درجتك.'
-                      : 'You passed this training. Continue your lesson or try again to improve your score.'
+                      ? 'أتممت التدريب بنجاح. يمكنك متابعة الدرس.'
+                      : 'You passed this training. You can continue your lesson.'
                     : language === 'ar'
                       ? 'أكملت المحاولة ولم تصل إلى درجة النجاح بعد. راجع إجاباتك ثم حاول مرة أخرى.'
                       : 'You completed an attempt but have not reached the passing score yet. Review your answers and try again.'}
@@ -793,308 +830,56 @@ export default function CoursePlayer() {
               </p>
             )}
           </div>
-          <a
-            className="button button-primary"
-            href={practiceSolveUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon name={practiceAttempt ? 'refresh' : 'arrow'} size={17} />
-            {practiceAttempt
-              ? language === 'ar'
-                ? 'إعادة التدريب'
-                : 'Try again'
-              : language === 'ar'
-                ? 'ابدأ حل الأسئلة'
-                : 'Start questions'}
-          </a>
+          <ExamAttemptNotice policy={practicePolicy} language={language} />
+          {practicePolicy?.canAttempt !== false && (
+            <a
+              className="button button-primary"
+              href={practiceSolveUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon name={practiceAttempt ? 'refresh' : 'arrow'} size={17} />
+              {practiceAttempt
+                ? language === 'ar'
+                  ? 'إعادة التدريب'
+                  : 'Try again'
+                : language === 'ar'
+                  ? 'ابدأ حل الأسئلة'
+                  : 'Start questions'}
+            </a>
+          )}
         </div>
-      )}
-      {solvePracticeMode && practiceState === 'loading' && (
-        <div className="learning-media-status">{t('loadingPractice')}</div>
-      )}
-      {solvePracticeMode && practiceState === 'error' && (
-        <div className="learning-media-status is-error" role="alert">
-          <Icon name="check" size={30} />
-          <strong>{t('practiceLoadFailed')}</strong>
-          <p>{t('lessonMediaErrorDescription')}</p>
-        </div>
-      )}
-      {solvePracticeMode && practice && (
-        <>
-          {(() => {
-            const answeredCount = practice.questions.filter(
-              (question) => practiceAnswers[question.id] !== undefined,
-            ).length;
-            const totalQuestions = practice.questions.length;
-            const firstUnanswered = practice.questions.find(
-              (question) => practiceAnswers[question.id] === undefined,
-            );
-            const correctCount = practiceResult?.review?.filter(
-              (item) => item.selected === item.correctOption,
-            ).length;
-            const progressPercent = totalQuestions
-              ? Math.round((answeredCount / totalQuestions) * 100)
-              : 0;
-            const labels =
-              language === 'ar'
-                ? {
-                    progress: 'تقدم التدريب',
-                    answered: 'تمت الإجابة',
-                    unanswered: 'بانتظار الإجابة',
-                    ready: 'جاهز للتصحيح',
-                    choose: 'اختر إجابة واحدة',
-                    correct: 'إجابة صحيحة',
-                    wrong: 'تحتاج مراجعة',
-                    submit: 'تصحيح التدريب',
-                  }
-                : {
-                    progress: 'Practice progress',
-                    answered: 'Answered',
-                    unanswered: 'Waiting for answer',
-                    ready: 'Ready to check',
-                    choose: 'Choose one answer',
-                    correct: 'Correct answer',
-                    wrong: 'Needs review',
-                    submit: 'Check practice',
-                  };
-
-            return (
-              <>
-                <header>
-                  <div>
-                    <span>{t('practiceBadge')}</span>
-                    <h2 dir="auto">{localizeContent(practice, 'title', language)}</h2>
-                    {localizeContent(practice, 'instructions', language) && (
-                      <p dir="auto">{localizeContent(practice, 'instructions', language)}</p>
-                    )}
-                  </div>
-                  <strong>{t('practicePassingScore', { score: practice.passingScore })}</strong>
-                </header>
-                <dl className="learning-training-summary">
-                  <div>
-                    <dt>{language === 'ar' ? 'الأسئلة' : 'Questions'}</dt>
-                    <dd>{totalQuestions}</dd>
-                  </div>
-                  <div>
-                    <dt>{labels.answered}</dt>
-                    <dd>{answeredCount}</dd>
-                  </div>
-                  <div>
-                    <dt>{language === 'ar' ? 'المتبقي' : 'Remaining'}</dt>
-                    <dd>{totalQuestions - answeredCount}</dd>
-                  </div>
-                </dl>
-                {practiceResult && (
-                  <div
-                    className={`learning-practice-result ${practiceResult.passed ? 'is-passed' : ''}`}
-                    role="status"
-                  >
-                    <Icon name={practiceResult.passed ? 'award' : 'refresh'} size={28} />
-                    <strong>{practiceResult.score}%</strong>
-                    <div>
-                      <span>
-                        {t(practiceResult.passed ? 'practicePassed' : 'practiceNeedsRetry')}
-                      </span>
-                      {correctCount !== undefined && (
-                        <small>
-                          {language === 'ar'
-                            ? `${correctCount} من ${totalQuestions} إجابات صحيحة`
-                            : `${correctCount} of ${totalQuestions} answers correct`}
-                        </small>
-                      )}
-                    </div>
-                  </div>
-                )}
-                <div className="learning-practice-progress" aria-label={labels.progress}>
-                  <div>
-                    <strong>
-                      {answeredCount}/{totalQuestions}
-                    </strong>
-                    <span>{answeredCount === totalQuestions ? labels.ready : labels.answered}</span>
-                  </div>
-                  <span
-                    className="learning-practice-progress-track"
-                    role="progressbar"
-                    aria-label={labels.progress}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={progressPercent}
-                  >
-                    <span style={{ width: `${progressPercent}%` }} />
-                  </span>
-                </div>
-                <nav
-                  className="learning-training-question-nav"
-                  aria-label={language === 'ar' ? 'الأسئلة' : 'Questions'}
-                >
-                  {practice.questions.map((question, index) => {
-                    const review = practiceResult?.review?.find(
-                      (item) => item.questionId === question.id,
-                    );
-                    const answered = practiceAnswers[question.id] !== undefined;
-                    const state = review
-                      ? review.selected === review.correctOption
-                        ? 'is-correct'
-                        : 'is-wrong'
-                      : answered
-                        ? 'is-answered'
-                        : '';
-                    return (
-                      <a
-                        key={question.id}
-                        href={`#training-question-${question.id}`}
-                        className={state}
-                        aria-label={`${language === 'ar' ? 'السؤال' : 'Question'} ${index + 1}: ${review ? (review.selected === review.correctOption ? labels.correct : labels.wrong) : answered ? labels.answered : labels.unanswered}`}
-                      >
-                        {index + 1}
-                      </a>
-                    );
-                  })}
-                </nav>
-                <div className="learning-practice-questions">
-                  {practice.questions.map((question, questionIndex) => {
-                    const review = practiceResult?.review?.find(
-                      (item) => item.questionId === question.id,
-                    );
-                    const selectedAnswer = practiceAnswers[question.id];
-                    const isAnswered = selectedAnswer !== undefined;
-                    const isCorrect = review && review.selected === review.correctOption;
-                    return (
-                      <fieldset
-                        key={question.id}
-                        id={`training-question-${question.id}`}
-                        disabled={practiceState === 'submitting'}
-                        className={`${isAnswered ? 'is-answered' : ''} ${review ? (isCorrect ? 'is-correct' : 'is-wrong') : ''}`}
-                      >
-                        <legend>
-                          <span>{questionIndex + 1}</span>
-                          <div>
-                            <strong dir="auto">
-                              {localizeContent(question, 'prompt', language)}
-                            </strong>
-                            <small>
-                              {review
-                                ? isCorrect
-                                  ? labels.correct
-                                  : labels.wrong
-                                : isAnswered
-                                  ? labels.answered
-                                  : labels.choose}
-                            </small>
-                          </div>
-                        </legend>
-                        <div className="learning-practice-options">
-                          {(localizeContent(question, 'options', language) || []).map(
-                            (option, optionIndex) => (
-                              <label
-                                key={`${question.id}-${optionIndex}`}
-                                className={`${selectedAnswer === optionIndex ? 'is-selected' : ''} ${review && optionIndex === review.correctOption ? 'is-correct-option' : ''} ${review && selectedAnswer === optionIndex && !isCorrect ? 'is-wrong-option' : ''}`}
-                              >
-                                <input
-                                  type="radio"
-                                  name={`practice-${question.id}`}
-                                  checked={practiceAnswers[question.id] === optionIndex}
-                                  onChange={() => {
-                                    setPracticeResult(null);
-                                    setPracticeAnswers((previous) => ({
-                                      ...previous,
-                                      [question.id]: optionIndex,
-                                    }));
-                                  }}
-                                />
-                                <span
-                                  className="learning-practice-option-marker"
-                                  aria-hidden="true"
-                                >
-                                  {String.fromCharCode(65 + optionIndex)}
-                                </span>
-                                <span dir="auto">{option}</span>
-                                {review &&
-                                  (optionIndex === review.correctOption ||
-                                    selectedAnswer === optionIndex) && (
-                                    <Icon
-                                      name={optionIndex === review.correctOption ? 'check' : 'x'}
-                                      size={18}
-                                      label={
-                                        optionIndex === review.correctOption
-                                          ? labels.correct
-                                          : labels.wrong
-                                      }
-                                    />
-                                  )}
-                              </label>
-                            ),
-                          )}
-                        </div>
-                        {review && (
-                          <div className="learning-practice-explanation">
-                            <Icon name={isCorrect ? 'check' : 'refresh'} size={16} />
-                            <p className={isCorrect ? 'is-correct' : 'is-wrong'} dir="auto">
-                              {localizeContent(review, 'explanation', language)}
-                            </p>
-                          </div>
-                        )}
-                      </fieldset>
-                    );
-                  })}
-                </div>
-                <div className="learning-practice-submit">
-                  <span>
-                    {answeredCount === totalQuestions
-                      ? labels.ready
-                      : `${totalQuestions - answeredCount} ${labels.unanswered}`}
-                  </span>
-                  {firstUnanswered && (
-                    <a
-                      className="learning-training-next"
-                      href={`#training-question-${firstUnanswered.id}`}
-                    >
-                      {language === 'ar' ? 'السؤال التالي' : 'Next unanswered'}
-                      <Icon name="arrow" size={16} />
-                    </a>
-                  )}
-                  <button
-                    type="button"
-                    className="button button-primary"
-                    disabled={
-                      practiceState === 'submitting' ||
-                      totalQuestions === 0 ||
-                      practice.questions.some(
-                        (question) => practiceAnswers[question.id] === undefined,
-                      )
-                    }
-                    onClick={submitPractice}
-                  >
-                    <Icon name="check" size={17} />
-                    {practiceState === 'submitting' ? translate('processing') : labels.submit}
-                  </button>
-                </div>
-              </>
-            );
-          })()}
-        </>
       )}
     </section>
   );
 
   if (solvePracticeMode) {
     return (
-      <main className="learning-player learning-training-page">
+      <div className="learning-player learning-training-page">
         <div className="learning-training-topline">
           <Link to={`/course-player/${course.id}?lesson=${currentLesson.id}&tab=practice`}>
             <Icon name="arrow" size={18} className="back-icon" />
             {language === 'ar' ? 'العودة للدرس' : 'Back to lesson'}
           </Link>
+          <Link to="/my-assessments">
+            {language === 'ar' ? 'التقييمات والمهام' : 'Assessments & assignments'}
+          </Link>
           <span dir="auto">{lessonTitle}</span>
         </div>
-        {practicePanel}
+        <CourseAssessment
+          key={`${course.id}:${currentLesson.id}:${lessonPractice.id}`}
+          practiceContext={{
+            courseId: course.id,
+            lessonId: currentLesson.id,
+            trainingId: lessonPractice.id,
+          }}
+        />
         {error && (
           <p className="learning-training-error" role="alert">
             {error}
           </p>
         )}
-      </main>
+      </div>
     );
   }
 
@@ -1187,6 +972,7 @@ export default function CoursePlayer() {
               <div className="learning-lesson-meta">
                 <button
                   type="button"
+                  disabled={currentLessonLocked}
                   className={currentWorkspace.isBookmarked ? 'is-bookmarked' : ''}
                   aria-pressed={Boolean(currentWorkspace.isBookmarked)}
                   onClick={() =>
@@ -1202,452 +988,464 @@ export default function CoursePlayer() {
                 </span>
               </div>
             </header>
-            <LessonMedia
-              lesson={currentLesson}
-              title={lessonTitle}
-              t={t}
-              resumeSeconds={currentWorkspace.playbackSeconds || 0}
-              playbackRate={currentWorkspace.playbackRate || 1}
-              onProgress={(seconds) => persistWorkspace({ playback_seconds: seconds })}
-              onRateChange={(rate) => persistWorkspace({ playback_rate: rate })}
-            />
+            {embeddedVideo && minimumVideoSeconds > 0 && (
+              <label className="learning-video-confirm">
+                <input
+                  type="checkbox"
+                  checked={videoConfirmed}
+                  disabled={videoConfirmed}
+                  onChange={() => persistWorkspace({ video_confirmed: true })}
+                />
+                {language === 'ar'
+                  ? 'شاهدت الفيديو وفهمت الشرح. لا يرسل مشغل الفيديو الخارجي مدة المشاهدة إلى المنصة.'
+                  : 'I watched this video and understood the explanation. This external player does not report watch time to the academy.'}
+              </label>
+            )}
+            {!currentLesson.locked && (
+              <LessonMedia
+                lesson={currentLesson}
+                title={lessonTitle}
+                t={t}
+                resumeSeconds={currentWorkspace.playbackSeconds || 0}
+                playbackRate={currentWorkspace.playbackRate || 1}
+                onProgress={(seconds) => persistWorkspace({ playback_seconds: seconds })}
+                onRateChange={(rate) => persistWorkspace({ playback_rate: rate })}
+              />
+            )}
           </section>
 
-          <LearningWorkspaceSummary
-            remainingMinutes={remainingMinutes}
-            savedLessons={Object.values(lessonWorkspace).filter((item) => item.isBookmarked).length}
-            courseTitle={title}
-            lessonTitle={lessonTitle}
-            t={t}
-          />
+          {currentLesson.locked && (
+            <section className="course-detail-card" role="status">
+              <h2>{language === 'ar' ? 'هذا الدرس غير متاح الآن' : 'This lesson is locked'}</h2>
+              <p>
+                {language === 'ar'
+                  ? {
+                      scheduled: 'سيُتاح هذا الدرس في الموعد المحدد.',
+                      expired: 'انتهت فترة إتاحة هذا الدرس.',
+                      prerequisite: 'أكمل الدرس السابق المطلوب أولاً.',
+                      subscription: 'راجع نطاق اشتراكك للوصول لهذا الدرس.',
+                    }[currentLesson.lockReason]
+                  : {
+                      scheduled: 'This lesson will open on its scheduled date.',
+                      expired: 'The availability period for this lesson has ended.',
+                      prerequisite: 'Complete the required previous lesson first.',
+                      subscription: 'Review your subscription coverage to access this lesson.',
+                    }[currentLesson.lockReason]}
+              </p>
+              {currentLesson.availableFrom && (
+                <time>
+                  {new Intl.DateTimeFormat(language, {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                    timeZone: 'Africa/Cairo',
+                  }).format(new Date(currentLesson.availableFrom))}
+                </time>
+              )}
+              <Link className="button button-secondary" to="/subscriptions">
+                {language === 'ar' ? 'حالة الاشتراك' : 'Subscription status'}
+              </Link>
+            </section>
+          )}
+          {!currentLesson.locked && (
+            <div className="learning-study-layout">
+              <section className="learning-lesson-panel">
+                <div
+                  className="learning-lesson-tabs"
+                  role="tablist"
+                  aria-label={lessonTitle}
+                  onKeyDown={(event) => {
+                    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                    const tabs = [...event.currentTarget.querySelectorAll('[role="tab"]')];
+                    const index = tabs.indexOf(document.activeElement);
+                    const direction =
+                      (event.key === 'ArrowRight' ? 1 : -1) * (language === 'ar' ? -1 : 1);
+                    const nextIndex =
+                      event.key === 'Home'
+                        ? 0
+                        : event.key === 'End'
+                          ? tabs.length - 1
+                          : (index + direction + tabs.length) % tabs.length;
+                    event.preventDefault();
+                    tabs[nextIndex].focus();
+                    tabs[nextIndex].click();
+                  }}
+                >
+                  {[
+                    ...(hasPdfContent ? [['content', 'lessonPdfContent', 'book']] : []),
+                    ['overview', 'lessonOverview', 'code'],
+                    ...(lessonPractice ? [['practice', 'lessonPractice', 'check']] : []),
+                    ...(lessonAssignments.length
+                      ? [['assignments', 'lessonAssignments', 'check']]
+                      : []),
+                    ['discussion', 'lessonDiscussion', 'users'],
+                    ...(transcriptItems.length ? [['transcript', 'lessonTranscript', 'book']] : []),
+                    ...(resources.length ? [['resources', 'lessonResources', 'award']] : []),
+                    ['notes', 'lessonNotes', 'bookmark'],
+                  ].map(([key, label, icon]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      id={`lesson-tab-${key}`}
+                      aria-selected={activeTab === key}
+                      tabIndex={activeTab === key ? 0 : -1}
+                      aria-controls={`lesson-panel-${key}`}
+                      onClick={() => setActiveTab(key)}
+                    >
+                      <Icon name={icon} size={15} /> {t(label)}
+                    </button>
+                  ))}
+                </div>
 
-          <div className="learning-study-layout">
-            <section className="learning-lesson-panel">
-              <div className="learning-lesson-tabs" role="tablist" aria-label={lessonTitle}>
-                {[
-                  ...(hasPdfContent ? [['content', 'lessonPdfContent', 'book']] : []),
-                  ['overview', 'lessonOverview', 'code'],
-                  ...(lessonPractice ? [['practice', 'lessonPractice', 'check']] : []),
-                  ['assignments', 'lessonAssignments', 'check'],
-                  ['discussion', 'lessonDiscussion', 'users'],
-                  ['transcript', 'lessonTranscript', 'book'],
-                  ['resources', 'lessonResources', 'award'],
-                  ['notes', 'lessonNotes', 'bookmark'],
-                ].map(([key, label, icon]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === key}
-                    aria-controls={`lesson-panel-${key}`}
-                    onClick={() => setActiveTab(key)}
-                  >
-                    <Icon name={icon} size={15} /> {t(label)}
-                  </button>
-                ))}
-              </div>
-
-              <div
-                id={`lesson-panel-${activeTab}`}
-                className="learning-tab-content"
-                role="tabpanel"
-              >
-                {activeTab === 'content' && hasPdfContent && (
-                  <section
-                    className={`learning-pdf-reader ${pdfExpanded ? 'is-full-browser' : ''}`}
-                    aria-label={t('lessonPdfContent')}
-                  >
-                    <header>
-                      <div>
-                        <span>{t('lessonPdfBadge')}</span>
-                        <h2 dir="auto">{pdfTitle}</h2>
-                        <p dir="auto">{pdfDescription}</p>
+                <div
+                  id={`lesson-panel-${activeTab}`}
+                  className="learning-tab-content"
+                  role="tabpanel"
+                  aria-labelledby={`lesson-tab-${activeTab}`}
+                  tabIndex={0}
+                >
+                  {activeTab === 'content' && hasPdfContent && (
+                    <section
+                      className={`learning-pdf-reader ${pdfExpanded ? 'is-full-browser' : ''}`}
+                      aria-label={t('lessonPdfContent')}
+                    >
+                      <header>
+                        <div>
+                          <span>{t('lessonPdfBadge')}</span>
+                          <h2 dir="auto">{pdfTitle}</h2>
+                          <p dir="auto">{pdfDescription}</p>
+                        </div>
+                        {pdfReaderUrl && (
+                          <div className="learning-pdf-actions">
+                            <button
+                              ref={pdfExpandButtonRef}
+                              type="button"
+                              className="button button-secondary"
+                              aria-pressed={pdfExpanded}
+                              onClick={() => setPdfExpanded((expanded) => !expanded)}
+                            >
+                              <Icon name={pdfExpanded ? 'minimize' : 'maximize'} size={16} />
+                              {t(pdfExpanded ? 'collapsePdf' : 'expandPdf')}
+                            </button>
+                            <a
+                              className="button button-secondary"
+                              href={pdfReaderUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Icon name="arrow" size={16} /> {t('openPdf')}
+                            </a>
+                          </div>
+                        )}
+                      </header>
+                      <div className="learning-pdf-frame" aria-busy={pdfReaderState === 'loading'}>
+                        {pdfReaderState === 'loading' && (
+                          <div className="learning-media-status">{t('loadingLessonPdf')}</div>
+                        )}
+                        {pdfReaderState === 'error' && (
+                          <div className="learning-media-status is-error" role="alert">
+                            <Icon name="book" size={30} />
+                            <strong>{t('lessonPdfError')}</strong>
+                            <button
+                              type="button"
+                              className="button button-secondary"
+                              onClick={() => setPdfRetry((value) => value + 1)}
+                            >
+                              {translate('retry')}
+                            </button>
+                            <p>{t('lessonMediaErrorDescription')}</p>
+                          </div>
+                        )}
+                        {pdfReaderState === 'ready' && pdfFrameUrl && (
+                          <iframe
+                            key={pdfFrameUrl}
+                            title={pdfTitle}
+                            src={pdfFrameUrl}
+                            loading="lazy"
+                            onLoad={() => {
+                              if (openedContentRef.current !== currentLesson.id) {
+                                openedContentRef.current = currentLesson.id;
+                                persistWorkspace({ content_opened: true });
+                              }
+                            }}
+                          />
+                        )}
                       </div>
-                      {pdfReaderUrl && (
-                        <div className="learning-pdf-actions">
-                          <button
-                            ref={pdfExpandButtonRef}
-                            type="button"
-                            className="button button-secondary"
-                            aria-pressed={pdfExpanded}
-                            onClick={() => setPdfExpanded((expanded) => !expanded)}
-                          >
-                            <Icon name={pdfExpanded ? 'minimize' : 'maximize'} size={16} />
-                            {t(pdfExpanded ? 'collapsePdf' : 'expandPdf')}
-                          </button>
-                          <a
-                            className="button button-secondary"
-                            href={pdfReaderUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <Icon name="arrow" size={16} /> {t('openPdf')}
-                          </a>
+                    </section>
+                  )}
+                  {activeTab === 'overview' && (
+                    <div className="learning-overview">
+                      <h2>{t('lessonOverview')}</h2>
+                      <p>{currentLesson.summary || t('lessonOverviewDescription')}</p>
+                      {completionChecks.length > 0 && (
+                        <ul
+                          className="learning-completion-checklist"
+                          aria-label={t('completionRequirements')}
+                        >
+                          {completionChecks.map((item) => (
+                            <li key={item.key} className={item.done ? 'is-done' : ''}>
+                              <Icon name={item.done ? 'check' : 'clock'} size={15} />
+                              <span>{item.label}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {Array.isArray(currentLesson.objectives) &&
+                        currentLesson.objectives.length > 0 && (
+                          <section className="learning-guidance-block">
+                            <h3>{t('lessonObjectives')}</h3>
+                            <ul>
+                              {currentLesson.objectives.map((item) => (
+                                <li key={item} dir="auto">
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </section>
+                        )}
+                      {Array.isArray(currentLesson.keyPoints) &&
+                        currentLesson.keyPoints.length > 0 && (
+                          <section className="learning-guidance-block">
+                            <h3>{t('lessonKeyPoints')}</h3>
+                            <ul>
+                              {currentLesson.keyPoints.map((item) => (
+                                <li key={item} dir="auto">
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </section>
+                        )}
+                      {lessonToc.length > 0 && (
+                        <nav
+                          className="lesson-toc lesson-toc-inline"
+                          aria-label={t('inThisLesson')}
+                        >
+                          <strong>{t('inThisLesson')}</strong>
+                          <ol>
+                            {lessonToc.map((item, index) => (
+                              <li key={item.id}>
+                                <a href={`#${item.anchor}`}>
+                                  <span>{String(index + 1).padStart(2, '0')}</span>
+                                  {item.title}
+                                </a>
+                              </li>
+                            ))}
+                          </ol>
+                        </nav>
+                      )}
+                      {lessonSections.length > 0 && (
+                        <div className="lesson-section-stream">
+                          {lessonSections.map((section) => (
+                            <LessonSectionBlock key={section.id} section={section} t={t} />
+                          ))}
                         </div>
-                      )}
-                    </header>
-                    <div className="learning-pdf-frame" aria-busy={pdfReaderState === 'loading'}>
-                      {pdfReaderState === 'loading' && (
-                        <div className="learning-media-status">{t('loadingLessonPdf')}</div>
-                      )}
-                      {pdfReaderState === 'error' && (
-                        <div className="learning-media-status is-error" role="alert">
-                          <Icon name="book" size={30} />
-                          <strong>{t('lessonPdfError')}</strong>
-                          <p>{t('lessonMediaErrorDescription')}</p>
-                        </div>
-                      )}
-                      {pdfReaderState === 'ready' && pdfFrameUrl && (
-                        <iframe
-                          key={pdfFrameUrl}
-                          title={pdfTitle}
-                          src={pdfFrameUrl}
-                          loading="lazy"
-                        />
                       )}
                     </div>
-                  </section>
-                )}
-                {activeTab === 'overview' && (
-                  <div className="learning-overview">
-                    <h2>{t('lessonOverview')}</h2>
-                    <p>{currentLesson.summary || t('lessonOverviewDescription')}</p>
-                    {completionChecks.length > 0 && (
-                      <ul
-                        className="learning-completion-checklist"
-                        aria-label={t('completionRequirements')}
-                      >
-                        {completionChecks.map((item) => (
-                          <li key={item.key} className={item.done ? 'is-done' : ''}>
-                            <Icon name={item.done ? 'check' : 'clock'} size={15} />
-                            <span>{item.label}</span>
+                  )}
+                  {activeTab === 'practice' && lessonPractice && practicePanel}
+                  {activeTab === 'assignments' && (
+                    <LessonAssignments
+                      key={`${course.id}-${currentLesson.id}-${searchParams.get('assignment') || ''}`}
+                      studentId={user?.id}
+                      initialAssignmentId={searchParams.get('assignment')}
+                      assignments={lessonAssignments}
+                      lessonTitle={lessonTitle}
+                      courseId={course.id}
+                      lessonId={currentLesson.id}
+                    />
+                  )}
+                  {activeTab === 'discussion' && (
+                    <LessonDiscussion
+                      key={`${course.id}-${currentLesson.id}-${searchParams.get('comment') || ''}`}
+                      initialCommentId={searchParams.get('comment')}
+                      courseId={course.id}
+                      lessonId={currentLesson.id}
+                      lessonTitle={lessonTitle}
+                    />
+                  )}
+                  {activeTab === 'discussion' && (
+                    <details className="learning-optional-feedback">
+                      <summary>{t('rateLesson')}</summary>
+                      <LessonFeedback courseId={course.id} lessonId={currentLesson.id} />
+                    </details>
+                  )}
+                  {activeTab === 'transcript' &&
+                    (transcriptItems.length ? (
+                      <div className="learning-transcript-wrap">
+                        <label>
+                          <Icon name="search" size={15} />
+                          <span className="sr-only">{t('searchTranscript')}</span>
+                          <input
+                            value={transcriptQuery}
+                            onChange={(event) => setTranscriptQuery(event.target.value)}
+                            placeholder={t('searchTranscript')}
+                          />
+                        </label>
+                        {visibleTranscriptItems.length ? (
+                          <ol className="learning-transcript">
+                            {visibleTranscriptItems.map((item, index) => (
+                              <li key={`${index}-${item}`} dir="auto">
+                                {item}
+                              </li>
+                            ))}
+                          </ol>
+                        ) : (
+                          <div className="learning-panel-empty">
+                            <p>{t('noTranscriptMatches')}</p>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="learning-panel-empty">
+                        <Icon name="book" size={22} />
+                        <p>{t('transcriptUnavailable')}</p>
+                      </div>
+                    ))}
+                  {activeTab === 'resources' &&
+                    (resources.length ? (
+                      <ul className="learning-resources">
+                        {resources.map((resource) => (
+                          <li key={resource.id}>
+                            <span>
+                              <Icon name="award" size={17} />
+                              <strong dir="auto">
+                                {localizeContent(resource, 'name', language)}
+                              </strong>
+                            </span>
+                            {resource.private ? (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  try {
+                                    const media = await lmsApi.mediaAccess(resource.id);
+                                    navigateToSafeUrl(media.url);
+                                  } catch {
+                                    setError(t('lessonMediaError'));
+                                  }
+                                }}
+                              >
+                                {t('downloadResource')}
+                              </button>
+                            ) : (
+                              <span className="learning-resource-actions">
+                                <a href={resource.url} download>
+                                  {t('downloadResource')}
+                                </a>
+                                {canSaveResourceOffline(resource) && (
+                                  <button
+                                    type="button"
+                                    onClick={async () => {
+                                      try {
+                                        await saveResourceOffline(resource);
+                                        setFeedback(t('resourceSavedOffline'));
+                                      } catch {
+                                        setError(t('resourceOfflineFailed'));
+                                      }
+                                    }}
+                                  >
+                                    {t('saveResourceOffline')}
+                                  </button>
+                                )}
+                              </span>
+                            )}
                           </li>
                         ))}
                       </ul>
-                    )}
-                    {Array.isArray(currentLesson.objectives) &&
-                      currentLesson.objectives.length > 0 && (
-                        <section className="learning-guidance-block">
-                          <h3>{t('lessonObjectives')}</h3>
-                          <ul>
-                            {currentLesson.objectives.map((item) => (
-                              <li key={item} dir="auto">
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      )}
-                    {Array.isArray(currentLesson.keyPoints) &&
-                      currentLesson.keyPoints.length > 0 && (
-                        <section className="learning-guidance-block">
-                          <h3>{t('lessonKeyPoints')}</h3>
-                          <ul>
-                            {currentLesson.keyPoints.map((item) => (
-                              <li key={item} dir="auto">
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      )}
-                    {lessonToc.length > 0 && (
-                      <nav className="lesson-toc lesson-toc-inline" aria-label={t('inThisLesson')}>
-                        <strong>{t('inThisLesson')}</strong>
-                        <ol>
-                          {lessonToc.map((item, index) => (
-                            <li key={item.id}>
-                              <a href={`#${item.anchor}`}>
-                                <span>{String(index + 1).padStart(2, '0')}</span>
-                                {item.title}
-                              </a>
-                            </li>
-                          ))}
-                        </ol>
-                      </nav>
-                    )}
-                    {lessonSections.length > 0 && (
-                      <div className="lesson-section-stream">
-                        {lessonSections.map((section) => (
-                          <LessonSectionBlock key={section.id} section={section} t={t} />
-                        ))}
+                    ) : (
+                      <div className="learning-panel-empty">
+                        <Icon name="award" size={22} />
+                        <p>{t('resourcesUnavailable')}</p>
                       </div>
-                    )}
-                  </div>
-                )}
-                {activeTab === 'practice' && lessonPractice && practicePanel}
-                {activeTab === 'assignments' && (
-                  <LessonAssignments
-                    assignments={lessonAssignments}
-                    lessonTitle={lessonTitle}
-                    courseId={course.id}
-                    lessonId={currentLesson.databaseId || currentLesson.id}
-                  />
-                )}
-                {activeTab === 'discussion' && (
-                  <LessonFeedback courseId={course.id} lessonId={currentLesson.id} />
-                )}
-                {activeTab === 'discussion' && <CourseDiscussion courseId={course.id} />}
-                {activeTab === 'discussion' && (
-                  <LessonDiscussion
-                    courseId={course.id}
-                    lessonId={currentLesson.id}
-                    lessonTitle={lessonTitle}
-                  />
-                )}
-                {activeTab === 'transcript' &&
-                  (transcriptItems.length ? (
-                    <div className="learning-transcript-wrap">
-                      <label>
-                        <Icon name="search" size={15} />
-                        <span className="sr-only">{t('searchTranscript')}</span>
-                        <input
-                          value={transcriptQuery}
-                          onChange={(event) => setTranscriptQuery(event.target.value)}
-                          placeholder={t('searchTranscript')}
-                        />
-                      </label>
-                      {visibleTranscriptItems.length ? (
-                        <ol className="learning-transcript">
-                          {visibleTranscriptItems.map((item, index) => (
-                            <li key={`${index}-${item}`} dir="auto">
-                              {item}
-                            </li>
-                          ))}
-                        </ol>
-                      ) : (
-                        <div className="learning-panel-empty">
-                          <p>{t('noTranscriptMatches')}</p>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="learning-panel-empty">
-                      <Icon name="book" size={22} />
-                      <p>{t('transcriptUnavailable')}</p>
-                    </div>
-                  ))}
-                {activeTab === 'resources' &&
-                  (resources.length ? (
-                    <ul className="learning-resources">
-                      {resources.map((resource) => (
-                        <li key={resource.id}>
-                          <span>
-                            <Icon name="award" size={17} />
-                            <strong dir="auto">
-                              {localizeContent(resource, 'name', language)}
-                            </strong>
-                          </span>
-                          {resource.private ? (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                try {
-                                  const media = await lmsApi.mediaAccess(resource.id);
-                                  navigateToSafeUrl(media.url);
-                                } catch {
-                                  setError(t('lessonMediaError'));
-                                }
-                              }}
-                            >
-                              {t('downloadResource')}
-                            </button>
-                          ) : (
-                            <span className="learning-resource-actions">
-                              <a href={resource.url} download>
-                                {t('downloadResource')}
-                              </a>
-                              {canSaveResourceOffline(resource) && (
-                                <button
-                                  type="button"
-                                  onClick={async () => {
-                                    try {
-                                      await saveResourceOffline(resource);
-                                      setFeedback(t('resourceSavedOffline'));
-                                    } catch {
-                                      setError(t('resourceOfflineFailed'));
-                                    }
-                                  }}
-                                >
-                                  {t('saveResourceOffline')}
-                                </button>
-                              )}
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <div className="learning-panel-empty">
-                      <Icon name="award" size={22} />
-                      <p>{t('resourcesUnavailable')}</p>
-                    </div>
-                  ))}
-                {activeTab === 'notes' && (
-                  <div className="learning-notes">
-                    <label htmlFor="lesson-note">{t('privateLessonNote')}</label>
-                    <textarea
-                      id="lesson-note"
-                      value={note}
-                      maxLength={10000}
-                      onChange={(event) => {
-                        setNote(event.target.value);
-                        setNoteStatus('');
-                      }}
-                      placeholder={t('lessonNotePlaceholder')}
-                    />
-                    <div>
-                      <small aria-live="polite">{noteStatus || t('notesPrivateHint')}</small>
-                      <button
-                        type="button"
-                        className="button button-secondary"
-                        onClick={() => persistWorkspace({ note }, t('noteSaved'))}
-                      >
-                        {t('saveNote')}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {feedback && (
-                <p className="learning-feedback" role="status">
-                  <Icon name="check" size={15} /> {feedback}
-                </p>
-              )}
-              {error && (
-                <p className="field-error" role="alert">
-                  {error}
-                </p>
-              )}
-
-              <footer className="learning-lesson-actions">
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  disabled={!previousLesson}
-                  onClick={() => previousLesson && selectLesson(previousLesson.id)}
-                >
-                  <Icon name="arrow" size={16} className="previous-icon" />{' '}
-                  {translate('previousLesson')}
-                </button>
-                <button
-                  ref={completionTriggerRef}
-                  type="button"
-                  className="button button-primary"
-                  disabled={busy || completionBlocked}
-                  onClick={completeLesson}
-                  title={completionBlocked ? t('completeRequirementsFirst') : undefined}
-                >
-                  <Icon name="check" size={16} />{' '}
-                  {busy
-                    ? translate('processing')
-                    : currentCompleted
-                      ? t('completedLesson')
-                      : completionBlocked
-                        ? t('completeRequirementsFirst')
-                        : t('completeLesson')}
-                </button>
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  disabled={!nextLesson}
-                  onClick={() => nextLesson && selectLesson(nextLesson.id)}
-                >
-                  {translate('nextLesson')}{' '}
-                  <Icon name="arrow" size={16} className="directional-icon" />
-                </button>
-              </footer>
-            </section>
-
-            <aside className="learning-study-rail" aria-label={t('studyGuide')}>
-              <section className="learning-study-card">
-                <span>{t('studyGuide')}</span>
-                <h2>{t('lessonReadiness')}</h2>
-                <ol className="learning-study-steps">
-                  {studySteps.map((step) => (
-                    <li
-                      key={step.key}
-                      className={`${step.done ? 'is-done' : ''} ${step.muted ? 'is-muted' : ''}`}
-                    >
-                      <span>
-                        <Icon name={step.done ? 'check' : 'clock'} size={14} />
-                      </span>
-                      <strong>{step.label}</strong>
-                      {step.action && !step.done && (
-                        <button type="button" onClick={step.action}>
-                          {t('startStep')}
+                    ))}
+                  {activeTab === 'notes' && (
+                    <div className="learning-notes">
+                      <label htmlFor="lesson-note">{t('privateLessonNote')}</label>
+                      <textarea
+                        id="lesson-note"
+                        value={note}
+                        maxLength={10000}
+                        onChange={(event) => {
+                          setNote(event.target.value);
+                          writeStudentDraft(noteDraftKey, { text: event.target.value });
+                          setNoteStatus('');
+                        }}
+                        placeholder={t('lessonNotePlaceholder')}
+                      />
+                      <div>
+                        <small aria-live="polite">{noteStatus || t('notesPrivateHint')}</small>
+                        <button
+                          type="button"
+                          className="button button-secondary"
+                          onClick={async () => {
+                            await persistWorkspace({ note }, t('noteSaved'));
+                          }}
+                        >
+                          {t('saveNote')}
                         </button>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </section>
-
-              {lessonToc.length > 0 && (
-                <nav
-                  className="learning-study-card lesson-toc lesson-toc-rail"
-                  aria-label={t('inThisLesson')}
-                >
-                  <span>{t('inThisLesson')}</span>
-                  <ol>
-                    {lessonToc.slice(0, 8).map((item, index) => (
-                      <li key={item.id}>
-                        <a href={`#${item.anchor}`}>
-                          <span>{String(index + 1).padStart(2, '0')}</span>
-                          {item.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              )}
-
-              {Array.isArray(currentLesson.objectives) && currentLesson.objectives.length > 0 && (
-                <section className="learning-study-card">
-                  <span>{t('lessonObjectives')}</span>
-                  <ul className="learning-study-list">
-                    {currentLesson.objectives.slice(0, 4).map((item) => (
-                      <li key={item} dir="auto">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {Array.isArray(currentLesson.keyPoints) && currentLesson.keyPoints.length > 0 && (
-                <section className="learning-study-card">
-                  <span>{t('lessonKeyPoints')}</span>
-                  <ul className="learning-study-list">
-                    {currentLesson.keyPoints.slice(0, 5).map((item) => (
-                      <li key={item} dir="auto">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              <section className="learning-study-actions" aria-label={t('lessonQuickActions')}>
-                <div className="learning-study-actions-copy">
-                  <span>{t('lessonQuickActions')}</span>
-                  <p>{t('lessonQuickActionsHint')}</p>
-                </div>
-                <div className="learning-study-action-buttons">
-                  {lessonPractice && (
-                    <button type="button" onClick={() => setActiveTab('practice')}>
-                      <Icon name="check" size={15} />
-                      {t('openPractice')}
-                    </button>
+                      </div>
+                    </div>
                   )}
-                  <button type="button" onClick={() => setActiveTab('notes')}>
-                    <Icon name="bookmark" size={15} />
-                    {t('openNotes')}
-                  </button>
                 </div>
+
+                {feedback && (
+                  <p className="learning-feedback" role="status">
+                    <Icon name="check" size={15} /> {feedback}
+                  </p>
+                )}
+                {error && (
+                  <p className="field-error" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <footer className="learning-lesson-actions">
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    disabled={!previousLesson}
+                    onClick={() => previousLesson && selectLesson(previousLesson.id)}
+                  >
+                    <Icon name="arrow" size={16} className="previous-icon" />{' '}
+                    {translate('previousLesson')}
+                  </button>
+                  <button
+                    ref={completionTriggerRef}
+                    type="button"
+                    className="button button-primary"
+                    disabled={busy || completionBlocked}
+                    onClick={completeLesson}
+                    title={completionBlocked ? t('completeRequirementsFirst') : undefined}
+                  >
+                    <Icon name="check" size={16} />{' '}
+                    {busy
+                      ? translate('processing')
+                      : currentCompleted
+                        ? t('completedLesson')
+                        : completionBlocked
+                          ? t('completeRequirementsFirst')
+                          : t('completeLesson')}
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    disabled={!nextLesson}
+                    onClick={() => nextLesson && selectLesson(nextLesson.id)}
+                  >
+                    {translate('nextLesson')}{' '}
+                    <Icon name="arrow" size={16} className="directional-icon" />
+                  </button>
+                </footer>
               </section>
-            </aside>
+            </div>
+          )}
+
+          <div className="learning-lesson-help">
+            <Link
+              to={`/support?new=1&category=course&subject=${encodeURIComponent(`${title} — ${lessonTitle}`)}`}
+            >
+              <Icon name="help" size={15} /> {t('reportLessonIssue')}
+            </Link>
           </div>
 
           {allCompleted && (

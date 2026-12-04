@@ -18,7 +18,7 @@
   isolation: isolate;
   color: var(--page-header-text) !important;
   border: 0 !important;
-  border-radius: 0 !important;
+  border-radius: var(--page-header-radius, 0) !important;
   background:
     radial-gradient(circle at 82% 20%, rgb(29 78 216 / 24%), transparent 28%),
     radial-gradient(circle at 15% 105%, rgb(29 78 216 / 24%), transparent 30%),

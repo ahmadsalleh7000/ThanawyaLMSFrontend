@@ -1,58 +1,47 @@
 import { useMemo } from 'react';
 import Icon from '../../../shared/ui/Icon';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
 const copy = {
   en: {
     streak: 'Day streak',
     keepItGoing: 'Keep it going!',
-    totalHours: 'Total hours',
-    hoursLearning: 'Hours learning',
-    weeklyPace: 'Weekly pace',
+    totalHours: 'Estimated study hours',
+    hoursLearning: 'From completed lessons',
+    weeklyPace: 'Estimated weekly hours',
     perWeek: 'per week',
-    overallProgress: 'Overall progress',
-    complete: 'complete',
   },
   ar: {
     streak: 'أيام متتالية',
     keepItGoing: 'واصل التقدم!',
-    totalHours: 'إجمالي الساعات',
-    hoursLearning: 'ساعات التعلم',
-    weeklyPace: 'الوتيرة الأسبوعية',
+    totalHours: 'ساعات الدراسة التقديرية',
+    hoursLearning: 'من الدروس المكتملة',
+    weeklyPace: 'الساعات الأسبوعية التقديرية',
     perWeek: 'في الأسبوع',
-    overallProgress: 'التقدم العام',
-    complete: 'اكتمل',
   },
 };
 
 /**
  * DashboardAnalyticsRow
- * Displays key learning metrics: streak, total hours, weekly pace, overall progress
- * 
+ * Displays study streak and estimated total/weekly study time.
+ *
  * Props:
  *   - streakDays: number of consecutive learning days
  *   - totalMinutes: total learning time in minutes
  *   - weeklyMinutes: this week's learning time in minutes
- *   - averageProgress: overall course completion percentage (0-100)
  *   - language: 'en' or 'ar'
  */
 export default function DashboardAnalyticsRow({
   streakDays = 0,
   totalMinutes = 0,
   weeklyMinutes = 0,
-  averageProgress = 0,
   language = 'en',
 }) {
   const text = copy[language] || copy.en;
 
-  const totalHours = useMemo(
-    () => Math.round(totalMinutes / 60 * 10) / 10,
-    [totalMinutes]
-  );
+  const totalHours = useMemo(() => Math.round((totalMinutes / 60) * 10) / 10, [totalMinutes]);
 
-  const weeklyHours = useMemo(
-    () => Math.round(weeklyMinutes / 60 * 10) / 10,
-    [weeklyMinutes]
-  );
+  const weeklyHours = useMemo(() => Math.round((weeklyMinutes / 60) * 10) / 10, [weeklyMinutes]);
 
   const analyticsCards = [
     {
@@ -74,16 +63,13 @@ export default function DashboardAnalyticsRow({
       value: weeklyHours,
       subtext: text.perWeek,
     },
-    {
-      icon: 'target',
-      label: text.overallProgress,
-      value: `${averageProgress}%`,
-      subtext: text.complete,
-    },
   ];
 
   return (
-    <section className="dashboard-analytics" aria-label="Learning analytics">
+    <section
+      className="dashboard-analytics"
+      aria-label={language === 'ar' ? 'تحليلات التعلم' : 'Learning analytics'}
+    >
       {analyticsCards.map((card) => (
         <article
           key={card.label}
@@ -93,7 +79,9 @@ export default function DashboardAnalyticsRow({
             <Icon name={card.icon} size={20} />
           </span>
           <div className="analytics-content">
-            <strong className="analytics-value">{card.value}</strong>
+            <strong className="analytics-value">
+              {formatLocalizedNumber(card.value, language)}
+            </strong>
             <small className="analytics-label">{card.label}</small>
             <small className="analytics-subtext">{card.subtext}</small>
           </div>

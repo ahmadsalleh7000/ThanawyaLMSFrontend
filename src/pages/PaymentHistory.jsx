@@ -71,6 +71,11 @@ export default function PaymentHistory() {
         </button>
       </header>
 
+      {actionError && !editing && (
+        <p role="alert" className="field-error">
+          {actionError}
+        </p>
+      )}
       {orders.length === 0 ? (
         <EmptyState message={t('noPaymentHistory')} />
       ) : (
@@ -200,7 +205,14 @@ export default function PaymentHistory() {
                             <button
                               className="button button-quiet"
                               type="button"
-                              onClick={() => downloadInvoice(payment)}
+                              onClick={async () => {
+                                setActionError('');
+                                try {
+                                  await downloadInvoice(payment);
+                                } catch (failure) {
+                                  setActionError(failure.message);
+                                }
+                              }}
                             >
                               {language === 'ar' ? 'الفاتورة' : 'Invoice'}
                             </button>

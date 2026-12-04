@@ -1,5 +1,7 @@
 export const translations = {
   ar: {
+    freeEnrollmentAccountHint:
+      'المعاينة متاحة دون حساب. الالتحاق المجاني متاح للحسابات المعتمدة؛ إنشاء حساب جديد يتضمن اختيار اشتراك دراسي أو كود خصم كامل.',
     // Header & Navigation
     home: 'الرئيسية',
     courses: 'الدورات',
@@ -396,6 +398,9 @@ export const translations = {
     learningByCourse: 'التقدم حسب الدورة',
     noAssessmentYet: 'لم يُجرَ تقييم بعد',
     certificateIssued: 'صدرت الشهادة',
+    myAssessments: 'اختباراتي وامتحاناتي',
+    myAssignments: 'مهامي الدراسية',
+    assessmentHub: 'التقييمات والمهام',
     assessmentHistory: 'سجل التقييمات',
     noAssessmentHistory: 'لا توجد محاولات تقييم بعد.',
     noRecentActivity: 'لا يوجد نشاط حديث.',
@@ -1145,6 +1150,8 @@ export const translations = {
     tryAgain: 'حاول مرة أخرى',
   },
   en: {
+    freeEnrollmentAccountHint:
+      'Preview without an account. Free enrollment is available to approved accounts; new student registration requires a study subscription or a full-discount code.',
     // Header & Navigation
     home: 'Home',
     courses: 'Courses',
@@ -1552,6 +1559,9 @@ export const translations = {
     learningByCourse: 'Progress by course',
     noAssessmentYet: 'No assessment yet',
     certificateIssued: 'Certificate issued',
+    myAssessments: 'My exams & quizzes',
+    myAssignments: 'My assignments',
+    assessmentHub: 'Assessments & assignments',
     assessmentHistory: 'Assessment history',
     noAssessmentHistory: 'No assessment attempts yet.',
     noRecentActivity: 'No recent activity.',

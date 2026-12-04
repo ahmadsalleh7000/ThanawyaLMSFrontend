@@ -62,6 +62,29 @@ describe('student registration journey', () => {
     useAuth.mockReturnValue({ register });
   });
 
+  it('removes credentials from legacy drafts and never saves newly entered passwords', async () => {
+    localStorage.setItem(
+      'ahmed-lms-registration-draft-v1',
+      JSON.stringify({
+        savedAt: Date.now(),
+        step: 2,
+        form: {
+          name: 'Synthetic Learner',
+          password: 'UnsafeOldPassword!',
+          password_confirmation: 'UnsafeOldPassword!',
+          transaction_id: 'PRIVATE-TRANSFER',
+        },
+      }),
+    );
+    renderPage();
+    const password = await screen.findByLabelText('Password', { exact: true });
+    expect(password).toHaveValue('');
+    fireEvent.change(password, { target: { value: 'NewPrivatePassword!' } });
+    const saved = localStorage.getItem('ahmed-lms-registration-draft-v1');
+    expect(saved).not.toContain('Password!');
+    expect(saved).not.toContain('PRIVATE-TRANSFER');
+  });
+
   it('validates each stage and submits normalized student and guardian data', async () => {
     register.mockResolvedValue({ role: 'student' });
     renderPage();

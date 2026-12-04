@@ -257,7 +257,7 @@
     .bundle-detail-page p,
     .bundle-checkout-page p,
     .subscriptions-page p
-  ) {
+  ):where(:not(.status-state > p)) {
   color: var(--slate-600);
 }
 
@@ -1573,7 +1573,7 @@
         .why-pillar p,
         .audience-card > p
       )
-  ) {
+  ):where(:not(.status-state > p)) {
   color: var(--ui-text-muted);
 }
 

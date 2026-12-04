@@ -143,8 +143,11 @@ async function assertActivatedRegistrationAccess(page, request, learner) {
   await loginThroughUi(page, learner.email, learner.password);
   const token = await accessToken(page);
   const headers = { Authorization: `Bearer ${token}`, Accept: 'application/json' };
-  const onboarding = await request.post(`${API_URL}/student/onboarding/skip`, { headers });
+  const onboarding = await request.get(`${API_URL}/student/onboarding`, { headers });
   expect(onboarding.ok(), await onboarding.text()).toBeTruthy();
+  const initialProfile = (await onboarding.json()).data;
+  expect(initialProfile.completed).toBe(false);
+  expect(initialProfile.skipped).toBe(false);
 
   const learning = await request.get(`${API_URL}/me/learning`, { headers });
   expect(learning.ok(), await learning.text()).toBeTruthy();
@@ -155,6 +158,23 @@ async function assertActivatedRegistrationAccess(page, request, learner) {
   expect(learningPayload.academicScopes[0].semester.code).toBe('semester-2');
   await page.goto('/dashboard');
   await expect(page).toHaveURL(/\/dashboard$/);
+
+  const tour = page.getByRole('dialog', { name: /A confident start/ });
+  await expect(tour).toBeVisible();
+  await tour.getByRole('button', { name: 'Skip tour', exact: true }).first().click();
+  await expect(tour).toHaveCount(0);
+  const tourState = await request.get(`${API_URL}/student/onboarding`, { headers });
+  expect((await tourState.json()).data.tourStatus).toBe('skipped');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Take a quick tour' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Set up my learning path' }).click();
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await page.getByRole('button', { name: 'Skip for now', exact: true }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole('button', { name: 'Take a quick tour' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 
   await page.goto('/subscriptions');
   await expect(
@@ -306,6 +326,10 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
     });
     const assessment = await assessmentResponse.json();
     const answers = Object.fromEntries(assessment.questions.map((question) => [question.id, 0]));
+    const start = await request.post(`${API_URL}/courses/${freeCourseId}/assessment/start`, {
+      headers,
+    });
+    expect(start.ok()).toBeTruthy();
     const submission = await request.post(`${API_URL}/courses/${freeCourseId}/assessment/submit`, {
       headers,
       data: { answers },
@@ -317,7 +341,7 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
 
     await page.goto('/assessment-history');
     await expect(
-      page.getByRole('heading', { name: /assessment history|سجل التقييمات/i }),
+      page.getByRole('heading', { name: /results & history|النتائج والسجل/i }),
     ).toBeVisible();
     await expect(
       page.locator('.assessment-history-list').getByText(`${result.score}%`).first(),
@@ -337,7 +361,7 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/assessment-history');
         await expect(
-          page.getByRole('heading', { name: /assessment history|سجل التقييمات/i }),
+          page.getByRole('heading', { name: /results & history|النتائج والسجل/i }),
         ).toBeVisible();
         await expect(page.locator('html')).toHaveAttribute(
           'dir',
@@ -634,6 +658,15 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
       page.getByText('We checked the lesson and sent the next troubleshooting step.'),
     ).toBeVisible();
     await expect(page.getByText('Waiting for you')).toBeVisible();
+    await page
+      .getByLabel('Add reply', { exact: true })
+      .fill('Thanks, this is my confirmed follow-up reply.');
+    await page.getByRole('button', { name: 'Add reply', exact: true }).click();
+    await expect(
+      page.getByText('Thanks, this is my confirmed follow-up reply.', { exact: true }),
+    ).toHaveCount(1);
+    await expect(page.locator('.support-reply [role=alert]')).toHaveCount(0);
+    await expect(page.getByLabel('Add reply', { exact: true })).toHaveValue('');
   });
 
   test('clears an expired or invalid API session', async ({ page }) => {
@@ -641,5 +674,65 @@ test.describe.serial('Laravel-backed LMS journeys', () => {
     await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/login$/);
     expect(await accessToken(page)).toBeNull();
+  });
+  test('keeps goals and unsynced lesson notes through reload, then resumes the last lesson', async ({
+    page,
+    request,
+  }) => {
+    await loginThroughUi(page, learner.email, learner.password);
+    await page.goto('/dashboard');
+    await page.getByRole('button', { name: 'Add goal', exact: true }).click();
+    await page.getByLabel('Goal type').selectOption('lessons');
+    await page.getByLabel('Target number').fill('4');
+    await page.getByRole('button', { name: 'Save Goal', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Complete 4 lessons' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Complete 4 lessons' })).toBeVisible();
+    const token = await accessToken(page);
+    const response = await request.get(`${API_URL}/courses/${freeCourseId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const lesson = (await response.json()).data.lessons[1];
+    await page.route('**/api/courses/*/lessons/*/workspace', (route) =>
+      route.abort('internetdisconnected'),
+    );
+    await page.goto(`/course-player/${freeCourseId}?lesson=${lesson.id}&tab=notes`);
+    const note = `Recovered note ${Date.now()}`;
+    await page.getByLabel('Lesson notes', { exact: true }).fill(note);
+    await page.reload();
+    await expect(page.getByLabel('Lesson notes', { exact: true })).toHaveValue(note);
+    await page.unroute('**/api/courses/*/lessons/*/workspace');
+    await page.getByLabel('Lesson notes', { exact: true }).fill(`${note} synced`);
+    await expect
+      .poll(async () => {
+        const result = await request.get(`${API_URL}/me/learning`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        return (await result.json()).lessonWorkspace[`${freeCourseId}.${lesson.id}`]?.note;
+      })
+      .toBe(`${note} synced`);
+    await page.goto(`/course-player/${freeCourseId}`);
+    await expect(page).toHaveURL(new RegExp(`lesson=${lesson.id}`));
+  });
+
+  test('account and support stay reachable during catalog failure and historical review opens its saved attempt', async ({
+    page,
+    request,
+  }) => {
+    await loginThroughUi(page, learner.email, learner.password);
+    const token = await accessToken(page);
+    const results = await request.get(`${API_URL}/me/learning-results`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const attempt = (await results.json()).data.find((item) => item.type === 'exam');
+    expect(attempt?.url).toMatch(/^\/assessment-review\/exam\//);
+    await page.route('**/api/courses?*', (route) => route.abort('failed'));
+    await page.goto('/support');
+    await expect(page.getByRole('heading', { name: 'Student support', exact: true })).toBeVisible();
+    await page.goto('/profile');
+    await expect(page.getByRole('link', { name: 'Request contact correction' })).toBeVisible();
+    await page.goto(attempt.url);
+    await expect(page.getByRole('heading', { name: 'Attempt review', exact: true })).toBeVisible();
+    await expect(page.locator('.assessment-review article').first()).toBeVisible();
   });
 });

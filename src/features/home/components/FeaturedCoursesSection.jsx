@@ -4,7 +4,8 @@ import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
 import { EmptyState, ErrorState } from '../../../shared/ui/StatusState';
 import { localizeContent } from '../../../shared/lib/localizeContent';
-import { getCourseImage } from '../../catalog/model/courseImages';
+import { getCourseImage, DEFAULT_COURSE_IMAGE } from '../../catalog/model/courseImages';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 import GradeLottie from './GradeLottie';
 
 const categoryIcons = {
@@ -28,7 +29,16 @@ function FeaturedCourseCard({ course, rank, t, language }) {
         className={`featured-course-cover featured-cover-${rank + 1}`}
         aria-label={`${t('viewCourse')}: ${title}`}
       >
-        <img className="featured-course-image" src={imageUrl} alt="" loading="lazy" />
+        <img
+          className="featured-course-image"
+          src={imageUrl}
+          alt=""
+          loading="lazy"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = DEFAULT_COURSE_IMAGE;
+          }}
+        />
         <div className="featured-cover-visual" aria-hidden="true">
           <span className="featured-code-line" />
           <span className="featured-code-line short" />
@@ -53,7 +63,10 @@ function FeaturedCourseCard({ course, rank, t, language }) {
       <div className="featured-course-body">
         <div className="featured-course-proof">
           <span className="featured-rating" aria-label={`${t('courseRating')}: ${course.rating}`}>
-            <Icon name="star" size={14} /> <strong>{course.rating}</strong>
+            <Icon name="star" size={14} />{' '}
+            <strong>
+              {formatLocalizedNumber(course.rating, language, { maximumFractionDigits: 1 })}
+            </strong>
           </span>
           <span>
             <Icon name="clock" size={14} /> {course.duration}

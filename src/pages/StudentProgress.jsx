@@ -1,3 +1,7 @@
+import { useEffect, useState } from 'react';
+import { lmsApi } from '../shared/api/lmsApi';
+import { isDemoMode } from '../shared/api/repository';
+import { getAssessmentResult } from '../features/assessment/model/assessmentResult';
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../features/catalog';
 import { useLearning } from '../features/learning';
@@ -41,7 +45,7 @@ const copy = {
     notReady: '{count} lessons left to unlock your certificate.',
     viewCertificate: 'View certificate',
     requirements: 'Completion requirement',
-    requirementText: 'Complete all course lessons',
+    requirementText: 'Complete every lesson and pass the assessment',
     next: 'Recommended next step',
     nextTitle: 'Keep your momentum',
     nextText: 'Continue with {lesson}.',
@@ -84,7 +88,7 @@ const copy = {
     notReady: 'تبقى {count} دروس لفتح شهادتك.',
     viewCertificate: 'عرض الشهادة',
     requirements: 'شرط الحصول عليها',
-    requirementText: 'إكمال جميع دروس الدورة',
+    requirementText: 'إكمال جميع الدروس واجتياز التقييم',
     next: 'خطوتك المقترحة',
     nextTitle: 'حافظ على تقدمك',
     nextText: 'تابع مع درس {lesson}.',
@@ -116,6 +120,20 @@ export default function StudentProgress() {
   const { getCourseProgress, completedLessons } = useLearning();
   const course = getCourseById(id);
   const text = copy[language] || copy.en;
+  const [eligibility, setEligibility] = useState(null);
+  useEffect(() => {
+    if (isDemoMode) return;
+    let active = true;
+    lmsApi
+      .certificateStatus(id)
+      .then((data) => {
+        if (active) setEligibility(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   if (!course)
     return <EmptyState message={language === 'ar' ? 'الدورة غير موجودة.' : 'Course not found.'} />;
@@ -123,11 +141,14 @@ export default function StudentProgress() {
   const lessons = course.lessons || [];
   if (!lessons.length) return <EmptyState message={text.noLessons} />;
   const completedIds = completedLessons[id] || [];
-  const completedCount = completedIds.length;
+  const completedCount = lessons.filter((lesson) => completedIds.includes(lesson.id)).length;
   const remainingCount = Math.max(lessons.length - completedCount, 0);
   const progress = getCourseProgress(id);
   const isComplete = progress === 100;
-  const nextLesson = lessons.find((lesson) => !completedIds.includes(lesson.id));
+  const certificateReady = isDemoMode
+    ? isComplete && getAssessmentResult(id)?.passed
+    : Boolean(eligibility?.certificateId);
+  const nextLesson = lessons.find((lesson) => !lesson.locked && !completedIds.includes(lesson.id));
   const courseTitle = localizeContent(course, 'title', language);
   const milestones = [
     {
@@ -254,7 +275,7 @@ export default function StudentProgress() {
           </section>
 
           <section
-            className={`progress-panel progress-certificate ${isComplete ? 'is-ready' : ''}`}
+            className={`progress-panel progress-certificate ${certificateReady ? 'is-ready' : ''}`}
             aria-labelledby="certificate-title"
           >
             <span className="progress-certificate-icon">
@@ -263,13 +284,23 @@ export default function StudentProgress() {
             <div>
               <span>{text.certificate}</span>
               <h2 id="certificate-title">
-                {isComplete ? text.ready : text.notReady.replace('{count}', remainingCount)}
+                {certificateReady
+                  ? text.ready
+                  : isComplete
+                    ? language === 'ar'
+                      ? 'اجتز التقييم لإصدار الشهادة'
+                      : 'Pass the assessment to earn your certificate'
+                    : text.notReady.replace('{count}', remainingCount)}
               </h2>
               <p>
-                {isComplete ? text.readyText : `${text.requirements}: ${text.requirementText}.`}
+                {certificateReady
+                  ? text.readyText
+                  : language === 'ar'
+                    ? 'أكمل جميع الدروس واجتز تقييم الدورة.'
+                    : 'Complete every lesson and pass the course assessment.'}
               </p>
             </div>
-            {isComplete && (
+            {certificateReady && (
               <Link className="button button-primary" to={`/certificate/${id}`}>
                 {text.viewCertificate}
                 <Icon name="arrow" size={16} className="directional-icon" />
@@ -289,7 +320,11 @@ export default function StudentProgress() {
                   ? text.doneText
                   : text.nextText.replace(
                       '{lesson}',
-                      localizeContent(nextLesson, 'title', language),
+                      nextLesson
+                        ? localizeContent(nextLesson, 'title', language)
+                        : language === 'ar'
+                          ? 'الدروس عند إتاحتها'
+                          : 'lessons when they unlock',
                     )}
               </p>
             </div>

@@ -6,21 +6,26 @@ import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import { LoadingState } from '../../../shared/ui/StatusState';
-import { getCourseImage } from '../../catalog/model/courseImages';
+import { getCourseImage, DEFAULT_COURSE_IMAGE } from '../../catalog/model/courseImages';
+import { formatLocalizedDate, formatLocalizedNumber } from '../../../shared/lib/formatLocale';
+import { resumeLesson } from '../../learning/model/resumeLesson';
+import { homeRefinementCopy } from '../i18n/homeRefinementCopy';
 
 // ─── Shared sub-components ────────────────────────────────────────────────────
 
 function ProgressRing({ value }) {
+  const { language, t } = useLanguage();
   return (
     <div
       className="home-progress-ring"
       role="progressbar"
+      aria-label={t('overallLearningProgress')}
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow={value}
       style={{ '--progress': `${value * 3.6}deg` }}
     >
-      <span>{value}%</span>
+      <span>{formatLocalizedNumber(value / 100, language, { style: 'percent' })}</span>
     </div>
   );
 }
@@ -37,6 +42,7 @@ function PersonalHero({ title, subtitle, kicker, children, actions }) {
               weekday: 'long',
               month: 'long',
               day: 'numeric',
+              timeZone: 'Africa/Cairo',
             }).format(new Date())}
           </span>
         )}
@@ -51,6 +57,7 @@ function PersonalHero({ title, subtitle, kicker, children, actions }) {
 
 /** Shared KPI grid used by both StudentHome and ParentHome */
 function KpiGrid({ items, label }) {
+  const { language } = useLanguage();
   return (
     <section className="home-kpi-grid" aria-label={label}>
       {items.map(({ icon, color, value, label: itemLabel, href }) => {
@@ -60,7 +67,9 @@ function KpiGrid({ items, label }) {
               <Icon name={icon} />
             </span>
             <div>
-              <strong>{value}</strong>
+              <strong>
+                {typeof value === 'number' ? formatLocalizedNumber(value, language) : value}
+              </strong>
               <span>{itemLabel}</span>
             </div>
           </>
@@ -79,14 +88,22 @@ function KpiGrid({ items, label }) {
 
 // ─── Student view ─────────────────────────────────────────────────────────────
 
-function LearningCourseCard({ course, progress, language, t }) {
+function LearningCourseCard({ course, progress, language, t, nextLesson }) {
   const title = localizeContent(course, 'title', language);
   const instructor = localizeContent(course, 'instructor', language);
   const imageUrl = getCourseImage(course);
   return (
     <article className="active-course-card">
       <div className="active-course-cover">
-        <img src={imageUrl} alt="" loading="lazy" />
+        <img
+          src={imageUrl}
+          alt=""
+          loading="lazy"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = DEFAULT_COURSE_IMAGE;
+          }}
+        />
         <Icon name="book" size={28} />
         <span>{localizeContent(course, 'category', language) || course.category}</span>
       </div>
@@ -99,11 +116,12 @@ function LearningCourseCard({ course, progress, language, t }) {
         <div className="active-progress">
           <div>
             <span>{t('progress')}</span>
-            <strong>{progress}%</strong>
+            <strong>{formatLocalizedNumber(progress / 100, language, { style: 'percent' })}</strong>
           </div>
           <div
             className="progress-bar"
             role="progressbar"
+            aria-label={`${t('progress')}: ${title}`}
             aria-valuemin="0"
             aria-valuemax="100"
             aria-valuenow={progress}
@@ -111,11 +129,41 @@ function LearningCourseCard({ course, progress, language, t }) {
             <div className="progress-fill" style={{ width: `${progress}%` }} />
           </div>
         </div>
-        <Link to={`/course-player/${course.id}`} className="button button-primary">
+        <Link
+          to={`/course-player/${course.id}${nextLesson && progress < 100 ? `?lesson=${nextLesson.id}` : ''}`}
+          className="button button-primary"
+        >
           {t('continuelearning')} <Icon name="arrow" size={17} className="directional-icon" />
         </Link>
       </div>
     </article>
+  );
+}
+
+function HomeShortcuts({ language, parent = false }) {
+  const text = homeRefinementCopy[language] || homeRefinementCopy.en;
+  const links = parent
+    ? [
+        [text.dashboard, '/parent-dashboard', 'dashboard'],
+        [text.notifications, '/notifications', 'bell'],
+        [text.profile, '/profile', 'user'],
+      ]
+    : [
+        [text.dashboard, '/dashboard', 'dashboard'],
+        [text.assessments, '/my-assessments', 'edit'],
+        [text.calendar, '/calendar', 'calendar'],
+        [text.support, '/support', 'help'],
+      ];
+  return (
+    <nav className="home-workspace-shortcuts" aria-label={text.workspace}>
+      {links.map(([label, to, icon]) => (
+        <Link key={to} to={to}>
+          <Icon name={icon} size={18} />
+          <span>{label}</span>
+          <Icon name="arrow" size={14} className="directional-icon" />
+        </Link>
+      ))}
+    </nav>
   );
 }
 
@@ -124,6 +172,7 @@ function StudentHome({
   courses,
   enrolledIds,
   completedLessons,
+  lessonWorkspace,
   getCourseProgress,
   wishlistIds,
   notifications,
@@ -132,14 +181,25 @@ function StudentHome({
 }) {
   const activeCourses = courses
     .filter((course) => enrolledIds.includes(course.id))
-    .sort((a, b) => getCourseProgress(b.id) - getCourseProgress(a.id));
+    .sort((a, b) => {
+      const first = getCourseProgress(a.id),
+        second = getCourseProgress(b.id);
+      if (first === 100 && second < 100) return 1;
+      if (second === 100 && first < 100) return -1;
+      return second - first;
+    });
+  const nextCourse = activeCourses.find((course) => getCourseProgress(course.id) < 100);
+  const nextLesson =
+    nextCourse && resumeLesson(nextCourse, completedLessons[nextCourse.id] || [], lessonWorkspace);
 
-  const recommendations = courses
-    .filter((course) => !enrolledIds.includes(course.id))
-    .slice(0, 3);
+  const recommendations = courses.filter((course) => !enrolledIds.includes(course.id)).slice(0, 3);
 
   const completedCount = activeCourses.reduce(
-    (sum, course) => sum + (completedLessons[course.id]?.length ?? 0),
+    (sum, course) =>
+      sum +
+      (course.lessons || []).filter((lesson) =>
+        (completedLessons[course.id] || []).includes(lesson.id),
+      ).length,
     0,
   );
   const totalLessons = activeCourses.reduce(
@@ -156,7 +216,12 @@ function StudentHome({
 
   const kpiItems = [
     { icon: 'book', color: 'blue', value: activeCourses.length, label: t('activeCourses') },
-    { icon: 'chart', color: 'violet', value: `${averageProgress}%`, label: t('averageProgress') },
+    {
+      icon: 'chart',
+      color: 'violet',
+      value: formatLocalizedNumber(averageProgress / 100, language, { style: 'percent' }),
+      label: t('averageProgress'),
+    },
     { icon: 'check', color: 'green', value: completedCount, label: t('lessonsCompleted') },
     {
       icon: 'star',
@@ -168,7 +233,7 @@ function StudentHome({
   ];
 
   return (
-    <main className="personal-home container page">
+    <main className="personal-home home-refined container page">
       <PersonalHero
         title={`${t('welcomeBack')}, ${user.name}`}
         subtitle={activeCourses.length ? t('studentWelcomeActive') : t('studentWelcomeEmpty')}
@@ -176,7 +241,13 @@ function StudentHome({
           <>
             <Link
               className="button button-primary"
-              to={activeCourses.length ? '/my-courses' : '/courses'}
+              to={
+                nextCourse && nextLesson
+                  ? `/course-player/${nextCourse.id}?lesson=${nextLesson.id}`
+                  : activeCourses.length
+                    ? '/my-courses'
+                    : '/courses'
+              }
             >
               {activeCourses.length ? t('continuelearning') : t('exploreCourses')}
               <Icon name="arrow" size={17} className="directional-icon" />
@@ -192,14 +263,15 @@ function StudentHome({
           <div>
             <span>{t('overallLearningProgress')}</span>
             <strong>
-              {completedCount}/{totalLessons} {t('lessons')}
+              {formatLocalizedNumber(completedCount, language)} /{' '}
+              {formatLocalizedNumber(totalLessons, language)} {t('lessons')}
             </strong>
             <small>{t('keepMomentum')}</small>
           </div>
         </div>
       </PersonalHero>
 
-      <KpiGrid items={kpiItems} label={t('learningOverview')} />
+      <HomeShortcuts language={language} />
 
       <section className="personal-section">
         <div className="personal-section-heading">
@@ -220,6 +292,11 @@ function StudentHome({
                 progress={getCourseProgress(course.id)}
                 language={language}
                 t={t}
+                nextLesson={resumeLesson(
+                  course,
+                  completedLessons[course.id] || [],
+                  lessonWorkspace,
+                )}
               />
             ))}
           </div>
@@ -256,6 +333,8 @@ function StudentHome({
           </div>
         )}
       </section>
+
+      <KpiGrid items={kpiItems} label={t('learningOverview')} />
 
       <section className="personal-dashboard-grid">
         <div className="personal-section recommendation-panel">
@@ -300,7 +379,11 @@ function StudentHome({
                   <span className="activity-dot" />
                   <div>
                     <strong>{localizeContent(item, 'message', language)}</strong>
-                    <time>{item.date}</time>
+                    <time dateTime={item.date}>
+                      {/^\d{4}-\d{2}-\d{2}/.test(item.date)
+                        ? formatLocalizedDate(item.date, language)
+                        : item.date}
+                    </time>
                   </div>
                 </li>
               ))}
@@ -320,8 +403,7 @@ function StudentHome({
 function ParentHome({ user, courses, linkedStudents, notifications, language, t }) {
   const average = linkedStudents.length
     ? Math.round(
-        linkedStudents.reduce((sum, student) => sum + student.progress, 0) /
-          linkedStudents.length,
+        linkedStudents.reduce((sum, student) => sum + student.progress, 0) / linkedStudents.length,
       )
     : 0;
 
@@ -343,7 +425,7 @@ function ParentHome({ user, courses, linkedStudents, notifications, language, t 
   ];
 
   return (
-    <main className="personal-home container page">
+    <main className="personal-home home-refined container page">
       <PersonalHero
         kicker={t('parentOverview')}
         title={`${t('welcomeBack')}, ${user.name}`}
@@ -353,11 +435,12 @@ function ParentHome({ user, courses, linkedStudents, notifications, language, t 
           <ProgressRing value={average} />
           <div>
             <span>{t('averageStudentProgress')}</span>
-            <strong>{average}%</strong>
+            <strong>{formatLocalizedNumber(average / 100, language, { style: 'percent' })}</strong>
             <small>{t('acrossLinkedStudents')}</small>
           </div>
         </div>
       </PersonalHero>
+      <HomeShortcuts language={language} parent />
 
       <KpiGrid items={kpiItems} label={t('learningOverview')} />
 
@@ -420,10 +503,20 @@ function ParentHome({ user, courses, linkedStudents, notifications, language, t 
 export default function PersonalizedHome({ user }) {
   const { t, language } = useLanguage();
   const { courses } = useCatalog();
-  const { enrolledIds, completedLessons, getCourseProgress, status: learningStatus } = useLearning();
+  const {
+    enrolledIds,
+    completedLessons,
+    lessonWorkspace,
+    getCourseProgress,
+    status: learningStatus,
+  } = useLearning();
   const { wishlistIds, notifications, linkedStudents, status: engagementStatus } = useEngagement();
 
-  if (learningStatus === 'loading' || engagementStatus === 'loading' || engagementStatus === 'idle') {
+  if (
+    learningStatus === 'loading' ||
+    engagementStatus === 'loading' ||
+    engagementStatus === 'idle'
+  ) {
     return <LoadingState message={t('loadingLearningHome')} />;
   }
 
@@ -442,6 +535,7 @@ export default function PersonalizedHome({ user }) {
       courses={courses}
       enrolledIds={enrolledIds}
       completedLessons={completedLessons}
+      lessonWorkspace={lessonWorkspace}
       getCourseProgress={getCourseProgress}
       wishlistIds={wishlistIds}
       notifications={notifications}

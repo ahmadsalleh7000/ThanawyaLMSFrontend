@@ -3,6 +3,7 @@ import { useLanguage } from '../../../i18n/LanguageContext';
 import { useCatalog } from '../../catalog';
 import Icon from '../../../shared/ui/Icon';
 import GradeLottie from './GradeLottie';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
 const ACADEMY_PILLARS = [
   {
@@ -48,7 +49,7 @@ const ACADEMY_PILLARS = [
 ];
 
 export default function LearningJourneySection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { courses } = useCatalog();
 
   const previewCourse = courses.find((course) => course.lessons.some((lesson) => lesson.preview));
@@ -71,35 +72,39 @@ export default function LearningJourneySection() {
           <h2 id="learning-journey-title">{t('academicLearningSystem')}</h2>
         </header>
         <ol className="technology-rail">
-          {ACADEMY_PILLARS.map(({ label, name, description, icon, signal, mark, ctaKey, ctaHref }) => {
-            const href = mark === '01' ? previewHref : ctaHref;
-            return (
-              <li key={name} className={`technology-pill technology-pill-${mark}`}>
-                <div className="technology-pill-top">
-                  <span className="technology-icon">
-                    <Icon name={icon} size={19} />
-                  </span>
-                  <span className="technology-step">{mark}</span>
-                </div>
-                <span className="technology-label">{t(label)}</span>
-                <strong>{t(name)}</strong>
-                <p>{t(description)}</p>
-                <div className="journey-card-footer" aria-hidden="true">
-                  <span className="journey-code-cue">{signal}</span>
-                  <span className="journey-mini-progress">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                </div>
-                {/* Per-step micro-CTA — converts explanatory content into an action */}
-                <Link to={href} className="journey-step-cta">
-                  {t(ctaKey)} <Icon name="arrow" size={14} className="directional-icon" />
-                </Link>
-              </li>
-            );
-          })}
+          {ACADEMY_PILLARS.map(
+            ({ label, name, description, icon, signal, mark, ctaKey, ctaHref }) => {
+              const href = mark === '01' ? previewHref : ctaHref;
+              return (
+                <li key={name} className={`technology-pill technology-pill-${mark}`}>
+                  <div className="technology-pill-top">
+                    <span className="technology-icon">
+                      <Icon name={icon} size={19} />
+                    </span>
+                    <span className="technology-step">
+                      {formatLocalizedNumber(Number(mark), language, { minimumIntegerDigits: 2 })}
+                    </span>
+                  </div>
+                  <span className="technology-label">{t(label)}</span>
+                  <strong>{t(name)}</strong>
+                  <p>{t(description)}</p>
+                  <div className="journey-card-footer" aria-hidden="true">
+                    <span className="journey-code-cue">{signal}</span>
+                    <span className="journey-mini-progress">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </div>
+                  {/* Per-step micro-CTA — converts explanatory content into an action */}
+                  <Link to={href} className="journey-step-cta">
+                    {t(ctaKey)} <Icon name="arrow" size={14} className="directional-icon" />
+                  </Link>
+                </li>
+              );
+            },
+          )}
         </ol>
       </div>
     </section>

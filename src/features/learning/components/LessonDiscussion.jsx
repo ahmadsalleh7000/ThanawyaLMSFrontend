@@ -46,6 +46,7 @@ const copy = {
     admin: 'فريق المنصة',
     student: 'طالب',
     justNow: 'الآن',
+    showAll: 'عرض كل أسئلة الدرس',
   },
   en: {
     title: 'Lesson discussion',
@@ -85,6 +86,7 @@ const copy = {
     admin: 'LMS team',
     student: 'Student',
     justNow: 'Just now',
+    showAll: 'Show all lesson questions',
   },
 };
 
@@ -112,7 +114,7 @@ function relativeTime(value, language, fallback) {
   return fallback;
 }
 
-export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '' }) {
+export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '', initialCommentId = null }) {
   const { language } = useLanguage();
   const { user } = useAuth();
   const labels = copy[language] || copy.en;
@@ -135,22 +137,27 @@ export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '' 
   const [report, setReport] = useState(null);
   const [menuId, setMenuId] = useState(null);
   const [expandedReplies, setExpandedReplies] = useState({});
+  const [showAll, setShowAll] = useState(false);
+  const focusedCommentId = showAll ? null : initialCommentId;
 
   const loadComments = useCallback(
     async (page = 1) => {
       setStatus(page === 1 ? 'loading' : 'loading-more');
       setError('');
       try {
-        const result = await lmsApi.lessonComments(courseId, lessonId, page);
+        const result = focusedCommentId
+          ? await lmsApi.lessonComments(courseId, lessonId, page, { comment_id: focusedCommentId })
+          : await lmsApi.lessonComments(courseId, lessonId, page);
         setComments((current) => (page === 1 ? result.data : [...current, ...result.data]));
         setMeta(result.meta);
+        if (focusedCommentId) setExpandedReplies((current) => ({ ...current, [focusedCommentId]: true }));
         setStatus('ready');
       } catch (requestError) {
         setError(getApiError(requestError));
         setStatus(page === 1 ? 'error' : 'ready');
       }
     },
-    [courseId, lessonId],
+    [courseId, lessonId, focusedCommentId],
   );
 
   useEffect(() => {
@@ -546,6 +553,7 @@ export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '' 
           {meta.commentCount.toLocaleString(language)} {labels.count}
         </strong>
       </header>
+      {focusedCommentId && <button type="button" className="button button-secondary" onClick={() => setShowAll(true)}>{labels.showAll}</button>}
       {meta.commentsEnabled && status !== 'error' && (
         <form
           className={`discussion-composer ${composerExpanded || draft ? 'is-expanded' : ''}`}

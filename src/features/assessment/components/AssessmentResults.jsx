@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ExamAttemptNotice from './ExamAttemptNotice';
 import Icon from '../../../shared/ui/Icon';
 
 export default function AssessmentResults({
@@ -10,8 +11,10 @@ export default function AssessmentResults({
   language,
   text,
   courseId,
+  returnUrl,
   optionText,
   onRetry,
+  policy,
 }) {
   return (
     <section className="assessment-results">
@@ -37,7 +40,17 @@ export default function AssessmentResults({
         </div>
       </header>
       <div className="assessment-result-actions">
-        <button type="button" className="button button-secondary" onClick={onRetry}>
+        {text.allAssessments && (
+          <Link to="/my-assessments" className="button button-secondary">
+            {text.allAssessments}
+          </Link>
+        )}
+        <button
+          disabled={policy?.canAttempt === false}
+          type="button"
+          className="button button-secondary"
+          onClick={onRetry}
+        >
           <Icon name="refresh" size={16} />
           {text.retry}
         </button>
@@ -47,66 +60,86 @@ export default function AssessmentResults({
             <Icon name="award" size={16} />
           </Link>
         ) : (
-          <Link className="button button-primary" to={`/course-player/${courseId}`}>
+          <Link className="button button-primary" to={returnUrl || `/course-player/${courseId}`}>
             {text.course}
             <Icon name="arrow" size={16} className="directional-icon" />
           </Link>
         )}
       </div>
-      <section className="assessment-weak">
-        <h2>{text.weak}</h2>
-        {result.weakTopics.length ? (
-          <div>
-            {result.weakTopics.map((topic) => (
-              <span key={topic}>{topic}</span>
-            ))}
-          </div>
-        ) : (
-          <p>{text.allStrong}</p>
-        )}
-      </section>
-      <section className="assessment-review">
-        <h2>{text.reviewAnswers}</h2>
-        {assessment.questions.map((item, index) => {
-          const chosen = answers[item.id];
-          const review = serverResult?.review?.find((entry) => entry.questionId === item.id);
-          const correctOption = demo ? item.correct : review?.correctOption;
-          const correctOptions = demo ? null : review?.correctOptions;
-          const correctAnswer = demo ? null : review?.correctAnswer;
-          const correct = demo ? chosen === correctOption : Boolean(review?.correct);
-          const explanation = demo
-            ? language === 'ar'
-              ? item.explanationAr
-              : item.explanation
-            : language === 'ar'
-              ? review?.explanationAr
-              : review?.explanation;
-          return (
-            <article key={item.id} className={correct ? 'is-correct' : 'is-wrong'}>
-              <span>{correct ? '✓' : '!'}</span>
-              <div>
-                <h3>
-                  {index + 1}. {language === 'ar' ? item.promptAr : item.prompt}
-                </h3>
-                <p>
-                  {text.yourAnswer}:{' '}
-                  <strong>
-                    {chosen === undefined ? text.unanswered : Array.isArray(chosen) ? chosen.map((option) => optionText(item, option)).join(', ') : optionText(item, chosen)}
-                  </strong>
-                </p>
-                {!correct && (
+      <ExamAttemptNotice policy={policy} language={language} />
+      {result.reviewAllowed === false && <p>{text.reviewHidden}</p>}
+      {result.reviewAllowed !== false && (
+        <section className="assessment-weak">
+          <h2>{text.weak}</h2>
+          {result.weakTopics.length ? (
+            <div>
+              {result.weakTopics.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
+            </div>
+          ) : (
+            <p>{text.allStrong}</p>
+          )}
+        </section>
+      )}
+      {result.reviewAllowed !== false && (
+        <section className="assessment-review">
+          <h2>{text.reviewAnswers}</h2>
+          {assessment.questions.map((item, index) => {
+            const chosen = answers[item.id];
+            const review = serverResult?.review?.find((entry) => entry.questionId === item.id);
+            const correctOption = demo ? item.correct : review?.correctOption;
+            const correctOptions = demo ? null : review?.correctOptions;
+            const correctAnswer = demo ? null : review?.correctAnswer;
+            const correct = demo ? chosen === correctOption : Boolean(review?.correct);
+            const explanation = demo
+              ? language === 'ar'
+                ? item.explanationAr
+                : item.explanation
+              : language === 'ar'
+                ? review?.explanationAr
+                : review?.explanation;
+            return (
+              <article key={item.id} className={correct ? 'is-correct' : 'is-wrong'}>
+                <span>{correct ? '✓' : '!'}</span>
+                <div>
+                  <h3>
+                    {index + 1}. {language === 'ar' ? item.promptAr : item.prompt}
+                  </h3>
                   <p>
-                    {text.correctAnswer}: <strong>{correctAnswer || (Array.isArray(correctOptions) ? correctOptions.map((option) => optionText(item, option)).join(', ') : optionText(item, correctOption))}</strong>
+                    {text.yourAnswer}:{' '}
+                    <strong>
+                      {chosen === undefined
+                        ? text.unanswered
+                        : ['short_answer', 'fill_in_blank'].includes(item.type)
+                          ? chosen
+                          : Array.isArray(chosen)
+                            ? chosen.map((option) => optionText(item, option)).join(', ')
+                            : optionText(item, chosen)}
+                    </strong>
                   </p>
-                )}
-                <small>
-                  {text.explanation}: {explanation}
-                </small>
-              </div>
-            </article>
-          );
-        })}
-      </section>
+                  {!correct && (
+                    <p>
+                      {text.correctAnswer}:{' '}
+                      <strong>
+                        {correctAnswer ||
+                          (Array.isArray(correctOptions)
+                            ? correctOptions.map((option) => optionText(item, option)).join(', ')
+                            : optionText(item, correctOption))}
+                      </strong>
+                    </p>
+                  )}
+                  {explanation && (
+                    <small>
+                      {text.explanation}: {explanation}
+                    </small>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      )}
     </section>
   );
 }

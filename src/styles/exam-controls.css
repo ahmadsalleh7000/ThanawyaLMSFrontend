@@ -1,0 +1,21 @@
+.exam-attempt-notice {
+  margin-block: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm, 8px);
+  font-size: var(--type-caption, 0.75rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.exam-attempt-notice p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.exam-attempt-notice p + p {
+  margin-top: 0.35rem;
+}
+.assessment-layout nav button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}

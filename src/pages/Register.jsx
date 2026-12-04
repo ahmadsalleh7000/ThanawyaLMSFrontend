@@ -35,20 +35,48 @@ const initialForm = {
 
 const registrationStepIcons = ['users', 'lock', 'wallet', 'receipt', 'check'];
 const REGISTRATION_DRAFT_KEY = 'ahmed-lms-registration-draft-v1';
+const RECOVERABLE_FIELDS = [
+  'name',
+  'email',
+  'student_phone',
+  'parent_phone',
+  'grade',
+  'semester',
+  'relationship_type',
+  'relationship_details',
+  'subscription_plan_id',
+  'promo_code',
+];
+const registrationDraft = (form) =>
+  Object.fromEntries(RECOVERABLE_FIELDS.map((key) => [key, form[key] ?? initialForm[key]]));
 const realtimeValidationFields = ['email', 'student_phone', 'parent_phone', 'transaction_id'];
 
 function loadRegistrationDraft() {
   try {
     const saved = JSON.parse(globalThis.localStorage?.getItem(REGISTRATION_DRAFT_KEY) || 'null');
     if (!saved || typeof saved !== 'object') return { form: initialForm, step: 1 };
+    if (!saved.savedAt || Date.now() - saved.savedAt > 86400000) {
+      clearRegistrationDraft();
+      return { form: initialForm, step: 1 };
+    }
+    // Rewrite legacy drafts immediately: never retain passwords or transfer identifiers.
+    const safeForm = registrationDraft(saved.form || {});
+    globalThis.localStorage?.setItem(
+      REGISTRATION_DRAFT_KEY,
+      JSON.stringify({
+        form: safeForm,
+        step: Math.min(saved.step || 1, 2),
+        savedAt: saved.savedAt,
+      }),
+    );
     const savedStep = Number.isInteger(saved.step) ? Math.min(5, Math.max(1, saved.step)) : 1;
     return {
       form: {
         ...initialForm,
-        ...saved.form,
+        ...safeForm,
         receipt: null,
       },
-      step: savedStep >= 5 ? 4 : savedStep,
+      step: Math.min(savedStep, 2),
     };
   } catch {
     return { form: initialForm, step: 1 };
@@ -57,11 +85,13 @@ function loadRegistrationDraft() {
 
 function saveRegistrationDraft(form, step) {
   try {
-    const { receipt, ...draftForm } = form;
-    void receipt;
     globalThis.localStorage?.setItem(
       REGISTRATION_DRAFT_KEY,
-      JSON.stringify({ form: draftForm, step, savedAt: Date.now() }),
+      JSON.stringify({
+        form: registrationDraft(form),
+        step: Math.min(step, 2),
+        savedAt: Date.now(),
+      }),
     );
   } catch {
     // Ignore storage errors so registration remains usable in private or restricted contexts.

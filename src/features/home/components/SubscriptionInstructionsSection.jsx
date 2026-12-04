@@ -4,6 +4,7 @@ import { useLanguage } from '../../../i18n/LanguageContext';
 import { lmsApi } from '../../../shared/api/lmsApi';
 import Icon from '../../../shared/ui/Icon';
 import GradeLottie from './GradeLottie';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
 export default function SubscriptionInstructionsSection() {
   const { language, t } = useLanguage();
@@ -113,16 +114,19 @@ export default function SubscriptionInstructionsSection() {
           </div>
           <ol className="subscription-steps">
             <li>
-              <span>1</span>
+              <span>{formatLocalizedNumber(1, language)}</span>
               {t('subscriptionInstructionOne')}
             </li>
             <li>
-              <span>2</span>
+              <span>{formatLocalizedNumber(2, language)}</span>
               {t('subscriptionInstructionTwo')}
             </li>
             <li>
-              <span>3</span>
-              {t('subscriptionInstructionThree').replace('{hours}', options.reviewEtaHours)}
+              <span>{formatLocalizedNumber(3, language)}</span>
+              {t('subscriptionInstructionThree').replace(
+                '{hours}',
+                formatLocalizedNumber(options.reviewEtaHours, language),
+              )}
             </li>
           </ol>
           <Link className="button button-primary" to="/register">

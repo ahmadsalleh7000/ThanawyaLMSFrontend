@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
 import GradeLottie from './GradeLottie';
+import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
 
 const grades = [
   {
@@ -48,7 +49,7 @@ function GradeTrackCard({ grade, courses, language, t, catalogReady }) {
           </span>
           <span className="grade-track-text">
             <span className="grade-track-number" aria-hidden="true">
-              {grade.number}
+              {formatLocalizedNumber(Number(grade.number), language, { minimumIntegerDigits: 2 })}
             </span>
             <span className="grade-status">
               <Icon name="check" size={13} /> {t(grade.label)}
