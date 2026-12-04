@@ -7,7 +7,7 @@ import Icon from '../../../shared/ui/Icon';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import { LoadingState } from '../../../shared/ui/StatusState';
 import { getCourseImage, DEFAULT_COURSE_IMAGE } from '../../catalog/model/courseImages';
-import { formatLocalizedDate, formatLocalizedNumber } from '../../../shared/lib/formatLocale';
+import { formatLocalizedDate, formatLocalizedNumber, formatDuration } from '../../../shared/lib/formatLocale';
 import { resumeLesson } from '../../learning/model/resumeLesson';
 import { homeRefinementCopy } from '../i18n/homeRefinementCopy';
 
@@ -318,7 +318,7 @@ function StudentHome({
                       <span>
                         <strong>{localizeContent(course, 'title', language)}</strong>
                         <small>
-                          {course.level} · {course.duration}
+                          {course.level} · {formatDuration(course.duration, language)}
                         </small>
                       </span>
                       <Icon name="arrow" className="directional-icon" />
@@ -354,7 +354,7 @@ function StudentHome({
                   <span>
                     <strong>{localizeContent(course, 'title', language)}</strong>
                     <small>
-                      {course.level} · {course.duration}
+                      {course.level} · {formatDuration(course.duration, language)}
                     </small>
                   </span>
                   <Icon name="arrow" className="directional-icon" />

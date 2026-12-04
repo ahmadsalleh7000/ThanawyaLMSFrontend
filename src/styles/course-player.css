@@ -2,6 +2,8 @@
   --player-page: var(--ui-page);
   --player-surface: var(--ui-surface);
   --player-surface-muted: var(--ui-surface-muted);
+  /* Was referenced but never defined; these blocks have always shown the panel surface. */
+  --player-surface-raised: var(--player-surface);
   --player-text: var(--ui-text);
   --player-muted: var(--ui-text-muted);
   --player-border: var(--ui-border);
@@ -14,7 +16,8 @@
   --player-topbar: rgba(7, 17, 36, 0.97);
   --player-topbar-text: var(--player-surface);
   --player-topbar-muted: #94a3b8;
-  --player-topbar-accent: var(--color-primary-light);
+  /* The top bar is navy in both themes, so this text colour must not follow the theme tint. */
+  --player-topbar-accent: #eff6ff;
   min-height: 78vh;
   padding-bottom: 3rem;
   color: var(--player-text);
@@ -305,10 +308,14 @@
   color: var(--player-muted);
   font-size: var(--type-caption);
 }
+/* The highlighted current lesson needs full-strength text for its meta line in both themes. */
+:root:root .learning-curriculum button[aria-current='step'] small {
+  color: var(--player-text);
+}
 .learning-curriculum button i {
   grid-column: 2;
-  color: var(--player-accent);
-  font-size: 0.49rem;
+  color: var(--color-primary-text);
+  font-size: 0.62rem;
   font-style: normal;
   font-weight: 800;
 }
@@ -881,14 +888,15 @@
 .learning-overview h2 {
   margin: 0 0 0.4rem;
   color: var(--player-text);
-  font-size: 0.98rem;
+  font-size: 1.15rem;
 }
+/* Lesson copy is the main reading surface: body size and a comfortable line length. */
 .learning-overview p {
-  max-width: 700px;
+  max-width: 70ch;
   margin: 0;
-  color: var(--player-muted);
-  font-size: 0.76rem;
-  line-height: 1.75;
+  color: var(--player-text);
+  font-size: 1rem;
+  line-height: 1.8;
 }
 .learning-completion-checklist,
 .learning-guidance-block ul {
@@ -908,8 +916,8 @@
   border-radius: 10px;
   color: var(--player-muted);
   background: var(--player-surface-muted);
-  font-size: 0.66rem;
-  line-height: 1.65;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 .learning-completion-checklist li.is-done {
   border-color: rgba(22, 163, 74, 0.22);
@@ -922,7 +930,7 @@
 .learning-guidance-block h3 {
   margin: 0;
   color: var(--player-text);
-  font-size: 0.76rem;
+  font-size: 0.95rem;
 }
 .learning-practice {
   display: grid;
@@ -1078,7 +1086,7 @@
   border-radius: 10px;
   color: var(--player-accent);
   background: var(--player-accent-soft);
-  font-family: var(--font-heading);
+  font-family: inherit;
   font-size: 0.7rem;
   font-weight: 900;
 }
@@ -1141,7 +1149,7 @@
   border-radius: 9px;
   color: #52647a;
   background: #edf2f7;
-  font-family: var(--font-heading);
+  font-family: inherit;
   font-size: 0.64rem;
   font-weight: 900;
 }

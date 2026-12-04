@@ -5,7 +5,7 @@ import Icon from '../../../shared/ui/Icon';
 import { EmptyState, ErrorState } from '../../../shared/ui/StatusState';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import { getCourseImage, DEFAULT_COURSE_IMAGE } from '../../catalog/model/courseImages';
-import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
+import { formatLocalizedNumber, formatDuration } from '../../../shared/lib/formatLocale';
 import GradeLottie from './GradeLottie';
 
 const categoryIcons = {
@@ -27,7 +27,9 @@ function FeaturedCourseCard({ course, rank, t, language }) {
       <Link
         to={detailUrl}
         className={`featured-course-cover featured-cover-${rank + 1}`}
-        aria-label={`${t('viewCourse')}: ${title}`}
+        // Mouse shortcut only: the "View course" button below is the accessible link.
+        tabIndex={-1}
+        aria-hidden="true"
       >
         <img
           className="featured-course-image"
@@ -69,11 +71,14 @@ function FeaturedCourseCard({ course, rank, t, language }) {
             </strong>
           </span>
           <span>
-            <Icon name="clock" size={14} /> {course.duration}
+            <Icon name="clock" size={14} /> {formatDuration(course.duration, language)}
           </span>
         </div>
 
-        <h3>{title}</h3>
+        <h3>
+          {title}
+          {hasPreview && <span className="sr-only"> · {t('freePreview')}</span>}
+        </h3>
         <p className="featured-course-instructor">
           <Icon name="user" size={13} />
           <span>{localizeContent(course, 'instructor', language) || course.instructor}</span>

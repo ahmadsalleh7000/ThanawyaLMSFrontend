@@ -35,6 +35,8 @@ import '../styles/course-player.css';
 import '../styles/lesson-assignments.css';
 import '../styles/lesson-feedback.css';
 import '../styles/lesson-discussion.css';
+import '../styles/learning-art.css';
+import { formatDuration } from '../shared/lib/formatLocale';
 
 const sectionLabels = {
   heading: 'sectionHeading',
@@ -984,7 +986,9 @@ export default function CoursePlayer() {
                 </button>
                 <span className={currentCompleted ? 'is-completed' : ''}>
                   <Icon name={currentCompleted ? 'check' : 'clock'} size={15} />
-                  {currentCompleted ? t('completedLesson') : currentLesson.duration}
+                  {currentCompleted
+                    ? t('completedLesson')
+                    : formatDuration(currentLesson.duration, language)}
                 </span>
               </div>
             </header>
@@ -1329,7 +1333,7 @@ export default function CoursePlayer() {
                               </button>
                             ) : (
                               <span className="learning-resource-actions">
-                                <a href={resource.url} download>
+                                <a href={getSafeHttpUrl(resource.url) || undefined} download>
                                   {t('downloadResource')}
                                 </a>
                                 {canSaveResourceOffline(resource) && (

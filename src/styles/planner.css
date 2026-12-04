@@ -185,7 +185,8 @@
   display: grid;
   place-items: center;
   border-radius: 6px;
-  color: var(--color-text-disabled);
+  /* Days without study are information, not disabled controls: keep them readable. */
+  color: var(--ui-text-muted);
   background: var(--ui-surface-muted);
 }
 .streak-calendar span.active {

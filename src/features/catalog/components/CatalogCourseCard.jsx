@@ -3,6 +3,7 @@ import { localizeContent } from '../../../shared/lib/localizeContent';
 import Icon from '../../../shared/ui/Icon';
 import { getCourseAvailability } from '../model/courseAvailability';
 import { getCategoryLabel, getLevelLabel } from './CatalogFilters';
+import { formatDuration } from '../../../shared/lib/formatLocale';
 
 const CATEGORY_VISUALS = {
   Programming: { className: 'programming', icon: 'terminal' },
@@ -88,7 +89,7 @@ export default function CatalogCourseCard({
 
         <div className="catalog-course-meta">
           <span>
-            <Icon name="clock" size={14} /> {course.duration}
+            <Icon name="clock" size={14} /> {formatDuration(course.duration, language)}
           </span>
           <span>
             <Icon name="award" size={14} />

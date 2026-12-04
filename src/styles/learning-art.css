@@ -402,9 +402,11 @@
     radial-gradient(closest-side, var(--color-primary-dark) 76%, transparent 77%),
     conic-gradient(var(--color-accent) calc(var(--ring) * 1%), var(--doodle-on-dark) 0);
 
-  & strong {
+  &::after {
+    content: attr(data-score);
     color: var(--color-text-on-dark);
     font-size: 1.15rem;
+    font-weight: 800;
   }
 }
 

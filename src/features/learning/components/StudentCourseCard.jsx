@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import Icon from '../../../shared/ui/Icon';
 import { getCourseImage } from '../../catalog/model/courseImages';
+import { formatDuration } from '../../../shared/lib/formatLocale';
 
 export default function StudentCourseCard({
   course,
@@ -26,7 +27,7 @@ export default function StudentCourseCard({
           <span>
             {t(course.grade === 'grade-1' ? 'firstSecondaryShort' : 'secondSecondaryShort')}
           </span>
-          <span>{course.duration}</span>
+          <span>{formatDuration(course.duration, language)}</span>
         </div>
         <h2>{title}</h2>
         <p>{summary}</p>
@@ -39,6 +40,7 @@ export default function StudentCourseCard({
             <div
               className="progress-bar"
               role="progressbar"
+              aria-label={t('progress')}
               aria-valuenow={progress}
               aria-valuemin="0"
               aria-valuemax="100"

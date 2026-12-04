@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../../i18n/LanguageContext';
+import { getCategoryLabel } from '../../catalog';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import Icon from '../../../shared/ui/Icon';
 import { getCourseImage, DEFAULT_COURSE_IMAGE } from '../../catalog/model/courseImages';
@@ -11,6 +13,7 @@ export default function DashboardCourseGrid({
   language,
   text,
 }) {
+  const { t } = useLanguage();
   return (
     <section
       className="student-dashboard-section"
@@ -51,7 +54,7 @@ export default function DashboardCourseGrid({
                       event.currentTarget.src = DEFAULT_COURSE_IMAGE;
                     }}
                   />
-                  <span>{course.category}</span>
+                  <span>{t(getCategoryLabel(course.category))}</span>
                 </div>
                 <div className="student-dashboard-course-body">
                   <span className="student-dashboard-status">

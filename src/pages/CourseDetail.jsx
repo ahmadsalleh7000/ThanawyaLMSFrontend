@@ -13,6 +13,7 @@ import { localizeContent } from '../shared/lib/localizeContent';
 import Icon from '../shared/ui/Icon';
 import CourseStructuredData from '../shared/seo/CourseStructuredData';
 import '../styles/course-detail.css';
+import { formatDuration } from '../shared/lib/formatLocale';
 
 export default function CourseDetail() {
   const { id } = useParams();
@@ -133,7 +134,7 @@ export default function CourseDetail() {
                   <dt>
                     <Icon name="clock" size={17} /> {t('duration')}
                   </dt>
-                  <dd>{course.duration}</dd>
+                  <dd>{formatDuration(course.duration, language)}</dd>
                 </div>
                 <div>
                   <dt>

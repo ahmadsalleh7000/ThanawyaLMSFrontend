@@ -1,6 +1,7 @@
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import { lessonGroups } from '../../learning/model/lessonGroups';
 import Icon from '../../../shared/ui/Icon';
+import { formatDuration } from '../../../shared/lib/formatLocale';
 
 export default function CourseCurriculum({ course, language, t }) {
   const unit = localizeContent(course, 'unit', language) || t('courseCurriculum');
@@ -47,7 +48,7 @@ export default function CourseCurriculum({ course, language, t }) {
                   </span>
                   <span className="course-lesson-duration">
                     <Icon name={lesson.preview ? 'play' : 'clock'} size={14} />
-                    {lesson.duration}
+                    {formatDuration(lesson.duration, language)}
                   </span>
                 </li>
               ))}

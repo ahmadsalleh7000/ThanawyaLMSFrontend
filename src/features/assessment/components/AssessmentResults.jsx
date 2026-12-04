@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ExamAttemptNotice from './ExamAttemptNotice';
 import Icon from '../../../shared/ui/Icon';
+import '../../../styles/learning-art.css';
 
 export default function AssessmentResults({
   result,
@@ -31,13 +32,13 @@ export default function AssessmentResults({
           </p>
         </div>
         {/* Decorative: the score is already announced in the paragraph above. */}
+        {/* The number is drawn by CSS from data-score, so the page holds the score text once. */}
         <div
           className="assessment-score-ring"
           style={{ '--score': result.percent }}
+          data-score={`${result.percent}%`}
           aria-hidden="true"
-        >
-          <strong>{result.percent}%</strong>
-        </div>
+        />
       </header>
       <div className="assessment-result-actions">
         {text.allAssessments && (
