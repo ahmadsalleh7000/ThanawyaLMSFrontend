@@ -50,20 +50,11 @@ test('public home records the current conversion destinations', async ({ page })
   );
 });
 
-test('home section shortcuts expose every public section', async ({ page }) => {
+test('home section shortcuts stay hidden without leaving an empty landmark', async ({ page }) => {
+  // The header shortcuts were retired in 31e13880; sections are reached by scrolling.
   await page.goto('/');
-
-  const shortcuts = page.getByRole('navigation', { name: 'Home page sections' });
-  const links = shortcuts.getByRole('link');
-  await expect(links).toHaveCount(7);
-  await expect(shortcuts.getByRole('link', { name: 'Choose grade' })).toHaveAttribute(
-    'href',
-    '/#grades',
-  );
-
-  await shortcuts.getByRole('link', { name: 'How you learn' }).click();
-  await expect(page).toHaveURL(/#journey$/);
-  await expect(page.locator('#journey')).toBeInViewport();
+  await expect(page.locator('#journey')).toBeAttached();
+  await expect(page.getByRole('navigation', { name: 'Home page sections' })).toHaveCount(0);
 });
 
 test('home keeps the hero and course choices focused', async ({ page }) => {

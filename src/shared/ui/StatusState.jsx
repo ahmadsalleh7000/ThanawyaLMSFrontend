@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 const SkeletonLine = ({ className = '' }) => (
@@ -46,15 +47,26 @@ export function LoadingState({ message }) {
   );
 }
 
-export function ErrorState({ message, onRetry }) {
+// `title` makes this the page heading (use it when the error replaces a whole route);
+// `action` ({ to, label }) gives the learner somewhere to go instead of a dead end.
+export function ErrorState({ message, onRetry, title, action }) {
   const { t } = useLanguage();
   return (
     <div className="status-state status-error" role="alert">
+      {title && <h1>{title}</h1>}
       <p>{message || t('requestFailed')}</p>
       {onRetry && (
         <button type="button" className="button button-primary" onClick={onRetry}>
           {t('retry')}
         </button>
+      )}
+      {action && (
+        <Link
+          to={action.to}
+          className={`button ${onRetry ? 'button-secondary' : 'button-primary'}`}
+        >
+          {action.label}
+        </Link>
       )}
     </div>
   );

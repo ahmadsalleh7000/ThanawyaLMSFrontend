@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import { useLearning } from '../features/learning';
 import Icon from '../shared/ui/Icon';
+import '../styles/commerce-art.css';
 
 export default function OrderConfirmation() {
   const [params] = useSearchParams();
@@ -37,7 +38,13 @@ export default function OrderConfirmation() {
   }, [confirmPayment, recordConfirmedEnrollment, sessionId, t]);
 
   if (status === 'loading') return <LoadingState />;
-  if (status === 'error') return <ErrorState message={error} />;
+  if (status === 'error')
+    return (
+      <ErrorState
+        message={error}
+        action={{ to: '/payment-history', label: t('viewPaymentHistory') }}
+      />
+    );
   const course = getCourseById(order.courseId || order.course_id);
   return (
     <section className="container page">

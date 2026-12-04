@@ -7,6 +7,8 @@ import { formatPaymentAmount } from '../shared/lib/formatCurrency';
 import { formatLocalizedDate } from '../shared/lib/formatLocale';
 import PaymentEvidenceForm from '../features/commerce/components/PaymentEvidenceForm';
 import Icon from '../shared/ui/Icon';
+import '../styles/commerce-art.css';
+import { getSafeHttpUrl } from '../shared/lib/safeUrl';
 
 export default function PaymentHistory() {
   const { t, language } = useLanguage();
@@ -54,7 +56,7 @@ export default function PaymentHistory() {
   };
 
   if (status === 'loading') return <LoadingState />;
-  if (error) return <ErrorState message={error} />;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
 
   return (
     <section className="container page">
@@ -230,7 +232,10 @@ export default function PaymentHistory() {
                             ['submitted', 'needs_information', 'rejected'].includes(
                               payment.status,
                             ) && (
-                              <a className="button button-quiet" href={payment.supportUrl}>
+                              <a
+                                className="button button-quiet"
+                                href={getSafeHttpUrl(payment.supportUrl) || undefined}
+                              >
                                 <Icon name="bell" size={15} />
                                 {language === 'ar' ? 'مساعدة الدفع' : 'Payment support'}
                               </a>

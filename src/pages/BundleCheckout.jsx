@@ -10,6 +10,7 @@ import { lmsApi } from '../shared/api/lmsApi';
 import { formatCoursePrice } from '../shared/lib/formatCurrency';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
+import '../styles/commerce-art.css';
 
 const copy = {
   en: {
@@ -61,7 +62,7 @@ const channels = [
 ];
 export default function BundleCheckout() {
   const { id } = useParams(),
-    { language } = useLanguage(),
+    { language, t } = useLanguage(),
     text = copy[language] || copy.en,
     { user } = useAuth(),
     { linkedStudents } = useEngagement(),
@@ -81,7 +82,14 @@ export default function BundleCheckout() {
       .catch((e) => setError(getApiError(e)));
   }, [id]);
   if (!bundle && !error) return <LoadingState />;
-  if (!bundle) return <ErrorState message={error} />;
+  if (!bundle)
+    return (
+      <ErrorState
+        title={t('unavailableTitle')}
+        message={error || t('bundleUnavailable')}
+        action={{ to: '/learning-paths', label: t('browseLearningPaths') }}
+      />
+    );
   const start = async (event) => {
     event.preventDefault();
     setBusy(true);

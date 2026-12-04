@@ -13,6 +13,8 @@ import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
 import BrandMark from '../shared/ui/BrandMark';
 import { formatLocalizedDate } from '../shared/lib/formatLocale';
+import '../styles/credential-art.css';
+import { getSafeHttpUrl } from '../shared/lib/safeUrl';
 
 const copy = {
   en: {
@@ -82,7 +84,7 @@ const copy = {
 export default function Certificate() {
   const { id } = useParams();
   const { user } = useAuth();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const { getCourseById } = useCatalog();
   const { getCourseProgress } = useLearning();
   const [feedback, setFeedback] = useState('');
@@ -125,7 +127,13 @@ export default function Certificate() {
     };
   }, [id]);
   if (remoteStatus === 'loading') return <LoadingState />;
-  if (remoteStatus === 'error') return <ErrorState message={remoteError} />;
+  if (remoteStatus === 'error')
+    return (
+      <ErrorState
+        message={remoteError}
+        action={{ to: '/my-courses', label: t('backToMyCourses') }}
+      />
+    );
   if (!course)
     return <EmptyState message={language === 'ar' ? 'الدورة غير موجودة.' : 'Course not found.'} />;
 
@@ -285,7 +293,9 @@ export default function Certificate() {
             <small>
               {text.verify}
               {remoteCertificate?.verificationUrl ? (
-                <a href={remoteCertificate.verificationUrl}>{text.verifyReady}</a>
+                <a href={getSafeHttpUrl(remoteCertificate.verificationUrl) || undefined}>
+                  {text.verifyReady}
+                </a>
               ) : (
                 <b>{text.verifyPending}</b>
               )}

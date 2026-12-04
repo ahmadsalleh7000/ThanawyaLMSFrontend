@@ -41,15 +41,12 @@ test('public home communicates the Egyptian secondary academy purpose', async ({
   ).toHaveAttribute('href', '/#grades');
   await expect(page.getByText('A learning platform for secondary-school programming and AI.')).toBeVisible();
   const heroImage = page.locator('.learning-hero-visual img');
-  await expect(heroImage).toHaveAttribute('src', '/images/main-hero-image.png');
+  await expect(heroImage).toHaveAttribute('src', '/images/main-hero-image.webp');
   await expect.poll(() => heroImage.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   const learningJourney = page.locator('#journey');
   await expect(learningJourney).toBeVisible();
   await expect(learningJourney.locator('.technology-pill')).toHaveCount(4);
-  await page
-    .getByRole('navigation', { name: 'Home page sections' })
-    .getByRole('link', { name: 'Choose grade' })
-    .click();
+  await page.getByRole('link', { name: 'Start learning', exact: true }).first().click();
   await expect(page).toHaveURL(/\/#grades$/);
   await expect(page.locator('#grades')).toBeInViewport();
 });

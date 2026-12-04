@@ -8,10 +8,11 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import PaymentEvidenceForm from '../features/commerce/components/PaymentEvidenceForm';
 import { formatPaymentAmount } from '../shared/lib/formatCurrency';
 import { formatLocalizedDate } from '../shared/lib/formatLocale';
+import '../styles/commerce-art.css';
 
 export default function SubscriptionCheckout() {
   const { planId } = useParams();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const ar = language === 'ar';
   const loader = useCallback(() => lmsApi.registrationOptions(), []);
   const { status, data, error, reload } = useAsyncResource(loader);
@@ -26,7 +27,13 @@ export default function SubscriptionCheckout() {
   if (status === 'error') return <ErrorState message={error} onRetry={reload} />;
   const plan = data.plans.find((item) => String(item.id) === planId);
   if (!plan)
-    return <ErrorState message={ar ? 'هذه الخطة غير متاحة.' : 'This plan is unavailable.'} />;
+    return (
+      <ErrorState
+        title={t('unavailableTitle')}
+        message={t('planUnavailable')}
+        action={{ to: '/subscriptions', label: t('viewPlans') }}
+      />
+    );
   const start = async (event) => {
     event.preventDefault();
     setBusy(true);

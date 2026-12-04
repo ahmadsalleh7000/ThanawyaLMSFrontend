@@ -34,6 +34,11 @@
   border-bottom-color: color-mix(in srgb, var(--chrome-accent) 15%, transparent);
   box-shadow: var(--chrome-shadow);
 }
+/* Section shortcuts are hidden by design (31e13880); hide the landmark too, so screen
+   readers don't announce an empty navigation. */
+.home-shortcut-nav {
+  display: none;
+}
 .home-shortcut-track {
   display: none;
   align-items: center;

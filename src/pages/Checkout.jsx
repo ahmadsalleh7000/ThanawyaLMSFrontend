@@ -12,6 +12,7 @@ import PaymentEvidenceForm from '../features/commerce/components/PaymentEvidence
 import PaymentTimeline from '../features/commerce/components/PaymentTimeline';
 import Icon from '../shared/ui/Icon';
 import '../styles/payment-timeline.css';
+import '../styles/commerce-art.css';
 export default function Checkout() {
   const { id } = useParams(),
     { t, language } = useLanguage(),
@@ -29,7 +30,14 @@ export default function Checkout() {
     [uploadProgress, setUploadProgress] = useState(0),
     [copied, setCopied] = useState(false),
     [studentId, setStudentId] = useState('');
-  if (!course) return <ErrorState message={t('courseNotFound')} />;
+  if (!course)
+    return (
+      <ErrorState
+        title={t('unavailableTitle')}
+        message={t('checkoutUnavailable')}
+        action={{ to: '/courses', label: t('browseCourses') }}
+      />
+    );
   if (enrolledIds.includes(course.id)) return <Navigate to={`/course-player/${id}`} replace />;
   const submit = async (e) => {
     e.preventDefault();

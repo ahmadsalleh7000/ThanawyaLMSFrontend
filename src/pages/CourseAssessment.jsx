@@ -120,7 +120,7 @@ export default function CourseAssessment({ practiceContext }) {
   const trainingId = practiceContext?.trainingId;
   const practiceMode = Boolean(trainingId);
   const demo = isDemoMode && !practiceMode;
-  const { language } = useLanguage();
+  const { language, t: translate } = useLanguage();
   const { user } = useAuth();
   const { getCourseById } = useCatalog();
   const course = getCourseById(id);
@@ -342,7 +342,13 @@ export default function CourseAssessment({ practiceContext }) {
   const result = serverResult || localResult;
 
   if (loadStatus === 'loading') return <LoadingState />;
-  if (loadStatus === 'error') return <ErrorState message={error} />;
+  if (loadStatus === 'error')
+    return (
+      <ErrorState
+        message={error}
+        action={{ to: '/my-courses', label: translate('backToMyCourses') }}
+      />
+    );
   if (!course)
     return <EmptyState message={language === 'ar' ? 'الدورة غير موجودة.' : 'Course not found.'} />;
   if (!assessment?.questions?.length) return <EmptyState message={t.unavailable} />;
