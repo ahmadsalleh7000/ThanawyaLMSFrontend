@@ -7,6 +7,7 @@ import Icon from '../shared/ui/Icon';
 import FamilyLinkingPanel from '../features/engagement/components/FamilyLinkingPanel';
 import { Link } from 'react-router-dom';
 import '../styles/profile.css';
+import '../styles/work-page-header.css';
 import {
   PasswordForm,
   PersonalDetailsForm,

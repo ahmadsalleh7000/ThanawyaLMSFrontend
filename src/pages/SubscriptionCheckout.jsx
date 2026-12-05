@@ -11,6 +11,7 @@ import PaymentEvidenceForm from '../features/commerce/components/PaymentEvidence
 import { formatPaymentAmount } from '../shared/lib/formatCurrency';
 import { formatLocalizedDate } from '../shared/lib/formatLocale';
 import '../styles/commerce-art.css';
+import '../styles/work-page-header.css';
 
 export default function SubscriptionCheckout() {
   const { planId } = useParams();

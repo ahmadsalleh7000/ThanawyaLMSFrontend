@@ -7,6 +7,7 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
 import { formatLocalizedDate, calendarDay } from '../shared/lib/formatLocale';
 import '../styles/calendar.css';
+import '../styles/work-page-header.css';
 import '../styles/pages-art.css';
 import { getSafeHttpUrl } from '../shared/lib/safeUrl';
 

@@ -8,6 +8,7 @@ import { formatLocalizedDate } from '../shared/lib/formatLocale';
 import PaymentEvidenceForm from '../features/commerce/components/PaymentEvidenceForm';
 import Icon from '../shared/ui/Icon';
 import '../styles/commerce-art.css';
+import '../styles/work-page-header.css';
 import { getSafeHttpUrl } from '../shared/lib/safeUrl';
 
 export default function PaymentHistory() {

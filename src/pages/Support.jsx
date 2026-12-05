@@ -7,6 +7,7 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
 import AppSelect from '../shared/ui/AppSelect';
 import '../styles/support.css';
+import '../styles/work-page-header.css';
 
 const copy = {
   en: {

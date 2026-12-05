@@ -13,6 +13,7 @@ import PaymentTimeline from '../features/commerce/components/PaymentTimeline';
 import Icon from '../shared/ui/Icon';
 import '../styles/payment-timeline.css';
 import '../styles/commerce-art.css';
+import '../styles/work-page-header.css';
 export default function Checkout() {
   const { id } = useParams(),
     { t, language } = useLanguage(),

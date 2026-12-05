@@ -1,5 +1,6 @@
 import Icon from './Icon';
 import '../../styles/library-art.css';
+import '../../styles/work-page-header.css';
 
 export default function StudentPageHeader({ icon, eyebrow, title, description, action, stat }) {
   return (
