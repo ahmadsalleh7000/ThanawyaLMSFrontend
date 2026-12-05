@@ -5,8 +5,17 @@
    Above 900px only; below that it is a drawer with its own sizing. */
 @media (min-width: 901px) {
   .learning-player .learning-curriculum {
-    height: calc(100vh - 142px);
+    top: 72px;
+    height: calc(100vh - 72px);
+    max-height: calc(100vh - 72px);
   }
+}
+
+/* The course bar (back, title, progress) scrolls away with the page. Sticky, it stacked
+   under the site header and covered ~150px of the video and lesson while scrolling. */
+.learning-player .learning-player-topbar {
+  position: relative;
+  top: auto;
 }
 
 /* Grid items default to their content's width: without this, a one-row tab strip on phones
