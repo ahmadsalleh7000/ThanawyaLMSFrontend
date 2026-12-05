@@ -125,3 +125,101 @@
     max-width: 100%;
   }
 }
+
+/* Video: sized to the video (16:9) instead of a fixed 420–760px box with empty dark bands,
+   and the speed control in a toolbar below it, where it no longer covers the browser's
+   play button. */
+.learning-player .learning-media-video {
+  display: block;
+  min-height: 0;
+}
+.learning-video-frame {
+  position: relative;
+  background: #061226;
+}
+.learning-player .learning-media-video video,
+.learning-player .learning-media-video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  aspect-ratio: 16 / 9;
+}
+.learning-player .learning-media-video > .learning-media-status:not(.is-error) {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.learning-video-play {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: auto;
+  place-items: center;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  color: #fff;
+  background: var(--player-accent, #2563eb);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+.learning-video-play svg {
+  margin-left: 4px; /* optically centre the triangle; it points right in both languages */
+}
+.learning-video-play:hover {
+  transform: scale(1.08);
+}
+.learning-video-play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.learning-player .learning-playback-tools {
+  position: static;
+  justify-content: flex-end;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: #0b1a33;
+  backdrop-filter: none;
+}
+.learning-player .learning-playback-tools label,
+.learning-player .learning-playback-tools span {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-video-play {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .learning-video-play {
+    width: 60px;
+    height: 60px;
+  }
+}
+/* Speed menu: light text on the dark toolbar (it was dark on dark and unreadable). */
+.learning-player .learning-media-video .learning-playback-tools label,
+.learning-player .learning-media-video .learning-playback-tools span {
+  color: #cbd5e1;
+}
+.learning-player .learning-media-video .learning-playback-tools select {
+  min-height: 32px;
+  padding-inline: 0.6rem;
+  border-color: rgba(147, 197, 253, 0.35);
+  color: #f8fafc;
+  background-color: #132442;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.learning-player .learning-media-video .learning-playback-tools option {
+  color: #0f172a;
+  background: #fff;
+}

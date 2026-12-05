@@ -34,6 +34,25 @@ describe('lesson media', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('shows a large play button that starts the video and hides while it plays', () => {
+    const { container } = render(
+      <LanguageProvider>
+        <NetworkPreferencesProvider>
+          <LessonMedia lesson={{ videoUrl: '/lesson.mp4' }} title="Variables" t={t} />
+        </NetworkPreferencesProvider>
+      </LanguageProvider>,
+    );
+    const video = container.querySelector('video');
+    const play = vi.spyOn(video, 'play').mockResolvedValue();
+    fireEvent.canPlay(video);
+    fireEvent.click(screen.getByRole('button', { name: 'playVideo' }));
+    expect(play).toHaveBeenCalled();
+    fireEvent.play(video);
+    expect(screen.queryByRole('button', { name: 'playVideo' })).not.toBeInTheDocument();
+    fireEvent.pause(video);
+    expect(screen.getByRole('button', { name: 'playVideo' })).toBeInTheDocument();
+  });
+
   it('announces native lesson video errors', () => {
     const { container } = render(
       <LessonMedia lesson={{ videoUrl: '/missing.mp4' }} title="Variables" t={t} />,

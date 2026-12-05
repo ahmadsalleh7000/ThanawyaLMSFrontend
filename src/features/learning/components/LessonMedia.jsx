@@ -31,6 +31,7 @@ export default function LessonMedia({
   // Set while a fresh signed link is loading: where to continue and whether it was playing.
   const linkRefresh = useRef(null);
   const [selectedPlaybackRate, setSelectedPlaybackRate] = useState(Number(playbackRate) || 1);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const rate = Number(playbackRate) || 1;
@@ -42,6 +43,7 @@ export default function LessonMedia({
     let active = true;
     setVideoUrl(lowBandwidth ? '' : lesson.videoUrl || '');
     setMediaRequested(false);
+    setPlaying(false);
     if (lowBandwidth) {
       setMediaState('ready');
       return () => {
@@ -151,51 +153,69 @@ export default function LessonMedia({
             onLoad={() => setMediaState('ready')}
           />
         ) : (
-          <video
-            ref={videoRef}
-            controls
-            preload={lowBandwidth ? 'none' : 'metadata'}
-            poster={lesson.posterUrl}
-            aria-label={`${t('currentLessonLabel')}: ${title}`}
-            onLoadStart={() => setMediaState('loading')}
-            onCanPlay={() => {
-              linkRefresh.current = null;
-              setMediaState('ready');
-            }}
-            onError={handleVideoError}
-            onLoadedMetadata={(event) => {
-              const video = event.currentTarget;
-              video.playbackRate = selectedPlaybackRate;
-              const refresh = linkRefresh.current;
-              if (refresh) {
-                video.currentTime = refresh.time;
-                if (refresh.playing) video.play()?.catch(() => {});
-              } else if (resumeSeconds > 0 && resumeSeconds < video.duration - 5)
-                video.currentTime = resumeSeconds;
-            }}
-            onTimeUpdate={(event) => {
-              const second = Math.floor(event.currentTarget.currentTime);
-              if (Math.abs(second - lastSavedSecond.current) >= 10) {
-                lastSavedSecond.current = second;
-                onProgress?.(second);
-              }
-            }}
-            onPause={(event) => onProgress?.(Math.floor(event.currentTarget.currentTime))}
-          >
-            <source
+          <div className="learning-video-frame">
+            <video
+              ref={videoRef}
+              controls
+              preload={lowBandwidth ? 'none' : 'metadata'}
+              poster={lesson.posterUrl}
+              aria-label={`${t('currentLessonLabel')}: ${title}`}
+              onLoadStart={() => setMediaState('loading')}
+              onCanPlay={() => {
+                linkRefresh.current = null;
+                setMediaState('ready');
+              }}
               onError={handleVideoError}
-              src={videoSource.url}
-              type={privateVideoMimeType || lesson.videoType || 'video/mp4'}
-            />
-            {captions.url && (
-              <track
-                kind="captions"
-                src={captions.url}
-                srcLang={captions.language}
-                label={captions.label}
+              onLoadedMetadata={(event) => {
+                const video = event.currentTarget;
+                video.playbackRate = selectedPlaybackRate;
+                const refresh = linkRefresh.current;
+                if (refresh) {
+                  video.currentTime = refresh.time;
+                  if (refresh.playing) video.play()?.catch(() => {});
+                } else if (resumeSeconds > 0 && resumeSeconds < video.duration - 5)
+                  video.currentTime = resumeSeconds;
+              }}
+              onTimeUpdate={(event) => {
+                const second = Math.floor(event.currentTarget.currentTime);
+                if (Math.abs(second - lastSavedSecond.current) >= 10) {
+                  lastSavedSecond.current = second;
+                  onProgress?.(second);
+                }
+              }}
+              onPlay={() => setPlaying(true)}
+              onPause={(event) => {
+                setPlaying(false);
+                onProgress?.(Math.floor(event.currentTarget.currentTime));
+              }}
+              onEnded={() => setPlaying(false)}
+            >
+              <source
+                onError={handleVideoError}
+                src={videoSource.url}
+                type={privateVideoMimeType || lesson.videoType || 'video/mp4'}
               />
+              {captions.url && (
+                <track
+                  kind="captions"
+                  src={captions.url}
+                  srcLang={captions.language}
+                  label={captions.label}
+                />
+              )}
+            </video>
+            {/* The browser's own play control is small and easy to miss; this one is obvious. */}
+            {mediaState === 'ready' && !playing && (
+              <button
+                type="button"
+                className="learning-video-play"
+                aria-label={t('playVideo')}
+                onClick={() => videoRef.current?.play()?.catch(() => {})}
+              >
+                <Icon name="play" size={30} />
+              </button>
             )}
-          </video>
+          </div>
         )}
         {mediaState === 'ready' && videoSource.type === 'direct' && (
           <div className="learning-playback-tools">
