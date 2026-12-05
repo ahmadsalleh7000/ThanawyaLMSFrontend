@@ -1150,4 +1150,5 @@ export default {
   subscriptionStepOneTitle: 'اختر خطتك',
   subscriptionStepTwoTitle: 'حوّل وارفع الإيصال',
   subscriptionStepThreeTitle: 'ابدأ التعلم',
+  paymentChannelsUnavailable: 'الدفع غير متاح حالياً. تواصل مع الدعم لإتمام اشتراكك.',
 };

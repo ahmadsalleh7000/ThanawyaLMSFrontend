@@ -1189,4 +1189,6 @@ export default {
   subscriptionStepOneTitle: 'Pick your plan',
   subscriptionStepTwoTitle: 'Transfer & upload the receipt',
   subscriptionStepThreeTitle: 'Start learning',
+  paymentChannelsUnavailable:
+    "Payment isn't available right now. Contact support to complete your subscription.",
 };

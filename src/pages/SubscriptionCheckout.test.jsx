@@ -50,3 +50,40 @@ it('reloads orders and course access when a renewal completes at once', async ()
   await waitFor(() => expect(reloadLearning).toHaveBeenCalledWith({ quiet: true }));
   expect(reloadOrders).toHaveBeenCalledWith({ quiet: true });
 });
+
+it('explains that payment is unavailable instead of showing an empty method list', async () => {
+  localStorage.setItem('language', 'en');
+  lmsApi.registrationOptions.mockResolvedValueOnce({
+    plans: [
+      {
+        id: 3,
+        nameEn: 'Semester plan',
+        nameAr: 'خطة فصل',
+        price: 500,
+        currency: 'EGP',
+        terms: [{ id: 9, nameEn: 'Term', nameAr: 'فصل' }],
+      },
+    ],
+    paymentMethods: [],
+  });
+  render(
+    <LanguageProvider>
+      <MemoryRouter
+        initialEntries={['/subscription-checkout/3']}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
+        <Routes>
+          <Route path="subscription-checkout/:planId" element={<SubscriptionCheckout />} />
+        </Routes>
+      </MemoryRouter>
+    </LanguageProvider>,
+  );
+
+  expect(await screen.findByRole('alert')).toHaveTextContent("Payment isn't available right now");
+  expect(screen.queryByLabelText(/Payment method/)).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Show payment instructions' })).toBeDisabled();
+  expect(screen.getByRole('link', { name: 'Support' })).toHaveAttribute(
+    'href',
+    '/support?new=1&category=payment',
+  );
+});

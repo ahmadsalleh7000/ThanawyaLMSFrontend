@@ -39,6 +39,7 @@ export default function SubscriptionCheckout() {
         action={{ to: '/subscriptions', label: t('viewPlans') }}
       />
     );
+  const noPaymentMethods = !data.paymentMethods?.length;
   const start = async (event) => {
     event.preventDefault();
     setBusy(true);
@@ -115,24 +116,35 @@ export default function SubscriptionCheckout() {
               ? 'اشتراك العام يغطي الفصول المتبقية المرتبطة بالخطة لنفس الصف والعام الدراسي. ستظهر التغطية النهائية قبل رفع الإيصال.'
               : 'A year plan covers its remaining linked semesters for the selected grade and academic year. Exact coverage is shown before you submit evidence.'}
           </p>
-          <label className="checkout-field">
-            {ar ? 'طريقة الدفع' : 'Payment method'}
-            <select required value={channel} onChange={(event) => setChannel(event.target.value)}>
-              <option value="">{ar ? 'اختر الطريقة' : 'Choose a method'}</option>
-              {data.paymentMethods.map((item) => (
-                <option key={item.code} value={item.code}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          {/* No channel has a transfer destination configured: say so instead of an empty list. */}
+          {noPaymentMethods ? (
+            <p className="field-error" role="alert">
+              {t('paymentChannelsUnavailable')}{' '}
+              <Link to="/support?new=1&category=payment">{t('support')}</Link>
+            </p>
+          ) : (
+            <label className="checkout-field">
+              {ar ? 'طريقة الدفع' : 'Payment method'}
+              <select required value={channel} onChange={(event) => setChannel(event.target.value)}>
+                <option value="">{ar ? 'اختر الطريقة' : 'Choose a method'}</option>
+                {data.paymentMethods.map((item) => (
+                  <option key={item.code} value={item.code}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {actionError && (
             <p className="field-error" role="alert">
               {actionError}
             </p>
           )}
           <div className="checkout-actions">
-            <button className="button button-primary" disabled={busy || !plan.terms?.length}>
+            <button
+              className="button button-primary"
+              disabled={busy || !plan.terms?.length || noPaymentMethods}
+            >
               {ar ? 'عرض تعليمات الدفع' : 'Show payment instructions'}
             </button>
             <Link to="/payment-history">

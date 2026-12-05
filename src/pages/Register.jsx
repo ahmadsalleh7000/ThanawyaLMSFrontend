@@ -1097,6 +1097,12 @@ export default function Register() {
                             : t('paymentDestinationHint')
                         }
                       >
+                        {!isZeroDue && !paymentOptions.paymentMethods.length && (
+                          <p className="field-error" role="alert">
+                            {t('paymentChannelsUnavailable')}{' '}
+                            <Link to="/support?new=1&category=payment">{t('support')}</Link>
+                          </p>
+                        )}
                         <div
                           className={`registration-payment-methods${isZeroDue ? ' is-disabled' : ''}`}
                         >
