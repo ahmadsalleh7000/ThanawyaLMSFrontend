@@ -45,7 +45,11 @@ test('lesson navigation, tabs, completion, and course completion work together',
   await expect(page.getByRole('tab', { name: 'Lesson resources' })).toHaveCount(0);
   await expect(page.getByRole('tab', { name: 'Assignments' })).toHaveCount(0);
 
-  await page.getByRole('button', { name: /Variables and control flow/ }).click();
+  // Pick the lesson in the curriculum (Next now also names it).
+  await page
+    .locator('#learning-curriculum')
+    .getByRole('button', { name: /Variables and control flow/ })
+    .click();
   await expect(page).toHaveURL(/lesson=lesson-2/);
   await expect(outlineTab).toHaveCount(0);
   await page.getByRole('tab', { name: 'Lesson overview' }).focus();

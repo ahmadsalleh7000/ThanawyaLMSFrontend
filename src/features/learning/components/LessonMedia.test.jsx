@@ -29,10 +29,9 @@ describe('lesson media', () => {
     fireEvent.click(load);
     await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
   });
-  it('shows honest reading guidance when no lesson video exists', () => {
-    render(<LessonMedia lesson={{}} title="Variables" t={t} />);
-    expect(screen.getByText('lessonOverview')).toBeVisible();
-    expect(screen.queryByRole('button', { name: 'runLessonExample' })).not.toBeInTheDocument();
+  it('renders nothing when a lesson has no video (the overview tab already describes it)', () => {
+    const { container } = render(<LessonMedia lesson={{}} title="Variables" t={t} />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('announces native lesson video errors', () => {

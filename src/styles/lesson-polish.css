@@ -1,0 +1,127 @@
+/* Lesson page polish: one continuous lesson column, readable actions, full-height curriculum.
+   `.learning-player …` outranks the single-class rules in course-player.css. */
+
+/* Curriculum: fill the screen height so its panel no longer stops halfway down the page.
+   Above 900px only; below that it is a drawer with its own sizing. */
+@media (min-width: 901px) {
+  .learning-player .learning-curriculum {
+    height: calc(100vh - 142px);
+  }
+}
+
+/* Grid items default to their content's width: without this, a one-row tab strip on phones
+   widened the whole lesson column past the screen. */
+.learning-player .learning-lesson-workspace,
+.learning-player .learning-lesson-workspace > *,
+.learning-player .learning-study-layout > * {
+  min-width: 0;
+}
+
+/* Lesson card, tabs and help link read as one column (they were ~58px apart). */
+.learning-player .learning-study-layout {
+  margin-top: 0;
+}
+.learning-player .learning-lesson-help {
+  margin-top: 0;
+}
+
+/* Header: lesson number and duration on one quiet line, then a title that can be read. */
+.learning-lesson-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+}
+.learning-lesson-kicker > span:first-child {
+  color: var(--player-accent);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-bold);
+}
+.learning-lesson-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--player-muted);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+.learning-lesson-duration.is-completed {
+  color: var(--player-success);
+}
+.learning-player .learning-media-card h1 {
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  line-height: 1.45;
+  white-space: normal;
+}
+
+/* Tabs at a readable size (they inherited the 0.6rem-ish caption size). */
+.learning-player .learning-lesson-tabs [role='tab'] {
+  min-height: 42px;
+  font-size: 0.85rem;
+}
+
+/* Actions: readable buttons; Previous/Next say which lesson they open. */
+.learning-player .learning-lesson-actions .button {
+  min-height: 46px;
+  font-size: 0.85rem;
+}
+.learning-step-label {
+  display: grid;
+  gap: 0.1rem;
+  text-align: start;
+  line-height: 1.25;
+}
+.learning-lesson-actions .button:last-child .learning-step-label {
+  text-align: end;
+}
+.learning-step-label small {
+  max-width: 13rem;
+  overflow: hidden;
+  color: var(--player-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.learning-lesson-actions .button:disabled .learning-step-label small {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .learning-player .learning-media-card h1 {
+    font-size: 1.2rem;
+  }
+  /* Save is the only control left beside the title: its natural size, not half the row. */
+  .learning-player .learning-lesson-meta > button {
+    flex: 0 0 auto;
+  }
+  /* Phones: one row of tabs (scrolls sideways if needed) and one-line step labels. */
+  .learning-player .learning-lesson-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .learning-player .learning-lesson-tabs {
+    gap: 0.15rem;
+    padding: 0.5rem;
+  }
+  .learning-player .learning-lesson-tabs [role='tab'] {
+    flex: 0 0 auto;
+    padding-inline: 0.55rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  /* min-width 0 lets the two step buttons share the row; long names end in an ellipsis. */
+  .learning-player .learning-lesson-actions .button {
+    min-width: 0;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .learning-step-label {
+    min-width: 0;
+  }
+  .learning-step-label small {
+    max-width: 100%;
+  }
+}

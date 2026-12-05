@@ -229,11 +229,7 @@ export default function LessonMedia({
     );
   }
 
-  return (
-    <div className="learning-media-status is-overview">
-      <Icon name="book" size={28} />
-      <strong>{t('lessonOverview')}</strong>
-      <p>{t('lessonOverviewDescription')}</p>
-    </div>
-  );
+  // No video: show nothing. The Overview tab right below already says what the lesson covers,
+  // and a large placeholder repeating it pushed the real content down.
+  return null;
 }

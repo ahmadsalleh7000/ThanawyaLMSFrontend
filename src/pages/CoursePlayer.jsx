@@ -36,6 +36,7 @@ import '../styles/lesson-assignments.css';
 import '../styles/lesson-feedback.css';
 import '../styles/lesson-discussion.css';
 import '../styles/learning-art.css';
+import '../styles/lesson-polish.css';
 import { formatDuration } from '../shared/lib/formatLocale';
 
 const sectionLabels = {
@@ -967,9 +968,20 @@ export default function CoursePlayer() {
           <section className="learning-media-card" aria-labelledby="current-lesson-title">
             <header>
               <div>
-                <span>
-                  {t('lessonOf', { current: currentIndex + 1, total: course.lessons.length })}
-                </span>
+                <p className="learning-lesson-kicker">
+                  <span>
+                    {t('lessonOf', { current: currentIndex + 1, total: course.lessons.length })}
+                  </span>
+                  {/* Plain information, not a control: it sat beside Save looking like a button. */}
+                  <span
+                    className={`learning-lesson-duration${currentCompleted ? ' is-completed' : ''}`}
+                  >
+                    <Icon name={currentCompleted ? 'check' : 'clock'} size={14} />
+                    {currentCompleted
+                      ? t('completedLesson')
+                      : formatDuration(currentLesson.duration, language)}
+                  </span>
+                </p>
                 <h1 id="current-lesson-title" dir="auto">
                   {lessonTitle}
                 </h1>
@@ -987,12 +999,6 @@ export default function CoursePlayer() {
                   <Icon name="bookmark" size={15} />{' '}
                   {t(currentWorkspace.isBookmarked ? 'bookmarked' : 'bookmarkLesson')}
                 </button>
-                <span className={currentCompleted ? 'is-completed' : ''}>
-                  <Icon name={currentCompleted ? 'check' : 'clock'} size={15} />
-                  {currentCompleted
-                    ? t('completedLesson')
-                    : formatDuration(currentLesson.duration, language)}
-                </span>
               </div>
             </header>
             {embeddedVideo && minimumVideoSeconds > 0 && (
@@ -1413,8 +1419,15 @@ export default function CoursePlayer() {
                     disabled={!previousLesson}
                     onClick={() => previousLesson && selectLesson(previousLesson.id)}
                   >
-                    <Icon name="arrow" size={16} className="previous-icon" />{' '}
-                    {translate('previousLesson')}
+                    <Icon name="arrow" size={16} className="previous-icon" />
+                    <span className="learning-step-label">
+                      {translate('previousLesson')}
+                      {previousLesson && (
+                        <small dir="auto">
+                          {localizeContent(previousLesson, 'title', language)}
+                        </small>
+                      )}
+                    </span>
                   </button>
                   <button
                     ref={completionTriggerRef}
@@ -1439,7 +1452,12 @@ export default function CoursePlayer() {
                     disabled={!nextLesson}
                     onClick={() => nextLesson && selectLesson(nextLesson.id)}
                   >
-                    {translate('nextLesson')}{' '}
+                    <span className="learning-step-label">
+                      {translate('nextLesson')}
+                      {nextLesson && (
+                        <small dir="auto">{localizeContent(nextLesson, 'title', language)}</small>
+                      )}
+                    </span>
                     <Icon name="arrow" size={16} className="directional-icon" />
                   </button>
                 </footer>

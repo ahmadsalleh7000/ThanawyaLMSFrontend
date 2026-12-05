@@ -7,114 +7,6 @@
 
 /* ================= Course player ================= */
 
-/* A lesson without video: a compact notebook page instead of a 760px dark stage. */
-:root:root .learning-media-status.is-overview {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: clamp(220px, 26vw, 300px);
-  gap: 0.7rem;
-  padding: 2.5rem 1.5rem 2.25rem;
-  color: var(--ui-text);
-  border-top: 1px solid var(--ui-border);
-  background:
-    linear-gradient(
-      90deg,
-      transparent 0 2.4rem,
-      var(--doodle-gold) 2.4rem calc(2.4rem + 1px),
-      transparent calc(2.4rem + 1px)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 31px,
-      color-mix(in srgb, var(--color-primary) 10%, transparent) 31px 32px
-    ),
-    var(--ui-surface-raised);
-
-  & .icon {
-    width: 64px;
-    height: 64px;
-    padding: 17px;
-    color: var(--color-primary);
-    border-radius: 50%;
-    background: var(--color-primary-light);
-  }
-
-  & strong {
-    color: var(--ui-text);
-    font-size: 1.05rem;
-  }
-
-  & p {
-    color: var(--ui-text-muted);
-    font-size: 0.8rem;
-  }
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    mask-repeat: no-repeat;
-    pointer-events: none;
-  }
-
-  &::before {
-    background: var(--doodle-ink);
-    mask-image: var(--doodle-pencil), var(--doodle-braces), var(--doodle-loop), var(--doodle-code);
-    mask-position:
-      92% 18%,
-      10% 80%,
-      82% 86%,
-      20% 16%;
-    mask-size: 46px, 40px, 54px, 36px;
-  }
-
-  &::after {
-    background: var(--doodle-gold);
-    mask-image: var(--doodle-bulb), var(--doodle-sparkle), var(--doodle-star);
-    mask-position:
-      72% 30%,
-      30% 60%,
-      96% 70%;
-    mask-size: 34px, 18px, 22px;
-  }
-}
-
-:root:root .learning-media-status.is-overview:dir(rtl) {
-  background:
-    linear-gradient(
-      270deg,
-      transparent 0 2.4rem,
-      var(--doodle-gold) 2.4rem calc(2.4rem + 1px),
-      transparent calc(2.4rem + 1px)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 31px,
-      color-mix(in srgb, var(--color-primary) 10%, transparent) 31px 32px
-    ),
-    var(--ui-surface-raised);
-}
-
-/* Small screens: doodles only in the corners, clear of the centred text. */
-@media (max-width: 720px) {
-  :root:root .learning-media-status.is-overview::before {
-    mask-image: var(--doodle-pencil), var(--doodle-braces);
-    mask-position:
-      96% 6%,
-      4% 96%;
-    mask-size: 30px, 28px;
-  }
-
-  :root:root .learning-media-status.is-overview::after {
-    mask-image: var(--doodle-sparkle);
-    mask-position: 4% 6%;
-    mask-size: 16px;
-  }
-}
-
 /* Lesson title: gold marker underline (on the wrapper: the h1 clips overflow); the kicker gets a sparkle. */
 :root:root .learning-media-card > header > div:first-child {
   position: relative;
@@ -133,13 +25,13 @@
   pointer-events: none;
 }
 
-:root:root .learning-media-card > header > div:first-child > span {
+:root:root .learning-media-card .learning-lesson-kicker > span:first-child {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
 }
 
-:root:root .learning-media-card > header > div:first-child > span::before {
+:root:root .learning-media-card .learning-lesson-kicker > span:first-child::before {
   content: '';
   width: 12px;
   height: 12px;
@@ -423,11 +315,6 @@
 
 /* ================= Motion ================= */
 @media (prefers-reduced-motion: no-preference) {
-  :root:root .learning-media-status.is-overview::before {
-    animation: doodle-drift 10s ease-in-out infinite alternate;
-  }
-
-  :root:root .learning-media-status.is-overview::after,
   :root:root .assessment-results > header.is-passed::after {
     animation: doodle-twinkle 3.2s ease-in-out infinite alternate;
   }
