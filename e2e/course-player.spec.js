@@ -24,7 +24,9 @@ test('player normalizes lesson URLs and exposes progress-aware curriculum', asyn
   await expect(page.locator('.learning-curriculum .is-completed')).toHaveCount(1);
   await expect(page.locator('.learning-workspace-summary')).toHaveCount(0);
   await expect(page.locator('.learning-study-rail')).toHaveCount(0);
-  await expect(page.locator('.footer-compact')).toBeVisible();
+  // The lesson page has the full site footer, like every other student page.
+  await expect(page.locator('footer.footer')).toBeVisible();
+  await expect(page.locator('.footer-compact')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Report an issue' })).toHaveAttribute(
     'href',
     /category=course&subject=.*Getting%20started%20with%20Python/,

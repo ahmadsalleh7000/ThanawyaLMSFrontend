@@ -67,11 +67,7 @@ export default function SiteLayout({ children, footerVariant = 'full' }) {
           </nav>
         </footer>
       )}
-      {!isAuthPage && (
-        <SiteFooter
-          variant={location.pathname.startsWith('/course-player/') ? 'compact' : footerVariant}
-        />
-      )}
+      {!isAuthPage && <SiteFooter variant={footerVariant} />}
     </div>
   );
 }
