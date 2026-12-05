@@ -10,6 +10,7 @@ import { useLanguage } from '../../../i18n/LanguageContext';
 import { getApiError } from '../../../shared/api/client';
 import { lmsApi } from '../../../shared/api/lmsApi';
 import { downloadBlob } from '../../../shared/lib/downloadBlob';
+import { intlLocale } from '../../../shared/lib/formatLocale';
 
 const copy = {
   en: {
@@ -218,7 +219,10 @@ export default function LessonAssignments({
     const date = new Date(value);
     return Number.isNaN(date.getTime())
       ? labels.noDate
-      : new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+      : new Intl.DateTimeFormat(intlLocale(language), {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }).format(date);
   };
 
   return (

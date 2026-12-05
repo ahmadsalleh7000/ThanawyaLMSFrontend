@@ -1,7 +1,7 @@
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import { lessonGroups } from '../../learning/model/lessonGroups';
 import Icon from '../../../shared/ui/Icon';
-import { formatDuration } from '../../../shared/lib/formatLocale';
+import { formatDuration, intlLocale } from '../../../shared/lib/formatLocale';
 
 export default function CourseCurriculum({ course, language, t }) {
   const unit = localizeContent(course, 'unit', language) || t('courseCurriculum');
@@ -17,7 +17,7 @@ export default function CourseCurriculum({ course, language, t }) {
           <h2 id="course-curriculum-title">{unit}</h2>
         </div>
         <small>
-          {course.lessons.length.toLocaleString(language)} {t('lessons')}
+          {course.lessons.length.toLocaleString(intlLocale(language))} {t('lessons')}
         </small>
       </header>
       <ol className="course-curriculum-list">

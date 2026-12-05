@@ -9,6 +9,7 @@ import Icon from '../shared/ui/Icon';
 import '../styles/parent-experience.css';
 import '../styles/parent-insights.css';
 import '../styles/pages-art.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function ParentDashboard() {
   const { t, language } = useLanguage();
@@ -77,7 +78,7 @@ export default function ParentDashboard() {
         </div>
         <div className="parent-hero-stats">
           <span>
-            <strong>{linkedStudents.length.toLocaleString(language)}</strong>
+            <strong>{linkedStudents.length.toLocaleString(intlLocale(language))}</strong>
             <small>{t('linkedStudents')}</small>
           </span>
           <span>
@@ -85,11 +86,11 @@ export default function ParentDashboard() {
             <small>{t('averageProgress')}</small>
           </span>
           <span>
-            <strong>{weekly.toLocaleString(language)}</strong>
+            <strong>{weekly.toLocaleString(intlLocale(language))}</strong>
             <small>{labels.weekly}</small>
           </span>
           <span className={attention ? 'is-attention' : ''}>
-            <strong>{attention.toLocaleString(language)}</strong>
+            <strong>{attention.toLocaleString(intlLocale(language))}</strong>
             <small>{labels.attention}</small>
           </span>
         </div>
@@ -227,7 +228,7 @@ export default function ParentDashboard() {
                 <footer>
                   <span>
                     <Icon name="book" size={15} />
-                    {courses.length.toLocaleString(language)} {t('courses')}
+                    {courses.length.toLocaleString(intlLocale(language))} {t('courses')}
                   </span>
                   <Link to={`/parent-dashboard/${student.id}`}>
                     {t('viewStudent')}

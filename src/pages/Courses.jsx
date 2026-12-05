@@ -21,6 +21,7 @@ import Icon from '../shared/ui/Icon';
 import HeaderTechArt from '../shared/ui/HeaderTechArt';
 import { trackUiEvent } from '../shared/lib/analytics';
 import '../styles/catalog.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function Courses() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -161,7 +162,7 @@ export default function Courses() {
           <div className="catalog-hero-stat" aria-label={t('catalogResultsPlural')}>
             <Icon name="book" size={22} />
             <span>
-              <strong>{courses.length.toLocaleString(language)}</strong>
+              <strong>{courses.length.toLocaleString(intlLocale(language))}</strong>
               <small>{t(courses.length === 1 ? 'catalogResults' : 'catalogResultsPlural')}</small>
             </span>
           </div>
@@ -185,7 +186,7 @@ export default function Courses() {
             <div className="catalog-results-summary" role="status" aria-live="polite">
               <Icon name="book" size={16} />
               <span>
-                <strong>{visibleCourses.length.toLocaleString(language)}</strong>{' '}
+                <strong>{visibleCourses.length.toLocaleString(intlLocale(language))}</strong>{' '}
                 {t(visibleCourses.length === 1 ? 'catalogResults' : 'catalogResultsPlural')}
               </span>
             </div>

@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
-import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
+import { formatLocalizedNumber, intlLocale } from '../../../shared/lib/formatLocale';
 
 /**
  * WeeklyActivityChart
@@ -18,7 +18,7 @@ export default function WeeklyActivityChart({ weeklyActivity = [], title, subtit
   const labels =
     language === 'ar'
       ? {
-          weekly: 'نشاط آخر ٧ أيام',
+          weekly: 'نشاط آخر 7 أيام',
           weeklyHint: 'عدد الدروس المكتملة كل يوم',
           today: 'اليوم',
         }
@@ -77,7 +77,7 @@ export default function WeeklyActivityChart({ weeklyActivity = [], title, subtit
             <small className="day-label">
               {index === 6
                 ? labels.today
-                : new Intl.DateTimeFormat(language, { weekday: 'short' }).format(
+                : new Intl.DateTimeFormat(intlLocale(language), { weekday: 'short' }).format(
                     new Date(`${item.date}T12:00:00`),
                   )}
             </small>

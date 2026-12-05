@@ -1,5 +1,6 @@
 import '../../../styles/exam-controls.css';
 import '../../../styles/learning-art.css';
+import { intlLocale } from '../../../shared/lib/formatLocale';
 
 export default function ExamAttemptNotice({ policy, language }) {
   if (!policy) return null;
@@ -29,7 +30,7 @@ export default function ExamAttemptNotice({ policy, language }) {
             <>
               {' '}
               <time dateTime={policy.retryAvailableAt}>
-                {new Intl.DateTimeFormat(language, {
+                {new Intl.DateTimeFormat(intlLocale(language), {
                   dateStyle: 'medium',
                   timeStyle: 'short',
                 }).format(new Date(policy.retryAvailableAt))}

@@ -2,6 +2,7 @@ import { localizeContent } from '../../../shared/lib/localizeContent';
 import ExamAttemptNotice from './ExamAttemptNotice';
 import Icon from '../../../shared/ui/Icon';
 import '../../../styles/learning-art.css';
+import { intlLocale } from '../../../shared/lib/formatLocale';
 
 export default function AssessmentIntro({
   assessment,
@@ -64,7 +65,7 @@ export default function AssessmentIntro({
                 <strong>{attempt.score}%</strong>
                 <small>
                   {text.attemptDate}:{' '}
-                  {new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(
+                  {new Intl.DateTimeFormat(intlLocale(language), { dateStyle: 'medium' }).format(
                     new Date(attempt.submittedAt),
                   )}
                 </small>

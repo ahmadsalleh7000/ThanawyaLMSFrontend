@@ -3,7 +3,7 @@ import { localizeContent } from '../../../shared/lib/localizeContent';
 import Icon from '../../../shared/ui/Icon';
 import { getCourseAvailability } from '../model/courseAvailability';
 import { getCategoryLabel, getLevelLabel } from './CatalogFilters';
-import { formatDuration } from '../../../shared/lib/formatLocale';
+import { formatDuration, intlLocale } from '../../../shared/lib/formatLocale';
 
 const CATEGORY_VISUALS = {
   Programming: { className: 'programming', icon: 'terminal' },
@@ -50,7 +50,7 @@ export default function CatalogCourseCard({
           <div className="catalog-cover-actions">
             {hasRating && (
               <span className="catalog-cover-rating">
-                <Icon name="star" size={13} /> {rating.toLocaleString(language)}
+                <Icon name="star" size={13} /> {rating.toLocaleString(intlLocale(language))}
               </span>
             )}
             <button

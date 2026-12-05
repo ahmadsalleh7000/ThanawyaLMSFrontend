@@ -35,13 +35,6 @@
   color: var(--ui-text);
 }
 
-.weekly-activity-chart .no-data {
-  text-align: center;
-  color: var(--ui-text-muted);
-  font-size: 0.9rem;
-  padding: 2rem 1rem;
-}
-
 /* Weekly Chart Grid */
 .weekly-chart {
   display: grid;

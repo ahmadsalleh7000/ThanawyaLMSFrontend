@@ -11,6 +11,7 @@ import Icon from '../shared/ui/Icon';
 import '../styles/parent-experience.css';
 import '../styles/parent-insights.css';
 import '../styles/pages-art.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function StudentDetail() {
   const { studentId } = useParams();
@@ -92,7 +93,7 @@ export default function StudentDetail() {
   const student = state.student;
   const formatDate = (value) =>
     value
-      ? new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(new Date(value))
+      ? new Intl.DateTimeFormat(intlLocale(language), { dateStyle: 'medium' }).format(new Date(value))
       : t('noRecentActivity');
   const labels =
     language === 'ar'
@@ -197,7 +198,7 @@ export default function StudentDetail() {
               <small>
                 {index === 6
                   ? labels.today
-                  : new Intl.DateTimeFormat(language, { weekday: 'short' }).format(
+                  : new Intl.DateTimeFormat(intlLocale(language), { weekday: 'short' }).format(
                       new Date(`${item.date}T12:00:00`),
                     )}
               </small>

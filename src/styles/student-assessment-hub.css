@@ -1,7 +1,6 @@
 .student-assessment-hub {
   display: grid;
   gap: 1.2rem;
-  max-width: 1180px;
   color: var(--ui-text);
 }
 .student-assessment-hub-header {

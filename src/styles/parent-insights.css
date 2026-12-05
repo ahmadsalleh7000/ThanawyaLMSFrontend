@@ -8,7 +8,7 @@
   margin-inline-start: auto;
   padding: 0.3rem 0.48rem;
   border-radius: 999px;
-  font-size: 0.55rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   white-space: nowrap;
 }
@@ -41,7 +41,7 @@
   border-radius: 0.6rem;
   color: var(--color-text-secondary);
   background: var(--ui-surface-muted);
-  font-size: 0.57rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 .parent-detail-hero:has(.parent-insight) {
@@ -71,13 +71,13 @@
 .parent-insight p {
   margin: 0;
   color: #46566b;
-  font-size: 0.61rem;
+  font-size: var(--type-caption);
   line-height: 1.5;
 }
 .parent-insight a {
   grid-column: 2;
   color: var(--primary);
-  font-size: 0.57rem;
+  font-size: var(--type-caption);
   font-weight: 850;
 }
 .parent-weekly {
@@ -168,13 +168,13 @@
 .parent-schedule-summary strong {
   width: 100%;
   color: #132238;
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
 }
 .parent-schedule-summary span {
   padding: 0.25rem 0.45rem;
   border-radius: 99px;
   color: #1d4ed8;
   background: #eaf2ff;
-  font-size: 0.56rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }

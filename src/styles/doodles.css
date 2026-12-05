@@ -257,33 +257,6 @@
   pointer-events: none;
 }
 
-/* ---------- 4. Empty and status states ---------- */
-.state-card,
-.status-state:not(.status-error) {
-  position: relative;
-  isolation: isolate;
-}
-
-.state-card::after,
-.status-state:not(.status-error)::after {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  z-index: -1;
-  background: var(--doodle-ink);
-  mask-image: var(--doodle-pencil), var(--doodle-sparkle), var(--doodle-squiggle);
-  mask-repeat: no-repeat;
-  mask-position:
-    100% 0,
-    92% 14%,
-    0 100%;
-  mask-size:
-    34px,
-    14px,
-    90px 12px;
-  pointer-events: none;
-}
-
 /* ---------- 5. Footer: a hand-drawn wave on its top edge ---------- */
 .footer {
   position: relative;
@@ -420,10 +393,6 @@
     inset: 0;
     background: linear-gradient(90deg, transparent, var(--doodle-on-dark), transparent);
     animation: progress-sheen 2.6s 1s ease-in-out infinite;
-  }
-
-  .state-card::after {
-    animation: doodle-drift 9s ease-in-out infinite alternate;
   }
 
   /* Inner-page cards rise in as they scroll into view (browsers without

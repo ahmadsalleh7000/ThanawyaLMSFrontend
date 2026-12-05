@@ -194,7 +194,7 @@
   display: block;
   margin-top: 2px;
   color: var(--tour-muted);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   line-height: 1.5;
 }
 .student-tour[dir='rtl'] .student-tour-brand strong {
@@ -206,7 +206,7 @@
   border-radius: 7px;
   background: var(--tour-soft);
   color: var(--tour-accent);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
@@ -346,7 +346,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--tour-accent);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -409,7 +409,7 @@
   gap: 7px;
   min-height: 20px;
   margin: 0 0 14px;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   line-height: 1.6;
 }
 .student-tour-next-up > span {
@@ -480,7 +480,7 @@
 .student-tour-footnote {
   margin: 12px 0 0;
   color: var(--tour-muted);
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
   text-align: center;
   line-height: 1.65;
 }
@@ -566,21 +566,21 @@
     gap: 7px;
   }
   .student-tour-overview span {
-    font-size: 0.66rem;
+    font-size: var(--type-caption);
   }
   .student-tour-tip {
     margin-top: 16px;
     padding: 12px;
   }
   .student-tour-brand small {
-    font-size: 0.62rem;
+    font-size: var(--type-caption);
   }
   .student-tour-next-up {
     margin-bottom: 12px;
   }
   .student-tour-footnote {
     margin-top: 10px;
-    font-size: 0.62rem;
+    font-size: var(--type-caption);
   }
 }
 @media (hover: none) and (pointer: coarse) {

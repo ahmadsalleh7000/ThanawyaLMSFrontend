@@ -64,5 +64,5 @@ it('is fully Arabic, price included', () => {
     'href',
     '/register',
   );
-  expect(screen.getByText(/من .*٧٥٠.* للفصل/)).toBeVisible();
+  expect(screen.getByText(/من .*750.* للفصل/)).toBeVisible();
 });

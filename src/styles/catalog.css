@@ -136,7 +136,7 @@
   border-radius: 999px;
   color: #bfdbfe;
   background: rgba(255, 255, 255, 0.055);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 750;
   cursor: pointer;
   backdrop-filter: blur(8px);
@@ -193,7 +193,7 @@
 
 .catalog-hero-stat small {
   color: #94a3b8;
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   white-space: nowrap;
 }
 
@@ -674,7 +674,7 @@
   border: 1px solid rgba(31, 79, 143, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
-  font-size: 0.61rem;
+  font-size: var(--type-caption);
   font-weight: 750;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
   backdrop-filter: blur(8px);
@@ -752,7 +752,7 @@
   color: var(--brand-blue);
   background: linear-gradient(135deg, rgba(239, 246, 255, 0.98), rgba(255, 255, 255, 0.92));
   box-shadow: 0 3px 10px rgba(29, 78, 216, 0.06);
-  font-size: 0.63rem;
+  font-size: var(--type-caption);
   font-weight: 850;
 }
 
@@ -858,7 +858,7 @@ body.en .catalog-course-body > p {
   padding-top: 0;
   border-top: 0;
   color: var(--slate-600);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 700;
 }
 
@@ -888,7 +888,7 @@ body.en .catalog-course-body > p {
   border-radius: 6px;
   color: var(--brand-violet);
   background: var(--brand-violet-soft);
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 
 .catalog-course-meta .icon {
@@ -922,7 +922,7 @@ body.en .catalog-course-body > p {
 }
 .catalog-instructor small {
   color: var(--slate-500);
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 .catalog-instructor strong {
   color: var(--slate-800);
@@ -952,7 +952,7 @@ body.en .catalog-course-body > p {
 
 .catalog-course-facts dt {
   color: var(--slate-500);
-  font-size: 0.55rem;
+  font-size: var(--type-caption);
 }
 .catalog-course-facts dd {
   display: flex;
@@ -961,7 +961,7 @@ body.en .catalog-course-body > p {
   margin: 0.2rem 0 0;
   overflow: hidden;
   color: var(--slate-800);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1016,7 +1016,7 @@ body.en .catalog-course-body > p {
   border-radius: 9px;
   color: var(--brand-violet);
   background: rgba(245, 243, 255, 0.82);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 
@@ -1024,7 +1024,7 @@ body.en .catalog-course-body > p {
   min-height: 37px;
   padding: 0.43rem 0.68rem;
   border-radius: 10px;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   box-shadow: 0 8px 18px rgba(29, 78, 216, 0.16);
 }
 
@@ -1280,7 +1280,7 @@ body.en .catalog-course-body > p {
     border-radius: 10px;
     color: var(--brand-blue);
     background: var(--brand-blue-soft);
-    font-size: 0.65rem;
+    font-size: var(--type-caption);
     font-weight: 800;
     cursor: pointer;
   }
@@ -1463,7 +1463,7 @@ body.en .catalog-course-body > p {
   border-radius: 7px;
   color: #fff;
   background: var(--brand-violet);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 
 .catalog-filter-panel {
@@ -1484,7 +1484,7 @@ body.en .catalog-course-body > p {
 
 .catalog-sidebar .catalog-search-field > span:first-child {
   color: var(--slate-600);
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 
@@ -1513,7 +1513,7 @@ body.en .catalog-course-body > p {
   margin-bottom: 0.48rem;
   padding: 0;
   color: var(--slate-800);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
 }
 
@@ -1534,7 +1534,7 @@ body.en .catalog-course-body > p {
   padding: 0.38rem 0.48rem;
   border-radius: 9px;
   color: var(--slate-600);
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -1711,7 +1711,7 @@ body.en .catalog-course-body > p {
   border: 0;
   color: var(--slate-800);
   background: transparent;
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   text-align: start;
   cursor: pointer;
@@ -1736,7 +1736,7 @@ body.en .catalog-course-body > p {
 .catalog-filter-group-toggle small {
   max-width: 92px;
   overflow: hidden;
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1781,7 +1781,7 @@ body.en .catalog-course-body > p {
 
 .catalog-filter-accordion.is-segmented label span {
   justify-content: center;
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 
 .catalog-filter-accordion.is-segmented label span::before {
@@ -1818,7 +1818,7 @@ body.en .catalog-course-body > p {
   border-radius: 10px;
   color: var(--slate-600);
   background: rgba(248, 250, 252, 0.72);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 
@@ -1830,7 +1830,7 @@ body.en .catalog-course-body > p {
   border-radius: 7px;
   color: #fff;
   background: var(--brand-blue);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   line-height: 1;
 }
 
@@ -1971,8 +1971,9 @@ body.en .catalog-course-body > p {
 }
 
 .catalog-content {
-  width: min(calc(100% - 2rem), 1380px);
-  max-width: 1380px;
+  /* Same 1200px column as the header and every other page. */
+  width: min(calc(100% - (2 * var(--page-gutter))), var(--container-app));
+  max-width: var(--container-app);
   padding-block: clamp(1rem, 2vw, 1.5rem) 2.5rem;
 }
 
@@ -2134,7 +2135,7 @@ body.en .catalog-course-body > p {
   color: color-mix(in srgb, #fff 92%, transparent);
   background: color-mix(in srgb, var(--surface) 9%, transparent);
   box-shadow: none;
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
   backdrop-filter: none;

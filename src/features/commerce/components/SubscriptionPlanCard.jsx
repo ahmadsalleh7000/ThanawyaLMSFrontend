@@ -15,7 +15,7 @@ export default function SubscriptionPlanCard({
   actionTo = '/register',
 }) {
   const name = language === 'ar' ? plan.nameAr : plan.nameEn;
-  const price = plan.price.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-EG');
+  const price = plan.price.toLocaleString(language === 'ar' ? 'ar-EG-u-nu-latn' : 'en-EG');
   const currency = language === 'ar' ? 'ج.م' : plan.currency;
   const statusLabel = current ? currentLabel : recommended ? recommendedLabel : '';
 

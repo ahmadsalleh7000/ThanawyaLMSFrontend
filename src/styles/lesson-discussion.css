@@ -35,7 +35,7 @@
 
 .lesson-discussion-header > div > span {
   color: var(--discussion-accent);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 
@@ -120,7 +120,7 @@
 .discussion-form-actions > span {
   margin-inline-end: auto;
   color: var(--discussion-muted);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 
 .discussion-report-form {
@@ -159,7 +159,7 @@
 .discussion-form-actions .button {
   min-height: 34px;
   padding: 0.45rem 0.75rem;
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
 }
 
 .discussion-list,
@@ -223,7 +223,7 @@
   border-radius: 4px;
   color: var(--discussion-text-secondary);
   background: var(--discussion-role-bg);
-  font-size: 0.56rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 
@@ -234,7 +234,7 @@
 
 .discussion-comment time {
   color: var(--discussion-muted);
-  font-size: 0.61rem;
+  font-size: var(--type-caption);
   white-space: nowrap;
 }
 
@@ -264,7 +264,7 @@
   color: var(--discussion-accent);
   background: transparent;
   font: inherit;
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
   font-weight: 750;
   cursor: pointer;
 }
@@ -275,7 +275,7 @@
 
 .discussion-edited {
   color: var(--discussion-muted);
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
 }
 
 .discussion-replies,
@@ -306,29 +306,22 @@
 .discussion-delete-confirm span {
   margin-inline-end: auto;
   color: var(--discussion-danger);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 
 .discussion-delete-confirm .button {
   min-height: 32px;
   padding: 0.4rem 0.65rem;
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 
-.discussion-feedback,
 .discussion-error,
 .discussion-notice {
   margin: 0;
   padding: 0.65rem 0.75rem;
   border-radius: 6px;
   font-size: 0.7rem;
-}
-
-.discussion-feedback {
-  border: 1px solid var(--discussion-success-border);
-  color: var(--discussion-success);
-  background: var(--discussion-success-bg);
 }
 .discussion-error {
   border: 1px solid var(--discussion-danger-border);
@@ -482,7 +475,7 @@
 .discussion-comment.is-reply .discussion-avatar {
   width: 32px;
   height: 32px;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 
 .discussion-comment-main {
@@ -553,7 +546,7 @@
   color: var(--discussion-text-secondary);
   background: transparent;
   font: inherit;
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
   font-weight: 750;
   cursor: pointer;
 }
@@ -566,7 +559,7 @@
 .discussion-comment footer time,
 .discussion-edited {
   color: var(--discussion-muted);
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
 }
 
 .discussion-menu-wrap {
@@ -655,14 +648,6 @@
 
 .discussion-delete-confirm {
   margin-inline-start: 46px;
-}
-
-.discussion-feedback {
-  position: fixed;
-  z-index: 100;
-  inset-block-end: 1.25rem;
-  inset-inline-end: 1.25rem;
-  box-shadow: 0 10px 30px rgb(15 23 42 / 20%);
 }
 
 .discussion-loading {

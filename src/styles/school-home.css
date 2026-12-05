@@ -445,7 +445,7 @@ html[dir='rtl'] .grade-card-header {
   border-radius: 999px;
   color: var(--grade-color);
   background: var(--grade-soft);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   line-height: 1.25;
 }
@@ -462,7 +462,7 @@ html[dir='rtl'] .grade-card-header {
   color: var(--grade-strong);
   background: rgba(255, 255, 255, 0.86);
   box-shadow: 0 6px 14px color-mix(in srgb, var(--grade-color) 9%, transparent);
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   line-height: 1;
   white-space: nowrap;
@@ -486,36 +486,6 @@ html[dir='rtl'] .grade-card-header {
   color: var(--slate-600);
   font-size: 0.76rem;
   line-height: 1.7;
-}
-.grade-outcome {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  margin-top: 0.75rem;
-  padding: 0.6rem 0.7rem;
-  border-inline-start: 3px solid var(--grade-color);
-  border-radius: 0 9px 9px 0;
-  background: var(--grade-soft);
-}
-html[dir='rtl'] .grade-outcome {
-  border-radius: 9px 0 0 9px;
-}
-.grade-outcome span {
-  display: grid;
-  gap: 0.1rem;
-}
-.grade-outcome small {
-  color: var(--grade-color);
-  font-size: 0.62rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.grade-outcome strong {
-  color: var(--slate-800);
-  font-size: 0.79rem;
-  line-height: 1.55;
 }
 .grade-metrics-row {
   position: relative;
@@ -542,7 +512,7 @@ html[dir='rtl'] .grade-outcome {
   border-radius: 10px;
   color: var(--grade-color);
   background: color-mix(in srgb, var(--grade-soft) 55%, white);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   line-height: 1.25;
   white-space: nowrap;
@@ -558,12 +528,6 @@ html[dir='rtl'] .grade-outcome {
 }
 .academic-experience .home-section-intro {
   margin-bottom: 1.1rem;
-}
-.school-section-heading-light h2 {
-  color: #fff;
-}
-.school-section-heading-light p {
-  color: #b7c5da;
 }
 .practice-lab {
   position: relative;
@@ -622,7 +586,7 @@ html[dir='rtl'] .grade-outcome {
   justify-content: space-between;
   gap: 1rem;
   color: var(--slate-600);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 .practice-progress {
@@ -683,12 +647,12 @@ html[dir='rtl'] .grade-outcome {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #5f6e82;
   background: rgba(255, 255, 255, 0.035);
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 
 .practice-code-header strong {
   color: #93c5fd;
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 
 .practice-code-sample pre {
@@ -754,7 +718,7 @@ html[dir='rtl'] .grade-outcome {
 }
 .practice-answer small {
   color: #047857;
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .practice-feedback {
   display: flex;
@@ -908,7 +872,7 @@ html[dir='rtl'] .grade-outcome {
 }
 .practice-label {
   color: #047857;
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -939,7 +903,7 @@ html[dir='rtl'] .grade-outcome {
 }
 .practice-proof-card dt {
   color: var(--slate-500);
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 .practice-proof-card dd {
   display: flex;
@@ -988,13 +952,6 @@ html[dir='rtl'] .practice-cta.button-primary {
   border-radius: 7px;
   color: #047857;
   background: #ecfdf5;
-}
-.featured-unit {
-  width: fit-content;
-  margin-bottom: 0.4rem;
-  color: #1e40af;
-  font-size: 0.63rem;
-  font-weight: 800;
 }
 @media (max-width: 980px) {
   .practice-lab::before {

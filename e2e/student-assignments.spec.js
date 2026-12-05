@@ -77,7 +77,7 @@ for (const language of ['en', 'ar']) {
     await page.locator('.student-assignment-feedback summary').first().click();
     await expect(page.getByText('Add a real-life example.').first()).toBeVisible();
     await expect(page.locator('.student-assignment-score')).toContainText(
-      language === 'ar' ? '٠' : '0',
+      '0', // Western digits in both languages
     );
     await expect(
       page.getByRole('link', { name: language === 'ar' ? 'تعديل الحل' : 'Revise work' }),

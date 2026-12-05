@@ -73,9 +73,6 @@
 }
 
 /* Remove two decorative hero labels; the learning preview and goal remain the focus. */
-.home-page .skill-orbit {
-  display: none;
-}
 
 /* Keep supporting information comfortably legible without making cards feel dense. */
 .home-page
@@ -114,10 +111,6 @@
   opacity: 0.13;
 }
 
-.popular-proof-lottie-background .popular-proof-orbit {
-  opacity: 0.05;
-}
-
 .practice-card-lottie {
   opacity: 0.08;
 }
@@ -138,7 +131,6 @@
   opacity: 0.075;
 }
 
-.journey-lottie-background .grade-lottie,
 .community-lottie-background .grade-lottie {
   opacity: 0.065;
 }
@@ -206,7 +198,7 @@
 
 .nav-user-copy small {
   color: #94a3b8;
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 
 .nav-user-chevron {
@@ -305,9 +297,9 @@
     padding: 1rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
-    background: rgba(7, 17, 36, 0.98);
+    /* Solid: inside the header's own backdrop blur, the 98% panel let the page show through. */
+    background: #071124;
     box-shadow: var(--shadow-lg);
-    backdrop-filter: blur(20px);
   }
 
   .nav-primary,
@@ -390,41 +382,8 @@ html[dir='rtl'] .home-page :is(h1, h2, h3) {
   -webkit-background-clip: border-box;
 }
 
-.hero-reassurance .icon,
-.preview-lesson-heading > b,
-.preview-modules .module-done .icon,
-.skill-orbit-react,
-.skill-orbit-python,
-.code-editor-tabs b,
-.code-editor-preview code em,
-.code-run-status,
-.hero-image-signal {
+.preview-lesson-heading > b {
   color: #5b8def;
-}
-
-.preview-modules .module-active > i {
-  border-color: #5b8def;
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
-}
-
-.hero-image-signal {
-  border-color: rgba(96, 165, 250, 0.3);
-}
-
-.code-editor-tabs i {
-  background: var(--brand-violet);
-  box-shadow:
-    12px 0 var(--brand-blue),
-    24px 0 #5b8def;
-}
-
-.code-editor-preview code b,
-.code-editor-preview code i {
-  color: var(--brand-violet-light);
-}
-
-.code-run-status {
-  background: rgba(29, 78, 216, 0.12);
 }
 
 .home-section-divider,
@@ -446,45 +405,8 @@ html[dir='rtl'] .home-page :is(h1, h2, h3) {
   background: var(--brand-violet);
 }
 
-.technology-rail::before,
-html[dir='rtl'] .technology-rail::before {
-  background: linear-gradient(90deg, #5b8def, var(--brand-blue) 52%, var(--brand-violet));
-}
-
-.technology-pill-01 {
-  --journey-accent: #5b8def;
-  --journey-soft: var(--brand-blue-soft);
-}
-
-.technology-pill-02 {
-  --journey-accent: var(--brand-blue);
-  --journey-soft: var(--brand-blue-soft);
-}
-
-.technology-pill-03 {
-  --journey-accent: #1e40af;
-  --journey-soft: #eaf2ff;
-}
-
-.technology-pill-04 {
-  --journey-accent: var(--brand-violet);
-  --journey-soft: var(--brand-violet-soft);
-}
-
 .featured-course-card:nth-child(3) .featured-card-lottie {
   color: var(--brand-violet) !important;
-}
-
-.signal-orange,
-.signal-yellow,
-.signal-blue {
-  color: #dbeafe;
-  background: rgba(29, 78, 216, 0.24);
-}
-
-.signal-yellow {
-  color: #eaf2ff;
-  background: rgba(29, 78, 216, 0.24);
 }
 
 .featured-preview-label {
@@ -616,8 +538,7 @@ html[dir='rtl'] .technology-rail::before {
   }
 
   .featured-course-proof,
-  .featured-instructor,
-  .featured-course-meta {
+.featured-course-meta {
     display: none;
   }
 
@@ -841,10 +762,6 @@ html[dir='rtl'] .technology-rail::before {
   padding-block: clamp(1.35rem, 3vw, 2rem);
 }
 
-.subscription-instructions .subscription-instructions-grid {
-  gap: clamp(1rem, 2.4vw, 1.75rem);
-}
-
 .home-page .audience-grid {
   gap: clamp(1rem, 2vw, 1.5rem);
 }
@@ -871,7 +788,7 @@ html[dir='rtl'] .technology-rail::before {
 
 .home-page .audience-card-topline .section-kicker {
   color: var(--slate-500);
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
 }
 
 .home-page .audience-card-topline .section-kicker::before {
@@ -1064,8 +981,7 @@ html[dir='rtl'] .home-page .audience-action.button {
 /* Homepage button system: same visual language, sized by context. */
 .home-page .button,
 .home-page .featured-view-all,
-.home-page .why-text-link,
-.home-page .journey-step-cta {
+.home-page .why-text-link {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1190,15 +1106,6 @@ html[dir='rtl'] .home-page .audience-action.button {
   color: currentColor;
 }
 
-.home-page .subscription-instructions-grid > .button {
-  align-self: center;
-  justify-self: end;
-}
-
-html[dir='rtl'] .home-page .subscription-instructions-grid > .button {
-  justify-self: start;
-}
-
 .home-page .why-actions {
   justify-items: center;
   gap: 0.5rem;
@@ -1261,11 +1168,10 @@ html[dir='rtl'] .home-page .subscription-instructions-grid > .button {
   }
 
   .home-page .hero-actions .button,
-  .home-page .home-cta .button,
-  .home-page .subscription-instructions-grid > .button,
-  .home-page .audience-action.button,
-  .home-page .why-actions .button,
-  .home-page .grade-card-action.button {
+.home-page .home-cta .button,
+.home-page .audience-action.button,
+.home-page .why-actions .button,
+.home-page .grade-card-action.button {
     width: 100%;
   }
 
@@ -1277,10 +1183,5 @@ html[dir='rtl'] .home-page .subscription-instructions-grid > .button {
 
   .home-page .grade-metrics-row {
     grid-template-columns: 1fr;
-  }
-
-  .home-page .subscription-instructions-grid > .button,
-  html[dir='rtl'] .home-page .subscription-instructions-grid > .button {
-    justify-self: stretch;
   }
 }

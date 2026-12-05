@@ -1,6 +1,3 @@
-.parent-page {
-  max-width: 1180px;
-}
 .parent-hero,
 .parent-detail-hero {
   display: grid;
@@ -33,7 +30,7 @@
 .parent-hero small,
 .parent-detail-hero small {
   color: var(--primary);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -67,11 +64,12 @@
 }
 .parent-hero-stats small {
   color: var(--slate-500);
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
 }
 .parent-student-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* One linked student fills the row instead of leaving half of it empty. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1rem;
 }
 .parent-student-card,
@@ -95,7 +93,7 @@
 .parent-student-card header p {
   margin: 0.2rem 0 0;
   color: var(--slate-500);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .parent-progress-score {
   margin-inline-start: auto;
@@ -125,7 +123,7 @@
   border-radius: 999px;
   background: var(--slate-100);
   color: var(--slate-600);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .parent-student-card > footer {
   display: flex;
@@ -153,7 +151,7 @@
 }
 
 .parent-subscription-summary small {
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 
 .parent-subscription-summary strong {
@@ -230,14 +228,14 @@
 }
 .parent-metric-grid span {
   color: var(--slate-500);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .parent-section-heading {
   margin-bottom: 1rem;
 }
 .parent-section-heading small {
   color: var(--primary);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .parent-section-heading h2 {
@@ -269,10 +267,10 @@
 }
 .parent-course-reports header small {
   color: var(--slate-500);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .parent-course-reports footer {
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   color: var(--slate-500);
 }
 .parent-course-reports footer span {
@@ -325,13 +323,13 @@
 .parent-timeline p {
   margin: 0.1rem 0;
   color: var(--slate-500);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .parent-timeline time,
 .parent-assessments time {
   display: block;
   color: var(--slate-400);
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
 }
 .parent-assessments article {
   justify-content: space-between;
@@ -399,7 +397,7 @@
 }
 .parent-assignment-list small {
   color: var(--slate-500);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .parent-assignment-status {
   display: flex;
@@ -407,7 +405,7 @@
   gap: 0.55rem;
   flex-shrink: 0;
   color: var(--slate-500);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 .parent-assignment-status strong {
@@ -443,7 +441,7 @@
 }
 .family-overview-card small {
   color: var(--slate-500);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -454,7 +452,7 @@
 }
 .family-overview-card span {
   color: var(--slate-500);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
 }
 .family-overview-card.is-positive {
   border-color: rgba(16, 185, 129, 0.18);
@@ -471,12 +469,12 @@
   color: #b45309;
 }
 @media (max-width: 800px) {
-  .parent-student-grid,
   .parent-course-reports,
-  .parent-detail-columns,
-  .parent-family-overview {
+  .parent-detail-columns {
     grid-template-columns: 1fr;
   }
+  /* Four short figures: two per row on phones, not four full-width rows. */
+  .parent-family-overview,
   .parent-metric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -129,7 +129,7 @@
   border-radius: 0.55rem;
   color: #dbeafe;
   background: rgb(37 99 235 / 17%);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   letter-spacing: 0.055em;
   line-height: 1.2;
@@ -209,7 +209,7 @@
   border-radius: 0.8rem;
   color: rgb(226 232 240 / 82%);
   background: rgb(255 255 255 / 6%);
-  font-size: 0.69rem;
+  font-size: var(--type-caption);
   line-height: 1.6;
 }
 

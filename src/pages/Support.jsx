@@ -8,6 +8,7 @@ import Icon from '../shared/ui/Icon';
 import AppSelect from '../shared/ui/AppSelect';
 import '../styles/support.css';
 import '../styles/work-page-header.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 const copy = {
   en: {
@@ -171,7 +172,7 @@ export default function Support() {
               <header>
                 <strong>{message.author}</strong>
                 <time>
-                  {new Intl.DateTimeFormat(language, {
+                  {new Intl.DateTimeFormat(intlLocale(language), {
                     dateStyle: 'medium',
                     timeStyle: 'short',
                   }).format(new Date(message.createdAt))}
@@ -330,7 +331,7 @@ export default function Support() {
                 <h2>{item.subject}</h2>
                 <p>
                   {item.messageCount} ·{' '}
-                  {new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(
+                  {new Intl.DateTimeFormat(intlLocale(language), { dateStyle: 'medium' }).format(
                     new Date(item.lastMessageAt),
                   )}
                 </p>

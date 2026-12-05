@@ -55,7 +55,7 @@
 }
 .onboarding-header small {
   color: var(--onboarding-hero-accent);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -85,7 +85,7 @@
   border: 1px solid color-mix(in srgb, var(--onboarding-hero-text) 20%, transparent);
   border-radius: 50%;
   color: var(--color-text-disabled);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .onboarding-header li.active {
@@ -231,7 +231,7 @@
   border-radius: 8px;
   color: var(--color-primary);
   background: var(--color-primary-light);
-  font-size: 0.63rem;
+  font-size: var(--type-caption);
   font-weight: 900;
 }
 .onboarding-options label > span {
@@ -279,7 +279,7 @@
   border-radius: 8px;
   color: var(--onboarding-hero-text);
   background: var(--color-primary);
-  font-size: 0.63rem;
+  font-size: var(--type-caption);
 }
 .placement-questions label + label {
   margin-top: 0.45rem;
@@ -406,7 +406,7 @@
 }
 .onboarding-result-stats small {
   color: var(--ui-text-muted);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .onboarding-result-course {
   width: min(650px, 100%);
@@ -473,7 +473,7 @@
 .onboarding-result-next small {
   margin-top: 0.14rem;
   color: var(--ui-text-muted);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   line-height: 1.55;
 }
 .onboarding-result-actions {

@@ -82,7 +82,7 @@
 }
 .assessment-intro-stats span {
   color: var(--assessment-hero-muted);
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
 }
 .assessment-workspace {
   overflow: hidden;
@@ -102,7 +102,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--ui-text-muted);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .assessment-track {
   height: 6px;
@@ -121,7 +121,7 @@
   align-items: center;
   gap: 0.3rem;
   color: var(--ui-text-muted);
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 .assessment-layout {
   display: grid;
@@ -144,7 +144,7 @@
   border: 1px solid var(--ui-border);
   border-radius: 12px;
   background: var(--ui-surface);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .assessment-layout nav button.is-current {
@@ -158,7 +158,7 @@
   color: var(--assessment-hero-text);
   border-radius: 50%;
   background: var(--color-primary-dark);
-  font-size: 0.5rem;
+  font-size: var(--type-caption);
 }
 .assessment-question {
   width: min(100%, 820px);
@@ -167,7 +167,7 @@
 }
 .assessment-question > span {
   color: var(--color-primary);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -212,7 +212,7 @@
   color: var(--color-primary-dark);
   border-radius: 9px;
   background: var(--color-primary-light);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .assessment-question label strong {
   font-size: 0.75rem;
@@ -294,7 +294,7 @@
 }
 .assessment-results header small {
   color: var(--assessment-hero-accent);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -334,7 +334,7 @@
   color: var(--color-primary-dark);
   border-radius: 99px;
   background: var(--color-primary-light);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .assessment-weak p {
@@ -374,11 +374,11 @@
 .assessment-review p {
   margin: 0.1rem 0;
   color: var(--ui-text-muted);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .assessment-review small {
   color: var(--ui-text-muted);
-  font-size: 0.61rem;
+  font-size: var(--type-caption);
 }
 .progress-next-step > a {
   grid-column: 2;
@@ -387,7 +387,7 @@
   gap: 0.3rem;
   justify-self: start;
   color: var(--color-primary);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .assessment-workspace > header time {
@@ -395,7 +395,7 @@
   align-items: center;
   gap: 0.3rem;
   color: var(--color-primary-dark);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   font-variant-numeric: tabular-nums;
 }
@@ -446,7 +446,7 @@
   font-size: 0.75rem;
 }
 .assessment-attempts small {
-  font-size: 0.54rem;
+  font-size: var(--type-caption);
 }
 @media (max-width: 760px) {
   .assessment-intro {

@@ -117,7 +117,7 @@ describe('student guided tour', () => {
     mount();
     expect(await screen.findByRole('dialog')).toHaveAccessibleName('بداية واثقة يا Nour.');
     expect(document.querySelector('.student-tour')).toHaveAttribute('dir', 'rtl');
-    expect(screen.getByText('الخطوة ١ من ٨')).toBeInTheDocument();
+    expect(screen.getByText('الخطوة 1 من 8')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'ابدأ الجولة' }));
     expect(screen.getByRole('heading', { name: 'درسك القادم يبدأ من هنا' })).toHaveFocus();
   });

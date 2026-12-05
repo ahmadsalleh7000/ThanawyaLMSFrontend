@@ -5,6 +5,7 @@ import { useLanguage } from '../../../i18n/LanguageContext';
 import { getApiError } from '../../../shared/api/client';
 import { lmsApi } from '../../../shared/api/lmsApi';
 import Icon from '../../../shared/ui/Icon';
+import { intlLocale } from '../../../shared/lib/formatLocale';
 
 const MAX_LENGTH = 2000;
 const copy = {
@@ -105,7 +106,7 @@ function relativeTime(value, language, fallback) {
   let duration = seconds;
   for (const [limit, unit] of ranges) {
     if (Math.abs(duration) < limit)
-      return new Intl.RelativeTimeFormat(language, { numeric: 'auto' }).format(
+      return new Intl.RelativeTimeFormat(intlLocale(language), { numeric: 'auto' }).format(
         Math.round(duration),
         unit,
       );
@@ -362,7 +363,7 @@ export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '',
                     {labels.reply}
                   </button>
                 )}
-                <time dateTime={comment.createdAt} title={date?.toLocaleString(language)}>
+                <time dateTime={comment.createdAt} title={date?.toLocaleString(intlLocale(language))}>
                   {relativeTime(comment.createdAt, language, labels.justNow)}
                 </time>
                 {comment.edited && <span className="discussion-edited">{labels.edited}</span>}
@@ -506,8 +507,8 @@ export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '',
             />
             <div className="discussion-form-actions">
               <span>
-                {reply.content.length.toLocaleString(language)} /{' '}
-                {MAX_LENGTH.toLocaleString(language)}
+                {reply.content.length.toLocaleString(intlLocale(language))} /{' '}
+                {MAX_LENGTH.toLocaleString(intlLocale(language))}
               </span>
               <button
                 type="button"
@@ -558,7 +559,7 @@ export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '',
           <p>{labels.subtitle}</p>
         </div>
         <strong className="discussion-count" aria-label={`${meta.commentCount} ${labels.count}`}>
-          {meta.commentCount.toLocaleString(language)} {labels.count}
+          {meta.commentCount.toLocaleString(intlLocale(language))} {labels.count}
         </strong>
       </header>
       {focusedCommentId && <button type="button" className="button button-secondary" onClick={() => setShowAll(true)}>{labels.showAll}</button>}
@@ -587,7 +588,7 @@ export default function LessonDiscussion({ courseId, lessonId, lessonTitle = '',
               <div className="discussion-form-actions">
                 {(draft.length >= MAX_LENGTH * 0.75 || composerExpanded) && (
                   <span>
-                    {draft.length.toLocaleString(language)} / {MAX_LENGTH.toLocaleString(language)}
+                    {draft.length.toLocaleString(intlLocale(language))} / {MAX_LENGTH.toLocaleString(intlLocale(language))}
                   </span>
                 )}
                 <button

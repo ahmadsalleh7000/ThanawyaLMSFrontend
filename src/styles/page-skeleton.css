@@ -6,7 +6,7 @@
 .page-skeleton-page {
   display: grid;
   gap: 1.25rem;
-  width: min(calc(100% - 2rem), 1180px);
+  width: min(calc(100% - 2rem), 1200px);
   margin: 0 auto;
   padding: 4rem 0 3rem;
 }
@@ -57,7 +57,7 @@
 .page-skeleton-site-header {
   justify-content: space-between;
   height: 65px;
-  padding-inline: max(1rem, calc((100% - 1180px) / 2));
+  padding-inline: max(1rem, calc((100% - 1200px) / 2));
   background: #07162b;
 }
 :is(.page-skeleton-site-header, .page-skeleton-banner, .page-skeleton-player-bar)
@@ -213,14 +213,14 @@
   padding-top: 0;
 }
 .is-detail .page-skeleton-banner {
-  padding-inline: max(1rem, calc((100% - 1180px) / 2));
+  padding-inline: max(1rem, calc((100% - 1200px) / 2));
   border-radius: 0;
 }
 .is-detail .page-skeleton-banner-icon {
   display: none;
 }
 .is-detail .page-skeleton-split {
-  width: min(calc(100% - 2rem), 1180px);
+  width: min(calc(100% - 2rem), 1200px);
   margin-inline: auto;
 }
 
@@ -232,7 +232,7 @@
 }
 .page-skeleton-player-bar {
   height: 76px;
-  padding-inline: max(1rem, calc((100% - 1180px) / 2));
+  padding-inline: max(1rem, calc((100% - 1200px) / 2));
 }
 .page-skeleton-player-bar .page-skeleton-line-strong {
   width: min(14rem, 60%);

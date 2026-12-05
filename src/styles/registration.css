@@ -61,7 +61,7 @@
   background: rgb(37 99 235 / 17%);
   color: #dbeafe;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   letter-spacing: 0.055em;
   line-height: 1.2;
@@ -138,7 +138,7 @@
 }
 .registration-progress small {
   margin-bottom: 0.14rem;
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 700;
 }
 .registration-progress strong {
@@ -560,7 +560,7 @@
   gap: 0.35rem;
   margin: 0;
   color: var(--slate-500);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 .registration-draft-note .icon {
@@ -705,7 +705,7 @@
 .registration-success-status small {
   margin-top: 0.12rem;
   color: var(--ui-text-muted);
-  font-size: 0.69rem;
+  font-size: var(--type-caption);
   line-height: 1.55;
 }
 .registration-success-status article > .icon {
@@ -739,7 +739,7 @@
 }
 .registration-success-next span {
   color: var(--color-primary);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .registration-success-next strong {
@@ -837,7 +837,7 @@
     display: none;
   }
   .registration-progress strong {
-    font-size: 0.65rem;
+    font-size: var(--type-caption);
   }
   .registration-card.is-review-step .registration-summary {
     grid-template-columns: 1fr;
@@ -919,7 +919,7 @@
 .registration-payment-group-heading p {
   margin: 0.12rem 0 0;
   color: var(--ui-text-muted);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   line-height: 1.5;
 }
 .registration-plan-options label,
@@ -1033,7 +1033,7 @@
 }
 .registration-promo-question small {
   color: var(--ui-text-muted);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   line-height: 1.55;
 }
 .registration-promo-toggle {
@@ -1047,7 +1047,7 @@
   border-radius: var(--radius-sm);
   color: var(--color-primary);
   background: var(--color-primary-light);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   cursor: pointer;
 }
@@ -1072,7 +1072,7 @@
   color: var(--color-primary);
   background: var(--color-primary-light);
   box-shadow: none;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
 }
 .registration-promo-action:hover {
@@ -1124,7 +1124,7 @@
 }
 .registration-price-summary small {
   color: var(--ui-text-muted);
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .registration-price-summary strong {
@@ -1618,88 +1618,6 @@
   padding: clamp(1.5rem, 3vw, 2.35rem);
   background: #fff;
 }
-.registration-card-art {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  color: var(--primary);
-  pointer-events: none;
-}
-.registration-card-lottie {
-  position: absolute;
-  width: clamp(230px, 27vw, 390px);
-  height: auto;
-  opacity: 0.09;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.registration-card-lottie.is-journey {
-  inset-block-start: -3rem;
-  inset-inline-end: -4rem;
-  transform: rotate(-5deg);
-}
-.registration-card-lottie.is-trust {
-  width: clamp(210px, 23vw, 330px);
-  inset-block-end: -4rem;
-  inset-inline-start: -3.5rem;
-  transform: rotate(7deg);
-}
-.registration-card-lottie.is-book,
-.registration-card-lottie.is-code,
-.registration-card-lottie.is-book-secondary,
-.registration-card-lottie.is-code-secondary {
-  width: clamp(72px, 7vw, 104px);
-  height: clamp(72px, 7vw, 104px);
-  color: #2563eb;
-  opacity: 0.1;
-}
-.registration-card-lottie.is-book {
-  inset-block-start: 22%;
-  inset-inline-end: 1.5rem;
-  transform: rotate(7deg);
-}
-.registration-card-lottie.is-code {
-  inset-block-end: 18%;
-  inset-inline-end: 2.5rem;
-  color: #1d4ed8;
-  transform: rotate(-6deg);
-}
-.registration-card-lottie.is-orbit {
-  width: clamp(190px, 20vw, 300px);
-  inset-block-start: 38%;
-  inset-inline-start: 8%;
-  color: #2563eb;
-  opacity: 0.055;
-  transform: rotate(4deg);
-}
-.registration-card-lottie.is-book-secondary {
-  inset-block-end: 6%;
-  inset-inline-start: 27%;
-  color: #1d4ed8;
-  opacity: 0.075;
-  transform: rotate(-9deg);
-}
-.registration-card-lottie.is-code-secondary {
-  inset-block-start: 8%;
-  inset-inline-start: 34%;
-  color: #2563eb;
-  opacity: 0.07;
-  transform: rotate(8deg);
-}
-.registration-card-lottie text {
-  fill: currentcolor;
-  stroke: none;
-  font-size: 18px;
-  font-weight: 800;
-}
-.registration-card-lottie .trust-check circle {
-  fill: rgb(29 78 216 / 8%);
-}
 .registration-card > header,
 .registration-card > form {
   position: relative;
@@ -1745,7 +1663,7 @@
   align-items: center;
   gap: 0.35rem;
   color: var(--primary);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   letter-spacing: 0.04em;
   text-transform: none;
@@ -2018,7 +1936,7 @@
   display: block;
   overflow-wrap: anywhere;
   padding-inline-start: 0.15rem;
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   line-height: 1.5;
 }
 .registration-field-hint {
@@ -2143,9 +2061,7 @@
   box-shadow: none;
 }
 
-:root[data-theme='dark'] .registration-card-art,
-:root[data-theme='dark'] .registration-zone-lottie,
-:root[data-theme='dark'] .registration-card-lottie {
+:root[data-theme='dark'] .registration-zone-lottie {
   z-index: 0;
 }
 
@@ -2391,21 +2307,6 @@
   .registration-card {
     padding: clamp(1.25rem, 4vw, 2rem);
   }
-  .registration-card-lottie {
-    width: 250px;
-    opacity: 0.055;
-  }
-  .registration-card-lottie.is-trust {
-    display: none;
-  }
-  .registration-card-lottie.is-book,
-  .registration-card-lottie.is-code,
-  .registration-card-lottie.is-book-secondary,
-  .registration-card-lottie.is-code-secondary {
-    width: 68px;
-    height: 68px;
-    opacity: 0.065;
-  }
 }
 
 @media (max-width: 640px) {
@@ -2456,13 +2357,6 @@
   .registration-footer-lottie {
     width: 130px;
     opacity: 0.1;
-  }
-  .registration-card-lottie.is-book,
-  .registration-card-lottie.is-code,
-  .registration-card-lottie.is-orbit,
-  .registration-card-lottie.is-book-secondary,
-  .registration-card-lottie.is-code-secondary {
-    display: none;
   }
   .registration-card-step-1 .registration-fields,
   .registration-card-step-2 .registration-fields,
@@ -2517,9 +2411,6 @@
   .registration-zone-lottie * {
     animation: none !important;
   }
-  .registration-card-lottie * {
-    animation: none !important;
-  }
   .registration-progress li {
     transition: none;
   }
@@ -2537,12 +2428,7 @@
   box-shadow: none;
 }
 
-:root[data-theme='dark'] .registration-card-art {
-  opacity: 0.06;
-}
-
-:root[data-theme='dark'] .registration-zone-lottie,
-:root[data-theme='dark'] .registration-card-lottie {
+:root[data-theme='dark'] .registration-zone-lottie {
   opacity: 0.035;
 }
 

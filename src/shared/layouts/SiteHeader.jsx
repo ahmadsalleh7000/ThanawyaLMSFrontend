@@ -19,6 +19,15 @@ function buildNavigation(t, user) {
       { path: '/planner', label: t('learningPlanner'), icon: 'calendar' },
       { path: '/courses', label: t('courses'), icon: 'search' },
     ];
+  // A parent's menu leads to their children's progress, then what they can subscribe to.
+  if (user?.role === 'parent')
+    return [
+      { path: '/', label: t('home'), icon: 'home' },
+      { path: '/parent-dashboard', label: t('parentDashboard'), icon: 'users' },
+      { path: '/courses', label: t('courses'), icon: 'book' },
+      { path: '/learning-paths', label: t('learningPaths'), icon: 'award' },
+      { path: '/subscriptions', label: t('subscriptions'), icon: 'wallet' },
+    ];
   return [
     { path: '/', label: t('home'), icon: 'home' },
     { path: '/courses', label: t('courses'), icon: 'book' },

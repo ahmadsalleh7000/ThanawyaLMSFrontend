@@ -1,8 +1,3 @@
-.profile-page {
-  width: min(1480px, calc(100% - (2 * var(--page-gutter))));
-  max-width: none;
-  margin-inline: auto;
-}
 
 .profile-header {
   display: grid;
@@ -155,7 +150,7 @@
 .profile-learning-preferences { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 0.55rem; padding-inline-start: 1rem; border-inline-start: 1px solid var(--slate-200); }
 .profile-learning-preferences > span { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: 0.7rem; color: var(--primary); background: var(--color-primary-light); }
 .profile-learning-preferences h3 { margin: 0; color: var(--navy); font-size: 0.8rem; }
-.profile-learning-preferences p { margin: 0.12rem 0 0; color: var(--slate-500); font-size: 0.66rem; line-height: 1.45; }
+.profile-learning-preferences p { margin: 0.12rem 0 0; color: var(--slate-500); font-size: var(--type-caption); line-height: 1.45; }
 .profile-learning-preferences .button { grid-column: 1 / -1; min-width: 0; width: 100%; margin-top: 0.15rem; }
 .profile-account-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; border-block: 1px solid var(--ui-border); background: transparent; }
 .profile-account-group > .profile-panel { border: 0; border-radius: 0; box-shadow: none; }
@@ -164,26 +159,13 @@
 .profile-subscription-details { display: grid; gap: 0.85rem; margin-top: 1rem; }
 .profile-subscription-title { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .profile-subscription-title strong { color: var(--navy); font-size: 0.9rem; }
-.profile-subscription-status { padding: 0.3rem 0.55rem; border-radius: 999px; color: var(--primary); background: var(--color-primary-light); font-size: 0.62rem; font-weight: 800; }
-.profile-subscription-status.is-completed { color: #047857; background: #ecfdf5; }
 .profile-subscription-details dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; margin: 0; }
 .profile-subscription-details dl > div { padding: 0.65rem; border: 1px solid var(--slate-200); border-radius: 0.75rem; background: #f8fafc; }
-.profile-subscription-details dt { color: var(--slate-500); font-size: 0.61rem; }
+.profile-subscription-details dt { color: var(--slate-500); font-size: var(--type-caption); }
 .profile-subscription-details dd { margin: 0.15rem 0 0; color: var(--navy); font-size: 0.7rem; font-weight: 800; }
 .profile-subscription-link { display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; color: var(--primary); font-size: 0.7rem; font-weight: 800; }
-.profile-subscription-empty { margin: 1rem 0 0; padding: 0.8rem; border-radius: 0.75rem; color: var(--slate-500); background: #f8fafc; font-size: 0.72rem; }
-.profile-subscription-skeleton { display: grid; gap: 0.55rem; margin-top: 1rem; }
-.profile-subscription-skeleton span {
-  height: 2.3rem;
-  border: 1px solid var(--skeleton-border);
-  border-radius: 0.65rem;
-  background: linear-gradient(90deg, var(--skeleton-line), var(--skeleton-highlight), var(--skeleton-line));
-  background-size: 220% 100%;
-  animation: profile-subscription-loading 1.4s linear infinite;
-}
 @keyframes profile-subscription-loading { to { background-position: -200% 0; } }
 @media (max-width: 600px) { .profile-subscription-details dl { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .profile-subscription-skeleton span { animation: none; } }
 .profile-form-note {
   margin: -0.35rem 0 0;
   color: var(--slate-500);
@@ -252,7 +234,7 @@
   border-radius: 0.8rem;
   background: rgb(255 251 235 / 80%);
   color: var(--slate-700);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .deletion-governance-details strong {
   color: var(--navy);
@@ -377,15 +359,8 @@
   font-size: 0.95rem;
   line-height: 1.5;
 }
-.profile-page .profile-subscription-status,
 .profile-page .profile-subscription-link {
   font-size: 0.8rem;
-}
-.profile-page .profile-subscription-empty {
-  padding: 1rem 0;
-  background: transparent;
-  color: var(--ui-text-muted);
-  font-size: 0.9rem;
 }
 .profile-page .profile-learning-preferences {
   background: transparent;

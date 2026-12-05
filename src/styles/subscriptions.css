@@ -519,7 +519,7 @@
   border-radius: 8px;
   color: var(--sub-accent, var(--color-primary));
   background: transparent;
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   cursor: pointer;
   transition:

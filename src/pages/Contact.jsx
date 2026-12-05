@@ -6,6 +6,7 @@ import { lmsApi } from '../shared/api/lmsApi';
 import Icon from '../shared/ui/Icon';
 import '../styles/contact-reviews.css';
 import '../styles/pages-art.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function Contact() {
   const { t, language } = useLanguage();
@@ -175,7 +176,7 @@ export default function Contact() {
                 maxLength={5000}
                 placeholder={t('contactMessagePlaceholder')}
               />
-              <small>{form.message.length.toLocaleString(language)} / 5000</small>
+              <small>{form.message.length.toLocaleString(intlLocale(language))} / 5000</small>
             </label>
             <label className="contact-honeypot" aria-hidden="true">
               Contact reference

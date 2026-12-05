@@ -1,4 +1,5 @@
 import { localizeContent } from '../../../shared/lib/localizeContent';
+import { formatDuration } from '../../../shared/lib/formatLocale';
 import { lessonGroups } from '../model/lessonGroups';
 import Icon from '../../../shared/ui/Icon';
 
@@ -72,7 +73,7 @@ export default function CourseCurriculumSidebar({
                       <span>
                         <strong dir="auto">{localizeContent(lesson, 'title', language)}</strong>
                         <small>
-                          {lesson.duration}
+                          {formatDuration(lesson.duration, language)}
                           {lesson.locked ? ` · ${language === 'ar' ? 'مغلق' : 'Locked'}` : ''}
                         </small>
                       </span>

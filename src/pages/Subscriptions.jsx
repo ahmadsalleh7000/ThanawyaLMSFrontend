@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../features/auth';
 import { lmsApi } from '../shared/api/lmsApi';
-import { formatLocalizedDate } from '../shared/lib/formatLocale';
+import { formatLocalizedDate, intlLocale } from '../shared/lib/formatLocale';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
@@ -302,7 +302,7 @@ export default function Subscriptions() {
                     : management.pendingOrder.plan?.nameEn}
                 </strong>
                 <span>
-                  {management.pendingOrder.amount.toLocaleString(language)}{' '}
+                  {management.pendingOrder.amount.toLocaleString(intlLocale(language))}{' '}
                   {management.pendingOrder.currency}
                 </span>
                 {state === 'pending_review' && <p>{text.noAction}</p>}

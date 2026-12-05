@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
 import GradeLottie from './GradeLottie';
+import { intlLocale } from '../../../shared/lib/formatLocale';
 
 const practiceSignals = [
   ['practiceSignalGuided', 'practiceSignalGuidedDescription', 'code'],
@@ -106,7 +107,7 @@ export default function AcademicExperienceSection({ evidence }) {
                 <span className="practice-stat-icon" aria-hidden="true">
                   <Icon name="code" size={14} />
                 </span>
-                {evidence.practiceCount.toLocaleString(language)}
+                {evidence.practiceCount.toLocaleString(intlLocale(language))}
               </dd>
             </div>
             <div>
@@ -115,7 +116,7 @@ export default function AcademicExperienceSection({ evidence }) {
                 <span className="practice-stat-icon" aria-hidden="true">
                   <Icon name="award" size={14} />
                 </span>
-                {evidence.assessmentCount.toLocaleString(language)}
+                {evidence.assessmentCount.toLocaleString(intlLocale(language))}
               </dd>
             </div>
             <div>

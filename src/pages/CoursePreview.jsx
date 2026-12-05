@@ -17,6 +17,7 @@ import Icon from '../shared/ui/Icon';
 import { previewCopy } from '../features/catalog/i18n/previewCopy';
 import { getCoursePreviewLesson } from '../features/catalog/model/courseAvailability';
 import '../styles/course-preview.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function CoursePreview() {
   const { id } = useParams();
@@ -133,8 +134,8 @@ export default function CoursePreview() {
                 <Icon name="users" size={15} /> {instructor}
               </span>
               <span>
-                <Icon name="book" size={15} /> {course.lessons.length.toLocaleString(language)}{' '}
-                {t('lessons')}
+                <Icon name="book" size={15} />{' '}
+                {course.lessons.length.toLocaleString(intlLocale(language))} {t('lessons')}
               </span>
             </div>
           </div>

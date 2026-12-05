@@ -31,7 +31,9 @@ export default function SiteFooter({ variant = 'full' }) {
     title: 'footerAccount',
     links: user
       ? [
-          ['myCourses', '/my-courses', 'book'],
+          user.role === 'parent'
+            ? ['parentDashboard', '/parent-dashboard', 'users']
+            : ['myCourses', '/my-courses', 'book'],
           ['profile', '/profile', 'user'],
           ['notifications', '/notifications', 'bell'],
           ['support', '/support', 'help'],

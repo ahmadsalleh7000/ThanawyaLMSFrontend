@@ -4,9 +4,7 @@ import { localizeContent } from './localizeContent';
 
 describe('localized course presentation', () => {
   it('keeps EGP as the course currency in both interface languages', () => {
-    expect(formatCoursePrice(250, 'ar')).toContain(
-      '250'.replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[digit]),
-    );
+    expect(formatCoursePrice(250, 'ar')).toContain('250');
     expect(formatCoursePrice(250, 'en')).toContain('EGP');
   });
 

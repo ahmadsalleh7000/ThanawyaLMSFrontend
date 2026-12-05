@@ -6,7 +6,7 @@ import { lmsApi } from '../shared/api/lmsApi';
 import { isDemoMode } from '../shared/api/repository';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import Icon from '../shared/ui/Icon';
-import { formatLocalizedDate } from '../shared/lib/formatLocale';
+import { formatLocalizedDate, intlLocale } from '../shared/lib/formatLocale';
 import '../styles/planner.css';
 import '../styles/work-page-header.css';
 
@@ -256,7 +256,7 @@ export default function Planner() {
                   <div>
                     <h3>{language === 'ar' ? item.course : item.courseEn}</h3>
                     <small>
-                      {new Intl.RelativeTimeFormat(language === 'ar' ? 'ar' : 'en', {
+                      {new Intl.RelativeTimeFormat(intlLocale(language), {
                         numeric: 'auto',
                       }).format(Math.ceil((new Date(item.dueAt) - new Date()) / 86400000), 'day')}
                     </small>

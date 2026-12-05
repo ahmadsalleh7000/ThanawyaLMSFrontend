@@ -9,7 +9,7 @@ import { localizeContent } from '../shared/lib/localizeContent';
 import Icon from '../shared/ui/Icon';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
 import AppSelect from '../shared/ui/AppSelect';
-import { formatLocalizedDate, formatLocalizedNumber } from '../shared/lib/formatLocale';
+import { formatLocalizedDate, formatLocalizedNumber, intlLocale } from '../shared/lib/formatLocale';
 import '../styles/contact-reviews.css';
 import '../styles/pages-art.css';
 
@@ -227,7 +227,7 @@ export default function CourseReviews() {
                   value={form.comment}
                   onChange={(event) => setForm({ ...form, comment: event.target.value })}
                 />
-                <small>{form.comment.length.toLocaleString(language)} / 2000</small>
+                <small>{form.comment.length.toLocaleString(intlLocale(language))} / 2000</small>
               </label>
               {state.meta.ownReview && (
                 <div

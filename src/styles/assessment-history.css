@@ -138,7 +138,7 @@
 }
 
 .assessment-history-score span {
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 

@@ -35,7 +35,7 @@
 }
 .certificate-eyebrow {
   color: #1d4ed8;
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -94,7 +94,7 @@
 }
 .certificate-requirements small {
   color: #5f6e82;
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
 }
 .certificate-locked-actions,
 .certificate-toolbar > div {
@@ -113,7 +113,7 @@
   justify-self: end;
   margin: 0;
   color: #166534;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .certificate-document {
@@ -181,7 +181,7 @@
 }
 .certificate-document > header small {
   color: #5f6e82;
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -244,11 +244,11 @@
 }
 .certificate-document footer span {
   color: #5f6e82;
-  font-size: 0.57rem;
+  font-size: var(--type-caption);
   text-transform: uppercase;
 }
 .certificate-document footer strong {
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .certificate-verification {
   grid-template-columns: auto 1fr !important;
@@ -267,7 +267,7 @@
 .certificate-verification small {
   display: grid;
   color: #5f6e82;
-  font-size: 0.56rem;
+  font-size: var(--type-caption);
 }
 .certificate-verification b {
   color: #132238;
@@ -276,7 +276,7 @@
   margin: 1rem 0 0;
   color: #5f6e82;
   text-align: center;
-  font-size: 0.55rem;
+  font-size: var(--type-caption);
 }
 @media (max-width: 760px) {
   .certificate-toolbar {
@@ -332,8 +332,7 @@
     inset: 16px;
   }
   .site-header,
-  .site-footer,
-  .no-print {
+.no-print {
     display: none !important;
   }
 }

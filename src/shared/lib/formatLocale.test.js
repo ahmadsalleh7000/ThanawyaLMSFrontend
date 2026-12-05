@@ -3,9 +3,9 @@ import { formatLocalizedDate, formatLocalizedNumber, localeForLanguage, formatDu
 
 describe('localized formatting', () => {
   it('uses stable Arabic and English application locales', () => {
-    expect(localeForLanguage('ar')).toBe('ar-EG');
+    expect(localeForLanguage('ar')).toBe('ar-EG-u-nu-latn');
     expect(localeForLanguage('en')).toBe('en-GB');
-    expect(formatLocalizedNumber(1234, 'ar')).toContain('١');
+    expect(formatLocalizedNumber(1234, 'ar')).toContain('1,234');
     expect(formatLocalizedNumber(1234, 'en')).toContain('1,234');
   });
 
@@ -22,8 +22,8 @@ describe('formatDuration', () => {
     expect(formatDuration('1h 30m', 'en')).toBe('1h 30m');
     expect(formatDuration('24m', 'en')).toBe('24m');
     expect(formatDuration('0m', 'en')).toBe('0m');
-    expect(formatDuration('10h 10m', 'ar')).toBe('١٠ س ١٠ د');
-    expect(formatDuration('24m', 'ar')).toBe('٢٤ د');
+    expect(formatDuration('10h 10m', 'ar')).toBe('10 س 10 د');
+    expect(formatDuration('24m', 'ar')).toBe('24 د');
   });
 
   it('passes unknown formats through unchanged', () => {

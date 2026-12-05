@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import Icon from '../../../shared/ui/Icon';
 import GradeLottie from './GradeLottie';
-import { formatLocalizedNumber } from '../../../shared/lib/formatLocale';
+import { formatLocalizedNumber, intlLocale } from '../../../shared/lib/formatLocale';
 
 const grades = [
   {
@@ -27,10 +27,10 @@ function formatUnitCount(count, language) {
   if (language === 'ar') {
     if (count === 1) return 'وحدة';
     if (count === 2) return 'وحدتين';
-    return `${count.toLocaleString(language)} وحدات`;
+    return `${count.toLocaleString(intlLocale(language))} وحدات`;
   }
 
-  return `${count.toLocaleString(language)} ${count === 1 ? 'Unit' : 'Units'}`;
+  return `${count.toLocaleString(intlLocale(language))} ${count === 1 ? 'Unit' : 'Units'}`;
 }
 
 function GradeTrackCard({ grade, courses, language, t, catalogReady }) {

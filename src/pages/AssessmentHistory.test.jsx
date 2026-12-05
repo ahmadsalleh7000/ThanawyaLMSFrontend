@@ -115,7 +115,7 @@ describe('combined results and history', () => {
     localStorage.setItem('language', 'ar');
     renderPage();
     await screen.findByRole('heading', { name: 'بايثون' });
-    const formatted = new Intl.NumberFormat('ar-EG', { style: 'percent' }).format(0.84);
+    const formatted = new Intl.NumberFormat('ar-EG-u-nu-latn', { style: 'percent' }).format(0.84);
     expect(screen.getByText(formatted).tagName).toBe('BDI');
     expect(screen.getByRole('heading', { name: 'النتائج والسجل' })).toBeInTheDocument();
   });

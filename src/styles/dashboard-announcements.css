@@ -39,7 +39,7 @@
 
 .dashboard-announcements small {
   color: #607189;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 

@@ -1146,7 +1146,7 @@ export default {
   finalCtaTitle: 'جاهز تفهم البرمجة خطوة بخطوة؟',
   finalCtaText: 'أنشئ حسابك، اختر اشتراكك، وابدأ بأول درس في صفك.',
   heroPriceChip: 'من {price} للفصل',
-  subscriptionStepsTitle: 'اشترك في ٣ خطوات',
+  subscriptionStepsTitle: 'اشترك في 3 خطوات',
   subscriptionStepOneTitle: 'اختر خطتك',
   subscriptionStepTwoTitle: 'حوّل وارفع الإيصال',
   subscriptionStepThreeTitle: 'ابدأ التعلم',

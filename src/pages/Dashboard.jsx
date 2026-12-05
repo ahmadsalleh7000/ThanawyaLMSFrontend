@@ -64,6 +64,9 @@ const copy = {
     allNotifications: 'All notifications',
     noActivity: 'No new updates. Your learning space is all clear.',
     quick: 'Quick actions',
+    moreProgress: 'Study rhythm & milestones',
+    moreProgressHint: 'Minutes studied, weekly activity and milestones',
+    familyLinking: 'Family account linking',
     progress: 'Progress report',
     wishlist: 'Saved courses',
     profile: 'Profile settings',
@@ -125,6 +128,9 @@ const copy = {
     allNotifications: 'كل الإشعارات',
     noActivity: 'لا توجد تحديثات جديدة. كل شيء منظم.',
     quick: 'روابط سريعة',
+    moreProgress: 'إيقاع مذاكرتك وإنجازاتك',
+    moreProgressHint: 'دقائق المذاكرة ونشاط الأسبوع والإنجازات',
+    familyLinking: 'ربط حساب ولي الأمر',
     progress: 'تقرير التقدم',
     wishlist: 'الدورات المحفوظة',
     profile: 'إعدادات الحساب',
@@ -325,32 +331,42 @@ export default function Dashboard() {
               certificateCount: learningSummary?.certificateCount ?? 0,
             }}
           />
-          <section className="dashboard-study-panel" aria-labelledby="dashboard-study-title">
-            <header className="student-dashboard-section-heading">
-              <div>
-                <span>{text.studyHint}</span>
-                <h2 id="dashboard-study-title">{text.studyTitle}</h2>
-              </div>
-              <Icon name="chart" size={21} />
-            </header>
-            <DashboardAnalyticsRow
-              streakDays={learningSummary?.currentStreak ?? 0}
-              totalMinutes={learningSummary?.studyMinutes ?? 0}
-              weeklyMinutes={learningSummary?.weeklyMinutes ?? 0}
-              language={language}
-            />
-            <WeeklyActivityChart weeklyActivity={learningSummary?.weeklyActivity} />
-            <p className="dashboard-study-disclosure">
-              <Icon name="clock" size={14} />
-              {text.studyEstimate}
-            </p>
-          </section>
           <WeakTopicRecommendations />
-          <DashboardAchievements
-            achievements={learningSummary?.achievements}
-            labels={achievementCopy}
-            text={text}
-          />
+          {/* Secondary progress detail is folded so "continue learning" leads the page. */}
+          <details className="dashboard-more">
+            <summary>
+              <Icon name="chart" size={18} />
+              <span>
+                <strong>{text.moreProgress}</strong>
+                <small>{text.moreProgressHint}</small>
+              </span>
+            </summary>
+            <section className="dashboard-study-panel" aria-labelledby="dashboard-study-title">
+              <header className="student-dashboard-section-heading">
+                <div>
+                  <span>{text.studyHint}</span>
+                  <h2 id="dashboard-study-title">{text.studyTitle}</h2>
+                </div>
+                <Icon name="chart" size={21} />
+              </header>
+              <DashboardAnalyticsRow
+                streakDays={learningSummary?.currentStreak ?? 0}
+                totalMinutes={learningSummary?.studyMinutes ?? 0}
+                weeklyMinutes={learningSummary?.weeklyMinutes ?? 0}
+                language={language}
+              />
+              <WeeklyActivityChart weeklyActivity={learningSummary?.weeklyActivity} />
+              <p className="dashboard-study-disclosure">
+                <Icon name="clock" size={14} />
+                {text.studyEstimate}
+              </p>
+            </section>
+            <DashboardAchievements
+              achievements={learningSummary?.achievements}
+              labels={achievementCopy}
+              text={text}
+            />
+          </details>
           <section
             className="student-dashboard-panel dashboard-next-panel"
             aria-labelledby="recommendations-title"
@@ -518,7 +534,15 @@ export default function Dashboard() {
               <Icon name="arrow" size={15} className="directional-icon" />
             </Link>
           </aside>
-          <FamilyLinkingPanel role="student" />
+          <details className="dashboard-more">
+            <summary>
+              <Icon name="users" size={18} />
+              <span>
+                <strong>{text.familyLinking}</strong>
+              </span>
+            </summary>
+            <FamilyLinkingPanel role="student" />
+          </details>
         </aside>
       </div>
     </main>

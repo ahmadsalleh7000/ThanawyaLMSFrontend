@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import Icon from '../shared/ui/Icon';
 import HeaderTechArt from '../shared/ui/HeaderTechArt';
 import '../styles/about.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 const content = {
   en: {
@@ -191,7 +192,7 @@ export default function About() {
                     <Icon name={icon} size={17} />
                     {label}
                   </dt>
-                  <dd>{Number(value).toLocaleString(language)}</dd>
+                  <dd>{Number(value).toLocaleString(intlLocale(language))}</dd>
                 </div>
               ))}
             </dl>

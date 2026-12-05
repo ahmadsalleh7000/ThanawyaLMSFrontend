@@ -8,6 +8,7 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import StudentPageHeader from '../shared/ui/StudentPageHeader';
 import Icon from '../shared/ui/Icon';
 import '../styles/student-utility.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function MyCourses() {
   const { user } = useAuth();
@@ -55,7 +56,7 @@ export default function MyCourses() {
             <h2 id={`${key}-courses-title`}>{title}</h2>
             <p>{description}</p>
           </div>
-          <span>{items.length.toLocaleString(language)}</span>
+          <span>{items.length.toLocaleString(intlLocale(language))}</span>
         </header>
         <div className="student-course-grid">
           {items.map((course) => (

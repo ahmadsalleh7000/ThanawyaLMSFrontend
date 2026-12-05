@@ -143,7 +143,7 @@ export default function Register() {
     [form.subscription_plan_id, paymentOptions.plans],
   );
   const formatMoney = (amount, currency = selectedPlan?.currency || 'EGP') =>
-    `${Number(amount || 0).toLocaleString(language === 'ar' ? 'ar-EG' : 'en-EG')} ${
+    `${Number(amount || 0).toLocaleString(language === 'ar' ? 'ar-EG-u-nu-latn' : 'en-EG')} ${
       language === 'ar' ? 'ج.م' : currency
     }`;
   const isZeroDue = Boolean(promoQuote && Number(promoQuote.total) <= 0);

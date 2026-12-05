@@ -17,17 +17,7 @@ html[dir='rtl'] .button:hover .directional-icon,
 html[dir='rtl'] .text-link:hover .directional-icon {
   transform: rotate(180deg) translateX(4px);
 }
-.hero-reassurance {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.hero-reassurance .icon {
-  color: #5eead4;
-}
-.floating-card,
-.floating-rating {
+.floating-card {
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -46,14 +36,8 @@ html[dir='rtl'] .text-link:hover .directional-icon {
 .audience-card li .icon {
   color: var(--green-500);
 }
-.learning-preview-card {
-  animation: previewFloat 6s ease-in-out infinite;
-}
 .floating-card {
   animation: cardFloat 4.5s ease-in-out infinite;
-}
-.floating-rating {
-  animation: cardFloat 5s ease-in-out 0.6s infinite;
 }
 .hero-content > * {
   animation: heroEnter 0.65s both;
@@ -93,15 +77,6 @@ html[dir='rtl'] .text-link:hover .directional-icon {
   opacity: 1;
   transform: none;
 }
-.feature-icon {
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition);
-}
-.features-grid article:hover .feature-icon {
-  transform: translateY(-4px) rotate(-3deg);
-  box-shadow: 0 10px 25px rgba(47, 103, 216, 0.15);
-}
 @keyframes heroEnter {
   from {
     opacity: 0;
@@ -130,9 +105,6 @@ html[dir='rtl'] .text-link:hover .directional-icon {
     translate: 0 -6px;
   }
 }
-html[dir='rtl'] .learning-preview-card {
-  animation-name: previewFloatRtl;
-}
 @keyframes previewFloatRtl {
   0%,
   100% {
@@ -143,10 +115,8 @@ html[dir='rtl'] .learning-preview-card {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .learning-preview-card,
   .floating-card,
-  .floating-rating,
-  .hero-content > * {
+.hero-content > * {
     animation: none !important;
   }
   [data-reveal] {
@@ -156,9 +126,6 @@ html[dir='rtl'] .learning-preview-card {
   }
 }
 @media (max-width: 700px) {
-  .learning-preview-card {
-    animation-name: previewFloatMobile;
-  }
   @keyframes previewFloatMobile {
     0%,
     100% {

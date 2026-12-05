@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { lmsApi } from '../shared/api/lmsApi';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import { EmptyState, ErrorState, LoadingState } from '../shared/ui/StatusState';
-import { formatLocalizedNumber } from '../shared/lib/formatLocale';
+import { formatLocalizedNumber, intlLocale } from '../shared/lib/formatLocale';
 import { localizeContent } from '../shared/lib/localizeContent';
 import Icon from '../shared/ui/Icon';
 import { assignmentHubCopy } from '../features/learning/i18n/assignmentHubCopy';
@@ -58,9 +58,10 @@ export default function StudentAssignments({ embedded = false }) {
         });
   const date = (value) => {
     if (!value || !Number.isFinite(new Date(value).getTime())) return text.noDeadline;
-    return new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(
-      new Date(value),
-    );
+    return new Intl.DateTimeFormat(intlLocale(language), {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(new Date(value));
   };
   const meta = data?.meta || {};
   const summary = meta.summary || {};

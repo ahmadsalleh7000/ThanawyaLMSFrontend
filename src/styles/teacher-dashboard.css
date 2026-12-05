@@ -324,33 +324,6 @@
   max-width: 5rem;
 }
 
-.teacher-submission-list {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.teacher-submission-row {
-  align-items: center;
-  border-bottom: 1px solid var(--border-color);
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: minmax(12rem, 1fr) 5rem minmax(12rem, 1fr) auto;
-  padding: 0.75rem 0;
-}
-
-.teacher-submission-row span,
-.teacher-submission-row p {
-  color: var(--muted-text);
-  display: block;
-  margin: 0.2rem 0 0;
-}
-
-@media (max-width: 760px) {
-  .teacher-submission-row {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 .teacher-escalation-form textarea {
   display: block;
   margin-bottom: 0.5rem;

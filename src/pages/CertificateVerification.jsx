@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { lmsApi } from '../shared/api/lmsApi';
 import Icon from '../shared/ui/Icon';
 import '../styles/certificate-verification.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 const cleanCredential = (value) =>
   String(value || '')
@@ -129,7 +130,7 @@ export default function CertificateVerification() {
               <div>
                 <dt>{t('issuedOn')}</dt>
                 <dd>
-                  {new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(
+                  {new Intl.DateTimeFormat(intlLocale(language), { dateStyle: 'long' }).format(
                     new Date(certificate.issuedAt),
                   )}
                 </dd>

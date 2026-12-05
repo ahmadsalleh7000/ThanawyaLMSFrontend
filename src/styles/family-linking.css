@@ -80,7 +80,7 @@
 .family-link-code small,
 .family-link-code span {
   color: var(--slate-500);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .family-link-list {
   display: grid;
@@ -117,7 +117,7 @@
 }
 .family-link-list small {
   color: var(--slate-500);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .family-link-list .family-link-relationship {
   display: block;

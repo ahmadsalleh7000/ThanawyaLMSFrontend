@@ -13,6 +13,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { trackUiEvent } from '../shared/lib/analytics';
 import Icon from '../shared/ui/Icon';
 import '../styles/search-results.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 const normalizeQuery = (value) =>
   String(value ?? '')
@@ -111,7 +112,7 @@ export default function SearchResults() {
             <div>
               <h2 id="results-heading">{t('searchResults')}</h2>
               <p aria-live="polite" role="status">
-                {results.length.toLocaleString(language)}{' '}
+                {results.length.toLocaleString(intlLocale(language))}{' '}
                 {t(results.length === 1 ? 'resultsCount' : 'resultsCountPlural')}
               </p>
             </div>

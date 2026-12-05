@@ -105,6 +105,8 @@ for (const role of ['student', 'parent']) {
   test(`authenticated ${role} home visual baseline`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    // The signed-in home shows today's date; a fixed clock keeps the baseline stable.
+    await page.clock.setFixedTime(new Date('2026-12-05T10:00:00'));
     await page.addInitScript((userRole) => {
       localStorage.setItem('language', 'en');
       localStorage.setItem(

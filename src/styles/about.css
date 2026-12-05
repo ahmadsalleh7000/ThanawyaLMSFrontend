@@ -95,7 +95,7 @@
   align-items: center;
   gap: 0.32rem;
   color: #bfdbfe;
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 750;
   white-space: nowrap;
 }
@@ -488,7 +488,7 @@
   align-items: center;
   gap: 0.45rem;
   color: #1d4ed8;
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   font-weight: 850;
 }
 .about-audience-grid h3 {
@@ -1077,7 +1077,7 @@
 :root[data-theme='dark'] .about-principle-grid article > small {
   margin: 0;
   color: rgba(212, 212, 212, 0.34);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 
 :root[data-theme='dark'] .about-principle-grid h3 {

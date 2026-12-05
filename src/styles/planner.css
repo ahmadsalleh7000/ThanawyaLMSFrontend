@@ -39,7 +39,7 @@
 }
 .planner-hero small {
   color: var(--planner-hero-accent);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   text-transform: uppercase;
 }
@@ -106,7 +106,7 @@
 .planner-panel header p {
   margin: 0.18rem 0 0;
   color: var(--ui-text-muted);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
 }
 .planner-tasks > div,
 .planner-deadlines > div {
@@ -140,7 +140,7 @@
 .planner-tasks small,
 .planner-deadlines small {
   color: var(--ui-text-muted);
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 .planner-tasks a,
 .planner-deadlines a,
@@ -149,7 +149,7 @@
   align-items: center;
   gap: 0.3rem;
   color: var(--color-primary);
-  font-size: 0.63rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .planner-goal-track {
@@ -172,7 +172,7 @@
 }
 .planner-streak > small {
   color: var(--ui-text-muted);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .streak-calendar {
   display: grid;
@@ -194,7 +194,7 @@
   background: var(--color-info-light);
 }
 .streak-calendar i {
-  font-size: 0.52rem;
+  font-size: var(--type-caption);
   font-style: normal;
 }
 .planner-deadlines time {
@@ -205,10 +205,10 @@
   border-radius: 9px;
   color: var(--color-primary-dark);
   background: var(--ui-surface-muted);
-  font-size: 0.58rem;
+  font-size: var(--type-caption);
 }
 .planner-deadlines time strong {
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
 }
 .planner-achievements,
 .planner-leaderboard {
@@ -252,7 +252,7 @@
 }
 .planner-achievements article small {
   color: var(--ui-text-muted);
-  font-size: 0.57rem;
+  font-size: var(--type-caption);
 }
 .planner-leaderboard > header > div {
   flex: 1;
@@ -269,7 +269,7 @@
   padding: 0.65rem;
   border-top: 1px solid var(--ui-border);
   color: var(--color-text-secondary);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .planner-leaderboard li.current {
   color: var(--color-primary);

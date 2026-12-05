@@ -7,7 +7,7 @@
 
 /* ================= Course player ================= */
 
-/* Lesson title: gold marker underline (on the wrapper: the h1 clips overflow); the kicker gets a sparkle. */
+/* Lesson title: gold marker underline (on the wrapper: the h1 clips overflow). */
 :root:root .learning-media-card > header > div:first-child {
   position: relative;
   padding-bottom: 0.45rem;
@@ -25,21 +25,7 @@
   pointer-events: none;
 }
 
-:root:root .learning-media-card .learning-lesson-kicker > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-:root:root .learning-media-card .learning-lesson-kicker > span:first-child::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  background: var(--color-accent);
-  mask: var(--doodle-sparkle) no-repeat center / contain;
-}
-
-/* Curriculum: the current lesson carries a pencil; the empty rail ends with a doodle. */
+/* Curriculum: the current lesson carries a pencil. */
 :root:root .learning-curriculum li.is-active > button {
   position: relative;
 }
@@ -60,27 +46,6 @@
   color: var(--color-success);
   border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
   background: var(--color-success-light);
-}
-
-:root:root .learning-curriculum::after {
-  content: '';
-  display: block;
-  height: 120px;
-  margin: 1rem;
-  background: var(--doodle-ink);
-  mask-image: var(--doodle-loop), var(--doodle-star), var(--doodle-squiggle), var(--doodle-sparkle);
-  mask-repeat: no-repeat;
-  mask-position:
-    20% 30%,
-    70% 20%,
-    50% 90%,
-    86% 60%;
-  mask-size:
-    46px,
-    24px,
-    120px 16px,
-    16px;
-  pointer-events: none;
 }
 
 /* Lesson actions stay reachable: the footer sticks to the bottom while reading. */
@@ -138,7 +103,8 @@
 
 /* ================= Exams ================= */
 
-/* Intro hero: chalkboard doodles and a title underline. */
+/* Intro and hub: a title underline only (doodles beside questions distracted). A passed
+   result keeps its doodle burst. */
 :root:root .assessment-intro,
 :root:root .assessment-results > header,
 :root:root .student-assessment-hub-header {
@@ -147,8 +113,7 @@
   overflow: hidden;
 }
 
-:root:root .assessment-intro::after,
-:root:root .assessment-results > header::after {
+:root:root .assessment-results > header.is-passed::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -219,44 +184,10 @@
   background: color-mix(in srgb, currentColor 6%, transparent);
 }
 
-/* Hub header: light card with ink doodles at its end. */
-:root:root .student-assessment-hub-header::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--doodle-ink);
-  mask-image: var(--doodle-pencil), var(--doodle-star), var(--doodle-sigma), var(--doodle-sparkle);
-  mask-repeat: no-repeat;
-  mask-position:
-    96% 24%,
-    88% 78%,
-    80% 18%,
-    74% 70%;
-  mask-size: 40px, 22px, 30px, 16px;
-  pointer-events: none;
-}
-
-/* Question card: a bulb and arrow fill the empty side; letters get a hand-drawn ring. */
+/* Question card: answer letters get a hand-drawn ring. */
 :root:root .assessment-question {
   position: relative;
   isolation: isolate;
-}
-
-:root:root .assessment-question::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--doodle-ink);
-  mask-image: var(--doodle-bulb), var(--doodle-sparkle), var(--doodle-loop);
-  mask-repeat: no-repeat;
-  mask-position:
-    100% 6%,
-    92% 2%,
-    100% 98%;
-  mask-size: 44px, 16px, 40px;
-  pointer-events: none;
 }
 
 :root:root .assessment-question label {
@@ -337,12 +268,6 @@
 
   :root:root .learning-curriculum li.is-completed .learning-lesson-state {
     animation: pop-in 0.45s var(--ease-spring) both;
-  }
-
-  :root:root .assessment-intro::after,
-  :root:root .student-assessment-hub-header::after,
-  :root:root .assessment-question::after {
-    animation: doodle-drift 12s ease-in-out infinite alternate;
   }
 
   :root:root .assessment-question {

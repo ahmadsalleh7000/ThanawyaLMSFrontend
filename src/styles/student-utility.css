@@ -1,6 +1,3 @@
-.student-utility-page {
-  max-width: 1180px;
-}
 .student-page-header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
@@ -13,13 +10,6 @@
   background: linear-gradient(135deg, rgb(255 255 255/96%), rgb(239 246 255/90%));
   box-shadow: 0 16px 44px rgb(30 64 175/7%);
 }
-.student-page-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
 .student-page-header-icon {
   display: grid;
   width: 3.3rem;
@@ -31,7 +21,7 @@
 }
 .student-page-header > div > small {
   color: var(--primary);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -60,7 +50,7 @@
 }
 .student-page-header-stat small {
   color: var(--slate-500);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .student-course-grid {
   display: grid;
@@ -177,7 +167,7 @@
   border-radius: 999px;
   background: var(--slate-100);
   color: var(--slate-600);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 700;
 }
 .student-course-progress {
@@ -188,7 +178,7 @@
   justify-content: space-between;
   margin-bottom: 0.4rem;
   color: var(--slate-600);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .student-course-progress .progress-bar span {
   display: block;
@@ -320,7 +310,7 @@
 .notification-preference-toggles small {
   margin-top: 0.15rem;
   color: var(--slate-500);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .notification-preference-toggles input {
   width: 1.1rem;
@@ -337,7 +327,7 @@
   display: grid;
   gap: 0.3rem;
   color: var(--slate-600);
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 .notification-time-grid input,
@@ -377,7 +367,7 @@
   place-items: center;
   border-radius: 999px;
   background: rgb(148 163 184/16%);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .student-notification-list {
   display: grid;
@@ -424,7 +414,7 @@
 }
 .student-notification-list time {
   color: var(--ui-text-muted);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .student-notification-list p {
   margin: 0.35rem 0;
@@ -439,7 +429,7 @@
   border: 0;
   background: transparent;
   color: var(--primary);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   cursor: pointer;
 }
@@ -476,8 +466,7 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
   .student-page-header-stat,
-  .student-page-header-actions,
-  .student-page-header > .button {
+.student-page-header > .button {
     grid-column: 1/-1;
     justify-self: start;
   }

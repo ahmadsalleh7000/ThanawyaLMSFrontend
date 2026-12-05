@@ -1,5 +1,13 @@
+// Arabic keeps its month and day names but uses Western digits (0123) everywhere, so
+// prices, times and counts read the same in both languages (Arabic-Indic zero looks like a dot).
 export function localeForLanguage(language) {
-  return language === 'ar' ? 'ar-EG' : 'en-GB';
+  return language === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+}
+
+// For Intl/toLocaleString calls that pass the bare language code: same output as before
+// in English, Western digits in Arabic.
+export function intlLocale(language) {
+  return String(language).startsWith('ar') ? 'ar-u-nu-latn' : language;
 }
 
 export function formatLocalizedNumber(value, language, options = {}) {

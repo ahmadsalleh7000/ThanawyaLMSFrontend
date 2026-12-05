@@ -1,6 +1,6 @@
 .lesson-feedback { --feedback-surface: #fff; --feedback-soft: #f7f9fc; --feedback-border: #d8e0ea; --feedback-text: #172033; --feedback-muted: #68768a; --feedback-accent: #1d5fbf; --feedback-star: #d99a16; display: grid; gap: 1rem; max-width: 860px; margin: 0 auto 1rem; padding: 1rem; border: 1px solid var(--feedback-border); border-radius: 8px; color: var(--feedback-text); background: var(--feedback-surface); }
 .lesson-feedback-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-.lesson-feedback-header > div > span { color: var(--feedback-accent); font-size: .65rem; font-weight: 800; }
+.lesson-feedback-header > div > span { color: var(--feedback-accent); font-size: var(--type-caption); font-weight: 800; }
 .lesson-feedback-header h2 { margin: .2rem 0 0; font-size: 1.05rem; }
 .lesson-feedback-header p { margin: .35rem 0 0; color: var(--feedback-muted); font-size: .72rem; }
 .lesson-feedback-header > svg { color: var(--feedback-star); flex: 0 0 auto; }

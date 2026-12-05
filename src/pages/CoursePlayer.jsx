@@ -37,7 +37,7 @@ import '../styles/lesson-feedback.css';
 import '../styles/lesson-discussion.css';
 import '../styles/learning-art.css';
 import '../styles/lesson-polish.css';
-import { formatDuration } from '../shared/lib/formatLocale';
+import { formatDuration, intlLocale } from '../shared/lib/formatLocale';
 
 const sectionLabels = {
   heading: 'sectionHeading',
@@ -1047,7 +1047,7 @@ export default function CoursePlayer() {
               </p>
               {currentLesson.availableFrom && (
                 <time>
-                  {new Intl.DateTimeFormat(language, {
+                  {new Intl.DateTimeFormat(intlLocale(language), {
                     dateStyle: 'medium',
                     timeStyle: 'short',
                     timeZone: 'Africa/Cairo',

@@ -7,7 +7,7 @@ import Icon from '../../../shared/ui/Icon';
 import { localizeContent } from '../../../shared/lib/localizeContent';
 import { LoadingState } from '../../../shared/ui/StatusState';
 import { getCourseImage, DEFAULT_COURSE_IMAGE } from '../../catalog/model/courseImages';
-import { formatLocalizedDate, formatLocalizedNumber, formatDuration } from '../../../shared/lib/formatLocale';
+import { formatLocalizedDate, formatLocalizedNumber, formatDuration, intlLocale } from '../../../shared/lib/formatLocale';
 import { resumeLesson } from '../../learning/model/resumeLesson';
 import { homeRefinementCopy } from '../i18n/homeRefinementCopy';
 
@@ -38,7 +38,7 @@ function PersonalHero({ title, subtitle, kicker, children, actions }) {
         {kicker && <span className="section-kicker">{kicker}</span>}
         {!kicker && (
           <span className="personal-date">
-            {new Intl.DateTimeFormat(document.documentElement.lang, {
+            {new Intl.DateTimeFormat(intlLocale(document.documentElement.lang), {
               weekday: 'long',
               month: 'long',
               day: 'numeric',

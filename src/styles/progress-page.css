@@ -229,7 +229,7 @@ html[dir='rtl'] .progress-roadmap li:not(:last-child)::after {
   border: 1px solid var(--ui-border);
   border-radius: 50%;
   background: var(--ui-control);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .is-complete .progress-lesson-marker {

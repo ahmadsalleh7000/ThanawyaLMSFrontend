@@ -28,6 +28,9 @@ test('student dashboard prioritizes the next lesson and real learning progress',
     'href',
     '/course-player/python-1?lesson=lesson-2',
   );
+  // Study rhythm and milestones are folded below "continue learning"; opening shows them.
+  await expect(page.getByRole('region', { name: 'Learning analytics' })).toBeHidden();
+  await page.getByText('Study rhythm & milestones').click();
   await expect(page.getByRole('region', { name: 'Learning analytics' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Pick up where you left off' })).toBeVisible();
   await expect(page.locator('.student-dashboard-course')).toHaveCount(1);

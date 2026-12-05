@@ -1,7 +1,6 @@
 .student-assessments-page {
   display: grid;
   gap: 1.2rem;
-  max-width: 1180px;
   color: var(--ui-text);
 }
 .student-assessments-header {
@@ -178,7 +177,7 @@
 }
 .student-assessment-stat-copy small {
   color: var(--ui-text-muted);
-  font-size: 0.69rem;
+  font-size: var(--type-caption);
   line-height: 1.5;
 }
 .student-assessment-stat-arrow {
@@ -410,7 +409,7 @@
   gap: 0.4rem;
   padding: 0.2rem 0.5rem;
   border-radius: 5px;
-  font-size: 0.71rem;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--ui-text-muted);
   background: var(--ui-surface-muted);
@@ -719,7 +718,7 @@
     display: none;
   }
   .student-assessment-stat-copy > span {
-    font-size: 0.71rem;
+    font-size: var(--type-caption);
   }
   .student-exam-discovery {
     padding: 0.75rem;
@@ -732,7 +731,7 @@
     font-size: 0.75rem;
   }
   .student-assessment-filter-count {
-    font-size: 0.66rem;
+    font-size: var(--type-caption);
   }
   .student-assessment-filter-toggle {
     padding-inline: 0.7rem;

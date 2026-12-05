@@ -15,6 +15,7 @@ import {
 } from '../features/auth/components/ProfileForms';
 import { downloadBlob } from '../shared/lib/downloadBlob';
 import '../styles/library-art.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function Profile() {
   const { user, updateProfile, changePassword } = useAuth();
@@ -209,7 +210,7 @@ export default function Profile() {
                     {subscription.data?.current?.endsAt && (
                       <p>
                         {language === 'ar' ? 'نهاية الوصول: ' : 'Access ends: '}
-                        {new Intl.DateTimeFormat(language, {
+                        {new Intl.DateTimeFormat(intlLocale(language), {
                           dateStyle: 'medium',
                           timeZone: 'Africa/Cairo',
                         }).format(new Date(subscription.data.current.endsAt))}

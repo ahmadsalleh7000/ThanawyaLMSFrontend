@@ -13,7 +13,7 @@ import { localizeContent } from '../shared/lib/localizeContent';
 import Icon from '../shared/ui/Icon';
 import CourseStructuredData from '../shared/seo/CourseStructuredData';
 import '../styles/course-detail.css';
-import { formatDuration } from '../shared/lib/formatLocale';
+import { formatDuration, intlLocale } from '../shared/lib/formatLocale';
 
 export default function CourseDetail() {
   const { id } = useParams();
@@ -128,7 +128,7 @@ export default function CourseDetail() {
                   <dt>
                     <Icon name="users" size={17} /> {t('students')}
                   </dt>
-                  <dd>{course.enrolled.toLocaleString(language)}</dd>
+                  <dd>{course.enrolled.toLocaleString(intlLocale(language))}</dd>
                 </div>
                 <div>
                   <dt>

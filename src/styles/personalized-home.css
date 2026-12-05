@@ -124,14 +124,14 @@ html[dir='rtl'] .home-search {
 }
 .goal-card span {
   color: var(--slate-500);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .goal-card strong {
   font-size: 1rem;
 }
 .goal-card small {
   color: var(--green-500);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .home-progress-ring {
   --progress: 0deg;
@@ -186,7 +186,7 @@ html[dir='rtl'] .home-search {
 }
 .home-kpi-grid span:last-child {
   color: var(--slate-500);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .kpi-icon {
   width: 42px;
@@ -291,7 +291,7 @@ html[dir='rtl'] .home-search {
   z-index: 1;
 }
 .active-course-cover span {
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
 }
 .active-course-content {
   display: grid;
@@ -304,21 +304,21 @@ html[dir='rtl'] .home-search {
 }
 .active-course-content p {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .active-course-content .button {
   justify-self: start;
 }
 .status-label {
   color: var(--green-500);
-  font-size: 0.61rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   text-transform: uppercase;
 }
 .active-progress > div:first-child {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .active-progress .progress-bar {
   margin-top: 0.35rem;
@@ -390,7 +390,7 @@ html[dir='rtl'] .home-search {
 }
 .compact-course small {
   color: var(--slate-500);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .activity-panel {
   display: grid;
@@ -420,16 +420,11 @@ html[dir='rtl'] .home-search {
   display: grid;
 }
 .activity-panel li strong {
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .activity-panel time {
   color: var(--slate-500);
-  font-size: 0.6rem;
-}
-.parent-personal-hero {
-  background:
-    radial-gradient(circle at 85% 0, rgba(15, 118, 110, 0.17), transparent 28%),
-    linear-gradient(135deg, #faf8ff, #eaf2ff);
+  font-size: var(--type-caption);
 }
 .parent-students-grid {
   display: grid;
@@ -471,7 +466,7 @@ html[dir='rtl'] .home-search {
 }
 .student-card-top p {
   margin: 0;
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .student-course-tags {
   display: flex;
@@ -483,7 +478,7 @@ html[dir='rtl'] .home-search {
   border-radius: 999px;
   background: var(--slate-100);
   color: var(--slate-600);
-  font-size: 0.61rem;
+  font-size: var(--type-caption);
 }
 @media (max-width: 960px) {
   .personal-hero {

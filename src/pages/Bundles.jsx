@@ -8,6 +8,7 @@ import HeaderTechArt from '../shared/ui/HeaderTechArt';
 import useAsyncResource from '../shared/hooks/useAsyncResource';
 import GradeLottie from '../features/home/components/GradeLottie';
 import '../styles/bundles.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 const copy = {
   en: {
@@ -91,7 +92,7 @@ export default function Bundles() {
           </div>
           <div className="bundle-catalog-count" aria-label={text.available}>
             <span>
-              <strong>{items.length.toLocaleString(language)}</strong>
+              <strong>{items.length.toLocaleString(intlLocale(language))}</strong>
               <small>{text.available}</small>
             </span>
           </div>

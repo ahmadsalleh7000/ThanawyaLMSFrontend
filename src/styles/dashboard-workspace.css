@@ -174,7 +174,7 @@
 }
 .student-dashboard.dashboard-workspace .student-dashboard-section-heading > div > span,
 .dashboard-workspace .student-dashboard-quick > header > span {
-  font-size: 0.69rem;
+  font-size: var(--type-caption);
   color: var(--dashboard-accent);
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -231,7 +231,7 @@
   border-radius: 6px;
   background: rgb(10 30 42 / 85%);
   color: #fff;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   text-align: center;
 }
 .student-dashboard.dashboard-workspace .student-dashboard-course-body {
@@ -243,7 +243,7 @@
   align-items: center;
   gap: 5px;
   color: var(--dashboard-accent);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   text-transform: none;
   letter-spacing: 0;
   font-weight: 600;
@@ -342,7 +342,7 @@
   gap: 6px;
   margin: 0;
   color: var(--dashboard-muted);
-  font-size: 0.69rem;
+  font-size: var(--type-caption);
   line-height: 1.75;
 }
 .dashboard-workspace .dashboard-study-disclosure svg {
@@ -431,10 +431,10 @@
 .dashboard-workspace .weekly-chart .count {
   position: absolute;
   top: -10px;
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .dashboard-workspace .weekly-chart .day-label {
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
 }
 .dashboard-workspace .dashboard-activity-empty {
   display: grid;
@@ -505,7 +505,7 @@
 }
 .dashboard-workspace .dashboard-tool-count {
   margin-inline-start: auto;
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   color: var(--dashboard-accent);
 }
 .student-dashboard.dashboard-workspace .dashboard-goals-panel {
@@ -567,10 +567,6 @@
 .dashboard-workspace .goal-form fieldset {
   min-width: 0;
 }
-.dashboard-workspace .goal-form .form-row {
-  display: grid;
-  grid-template-columns: 1fr;
-}
 .dashboard-workspace .goal-form .form-group {
   min-width: 0;
 }
@@ -607,7 +603,7 @@
   font-weight: 600;
 }
 .dashboard-workspace .dashboard-unread-count {
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .dashboard-workspace .student-dashboard-activity .student-dashboard-section-heading h2 {
   font-size: 1.08rem;
@@ -639,9 +635,6 @@
 .dashboard-workspace .family-link-panel > header {
   flex-wrap: wrap;
   gap: 10px;
-}
-.dashboard-workspace .family-link-panel .family-link-header-actions {
-  flex-wrap: wrap;
 }
 .dashboard-workspace .family-link-panel :is(button, .button) {
   max-width: 100%;
@@ -753,7 +746,7 @@
     font-size: 1.02rem;
   }
   .student-dashboard.dashboard-workspace .student-dashboard-section-heading > a {
-    font-size: 0.68rem;
+    font-size: var(--type-caption);
   }
   .student-dashboard.dashboard-workspace .student-dashboard-course {
     grid-template-columns: 1fr;
@@ -787,13 +780,13 @@
     font-size: 1.25rem;
   }
   .student-dashboard.dashboard-workspace .student-dashboard-metric small {
-    font-size: 0.64rem;
+    font-size: var(--type-caption);
   }
   .student-dashboard.dashboard-workspace .dashboard-analytics {
     gap: 12px;
   }
   .student-dashboard.dashboard-workspace .analytics-label {
-    font-size: 0.64rem;
+    font-size: var(--type-caption);
   }
   .student-dashboard.dashboard-workspace .analytics-value {
     font-size: 1.05rem;
@@ -807,5 +800,68 @@
     :is(.student-dashboard-course, .student-dashboard-metric, .analytics-card, .weekly-chart .bar) {
     transition: none;
     animation: none;
+  }
+}
+
+/* Folded secondary sections ("study rhythm & milestones", family linking): one quiet row
+   that opens in place, so "continue learning" leads the page. */
+.dashboard-more {
+  border: 1px solid var(--dashboard-border);
+  border-radius: 14px;
+  background: var(--dashboard-surface, var(--ui-surface));
+}
+.dashboard-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ui-text);
+}
+.dashboard-more > summary::-webkit-details-marker {
+  display: none;
+}
+.dashboard-more > summary > svg {
+  flex: none;
+  color: var(--color-primary);
+}
+.dashboard-more > summary > span {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+}
+.dashboard-more > summary small {
+  color: var(--dashboard-muted);
+  font-size: var(--type-caption);
+}
+.dashboard-more > summary::after {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  content: '';
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.dashboard-more[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.dashboard-more > summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+.dashboard-more[open] {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+.dashboard-more[open] > :not(summary) {
+  margin-inline: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-more > summary::after {
+    transition: none;
   }
 }

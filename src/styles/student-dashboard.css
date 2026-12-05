@@ -213,7 +213,7 @@ a.student-dashboard-metric:hover {
 }
 .student-dashboard-section-heading > div > span {
   color: var(--dashboard-accent);
-  font-size: 0.67rem;
+  font-size: var(--type-caption);
   font-weight: 800;
   letter-spacing: 0;
   text-transform: uppercase;

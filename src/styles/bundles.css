@@ -28,22 +28,6 @@
   content: '';
   mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
 }
-.bundle-catalog-hero-lottie {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center end;
-  color: #93c5fd;
-  pointer-events: none;
-}
-.bundle-catalog-hero-lottie .grade-lottie {
-  width: clamp(440px, 44vw, 680px);
-  margin-inline-end: clamp(1rem, 4vw, 4rem);
-  opacity: 0.17;
-}
-[dir='rtl'] .bundle-catalog-hero-lottie .grade-lottie {
-  transform: scaleX(-1);
-}
 .bundle-catalog-hero-inner {
   position: relative;
   z-index: 1;
@@ -59,7 +43,7 @@
   align-items: center;
   gap: 0.5rem;
   color: #93c5fd;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -73,7 +57,7 @@
 }
 .bundle-roadmap header small {
   color: var(--color-primary);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -111,13 +95,15 @@
 .bundle-catalog-count small {
   margin-top: 0.2rem;
   color: #94a3b8;
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
 }
 .bundle-catalog-content {
   position: relative;
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  padding: clamp(1rem, 2vw, 1.5rem) var(--page-gutter) clamp(1.25rem, 2.8vw, 2.15rem);
+  /* Full-width band, content in the same 1200px column as the header. */
+  padding: clamp(1rem, 2vw, 1.5rem) max(var(--page-gutter), calc((100vw - var(--container-app)) / 2))
+    clamp(1.25rem, 2.8vw, 2.15rem);
   isolation: isolate;
 }
 .bundle-catalog-content::before {
@@ -619,7 +605,7 @@
 .bundle-empty-kicker {
   margin-top: 0.7rem;
   color: var(--color-primary);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -639,7 +625,7 @@
 .bundle-empty-state .button {
   min-height: 40px;
   padding: 0.55rem 0.8rem;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .bundle-detail-hero {
   padding: 1.5rem 0 2.5rem;
@@ -650,7 +636,7 @@
 }
 .bundle-detail-hero a {
   color: var(--color-primary-light);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .bundle-detail-hero-grid {
   display: grid;
@@ -682,7 +668,7 @@
   align-items: center;
   gap: 0.35rem;
   color: var(--color-primary-light);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 .bundle-detail-hero aside {
   display: grid;
@@ -699,7 +685,7 @@
 }
 .bundle-detail-hero aside span {
   color: var(--color-primary-light);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
   font-weight: 850;
 }
 .bundle-detail-hero aside del {
@@ -740,7 +726,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--ui-text-muted);
-  font-size: 0.65rem;
+  font-size: var(--type-caption);
 }
 .bundle-progress > div {
   height: 7px;
@@ -804,7 +790,7 @@
 }
 .bundle-roadmap article small {
   color: var(--color-primary);
-  font-size: 0.6rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 .bundle-roadmap article h3 {
@@ -823,13 +809,13 @@
   gap: 0.3rem;
   margin-top: 0.6rem;
   color: var(--color-primary-dark);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .bundle-locked {
   align-self: center;
   max-width: 150px;
   color: var(--ui-text-muted);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 .bundle-course-progress {
   position: absolute;
@@ -919,15 +905,6 @@
   .bundle-catalog-content {
     padding-inline: clamp(0.85rem, 4vw, 1rem);
   }
-  .bundle-catalog-hero-lottie {
-    place-items: center;
-  }
-  .bundle-catalog-hero-lottie .grade-lottie {
-    width: min(420px, 118vw);
-    max-width: none;
-    margin-inline-end: -8rem;
-    opacity: 0.1;
-  }
   .bundle-catalog-hero-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -996,7 +973,7 @@
 
 /* Premium learning-path catalogue */
 .bundle-catalog-page {
-  --path-container: 1360px;
+  --path-container: var(--container-app); /* same 1200px column as the header */
   --path-gutter: clamp(1.25rem, 4vw, 4rem);
   --path-border: var(--color-border);
   --path-muted: var(--primary);
@@ -1258,7 +1235,7 @@
   border: 1px solid var(--color-primary-light);
   color: var(--color-primary);
   background: var(--surface);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
   box-shadow: none;
 }
 
@@ -2200,7 +2177,7 @@
   width: auto;
   height: auto;
   color: var(--color-primary);
-  font-size: 0.62rem;
+  font-size: var(--type-caption);
 }
 
 .bundle-card-footer {

@@ -5,6 +5,7 @@ import { getApiError } from '../../../shared/api/client';
 import { downloadBlob } from '../../../shared/lib/downloadBlob';
 import '../../../styles/lesson-assignments.css';
 import '../../../styles/pages-art.css';
+import { intlLocale } from '../../../shared/lib/formatLocale';
 
 const copy = {
   en: {
@@ -449,7 +450,7 @@ export default function TeacherAssignments({ course, onReviewed }) {
                     </small>
                     <p>
                       {assignment.dueDate
-                        ? new Date(assignment.dueDate).toLocaleString(language)
+                        ? new Date(assignment.dueDate).toLocaleString(intlLocale(language))
                         : text.noDeadline}{' '}
                       · {assignment.submissionsCount} {text.count}
                     </p>

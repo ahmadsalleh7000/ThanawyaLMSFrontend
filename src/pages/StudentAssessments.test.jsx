@@ -190,7 +190,7 @@ describe('student assessment hub', () => {
     preferences.language = 'ar';
     renderPage();
     await screen.findByRole('heading', { name: 'امتحان البرمجة' });
-    const score = new Intl.NumberFormat('ar-EG', {
+    const score = new Intl.NumberFormat('ar-EG-u-nu-latn', {
       style: 'percent',
       maximumFractionDigits: 1,
     }).format(0.8);

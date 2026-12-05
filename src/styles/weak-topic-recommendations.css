@@ -8,6 +8,6 @@
 .weak-topic-list a > div { min-width: 0; flex: 1; }
 .weak-topic-list strong, .weak-topic-list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .weak-topic-list strong { font-size: .78rem; }
-.weak-topic-list small { margin-top: .2rem; color: var(--text-muted, #68768a); font-size: .66rem; }
+.weak-topic-list small { margin-top: .2rem; color: var(--text-muted, #68768a); font-size: var(--type-caption); }
 .weak-topic-empty { margin: 0; color: var(--text-muted, #68768a); font-size: .75rem; }
 :root[data-theme='dark'] .weak-topic-icon { color: #f2bd45; background: rgba(242, 189, 69, .12); }

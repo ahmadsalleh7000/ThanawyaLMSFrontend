@@ -8,6 +8,7 @@ import { ErrorState, LoadingState } from '../shared/ui/StatusState';
 import StudentPageHeader from '../shared/ui/StudentPageHeader';
 import Icon from '../shared/ui/Icon';
 import '../styles/student-utility.css';
+import { intlLocale } from '../shared/lib/formatLocale';
 
 export default function Wishlist() {
   const { t, language } = useLanguage();
@@ -37,7 +38,10 @@ export default function Wishlist() {
         eyebrow={t('savedForLater')}
         title={t('wishlist')}
         description={t('savedCourses')}
-        stat={{ value: savedCourses.length.toLocaleString(language), label: t('savedCourses') }}
+        stat={{
+          value: savedCourses.length.toLocaleString(intlLocale(language)),
+          label: t('savedCourses'),
+        }}
       />
       {feedback && (
         <p className="student-utility-feedback" role="status">
