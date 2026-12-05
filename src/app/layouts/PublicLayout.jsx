@@ -1,6 +1,8 @@
+import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../features/auth';
 import SiteLayout from '../../shared/layouts/SiteLayout';
+import { LoadingState } from '../../shared/ui/StatusState';
 export default function PublicLayout() {
   const { user } = useAuth();
   const { pathname } = useLocation();
@@ -19,7 +21,9 @@ export default function PublicLayout() {
 
   return (
     <SiteLayout footerVariant={usesFullFooter || user ? 'full' : 'compact'}>
-      <Outlet />
+      <Suspense fallback={<LoadingState />}>
+        <Outlet />
+      </Suspense>
     </SiteLayout>
   );
 }

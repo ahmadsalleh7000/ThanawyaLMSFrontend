@@ -1,0 +1,319 @@
+/* Loading skeletons shaped like the pages they stand in for (see PageSkeleton.jsx).
+   Sizes follow the real pages: 65px site header, 64px above the banner, a ~205px navy banner. */
+.page-skeleton-shell {
+  min-height: 100vh;
+}
+.page-skeleton-page {
+  display: grid;
+  gap: 1.25rem;
+  width: min(calc(100% - 2rem), 1180px);
+  margin: 0 auto;
+  padding: 4rem 0 3rem;
+}
+.page-skeleton-block {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--skeleton-line);
+}
+.page-skeleton-block::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 18%,
+    var(--skeleton-highlight) 50%,
+    transparent 82%
+  );
+  content: '';
+  transform: translateX(-100%);
+  animation: page-skeleton-shimmer 1.45s ease-in-out infinite;
+}
+@keyframes page-skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+.page-skeleton-stack {
+  display: grid;
+  flex: 1;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+/* Site header and the navy banner: same colours as the real ones, with faint light lines. */
+.page-skeleton-site-header,
+.page-skeleton-banner,
+.page-skeleton-player-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background:
+    radial-gradient(circle at 82% 20%, rgb(29 78 216 / 24%), transparent 28%),
+    linear-gradient(128deg, #0b1739, #0d2548 60%, #143863);
+}
+.page-skeleton-site-header {
+  justify-content: space-between;
+  height: 65px;
+  padding-inline: max(1rem, calc((100% - 1180px) / 2));
+  background: #07162b;
+}
+:is(.page-skeleton-site-header, .page-skeleton-banner, .page-skeleton-player-bar)
+  .page-skeleton-block {
+  background: rgb(255 255 255 / 10%);
+}
+:is(.page-skeleton-site-header, .page-skeleton-banner, .page-skeleton-player-bar)
+  .page-skeleton-block::after {
+  background: linear-gradient(90deg, transparent 18%, rgb(255 255 255 / 10%) 50%, transparent 82%);
+}
+.page-skeleton-logo {
+  width: 7rem;
+  height: 2.2rem;
+}
+.page-skeleton-nav {
+  display: flex;
+  gap: 1.2rem;
+}
+.page-skeleton-nav-item {
+  width: 4.5rem;
+}
+.page-skeleton-banner {
+  min-height: 205px;
+  padding: 2rem 1.8rem;
+  border-radius: 1.25rem;
+}
+.page-skeleton-banner-icon {
+  flex: none;
+  width: 53px;
+  height: 53px;
+  border-radius: 16px;
+}
+.page-skeleton-kicker {
+  width: 7rem;
+  height: 0.65rem;
+}
+.page-skeleton-title {
+  width: min(20rem, 80%);
+  height: 1.9rem;
+}
+.page-skeleton-copy {
+  width: min(30rem, 95%);
+}
+.page-skeleton-stat {
+  flex: none;
+  width: 88px;
+  height: 68px;
+  border-radius: 14px;
+}
+.page-skeleton-ring {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+}
+
+/* Panels, rows and cards: white surfaces like the real content. */
+.page-skeleton-panel,
+.page-skeleton-card {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border: 1px solid var(--skeleton-border);
+  border-radius: 1rem;
+  background: var(--skeleton-surface);
+}
+.page-skeleton-panel-title {
+  width: 10rem;
+  height: 1.05rem;
+}
+.page-skeleton-list-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--skeleton-border);
+}
+.page-skeleton-avatar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+.page-skeleton-line-strong {
+  width: 60%;
+  height: 0.95rem;
+}
+.page-skeleton-line {
+  width: 100%;
+}
+.page-skeleton-block.is-short {
+  width: 45%;
+}
+.page-skeleton-chip {
+  flex: none;
+  width: 5rem;
+  height: 1.8rem;
+  border-radius: 999px;
+}
+.page-skeleton-number {
+  width: 3rem;
+  height: 1.4rem;
+}
+.page-skeleton-button {
+  width: 9rem;
+  height: 2.6rem;
+  margin-top: 0.3rem;
+}
+.page-skeleton-button.is-wide {
+  width: 100%;
+}
+.page-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+}
+.page-skeleton-card-visual {
+  height: 9rem;
+  border-radius: 0.75rem;
+}
+.page-skeleton-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+.page-skeleton-stat-tile {
+  display: flex;
+  align-items: center;
+}
+.page-skeleton-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: 1.25rem;
+  align-items: start;
+}
+.page-skeleton-video {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+}
+
+/* Dashboard: a taller welcome banner closer to the header. */
+.is-dashboard .page-skeleton-page {
+  padding-top: 1.75rem;
+}
+.is-dashboard .page-skeleton-banner {
+  min-height: 295px;
+}
+/* Detail pages (course preview, learning path…): a full-width banner, then main + side. */
+.is-detail .page-skeleton-page {
+  width: 100%;
+  padding-top: 0;
+}
+.is-detail .page-skeleton-banner {
+  padding-inline: max(1rem, calc((100% - 1180px) / 2));
+  border-radius: 0;
+}
+.is-detail .page-skeleton-banner-icon {
+  display: none;
+}
+.is-detail .page-skeleton-split {
+  width: min(calc(100% - 2rem), 1180px);
+  margin-inline: auto;
+}
+
+/* Lesson player: course bar, curriculum on the side, lesson card with the video. */
+.is-player .page-skeleton-page {
+  width: 100%;
+  padding: 0;
+  gap: 0;
+}
+.page-skeleton-player-bar {
+  height: 76px;
+  padding-inline: max(1rem, calc((100% - 1180px) / 2));
+}
+.page-skeleton-player-bar .page-skeleton-line-strong {
+  width: min(14rem, 60%);
+}
+.page-skeleton-player-body {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1rem 0 2rem;
+  padding-inline-end: 2.25rem;
+}
+.page-skeleton-curriculum {
+  order: -1;
+  min-height: calc(100vh - 160px);
+  border-radius: 0;
+  border-block: 0;
+  border-inline-end: 0;
+}
+.page-skeleton-lesson {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border: 1px solid var(--skeleton-border);
+  border-radius: 1rem;
+  background: var(--skeleton-surface);
+}
+.page-skeleton-lesson-head {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.4rem;
+}
+.page-skeleton-lesson .page-skeleton-video {
+  border-radius: 0;
+}
+.page-skeleton-tabs {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.4rem;
+}
+.page-skeleton-tab {
+  width: min(7rem, 30%);
+  height: 2.3rem;
+}
+
+@media (max-width: 900px) {
+  .page-skeleton-nav,
+  .page-skeleton-curriculum {
+    display: none;
+  }
+  .page-skeleton-split,
+  .page-skeleton-player-body {
+    grid-template-columns: 1fr;
+  }
+  .page-skeleton-player-body {
+    padding: 1rem;
+  }
+  .page-skeleton-player-body,
+  .is-detail .page-skeleton-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page-skeleton-page {
+    width: calc(100% - 2rem);
+    padding-top: 1.5rem;
+  }
+  .page-skeleton-banner,
+  .is-dashboard .page-skeleton-banner {
+    min-height: 0;
+    padding: 1.4rem 1.2rem;
+  }
+  .page-skeleton-stat,
+  .page-skeleton-ring {
+    display: none;
+  }
+  .page-skeleton-site-header {
+    height: 70px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-skeleton-block::after {
+    animation: none;
+  }
+}

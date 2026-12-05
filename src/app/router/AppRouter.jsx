@@ -80,7 +80,7 @@ export default function AppRouter() {
   return (
     <>
       <RouteMetadata />
-      <Suspense fallback={<LoadingState />}>
+      <Suspense fallback={<LoadingState withHeader />}>
         <Routes>
           <Route element={<PublicLayout />}>
             <Route index element={<Home />} />

@@ -7,7 +7,7 @@ import { ErrorState, LoadingState } from '../../shared/ui/StatusState';
 export function ProtectedRoute({ roles }) {
   const { user, status } = useAuth();
   const location = useLocation();
-  if (status === 'loading') return <LoadingState />;
+  if (status === 'loading') return <LoadingState withHeader />;
   if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
   if (user.must_change_password && location.pathname !== '/create-password') {
     return <Navigate to="/create-password" replace />;

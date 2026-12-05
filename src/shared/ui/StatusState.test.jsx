@@ -4,6 +4,7 @@ import { LanguageProvider } from '../../i18n/LanguageContext';
 
 import { describe, expect, it, vi } from 'vitest';
 import { EmptyState, ErrorState, LoadingState } from './StatusState';
+import { skeletonLayoutFor } from './PageSkeleton';
 
 describe('EmptyState', () => {
   it('renders the supplied accessible empty-state message', () => {
@@ -13,13 +14,39 @@ describe('EmptyState', () => {
 });
 
 describe('LoadingState', () => {
-  it('announces loading while rendering a layout-preserving skeleton', () => {
+  it('announces loading while rendering a skeleton of the coming page', () => {
     const { container } = render(
-      <LanguageProvider><LoadingState message="Preparing page" /></LanguageProvider>,
+      <LanguageProvider><LoadingState message="Preparing page" layout="cards" /></LanguageProvider>,
     );
 
     expect(screen.getByRole('status', { name: 'Preparing page' })).toHaveAttribute('aria-busy', 'true');
-    expect(container.querySelectorAll('.page-skeleton-card')).toHaveLength(4);
+    expect(container.querySelector('.page-skeleton-shell')).toHaveClass('is-cards');
+    expect(container.querySelectorAll('.page-skeleton-card')).toHaveLength(3);
+    expect(container.querySelector('.page-skeleton-site-header')).toBeNull();
+  });
+
+  it('draws the site header when shown outside the site layout', () => {
+    const { container } = render(
+      <LanguageProvider><LoadingState withHeader layout="player" /></LanguageProvider>,
+    );
+    expect(container.querySelector('.page-skeleton-site-header')).not.toBeNull();
+    expect(container.querySelector('.page-skeleton-video')).not.toBeNull();
+  });
+});
+
+describe('skeletonLayoutFor', () => {
+  it.each([
+    ['/course-player/python-1', 'player'],
+    ['/dashboard', 'dashboard'],
+    ['/planner', 'dashboard'],
+    ['/course-preview/python-1', 'detail'],
+    ['/learning-paths/7', 'detail'],
+    ['/learning-paths', 'cards'],
+    ['/my-courses', 'cards'],
+    ['/notifications', 'list'],
+    ['/support/12', 'list'],
+  ])('%s looks like a %s page', (path, layout) => {
+    expect(skeletonLayoutFor(path)).toBe(layout);
   });
 });
 

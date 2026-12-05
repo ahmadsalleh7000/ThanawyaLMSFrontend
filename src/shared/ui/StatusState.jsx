@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
+import PageSkeleton from './PageSkeleton';
 
-const SkeletonLine = ({ className = '' }) => (
-  <span className={`page-skeleton-block ${className}`.trim()} aria-hidden="true" />
-);
-
-export function LoadingState({ message }) {
+// `layout` picks the skeleton's shape (see PageSkeleton); by default the URL decides.
+// `withHeader` also draws the site header, for loading states shown outside the site layout.
+export function LoadingState({ message, layout, withHeader = false }) {
   const { t } = useLanguage();
   return (
     <section
@@ -16,33 +15,7 @@ export function LoadingState({ message }) {
       aria-label={message || t('loading')}
     >
       <span className="sr-only">{message || t('loading')}</span>
-      <div className="page-skeleton-heading" aria-hidden="true">
-        <SkeletonLine className="page-skeleton-kicker" />
-        <SkeletonLine className="page-skeleton-title" />
-        <SkeletonLine className="page-skeleton-copy" />
-      </div>
-      <div className="page-skeleton-toolbar" aria-hidden="true">
-        <SkeletonLine className="page-skeleton-search" />
-        <SkeletonLine className="page-skeleton-action" />
-      </div>
-      <div className="page-skeleton-content" aria-hidden="true">
-        <div className="page-skeleton-panel">
-          <SkeletonLine className="page-skeleton-panel-title" />
-          <SkeletonLine className="page-skeleton-row" />
-          <SkeletonLine className="page-skeleton-row is-short" />
-          <SkeletonLine className="page-skeleton-row" />
-        </div>
-        <div className="page-skeleton-grid">
-          {[0, 1, 2, 3].map((item) => (
-            <article className="page-skeleton-card" key={item}>
-              <SkeletonLine className="page-skeleton-card-visual" />
-              <SkeletonLine className="page-skeleton-card-title" />
-              <SkeletonLine className="page-skeleton-card-line" />
-              <SkeletonLine className="page-skeleton-card-line is-short" />
-            </article>
-          ))}
-        </div>
-      </div>
+      <PageSkeleton layout={layout} withHeader={withHeader} />
     </section>
   );
 }
