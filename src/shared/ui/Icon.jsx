@@ -25,6 +25,7 @@ import Search from 'lucide-react/dist/esm/icons/search.mjs';
 import SlidersHorizontal from 'lucide-react/dist/esm/icons/sliders-horizontal.mjs';
 import Star from 'lucide-react/dist/esm/icons/star.mjs';
 import Sun from 'lucide-react/dist/esm/icons/sun.mjs';
+import SunMoon from 'lucide-react/dist/esm/icons/sun-moon.mjs';
 import Flame from 'lucide-react/dist/esm/icons/flame.mjs';
 import Target from 'lucide-react/dist/esm/icons/target.mjs';
 import Upload from 'lucide-react/dist/esm/icons/upload.mjs';
@@ -82,6 +83,7 @@ const icons = {
   sort: SlidersHorizontal,
   star: Star,
   sun: Sun,
+  sunMoon: SunMoon,
   flame: Flame,
   target: Target,
   upload: Upload,

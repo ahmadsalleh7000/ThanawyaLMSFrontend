@@ -9,7 +9,16 @@ import { isNavigationTargetActive } from '../lib/navigation';
 import Icon from '../ui/Icon';
 import BrandMark from '../ui/BrandMark';
 
-function buildNavigation(t) {
+function buildNavigation(t, user) {
+  // A signed-in student's menu holds their daily pages; the academy pages are in the footer.
+  if (user?.role === 'student')
+    return [
+      { path: '/', label: t('home'), icon: 'home' },
+      { path: '/my-courses', label: t('myCourses'), icon: 'book' },
+      { path: '/my-assessments', label: t('assessmentHub'), icon: 'check' },
+      { path: '/planner', label: t('learningPlanner'), icon: 'calendar' },
+      { path: '/courses', label: t('courses'), icon: 'search' },
+    ];
   return [
     { path: '/', label: t('home'), icon: 'home' },
     { path: '/courses', label: t('courses'), icon: 'book' },
@@ -70,7 +79,7 @@ export default function SiteHeader() {
   const accountMenuRef = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const links = buildNavigation(t);
+  const links = buildNavigation(t, user);
   const homeSectionLinks = buildHomeSectionNavigation(t);
   const showHomeSections = location.pathname === '/' && !user;
   const isLearner = user && user.role !== 'teacher';
@@ -162,7 +171,7 @@ export default function SiteHeader() {
               title={themeToggleLabel}
             >
               <Icon
-                name={themePreference === 'system' ? 'refresh' : theme === 'dark' ? 'sun' : 'moon'}
+                name={themePreference === 'system' ? 'sunMoon' : theme === 'dark' ? 'sun' : 'moon'}
                 size={16}
               />
             </button>

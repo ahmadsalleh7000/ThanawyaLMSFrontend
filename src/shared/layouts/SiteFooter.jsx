@@ -11,6 +11,7 @@ const PUBLIC_FOOTER_GROUPS = [
     links: [
       ['courses', '/courses', 'book'],
       ['learningPaths', '/learning-paths', 'award'],
+      ['subscriptions', '/subscriptions', 'wallet'],
     ],
   },
   {
