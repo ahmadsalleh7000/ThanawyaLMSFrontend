@@ -19,8 +19,10 @@ export default defineConfig({
   },
   webServer: {
     // Token auth (the production default); local .env files may enable cookie mode.
+    // No real API: nothing listens on port 9, so a local .env (e.g. VITE_API_URL=/api through
+    // the dev proxy) can never feed the tests data from the developer's own database.
     command:
-      'VITE_USE_MOCK_API=true VITE_AUTH_MODE=token npm run dev -- --host 127.0.0.1 --port 4173',
+      'VITE_USE_MOCK_API=true VITE_AUTH_MODE=token VITE_API_URL=http://127.0.0.1:9/api npm run dev -- --host 127.0.0.1 --port 4173',
     port: 4173,
     reuseExistingServer: true,
   },
